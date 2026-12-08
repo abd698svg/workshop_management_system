@@ -1,0 +1,16 @@
+<map id="sqlite3MaterializeView" name="sqlite3MaterializeView">
+<area shape="rect" id="Node000001" title=" " alt="" coords="811,31,981,56"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#a2abd73c30ff75fad1ae05e8c1d168eb8" title=" " alt="" coords="620,5,763,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="796,34,762,29,763,24,797,28"/>
+<area shape="rect" id="Node000004" href="$sqlite3_8c.html#a19e7cab6eef6a14795938a50413e3ae2" title=" " alt="" coords="635,55,748,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="797,58,748,63,748,58,796,52"/>
+<area shape="rect" id="Node000003" href="$sqlite3_8c.html#a1218c6fc74e89152ceaa4760e82f5ef9" title=" " alt="" coords="411,5,558,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="606,21,558,21,558,15,606,15"/>
+<area shape="rect" id="Node000005" href="$sqlite3_8c.html#a6aa82b01db727dd6d12363de3281bfef" title=" " alt="" coords="397,55,572,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="621,70,572,70,572,65,621,65"/>
+<area shape="rect" id="Node000006" href="$sqlite3_8c.html#a44b069a0e8b2bbb67471e88992f7b471" title=" " alt="" coords="156,73,349,113"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="384,81,350,85,349,79,384,76"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="363,96,465,96,572,90,642,77,643,83,572,95,465,102,363,101"/>
+<area shape="rect" id="Node000007" href="$sqlite3_8c.html#a62d01a898a15996d0a2275c60fbc3a07" title=" " alt="" coords="5,80,108,105"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="142,95,108,95,108,90,142,90"/>
+</map>

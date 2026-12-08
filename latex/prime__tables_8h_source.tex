@@ -1,0 +1,130 @@
+\doxysection{prime\+\_\+tables.\+h}
+\hypertarget{prime__tables_8h_source}{}\label{prime__tables_8h_source}\index{build/\_deps/sqlitecpp-\/src/googletest/googletest/samples/prime\_tables.h@{build/\_deps/sqlitecpp-\/src/googletest/googletest/samples/prime\_tables.h}}
+\mbox{\hyperlink{prime__tables_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2008\ Google\ Inc.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ All\ Rights\ Reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ \ \ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ copyright\ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ in\ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ distribution.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ \ \ \ \ *\ Neither\ the\ name\ of\ Google\ Inc.\ nor\ the\ names\ of\ its}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived\ from}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ "{}AS\ IS"{}\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ LIMITED\ TO,\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ A\ PARTICULAR\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ OWNER\ OR\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ SPECIAL,\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ LIMITED\ TO,\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,}}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY}}
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT}}
+\DoxyCodeLine{00027\ \textcolor{comment}{//\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE}}
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{comment}{//\ This\ provides\ interface\ PrimeTable\ that\ determines\ whether\ a\ number\ is\ a}}
+\DoxyCodeLine{00031\ \textcolor{comment}{//\ prime\ and\ determines\ a\ next\ prime\ number.\ This\ interface\ is\ used}}
+\DoxyCodeLine{00032\ \textcolor{comment}{//\ in\ Google\ Test\ samples\ demonstrating\ use\ of\ parameterized\ tests.}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#ifndef\ GOOGLETEST\_SAMPLES\_PRIME\_TABLES\_H\_}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#define\ GOOGLETEST\_SAMPLES\_PRIME\_TABLES\_H\_}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{comment}{//\ The\ prime\ table\ interface.}}
+\DoxyCodeLine{00040\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPrimeTable}{PrimeTable}}\ \{}
+\DoxyCodeLine{00041\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00042\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classPrimeTable_af2cdea4896fd86a42b4dfd5e5027d640}{\string~PrimeTable}}()\ \{\}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \textcolor{comment}{//\ Returns\ true\ if\ and\ only\ if\ n\ is\ a\ prime\ number.}}
+\DoxyCodeLine{00045\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classPrimeTable_a2ab9243364ded0c51541f641b2df362a}{IsPrime}}(\textcolor{keywordtype}{int}\ n)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \textcolor{comment}{//\ Returns\ the\ smallest\ prime\ number\ greater\ than\ p;\ or\ returns\ -\/1}}
+\DoxyCodeLine{00048\ \ \ \textcolor{comment}{//\ if\ the\ next\ prime\ is\ beyond\ the\ capacity\ of\ the\ table.}}
+\DoxyCodeLine{00049\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classPrimeTable_ae537c939f56617d8937d57bbbae3ab30}{GetNextPrime}}(\textcolor{keywordtype}{int}\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_a6bc6b007533335efe02bafff799ec64c}{p}})\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00050\ \};}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{comment}{//\ Implementation\ \#1\ calculates\ the\ primes\ on-\/the-\/fly.}}
+\DoxyCodeLine{00053\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classOnTheFlyPrimeTable}{OnTheFlyPrimeTable}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classPrimeTable}{PrimeTable}}\ \{}
+\DoxyCodeLine{00054\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00055\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classOnTheFlyPrimeTable_ac8236514299e4558a5220c3e06f7f61a}{IsPrime}}(\textcolor{keywordtype}{int}\ n)\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordflow}{if}\ (n\ <=\ 1)\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ \mbox{\hyperlink{gmock-matchers-comparisons__test_8cc_acb559820d9ca11295b4500f179ef6392}{i}}\ =\ 2;\ \mbox{\hyperlink{gmock-matchers-comparisons__test_8cc_acb559820d9ca11295b4500f179ef6392}{i}}\ *\ \mbox{\hyperlink{gmock-matchers-comparisons__test_8cc_acb559820d9ca11295b4500f179ef6392}{i}}\ <=\ n;\ \mbox{\hyperlink{gmock-matchers-comparisons__test_8cc_acb559820d9ca11295b4500f179ef6392}{i}}++)\ \{}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \textcolor{comment}{//\ n\ is\ divisible\ by\ an\ integer\ other\ than\ 1\ and\ itself.}}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((n\ \%\ \mbox{\hyperlink{gmock-matchers-comparisons__test_8cc_acb559820d9ca11295b4500f179ef6392}{i}})\ ==\ 0)\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00061\ \ \ \ \ \}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00064\ \ \ \}}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classOnTheFlyPrimeTable_a0f6f934f318407a812098e67584b60bf}{GetNextPrime}}(\textcolor{keywordtype}{int}\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_a6bc6b007533335efe02bafff799ec64c}{p}})\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{gmock-matchers-containers__test_8cc_a6bc6b007533335efe02bafff799ec64c}{p}}\ <\ 0)\ \textcolor{keywordflow}{return}\ -\/1;}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ n\ =\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_a6bc6b007533335efe02bafff799ec64c}{p}}\ +\ 1;;\ n++)\ \{}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classOnTheFlyPrimeTable_ac8236514299e4558a5220c3e06f7f61a}{IsPrime}}(n))\ \textcolor{keywordflow}{return}\ n;}
+\DoxyCodeLine{00071\ \ \ \ \ \}}
+\DoxyCodeLine{00072\ \ \ \}}
+\DoxyCodeLine{00073\ \};}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \textcolor{comment}{//\ Implementation\ \#2\ pre-\/calculates\ the\ primes\ and\ stores\ the\ result}}
+\DoxyCodeLine{00076\ \textcolor{comment}{//\ in\ an\ array.}}
+\DoxyCodeLine{00077\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPreCalculatedPrimeTable}{PreCalculatedPrimeTable}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classPrimeTable}{PrimeTable}}\ \{}
+\DoxyCodeLine{00078\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00079\ \ \ \textcolor{comment}{//\ 'max'\ specifies\ the\ maximum\ number\ the\ prime\ table\ holds.}}
+\DoxyCodeLine{00080\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classPreCalculatedPrimeTable_a6bb947504421e31da70d2c71576be350}{PreCalculatedPrimeTable}}(\textcolor{keywordtype}{int}\ max)}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ :\ \mbox{\hyperlink{classPreCalculatedPrimeTable_ad4275df41c5e5be3cad8c5abeaad1ac6}{is\_prime\_size\_}}(max\ +\ 1),\ \mbox{\hyperlink{classPreCalculatedPrimeTable_ac393ebf41a32b3cba39fe67f7aa5fa38}{is\_prime\_}}(new\ bool[max\ +\ 1])\ \{}
+\DoxyCodeLine{00082\ \ \ \ \ \mbox{\hyperlink{classPreCalculatedPrimeTable_a393cb4947a57da9442e435eeff168b76}{CalculatePrimesUpTo}}(max);}
+\DoxyCodeLine{00083\ \ \ \}}
+\DoxyCodeLine{00084\ \ \ \mbox{\hyperlink{classPreCalculatedPrimeTable_aeb9fb66a80367344b6ffe9c343b73464}{\string~PreCalculatedPrimeTable}}()\textcolor{keyword}{\ override\ }\{\ \textcolor{keyword}{delete}[]\ \mbox{\hyperlink{classPreCalculatedPrimeTable_ac393ebf41a32b3cba39fe67f7aa5fa38}{is\_prime\_}};\ \}}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classPreCalculatedPrimeTable_a62be946777f7f98bbfc01edc0f15a4bb}{IsPrime}}(\textcolor{keywordtype}{int}\ n)\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keywordflow}{return}\ 0\ <=\ n\ \&\&\ n\ <\ \mbox{\hyperlink{classPreCalculatedPrimeTable_ad4275df41c5e5be3cad8c5abeaad1ac6}{is\_prime\_size\_}}\ \&\&\ \mbox{\hyperlink{classPreCalculatedPrimeTable_ac393ebf41a32b3cba39fe67f7aa5fa38}{is\_prime\_}}[n];}
+\DoxyCodeLine{00088\ \ \ \}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classPreCalculatedPrimeTable_a0b99de0a790db9f0cc2b3cd4b527fd5a}{GetNextPrime}}(\textcolor{keywordtype}{int}\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_a6bc6b007533335efe02bafff799ec64c}{p}})\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ n\ =\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_a6bc6b007533335efe02bafff799ec64c}{p}}\ +\ 1;\ n\ <\ \mbox{\hyperlink{classPreCalculatedPrimeTable_ad4275df41c5e5be3cad8c5abeaad1ac6}{is\_prime\_size\_}};\ n++)\ \{}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classPreCalculatedPrimeTable_ac393ebf41a32b3cba39fe67f7aa5fa38}{is\_prime\_}}[n])\ \textcolor{keywordflow}{return}\ n;}
+\DoxyCodeLine{00093\ \ \ \ \ \}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordflow}{return}\ -\/1;}
+\DoxyCodeLine{00096\ \ \ \}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00099\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPreCalculatedPrimeTable_a393cb4947a57da9442e435eeff168b76}{CalculatePrimesUpTo}}(\textcolor{keywordtype}{int}\ max)\ \{}
+\DoxyCodeLine{00100\ \ \ \ \ ::std::fill(\mbox{\hyperlink{classPreCalculatedPrimeTable_ac393ebf41a32b3cba39fe67f7aa5fa38}{is\_prime\_}},\ \mbox{\hyperlink{classPreCalculatedPrimeTable_ac393ebf41a32b3cba39fe67f7aa5fa38}{is\_prime\_}}\ +\ \mbox{\hyperlink{classPreCalculatedPrimeTable_ad4275df41c5e5be3cad8c5abeaad1ac6}{is\_prime\_size\_}},\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00101\ \ \ \ \ \mbox{\hyperlink{classPreCalculatedPrimeTable_ac393ebf41a32b3cba39fe67f7aa5fa38}{is\_prime\_}}[0]\ =\ \mbox{\hyperlink{classPreCalculatedPrimeTable_ac393ebf41a32b3cba39fe67f7aa5fa38}{is\_prime\_}}[1]\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{comment}{//\ Checks\ every\ candidate\ for\ prime\ number\ (we\ know\ that\ 2\ is\ the\ only\ even}}
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{comment}{//\ prime).}}
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ \mbox{\hyperlink{gmock-matchers-comparisons__test_8cc_acb559820d9ca11295b4500f179ef6392}{i}}\ =\ 2;\ \mbox{\hyperlink{gmock-matchers-comparisons__test_8cc_acb559820d9ca11295b4500f179ef6392}{i}}\ *\ \mbox{\hyperlink{gmock-matchers-comparisons__test_8cc_acb559820d9ca11295b4500f179ef6392}{i}}\ <=\ max;\ \mbox{\hyperlink{gmock-matchers-comparisons__test_8cc_acb559820d9ca11295b4500f179ef6392}{i}}\ +=\ \mbox{\hyperlink{gmock-matchers-comparisons__test_8cc_acb559820d9ca11295b4500f179ef6392}{i}}\ \%\ 2\ +\ 1)\ \{}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{classPreCalculatedPrimeTable_ac393ebf41a32b3cba39fe67f7aa5fa38}{is\_prime\_}}[\mbox{\hyperlink{gmock-matchers-comparisons__test_8cc_acb559820d9ca11295b4500f179ef6392}{i}}])\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \textcolor{comment}{//\ Marks\ all\ multiples\ of\ i\ (except\ i\ itself)\ as\ non-\/prime.}}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \textcolor{comment}{//\ We\ are\ starting\ here\ from\ i-\/th\ multiplier,\ because\ all\ smaller}}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \textcolor{comment}{//\ complex\ numbers\ were\ already\ marked.}}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ j\ =\ \mbox{\hyperlink{gmock-matchers-comparisons__test_8cc_acb559820d9ca11295b4500f179ef6392}{i}}\ *\ \mbox{\hyperlink{gmock-matchers-comparisons__test_8cc_acb559820d9ca11295b4500f179ef6392}{i}};\ j\ <=\ max;\ j\ +=\ \mbox{\hyperlink{gmock-matchers-comparisons__test_8cc_acb559820d9ca11295b4500f179ef6392}{i}})\ \{}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classPreCalculatedPrimeTable_ac393ebf41a32b3cba39fe67f7aa5fa38}{is\_prime\_}}[j]\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00114\ \ \ \ \ \}}
+\DoxyCodeLine{00115\ \ \ \}}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classPreCalculatedPrimeTable_ad4275df41c5e5be3cad8c5abeaad1ac6}{is\_prime\_size\_}};}
+\DoxyCodeLine{00118\ \ \ \textcolor{keywordtype}{bool}*\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classPreCalculatedPrimeTable_ac393ebf41a32b3cba39fe67f7aa5fa38}{is\_prime\_}};}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \ \ \textcolor{comment}{//\ Disables\ compiler\ warning\ "{}assignment\ operator\ could\ not\ be\ generated."{}}}
+\DoxyCodeLine{00121\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPreCalculatedPrimeTable_a67012c43b78cee27b891a9934becc455}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classPreCalculatedPrimeTable}{PreCalculatedPrimeTable}}\&\ rhs);}
+\DoxyCodeLine{00122\ \};}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ GOOGLETEST\_SAMPLES\_PRIME\_TABLES\_H\_}}
+
+\end{DoxyCode}

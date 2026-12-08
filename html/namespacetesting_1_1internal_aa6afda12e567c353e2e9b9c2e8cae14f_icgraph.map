@@ -1,0 +1,10 @@
+<map id="testing::internal::StripTrailingSpaces" name="testing::internal::StripTrailingSpaces">
+<area shape="rect" id="Node000001" title=" " alt="" coords="479,37,624,77"/>
+<area shape="rect" id="Node000002" href="$classtesting_1_1internal_1_1TypeParameterizedTestSuite.html#aefe563033024f580413cceef1f4088c7" title=" " alt="" coords="5,29,211,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="465,43,430,39,345,35,259,39,211,44,211,39,258,34,345,30,431,34,465,38"/>
+<area shape="rect" id="Node000003" href="$classtesting_1_1internal_1_1TypeParameterizedTest.html#af8e2c28505fec218580f962498f21691" title=" " alt="" coords="259,73,431,128"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="466,78,432,85,430,80,465,72"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="147,18,133,11,108,8,87,10,74,15,67,21,68,29,62,29,62,19,71,10,86,5,108,3,135,6,150,14"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="245,85,210,78,211,73,246,80"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="379,62,366,55,345,52,326,54,315,59,309,65,310,73,304,73,304,63,312,54,325,49,345,47,368,50,381,58"/>
+</map>

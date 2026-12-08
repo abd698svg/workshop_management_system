@@ -1,0 +1,87 @@
+\doxysection{Pg\+Hdr1 Struct Reference}
+\hypertarget{structPgHdr1}{}\label{structPgHdr1}\index{PgHdr1@{PgHdr1}}
+
+
+Collaboration diagram for Pg\+Hdr1\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{structPgHdr1__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a293bd5fa4e7e7d147ecd6e85e98e11a0}{sqlite3\+\_\+pcache\+\_\+page}} \mbox{\hyperlink{structPgHdr1_a121a9abbfea6b112ba77eeb84391ed47}{page}}
+\item 
+unsigned int \mbox{\hyperlink{structPgHdr1_ad122ef74f5f0137414882aabd111a01b}{i\+Key}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} \mbox{\hyperlink{structPgHdr1_a34f38723204a0e3af4b1c70145d166f2}{is\+Bulk\+Local}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} \mbox{\hyperlink{structPgHdr1_abc68c7677bf3629ad3ccc39647861405}{is\+Anchor}}
+\item 
+\mbox{\hyperlink{structPgHdr1}{Pg\+Hdr1}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structPgHdr1_acde43ab0ed0fbba33e526058d9c343b9}{p\+Next}}
+\item 
+\mbox{\hyperlink{structPCache1}{PCache1}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structPgHdr1_aa5b23de466773e72e1b6edf07b3a4570}{p\+Cache}}
+\item 
+\mbox{\hyperlink{structPgHdr1}{Pg\+Hdr1}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structPgHdr1_ae22cfc3a39fe029a8f8fdd70e7ca4055}{p\+Lru\+Next}}
+\item 
+\mbox{\hyperlink{structPgHdr1}{Pg\+Hdr1}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structPgHdr1_adf220ef63d6ceb782ac87a08aeb1722d}{p\+Lru\+Prev}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structPgHdr1_ad122ef74f5f0137414882aabd111a01b}\label{structPgHdr1_ad122ef74f5f0137414882aabd111a01b} 
+\index{PgHdr1@{PgHdr1}!iKey@{iKey}}
+\index{iKey@{iKey}!PgHdr1@{PgHdr1}}
+\doxysubsubsection{\texorpdfstring{iKey}{iKey}}
+{\footnotesize\ttfamily unsigned int Pg\+Hdr1\+::i\+Key}
+
+\Hypertarget{structPgHdr1_abc68c7677bf3629ad3ccc39647861405}\label{structPgHdr1_abc68c7677bf3629ad3ccc39647861405} 
+\index{PgHdr1@{PgHdr1}!isAnchor@{isAnchor}}
+\index{isAnchor@{isAnchor}!PgHdr1@{PgHdr1}}
+\doxysubsubsection{\texorpdfstring{isAnchor}{isAnchor}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} Pg\+Hdr1\+::is\+Anchor}
+
+\Hypertarget{structPgHdr1_a34f38723204a0e3af4b1c70145d166f2}\label{structPgHdr1_a34f38723204a0e3af4b1c70145d166f2} 
+\index{PgHdr1@{PgHdr1}!isBulkLocal@{isBulkLocal}}
+\index{isBulkLocal@{isBulkLocal}!PgHdr1@{PgHdr1}}
+\doxysubsubsection{\texorpdfstring{isBulkLocal}{isBulkLocal}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} Pg\+Hdr1\+::is\+Bulk\+Local}
+
+\Hypertarget{structPgHdr1_a121a9abbfea6b112ba77eeb84391ed47}\label{structPgHdr1_a121a9abbfea6b112ba77eeb84391ed47} 
+\index{PgHdr1@{PgHdr1}!page@{page}}
+\index{page@{page}!PgHdr1@{PgHdr1}}
+\doxysubsubsection{\texorpdfstring{page}{page}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a293bd5fa4e7e7d147ecd6e85e98e11a0}{sqlite3\+\_\+pcache\+\_\+page}} Pg\+Hdr1\+::page}
+
+\Hypertarget{structPgHdr1_aa5b23de466773e72e1b6edf07b3a4570}\label{structPgHdr1_aa5b23de466773e72e1b6edf07b3a4570} 
+\index{PgHdr1@{PgHdr1}!pCache@{pCache}}
+\index{pCache@{pCache}!PgHdr1@{PgHdr1}}
+\doxysubsubsection{\texorpdfstring{pCache}{pCache}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPCache1}{PCache1}}\texorpdfstring{$\ast$}{*} Pg\+Hdr1\+::p\+Cache}
+
+\Hypertarget{structPgHdr1_ae22cfc3a39fe029a8f8fdd70e7ca4055}\label{structPgHdr1_ae22cfc3a39fe029a8f8fdd70e7ca4055} 
+\index{PgHdr1@{PgHdr1}!pLruNext@{pLruNext}}
+\index{pLruNext@{pLruNext}!PgHdr1@{PgHdr1}}
+\doxysubsubsection{\texorpdfstring{pLruNext}{pLruNext}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPgHdr1}{Pg\+Hdr1}}\texorpdfstring{$\ast$}{*} Pg\+Hdr1\+::p\+Lru\+Next}
+
+\Hypertarget{structPgHdr1_adf220ef63d6ceb782ac87a08aeb1722d}\label{structPgHdr1_adf220ef63d6ceb782ac87a08aeb1722d} 
+\index{PgHdr1@{PgHdr1}!pLruPrev@{pLruPrev}}
+\index{pLruPrev@{pLruPrev}!PgHdr1@{PgHdr1}}
+\doxysubsubsection{\texorpdfstring{pLruPrev}{pLruPrev}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPgHdr1}{Pg\+Hdr1}}\texorpdfstring{$\ast$}{*} Pg\+Hdr1\+::p\+Lru\+Prev}
+
+\Hypertarget{structPgHdr1_acde43ab0ed0fbba33e526058d9c343b9}\label{structPgHdr1_acde43ab0ed0fbba33e526058d9c343b9} 
+\index{PgHdr1@{PgHdr1}!pNext@{pNext}}
+\index{pNext@{pNext}!PgHdr1@{PgHdr1}}
+\doxysubsubsection{\texorpdfstring{pNext}{pNext}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPgHdr1}{Pg\+Hdr1}}\texorpdfstring{$\ast$}{*} Pg\+Hdr1\+::p\+Next}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/sqlite3/\mbox{\hyperlink{sqlite3_8c}{sqlite3.\+c}}\end{DoxyCompactItemize}

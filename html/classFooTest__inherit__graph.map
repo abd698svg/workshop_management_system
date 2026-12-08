@@ -1,0 +1,6 @@
+<map id="FooTest" name="FooTest">
+<area shape="rect" id="Node000001" title=" " alt="" coords="65,519,127,584"/>
+<area shape="rect" id="Node000002" href="$classtesting_1_1Test.html" title=" " alt="" coords="5,5,187,471"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,484,93,518,88,519,86,485"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="106,485,104,519,99,518,101,484"/>
+</map>

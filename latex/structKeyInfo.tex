@@ -1,0 +1,79 @@
+\doxysection{Key\+Info Struct Reference}
+\hypertarget{structKeyInfo}{}\label{structKeyInfo}\index{KeyInfo@{KeyInfo}}
+
+
+Collaboration diagram for Key\+Info\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structKeyInfo__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} \mbox{\hyperlink{structKeyInfo_a4f6162c8d1ecc9e3c7471571e8918972}{n\+Ref}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structKeyInfo_a37972825f9a148668e979be12465e832}{enc}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} \mbox{\hyperlink{structKeyInfo_a44bf8a06d747dc506b54c3ce6c6cc6d1}{n\+Key\+Field}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} \mbox{\hyperlink{structKeyInfo_ac9860ac498758b52093ea50ccf150ec4}{n\+All\+Field}}
+\item 
+\mbox{\hyperlink{structsqlite3}{sqlite3}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structKeyInfo_af2e7a3a411f5ca1ccf6de77d320b59db}{db}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structKeyInfo_afa86bcbb6501096c0eba33da385f7729}{a\+Sort\+Flags}}
+\item 
+\mbox{\hyperlink{structCollSeq}{Coll\+Seq}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structKeyInfo_ad43aa024fca5a065e75d8e24b231adcb}{a\+Coll}} \mbox{[}1\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structKeyInfo_ad43aa024fca5a065e75d8e24b231adcb}\label{structKeyInfo_ad43aa024fca5a065e75d8e24b231adcb} 
+\index{KeyInfo@{KeyInfo}!aColl@{aColl}}
+\index{aColl@{aColl}!KeyInfo@{KeyInfo}}
+\doxysubsubsection{\texorpdfstring{aColl}{aColl}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structCollSeq}{Coll\+Seq}}\texorpdfstring{$\ast$}{*} Key\+Info\+::a\+Coll\mbox{[}1\mbox{]}}
+
+\Hypertarget{structKeyInfo_afa86bcbb6501096c0eba33da385f7729}\label{structKeyInfo_afa86bcbb6501096c0eba33da385f7729} 
+\index{KeyInfo@{KeyInfo}!aSortFlags@{aSortFlags}}
+\index{aSortFlags@{aSortFlags}!KeyInfo@{KeyInfo}}
+\doxysubsubsection{\texorpdfstring{aSortFlags}{aSortFlags}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}}\texorpdfstring{$\ast$}{*} Key\+Info\+::a\+Sort\+Flags}
+
+\Hypertarget{structKeyInfo_af2e7a3a411f5ca1ccf6de77d320b59db}\label{structKeyInfo_af2e7a3a411f5ca1ccf6de77d320b59db} 
+\index{KeyInfo@{KeyInfo}!db@{db}}
+\index{db@{db}!KeyInfo@{KeyInfo}}
+\doxysubsubsection{\texorpdfstring{db}{db}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structsqlite3}{sqlite3}}\texorpdfstring{$\ast$}{*} Key\+Info\+::db}
+
+\Hypertarget{structKeyInfo_a37972825f9a148668e979be12465e832}\label{structKeyInfo_a37972825f9a148668e979be12465e832} 
+\index{KeyInfo@{KeyInfo}!enc@{enc}}
+\index{enc@{enc}!KeyInfo@{KeyInfo}}
+\doxysubsubsection{\texorpdfstring{enc}{enc}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Key\+Info\+::enc}
+
+\Hypertarget{structKeyInfo_ac9860ac498758b52093ea50ccf150ec4}\label{structKeyInfo_ac9860ac498758b52093ea50ccf150ec4} 
+\index{KeyInfo@{KeyInfo}!nAllField@{nAllField}}
+\index{nAllField@{nAllField}!KeyInfo@{KeyInfo}}
+\doxysubsubsection{\texorpdfstring{nAllField}{nAllField}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} Key\+Info\+::n\+All\+Field}
+
+\Hypertarget{structKeyInfo_a44bf8a06d747dc506b54c3ce6c6cc6d1}\label{structKeyInfo_a44bf8a06d747dc506b54c3ce6c6cc6d1} 
+\index{KeyInfo@{KeyInfo}!nKeyField@{nKeyField}}
+\index{nKeyField@{nKeyField}!KeyInfo@{KeyInfo}}
+\doxysubsubsection{\texorpdfstring{nKeyField}{nKeyField}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} Key\+Info\+::n\+Key\+Field}
+
+\Hypertarget{structKeyInfo_a4f6162c8d1ecc9e3c7471571e8918972}\label{structKeyInfo_a4f6162c8d1ecc9e3c7471571e8918972} 
+\index{KeyInfo@{KeyInfo}!nRef@{nRef}}
+\index{nRef@{nRef}!KeyInfo@{KeyInfo}}
+\doxysubsubsection{\texorpdfstring{nRef}{nRef}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} Key\+Info\+::n\+Ref}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/sqlite3/\mbox{\hyperlink{sqlite3_8c}{sqlite3.\+c}}\end{DoxyCompactItemize}

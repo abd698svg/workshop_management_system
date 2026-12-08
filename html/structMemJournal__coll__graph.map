@@ -1,0 +1,14 @@
+<map id="MemJournal" name="MemJournal">
+<area shape="rect" id="Node000001" title=" " alt="" coords="201,476,306,601"/>
+<area shape="rect" id="Node000002" href="$structsqlite3__io__methods.html" title=" " alt="" coords="5,133,173,399"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,398,118,425,132,450,157,479,188,502,185,507,154,483,127,454,113,428,102,400"/>
+<area shape="rect" id="Node000003" href="$structFileChunk.html" title=" " alt="" coords="221,5,299,71"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="251,72,236,134,228,208,227,266,236,398,243,459,237,460,231,399,221,266,223,207,231,133,246,70"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="300,23,318,27,326,38,323,45,317,50,314,45,319,42,321,38,315,31,299,29"/>
+<area shape="rect" id="Node000004" href="$structFilePoint.html" title=" " alt="" coords="297,233,369,299"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="273,70,320,216,315,218,268,72"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="327,300,279,461,274,460,321,298"/>
+<area shape="rect" id="Node000005" href="$structsqlite3__vfs.html" title=" " alt="" coords="393,133,519,399"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="403,401,367,454,345,477,321,497,317,493,342,473,363,450,399,398"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="520,234,538,244,543,254,545,266,543,280,535,290,531,287,538,278,540,266,538,255,534,248,517,239"/>
+</map>

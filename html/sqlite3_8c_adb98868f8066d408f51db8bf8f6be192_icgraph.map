@@ -1,0 +1,31 @@
+<map id="sqlite3_last_insert_rowid" name="sqlite3_last_insert_rowid">
+<area shape="rect" id="Node000001" title=" " alt="" coords="697,277,839,317"/>
+<area shape="rect" id="Node000002" href="$classSQLite_1_1Database.html#a62821a3825ba563ca590150b9dc61bfa" title="Get the rowid of the most recent successful INSERT into the database from the current connection." alt="" coords="459,277,649,317"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="684,300,650,300,650,295,684,295"/>
+<area shape="rect" id="Node000003" href="$classAddCustomerDialog.html#a470d06cacb3f399215d7d021049a6c41" title=" " alt="" coords="213,13,411,38"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="541,265,523,217,496,159,458,100,435,74,409,52,390,40,392,36,412,47,439,70,462,97,500,156,528,215,546,263"/>
+<area shape="rect" id="Node000005" href="$Database__test_8cpp.html#ad2fb5b8d779a0fea86d1c05de8a64a3b" title=" " alt="" coords="285,62,339,87"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="536,266,516,227,488,182,452,138,409,101,374,85,339,79,340,74,376,80,412,96,456,134,492,179,521,225,541,263"/>
+<area shape="rect" id="Node000006" href="$Database__test_8cpp.html#a1afa86af3fd9e9a743c6ad26161728ab" title=" " alt="" coords="285,111,339,137"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="529,267,479,207,446,176,409,150,374,136,339,129,340,124,375,131,412,146,449,172,483,203,533,264"/>
+<area shape="rect" id="Node000007" href="$Database__test_8cpp.html#ad2abbfd81e7d2681fd0edac0fcce0249" title=" " alt="" coords="285,161,339,186"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="518,270,468,234,410,200,373,187,339,180,340,174,375,182,412,195,471,229,521,266"/>
+<area shape="rect" id="Node000008" href="$Database__test_8cpp.html#aaeaaafed93d63c630ce6d9f4f7202b7d" title=" " alt="" coords="285,210,339,235"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="487,275,410,249,339,231,340,226,411,244,488,270"/>
+<area shape="rect" id="Node000009" href="$Savepoint__test_8cpp.html#aedd128293abba71038730364cbc56e13" title=" " alt="" coords="285,259,339,285"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="444,289,339,277,340,272,445,283"/>
+<area shape="rect" id="Node000010" href="$Statement__test_8cpp.html#a2a858059b83b7f0616326c82d9e9ab54" title=" " alt="" coords="285,309,339,334"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="445,311,340,321,339,316,444,306"/>
+<area shape="rect" id="Node000011" href="$Statement__test_8cpp.html#a462bdc092f7d310e7124c074ff8d4172" title=" " alt="" coords="285,358,339,383"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="484,324,411,348,340,367,339,362,410,343,482,319"/>
+<area shape="rect" id="Node000012" href="$Statement__test_8cpp.html#acb784c677d0473c82e8d559325779aaf" title=" " alt="" coords="285,407,339,433"/>
+<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="520,328,471,364,412,397,375,410,340,418,339,413,373,405,410,392,468,359,517,324"/>
+<area shape="rect" id="Node000013" href="$Statement__test_8cpp.html#a95e437077289fd31a05e5a4a67d1f098" title=" " alt="" coords="285,457,339,482"/>
+<area shape="poly" id="edge12_Node000002_Node000013" title=" " alt="" coords="533,331,482,390,449,420,412,446,375,461,340,469,339,464,374,456,409,442,445,416,478,386,529,327"/>
+<area shape="rect" id="Node000014" href="$Statement__test_8cpp.html#a49f3cc056fd72cf6b3274406dc23dc3b" title=" " alt="" coords="285,506,339,531"/>
+<area shape="poly" id="edge13_Node000002_Node000014" title=" " alt="" coords="540,331,520,370,491,414,455,458,412,496,376,512,340,519,339,514,374,507,409,491,451,454,487,411,515,367,536,329"/>
+<area shape="rect" id="Node000015" href="$Transaction__test_8cpp.html#a84c6de437afe3074b2851510d13d7c8f" title=" " alt="" coords="285,555,339,581"/>
+<area shape="poly" id="edge14_Node000002_Node000015" title=" " alt="" coords="545,331,527,379,500,437,462,495,438,522,412,545,376,562,340,569,339,564,375,557,409,540,435,518,457,492,495,434,522,377,540,329"/>
+<area shape="rect" id="Node000004" href="$classAddCustomerDialog.html#a22cda32fa964ffb04748868fdd14a3cc" title=" " alt="" coords="5,5,165,45"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="200,28,165,28,165,23,200,23"/>
+</map>

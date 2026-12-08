@@ -1,0 +1,7 @@
+<map id="SQLite::Column::getType" name="SQLite::Column::getType">
+<area shape="rect" id="Node000001" title="Return the type of the value of the column using sqlite3_column_type()" alt="" coords="5,5,187,31"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#a384086b220821bc71e9a3f900773a25d" title=" " alt="" coords="235,5,392,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,15,221,15,221,21,187,21"/>
+<area shape="rect" id="Node000003" href="$sqlite3_8c.html#a37fd04f58867fdca6f417272592de264" title=" " alt="" coords="440,5,599,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="392,15,426,15,426,21,392,21"/>
+</map>

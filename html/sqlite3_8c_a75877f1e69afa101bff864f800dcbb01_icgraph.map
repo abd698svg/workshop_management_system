@@ -1,0 +1,16 @@
+<map id="sqlite3_extended_errcode" name="sqlite3_extended_errcode">
+<area shape="rect" id="Node000001" title=" " alt="" coords="380,121,571,147"/>
+<area shape="rect" id="Node000002" href="$classSQLite_1_1Database.html#adc6c9f500614f88cbbc8dbd2b61c0b04" title="Return the extended numeric result code for the most recent failed API call (if any)." alt="" coords="108,82,332,122"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="366,123,332,119,332,113,367,118"/>
+<area shape="rect" id="Node000007" href="$classSQLite_1_1Statement.html#ab2980925e7aad3004bace7b5cc5e380b" title="Return the extended numeric result code for the most recent failed API call (if any)." alt="" coords="136,146,304,186"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="367,150,305,158,304,153,366,145"/>
+<area shape="rect" id="Node000003" href="$Database__test_8cpp.html#a213a3f75fa02d91a965ac6b712766f8a" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="161,79,59,32,61,27,163,74"/>
+<area shape="rect" id="Node000004" href="$Database__test_8cpp.html#aaeaaafed93d63c630ce6d9f4f7202b7d" title=" " alt="" coords="5,55,60,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="98,82,60,75,61,70,99,77"/>
+<area shape="rect" id="Node000005" href="$Statement__test_8cpp.html#acb784c677d0473c82e8d559325779aaf" title=" " alt="" coords="5,104,60,129"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="94,115,60,117,60,112,94,109"/>
+<area shape="rect" id="Node000006" href="$Statement__test_8cpp.html#a95e437077289fd31a05e5a4a67d1f098" title=" " alt="" coords="5,153,60,179"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="132,129,109,136,61,156,59,151,107,132,130,124"/>
+<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="122,169,60,169,60,163,122,163"/>
+</map>

@@ -1,0 +1,12 @@
+<map id="sqlite3ErrorWithMsg" name="sqlite3ErrorWithMsg">
+<area shape="rect" id="Node000001" title=" " alt="" coords="429,55,584,80"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#a249800156a96be9a561da855b25c21fb" title=" " alt="" coords="231,5,378,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="440,54,357,33,358,28,441,49"/>
+<area shape="rect" id="Node000004" href="$sqlite3_8c.html#a0e309bef9d8ebc22e84e88d61c602136" title=" " alt="" coords="228,55,381,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="415,70,382,70,382,65,415,65"/>
+<area shape="rect" id="Node000005" href="$sqlite3_8c.html#a7930ade7c7e48ac050343ac19e33281a" title=" " alt="" coords="235,128,374,153"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="459,87,342,130,340,125,457,82"/>
+<area shape="rect" id="Node000003" href="$classSQLite_1_1Backup.html#ab4ca77bd6be7fde8581dff8cc39c6d8d" title="Initialize a SQLite Backup object." alt="" coords="5,5,180,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="218,21,180,21,180,15,218,15"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="340,118,330,110,305,107,283,109,272,113,270,119,276,126,272,129,265,120,268,110,282,104,305,101,333,105,344,114"/>
+</map>

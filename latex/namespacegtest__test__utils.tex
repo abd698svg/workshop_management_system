@@ -1,0 +1,309 @@
+\doxysection{gtest\+\_\+test\+\_\+utils Namespace Reference}
+\hypertarget{namespacegtest__test__utils}{}\label{namespacegtest__test__utils}\index{gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classgtest__test__utils_1_1Subprocess}{Subprocess}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacegtest__test__utils_abece99ff6c6b9c882ab12c15793898bf}{Set\+Env\+Var}} (env\+\_\+var, \mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{value}})
+\item 
+\mbox{\hyperlink{namespacegtest__test__utils_a7e5ea58cce374b51a2215b5ee052cf9e}{\+\_\+\+Parse\+And\+Strip\+GTest\+Flags}} (argv)
+\item 
+\mbox{\hyperlink{namespacegtest__test__utils_a18688abdcb598894b4284c9dae37aee3}{Get\+Flag}} (flag)
+\item 
+\mbox{\hyperlink{namespacegtest__test__utils_a421b9a63583bf21c794957a3face367b}{Get\+Source\+Dir}} ()
+\item 
+\mbox{\hyperlink{namespacegtest__test__utils_ae72731bc415a2d3fc3d5bd48f2b390bb}{Get\+Build\+Dir}} ()
+\item 
+\mbox{\hyperlink{namespacegtest__test__utils_acedf302bc954b353d172a007d4d71c8c}{\+\_\+\+Remove\+Temp\+Dir}} ()
+\item 
+\mbox{\hyperlink{namespacegtest__test__utils_a0dccca86b2f504f70e815fa96cace414}{Get\+Temp\+Dir}} ()
+\item 
+\mbox{\hyperlink{namespacegtest__test__utils_a239f43ff0e44144cb5a1e14f3453c273}{Get\+Test\+Executable\+Path}} (executable\+\_\+name, build\+\_\+dir=None)
+\item 
+\mbox{\hyperlink{namespacegtest__test__utils_a368d59803771e4fed35ca647fa2fe7b3}{Get\+Exit\+Status}} (exit\+\_\+code)
+\item 
+\mbox{\hyperlink{namespacegtest__test__utils_affb42cd189bf8fb9618e5b7178fd34fd}{Main}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+str \mbox{\hyperlink{namespacegtest__test__utils_a22a224cec3e8bca212d9cde613365c5a}{IS\+\_\+\+WINDOWS}} = \textquotesingle{}nt\textquotesingle{}
+\item 
+str \mbox{\hyperlink{namespacegtest__test__utils_ad9c2d14a533a9baba6188a8fa3f75b71}{IS\+\_\+\+CYGWIN}} = \textquotesingle{}posix\textquotesingle{} and \textquotesingle{}CYGWIN\textquotesingle{} in os.\+uname()\mbox{[}0\mbox{]}
+\item 
+str \mbox{\hyperlink{namespacegtest__test__utils_a6aff5db8054016a065bdbf88168e067a}{IS\+\_\+\+OS2}} = \textquotesingle{}os2\textquotesingle{}
+\item 
+str \mbox{\hyperlink{namespacegtest__test__utils_ad1d85cc8dd13795d3ddc901bb31e77de}{GTEST\+\_\+\+OUTPUT\+\_\+\+VAR\+\_\+\+NAME}} = \textquotesingle{}GTEST\+\_\+\+OUTPUT\textquotesingle{}
+\item 
+str \mbox{\hyperlink{namespacegtest__test__utils_ad8d5120c2ad2a0e33cbd455180b0d81a}{PREMATURE\+\_\+\+EXIT\+\_\+\+FILE\+\_\+\+ENV\+\_\+\+VAR}} = \textquotesingle{}TEST\+\_\+\+PREMATURE\+\_\+\+EXIT\+\_\+\+FILE\textquotesingle{}
+\item 
+\mbox{\hyperlink{namespacegtest__test__utils_ab0f2d4a3e90400abb93fd0808047a0a4}{environ}} = os.\+environ.\+copy()
+\item 
+\mbox{\hyperlink{namespacegtest__test__utils_acb97a85206c09d233db6c7f2362e5428}{Test\+Case}} = \+\_\+test\+\_\+module.\+Test\+Case
+\item 
+dict \mbox{\hyperlink{namespacegtest__test__utils_a57ee0acf49b2ce225bc8f02a9da94ef7}{\+\_\+flag\+\_\+map}}
+\item 
+bool \mbox{\hyperlink{namespacegtest__test__utils_acdfe69fc5c1efd784fca3cc8a4f29429}{\+\_\+gtest\+\_\+flags\+\_\+are\+\_\+parsed}} = False
+\item 
+\mbox{\hyperlink{namespacegtest__test__utils_a63e521665d381cdeddd27066f11bdbbf}{\+\_\+temp\+\_\+dir}} = None
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}Unit test utilities for Google C++ Testing and Mocking Framework.\end{DoxyVerb}
+ 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacegtest__test__utils_a7e5ea58cce374b51a2215b5ee052cf9e}\label{namespacegtest__test__utils_a7e5ea58cce374b51a2215b5ee052cf9e} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!\_ParseAndStripGTestFlags@{\_ParseAndStripGTestFlags}}
+\index{\_ParseAndStripGTestFlags@{\_ParseAndStripGTestFlags}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{\_ParseAndStripGTestFlags()}{\_ParseAndStripGTestFlags()}}
+{\footnotesize\ttfamily gtest\+\_\+test\+\_\+utils.\+\_\+\+Parse\+And\+Strip\+GTest\+Flags (\begin{DoxyParamCaption}\item[{}]{argv }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Parses and strips Google Test flags from argv.  This is idempotent.\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacegtest__test__utils_a7e5ea58cce374b51a2215b5ee052cf9e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacegtest__test__utils_acedf302bc954b353d172a007d4d71c8c}\label{namespacegtest__test__utils_acedf302bc954b353d172a007d4d71c8c} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!\_RemoveTempDir@{\_RemoveTempDir}}
+\index{\_RemoveTempDir@{\_RemoveTempDir}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{\_RemoveTempDir()}{\_RemoveTempDir()}}
+{\footnotesize\ttfamily gtest\+\_\+test\+\_\+utils.\+\_\+\+Remove\+Temp\+Dir (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{namespacegtest__test__utils_ae72731bc415a2d3fc3d5bd48f2b390bb}\label{namespacegtest__test__utils_ae72731bc415a2d3fc3d5bd48f2b390bb} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!GetBuildDir@{GetBuildDir}}
+\index{GetBuildDir@{GetBuildDir}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{GetBuildDir()}{GetBuildDir()}}
+{\footnotesize\ttfamily gtest\+\_\+test\+\_\+utils.\+Get\+Build\+Dir (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Returns the absolute path of the directory where the test binaries are.\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacegtest__test__utils_ae72731bc415a2d3fc3d5bd48f2b390bb_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacegtest__test__utils_ae72731bc415a2d3fc3d5bd48f2b390bb_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacegtest__test__utils_a368d59803771e4fed35ca647fa2fe7b3}\label{namespacegtest__test__utils_a368d59803771e4fed35ca647fa2fe7b3} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!GetExitStatus@{GetExitStatus}}
+\index{GetExitStatus@{GetExitStatus}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{GetExitStatus()}{GetExitStatus()}}
+{\footnotesize\ttfamily gtest\+\_\+test\+\_\+utils.\+Get\+Exit\+Status (\begin{DoxyParamCaption}\item[{}]{exit\+\_\+code }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Returns the argument to exit(), or -1 if exit() wasn't called.
+
+Args:
+  exit_code: the result value of os.system(command).
+\end{DoxyVerb}
+ \Hypertarget{namespacegtest__test__utils_a18688abdcb598894b4284c9dae37aee3}\label{namespacegtest__test__utils_a18688abdcb598894b4284c9dae37aee3} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!GetFlag@{GetFlag}}
+\index{GetFlag@{GetFlag}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{GetFlag()}{GetFlag()}}
+{\footnotesize\ttfamily gtest\+\_\+test\+\_\+utils.\+Get\+Flag (\begin{DoxyParamCaption}\item[{}]{flag }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Returns the value of the given flag.\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacegtest__test__utils_a18688abdcb598894b4284c9dae37aee3_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacegtest__test__utils_a18688abdcb598894b4284c9dae37aee3_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacegtest__test__utils_a421b9a63583bf21c794957a3face367b}\label{namespacegtest__test__utils_a421b9a63583bf21c794957a3face367b} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!GetSourceDir@{GetSourceDir}}
+\index{GetSourceDir@{GetSourceDir}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{GetSourceDir()}{GetSourceDir()}}
+{\footnotesize\ttfamily gtest\+\_\+test\+\_\+utils.\+Get\+Source\+Dir (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Returns the absolute path of the directory where the .py files are.\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacegtest__test__utils_a421b9a63583bf21c794957a3face367b_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacegtest__test__utils_a421b9a63583bf21c794957a3face367b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacegtest__test__utils_a0dccca86b2f504f70e815fa96cace414}\label{namespacegtest__test__utils_a0dccca86b2f504f70e815fa96cace414} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!GetTempDir@{GetTempDir}}
+\index{GetTempDir@{GetTempDir}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{GetTempDir()}{GetTempDir()}}
+{\footnotesize\ttfamily gtest\+\_\+test\+\_\+utils.\+Get\+Temp\+Dir (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacegtest__test__utils_a0dccca86b2f504f70e815fa96cace414_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacegtest__test__utils_a239f43ff0e44144cb5a1e14f3453c273}\label{namespacegtest__test__utils_a239f43ff0e44144cb5a1e14f3453c273} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!GetTestExecutablePath@{GetTestExecutablePath}}
+\index{GetTestExecutablePath@{GetTestExecutablePath}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{GetTestExecutablePath()}{GetTestExecutablePath()}}
+{\footnotesize\ttfamily gtest\+\_\+test\+\_\+utils.\+Get\+Test\+Executable\+Path (\begin{DoxyParamCaption}\item[{}]{executable\+\_\+name,  }\item[{}]{build\+\_\+dir = {\ttfamily None} }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Returns the absolute path of the test binary given its name.
+
+The function will print a message and abort the program if the resulting file
+doesn't exist.
+
+Args:
+  executable_name: name of the test binary that the test script runs.
+  build_dir:       directory where to look for executables, by default
+                   the result of GetBuildDir().
+
+Returns:
+  The absolute path of the test binary.
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacegtest__test__utils_a239f43ff0e44144cb5a1e14f3453c273_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacegtest__test__utils_a239f43ff0e44144cb5a1e14f3453c273_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacegtest__test__utils_affb42cd189bf8fb9618e5b7178fd34fd}\label{namespacegtest__test__utils_affb42cd189bf8fb9618e5b7178fd34fd} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!Main@{Main}}
+\index{Main@{Main}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{Main()}{Main()}}
+{\footnotesize\ttfamily gtest\+\_\+test\+\_\+utils.\+Main (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Runs the unit test.\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacegtest__test__utils_affb42cd189bf8fb9618e5b7178fd34fd_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{namespacegtest__test__utils_affb42cd189bf8fb9618e5b7178fd34fd_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacegtest__test__utils_abece99ff6c6b9c882ab12c15793898bf}\label{namespacegtest__test__utils_abece99ff6c6b9c882ab12c15793898bf} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!SetEnvVar@{SetEnvVar}}
+\index{SetEnvVar@{SetEnvVar}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{SetEnvVar()}{SetEnvVar()}}
+{\footnotesize\ttfamily gtest\+\_\+test\+\_\+utils.\+Set\+Env\+Var (\begin{DoxyParamCaption}\item[{}]{env\+\_\+var,  }\item[{}]{value }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Sets/unsets an environment variable to a given value.\end{DoxyVerb}
+ 
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacegtest__test__utils_a57ee0acf49b2ce225bc8f02a9da94ef7}\label{namespacegtest__test__utils_a57ee0acf49b2ce225bc8f02a9da94ef7} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!\_flag\_map@{\_flag\_map}}
+\index{\_flag\_map@{\_flag\_map}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{\_flag\_map}{\_flag\_map}}
+{\footnotesize\ttfamily dict gtest\+\_\+test\+\_\+utils.\+\_\+flag\+\_\+map\hspace{0.3cm}{\ttfamily [protected]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ =\ \ \{\textcolor{stringliteral}{'source\_dir'}:\ os.path.dirname(sys.argv[0]),}
+\DoxyCodeLine{00002\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'build\_dir'}:\ os.path.dirname(sys.argv[0])\}}
+
+\end{DoxyCode}
+\Hypertarget{namespacegtest__test__utils_acdfe69fc5c1efd784fca3cc8a4f29429}\label{namespacegtest__test__utils_acdfe69fc5c1efd784fca3cc8a4f29429} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!\_gtest\_flags\_are\_parsed@{\_gtest\_flags\_are\_parsed}}
+\index{\_gtest\_flags\_are\_parsed@{\_gtest\_flags\_are\_parsed}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{\_gtest\_flags\_are\_parsed}{\_gtest\_flags\_are\_parsed}}
+{\footnotesize\ttfamily bool gtest\+\_\+test\+\_\+utils.\+\_\+gtest\+\_\+flags\+\_\+are\+\_\+parsed = False\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{namespacegtest__test__utils_a63e521665d381cdeddd27066f11bdbbf}\label{namespacegtest__test__utils_a63e521665d381cdeddd27066f11bdbbf} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!\_temp\_dir@{\_temp\_dir}}
+\index{\_temp\_dir@{\_temp\_dir}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{\_temp\_dir}{\_temp\_dir}}
+{\footnotesize\ttfamily gtest\+\_\+test\+\_\+utils.\+\_\+temp\+\_\+dir = None\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{namespacegtest__test__utils_ab0f2d4a3e90400abb93fd0808047a0a4}\label{namespacegtest__test__utils_ab0f2d4a3e90400abb93fd0808047a0a4} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!environ@{environ}}
+\index{environ@{environ}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{environ}{environ}}
+{\footnotesize\ttfamily gtest\+\_\+test\+\_\+utils.\+environ = os.\+environ.\+copy()}
+
+\Hypertarget{namespacegtest__test__utils_ad1d85cc8dd13795d3ddc901bb31e77de}\label{namespacegtest__test__utils_ad1d85cc8dd13795d3ddc901bb31e77de} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!GTEST\_OUTPUT\_VAR\_NAME@{GTEST\_OUTPUT\_VAR\_NAME}}
+\index{GTEST\_OUTPUT\_VAR\_NAME@{GTEST\_OUTPUT\_VAR\_NAME}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{GTEST\_OUTPUT\_VAR\_NAME}{GTEST\_OUTPUT\_VAR\_NAME}}
+{\footnotesize\ttfamily str gtest\+\_\+test\+\_\+utils.\+GTEST\+\_\+\+OUTPUT\+\_\+\+VAR\+\_\+\+NAME = \textquotesingle{}GTEST\+\_\+\+OUTPUT\textquotesingle{}}
+
+\Hypertarget{namespacegtest__test__utils_ad9c2d14a533a9baba6188a8fa3f75b71}\label{namespacegtest__test__utils_ad9c2d14a533a9baba6188a8fa3f75b71} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!IS\_CYGWIN@{IS\_CYGWIN}}
+\index{IS\_CYGWIN@{IS\_CYGWIN}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{IS\_CYGWIN}{IS\_CYGWIN}}
+{\footnotesize\ttfamily str gtest\+\_\+test\+\_\+utils.\+IS\+\_\+\+CYGWIN = \textquotesingle{}posix\textquotesingle{} and \textquotesingle{}CYGWIN\textquotesingle{} in os.\+uname()\mbox{[}0\mbox{]}}
+
+\Hypertarget{namespacegtest__test__utils_a6aff5db8054016a065bdbf88168e067a}\label{namespacegtest__test__utils_a6aff5db8054016a065bdbf88168e067a} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!IS\_OS2@{IS\_OS2}}
+\index{IS\_OS2@{IS\_OS2}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{IS\_OS2}{IS\_OS2}}
+{\footnotesize\ttfamily str gtest\+\_\+test\+\_\+utils.\+IS\+\_\+\+OS2 = \textquotesingle{}os2\textquotesingle{}}
+
+\Hypertarget{namespacegtest__test__utils_a22a224cec3e8bca212d9cde613365c5a}\label{namespacegtest__test__utils_a22a224cec3e8bca212d9cde613365c5a} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!IS\_WINDOWS@{IS\_WINDOWS}}
+\index{IS\_WINDOWS@{IS\_WINDOWS}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{IS\_WINDOWS}{IS\_WINDOWS}}
+{\footnotesize\ttfamily str gtest\+\_\+test\+\_\+utils.\+IS\+\_\+\+WINDOWS = \textquotesingle{}nt\textquotesingle{}}
+
+\Hypertarget{namespacegtest__test__utils_ad8d5120c2ad2a0e33cbd455180b0d81a}\label{namespacegtest__test__utils_ad8d5120c2ad2a0e33cbd455180b0d81a} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!PREMATURE\_EXIT\_FILE\_ENV\_VAR@{PREMATURE\_EXIT\_FILE\_ENV\_VAR}}
+\index{PREMATURE\_EXIT\_FILE\_ENV\_VAR@{PREMATURE\_EXIT\_FILE\_ENV\_VAR}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{PREMATURE\_EXIT\_FILE\_ENV\_VAR}{PREMATURE\_EXIT\_FILE\_ENV\_VAR}}
+{\footnotesize\ttfamily str gtest\+\_\+test\+\_\+utils.\+PREMATURE\+\_\+\+EXIT\+\_\+\+FILE\+\_\+\+ENV\+\_\+\+VAR = \textquotesingle{}TEST\+\_\+\+PREMATURE\+\_\+\+EXIT\+\_\+\+FILE\textquotesingle{}}
+
+\Hypertarget{namespacegtest__test__utils_acb97a85206c09d233db6c7f2362e5428}\label{namespacegtest__test__utils_acb97a85206c09d233db6c7f2362e5428} 
+\index{gtest\_test\_utils@{gtest\_test\_utils}!TestCase@{TestCase}}
+\index{TestCase@{TestCase}!gtest\_test\_utils@{gtest\_test\_utils}}
+\doxysubsubsection{\texorpdfstring{TestCase}{TestCase}}
+{\footnotesize\ttfamily gtest\+\_\+test\+\_\+utils.\+Test\+Case = \+\_\+test\+\_\+module.\+Test\+Case}
+

@@ -1,0 +1,7 @@
+<map id="SQLite::Statement::getColumnName" name="SQLite::Statement::getColumnName">
+<area shape="rect" id="Node000001" title="Return a pointer to the named assigned to the specified result column (potentially aliased)" alt="" coords="108,23,256,63"/>
+<area shape="rect" id="Node000002" href="$example1_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,31,60,25,61,20,95,26"/>
+<area shape="rect" id="Node000003" href="$Statement__test_8cpp.html#a0b29c7632a6178f1c5427f31792e50c8" title=" " alt="" coords="5,55,60,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="95,60,60,66,60,60,94,55"/>
+</map>

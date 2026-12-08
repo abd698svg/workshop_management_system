@@ -1,0 +1,15 @@
+<map id="TEST" name="TEST">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,104,60,129"/>
+<area shape="rect" id="Node000002" href="$classSQLite_1_1Database.html#abb7f057d6c0cfeb9284c3b0ae1bc32b4" title="Load a module into the current sqlite database instance." alt="" coords="108,104,343,129"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="60,114,94,114,94,119,60,119"/>
+<area shape="rect" id="Node000003" href="$classSQLite_1_1Database.html#a7fb6877d69907634c6c5b7251ffe9c37" title="Check if aRet equal SQLITE_OK, else throw a SQLite::Exception with the SQLite error message." alt="" coords="405,5,585,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="249,102,312,71,390,39,416,32,418,37,392,45,314,76,252,106"/>
+<area shape="rect" id="Node000004" href="$classSQLite_1_1Database.html#a4e3f0fc4409c10c9f458821bf207ac1b" title="Return raw pointer to SQLite Database Connection Handle." alt="" coords="391,55,600,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="295,101,411,80,412,85,296,107"/>
+<area shape="rect" id="Node000005" href="$sqlite3_8c.html#a35895f9b53f6cc7a4e72c3f8905e6edd" title=" " alt="" coords="428,104,563,129"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="343,114,414,114,414,119,343,119"/>
+<area shape="rect" id="Node000006" href="$sqlite3_8c.html#aefe61691e3cdb600b0b104ce920d147d" title=" " alt="" coords="419,154,571,194"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="287,127,407,153,405,158,285,132"/>
+<area shape="rect" id="Node000007" href="$sqlite3_8c.html#a9ddf80e7265851b2d79e85aa1f4087b2" title=" " alt="" coords="409,219,581,244"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="247,127,310,165,392,204,418,212,417,217,390,208,308,169,245,132"/>
+</map>

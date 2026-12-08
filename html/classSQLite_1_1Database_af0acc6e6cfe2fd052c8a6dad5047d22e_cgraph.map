@@ -1,0 +1,9 @@
+<map id="SQLite::Database::createFunction" name="SQLite::Database::createFunction">
+<area shape="rect" id="Node000001" title="Create or redefine a SQL function or aggregate in the sqlite database." alt="" coords="5,47,188,87"/>
+<area shape="rect" id="Node000002" href="$classSQLite_1_1Database.html#a7fb6877d69907634c6c5b7251ffe9c37" title="Check if aRet equal SQLITE_OK, else throw a SQLite::Exception with the SQLite error message." alt="" coords="251,5,431,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,46,263,31,264,36,189,52"/>
+<area shape="rect" id="Node000003" href="$classSQLite_1_1Database.html#a4e3f0fc4409c10c9f458821bf207ac1b" title="Return raw pointer to SQLite Database Connection Handle." alt="" coords="236,55,445,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="188,65,222,65,222,70,188,70"/>
+<area shape="rect" id="Node000004" href="$sqlite3_8c.html#aea30a470c3e6fcd38c0399fd348ce7c2" title=" " alt="" coords="242,104,439,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="189,83,264,99,263,104,188,88"/>
+</map>

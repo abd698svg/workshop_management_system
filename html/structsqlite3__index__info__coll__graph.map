@@ -1,0 +1,9 @@
+<map id="sqlite3_index_info" name="sqlite3_index_info">
+<area shape="rect" id="Node000001" title=" " alt="" coords="220,208,369,453"/>
+<area shape="rect" id="Node000002" href="$structsqlite3__index__info_1_1sqlite3__index__constraint.html" title=" " alt="" coords="5,5,187,145"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,144,212,220,208,223,148,147"/>
+<area shape="rect" id="Node000003" href="$structsqlite3__index__info_1_1sqlite3__index__orderby.html" title=" " alt="" coords="211,25,378,125"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="297,125,297,192,292,192,292,125"/>
+<area shape="rect" id="Node000004" href="$structsqlite3__index__info_1_1sqlite3__index__constraint__usage.html" title=" " alt="" coords="403,25,629,125"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="475,127,382,233,378,230,471,124"/>
+</map>

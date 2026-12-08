@@ -1,0 +1,14 @@
+<map id="testing::internal::XmlUnitTestResultPrinter::XmlUnitTestResultPrinter" name="testing::internal::XmlUnitTestResultPrinter::XmlUnitTestResultPrinter">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,55,199,110"/>
+<area shape="rect" id="Node000002" href="$namespacetesting_1_1internal.html#a3316c24e8a79f5def3e85d763ae50854" title=" " alt="" coords="247,63,380,103"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="199,80,233,80,233,85,199,85"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="279,63,277,53,282,44,295,38,313,36,335,39,347,46,344,51,333,44,313,41,296,43,286,48,282,54,284,62"/>
+<area shape="rect" id="Node000003" href="$namespacetesting_1_1internal.html#aa46ca46a5898b2ac75184c62e0355621" title=" " alt="" coords="428,63,561,103"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="380,89,414,89,414,94,380,94"/>
+<area shape="poly" id="edge5_Node000003_Node000002" title=" " alt="" coords="428,77,394,76,394,71,428,71"/>
+<area shape="rect" id="Node000004" href="$namespacetesting_1_1internal.html#a93a00bf550dcc6b1de870d24c624869c" title=" " alt="" coords="627,5,771,45"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="561,61,613,47,615,52,562,67"/>
+<area shape="rect" id="Node000005" href="$classtesting_1_1internal_1_1FailureReporterInterface.html#a0c43ec1946cb4ab51279c96ce1ad941d" title=" " alt="" coords="609,70,788,125"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="562,85,596,87,595,93,561,90"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="627,31,532,39,428,53,392,62,391,56,428,48,532,33,626,26"/>
+</map>

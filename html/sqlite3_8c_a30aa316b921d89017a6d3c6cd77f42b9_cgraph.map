@@ -1,0 +1,17 @@
+<map id="sqlite3RegisterBuiltinFunctions" name="sqlite3RegisterBuiltinFunctions">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,132,229,157"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#a4b5f51ee63825132199e65d41eabafb7" title=" " alt="" coords="321,5,480,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,130,196,90,276,48,323,32,325,37,278,52,198,94,138,134"/>
+<area shape="rect" id="Node000003" href="$sqlite3_8c.html#a2b285a77aaf5d0f35a4eee1a16cd4d20" title=" " alt="" coords="572,107,755,132"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="148,129,207,108,277,91,346,83,400,81,524,91,593,101,592,107,524,97,400,87,346,88,278,97,208,113,150,134"/>
+<area shape="rect" id="Node000004" href="$sqlite3_8c.html#a44405fdf6c4462912007f6602ecc0bb4" title=" " alt="" coords="277,107,524,132"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="229,132,264,129,264,134,230,137"/>
+<area shape="rect" id="Node000005" href="$sqlite3_8c.html#a1803181e149f8cf54e04995bf530e9fb" title=" " alt="" coords="296,156,505,181"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="230,151,282,156,282,161,229,157"/>
+<area shape="rect" id="Node000006" href="$sqlite3_8c.html#a3dcd80ba41f1a308193dee74857b62a7" title=" " alt="" coords="341,205,461,231"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="158,155,278,190,327,201,326,207,277,195,157,160"/>
+<area shape="rect" id="Node000007" href="$sqlite3_8c.html#a92b6b482e506556dc78ac7177d90b5a4" title=" " alt="" coords="311,255,491,280"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="137,155,197,197,237,220,278,240,306,249,304,254,276,244,234,225,194,202,134,160"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="524,117,558,117,558,122,524,122"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="490,252,523,240,558,218,591,192,641,141,645,144,594,196,561,222,525,244,492,257"/>
+</map>

@@ -1,0 +1,119 @@
+\doxysection{Json\+Parse Struct Reference}
+\hypertarget{structJsonParse}{}\label{structJsonParse}\index{JsonParse@{JsonParse}}
+
+
+Collaboration diagram for Json\+Parse\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=213pt]{structJsonParse__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} \mbox{\hyperlink{structJsonParse_a69965dede134a22e789788cd2433bebc}{n\+Node}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} \mbox{\hyperlink{structJsonParse_a592c653df484511c16088b23f726c99e}{n\+Alloc}}
+\item 
+\mbox{\hyperlink{structJsonNode}{Json\+Node}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structJsonParse_a53e4637828cc2a2f56adac30b70571ce}{a\+Node}}
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structJsonParse_a937ef1c213ea42291be21aca4e6702c5}{z\+Json}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structJsonParse_a8d0cab2d9a0e0ecca4c6a9b9a611b2e3}{a\+Up}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} \mbox{\hyperlink{structJsonParse_a2ebb0567d713ce935b193e1d5d88b88c}{i\+Depth}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structJsonParse_a592f345704eb266e9b0af8d9bbf1a70f}{n\+Err}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structJsonParse_aacba43ac2ddc7e66a30025a192d98c91}{oom}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structJsonParse_ae5bbadd5035fff9791493587cef25a00}{has\+Nonstd}}
+\item 
+int \mbox{\hyperlink{structJsonParse_a5704ffdf361b602fc4fe798fb3f2951c}{n\+Json}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} \mbox{\hyperlink{structJsonParse_a809980fe0df8c76e19eb88c0102fd0d8}{i\+Err}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} \mbox{\hyperlink{structJsonParse_aaf0d88c8c362d9ad642ea69de0d9a36c}{i\+Hold}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structJsonParse_a53e4637828cc2a2f56adac30b70571ce}\label{structJsonParse_a53e4637828cc2a2f56adac30b70571ce} 
+\index{JsonParse@{JsonParse}!aNode@{aNode}}
+\index{aNode@{aNode}!JsonParse@{JsonParse}}
+\doxysubsubsection{\texorpdfstring{aNode}{aNode}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structJsonNode}{Json\+Node}}\texorpdfstring{$\ast$}{*} Json\+Parse\+::a\+Node}
+
+\Hypertarget{structJsonParse_a8d0cab2d9a0e0ecca4c6a9b9a611b2e3}\label{structJsonParse_a8d0cab2d9a0e0ecca4c6a9b9a611b2e3} 
+\index{JsonParse@{JsonParse}!aUp@{aUp}}
+\index{aUp@{aUp}!JsonParse@{JsonParse}}
+\doxysubsubsection{\texorpdfstring{aUp}{aUp}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}}\texorpdfstring{$\ast$}{*} Json\+Parse\+::a\+Up}
+
+\Hypertarget{structJsonParse_ae5bbadd5035fff9791493587cef25a00}\label{structJsonParse_ae5bbadd5035fff9791493587cef25a00} 
+\index{JsonParse@{JsonParse}!hasNonstd@{hasNonstd}}
+\index{hasNonstd@{hasNonstd}!JsonParse@{JsonParse}}
+\doxysubsubsection{\texorpdfstring{hasNonstd}{hasNonstd}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Json\+Parse\+::has\+Nonstd}
+
+\Hypertarget{structJsonParse_a2ebb0567d713ce935b193e1d5d88b88c}\label{structJsonParse_a2ebb0567d713ce935b193e1d5d88b88c} 
+\index{JsonParse@{JsonParse}!iDepth@{iDepth}}
+\index{iDepth@{iDepth}!JsonParse@{JsonParse}}
+\doxysubsubsection{\texorpdfstring{iDepth}{iDepth}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} Json\+Parse\+::i\+Depth}
+
+\Hypertarget{structJsonParse_a809980fe0df8c76e19eb88c0102fd0d8}\label{structJsonParse_a809980fe0df8c76e19eb88c0102fd0d8} 
+\index{JsonParse@{JsonParse}!iErr@{iErr}}
+\index{iErr@{iErr}!JsonParse@{JsonParse}}
+\doxysubsubsection{\texorpdfstring{iErr}{iErr}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} Json\+Parse\+::i\+Err}
+
+\Hypertarget{structJsonParse_aaf0d88c8c362d9ad642ea69de0d9a36c}\label{structJsonParse_aaf0d88c8c362d9ad642ea69de0d9a36c} 
+\index{JsonParse@{JsonParse}!iHold@{iHold}}
+\index{iHold@{iHold}!JsonParse@{JsonParse}}
+\doxysubsubsection{\texorpdfstring{iHold}{iHold}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} Json\+Parse\+::i\+Hold}
+
+\Hypertarget{structJsonParse_a592c653df484511c16088b23f726c99e}\label{structJsonParse_a592c653df484511c16088b23f726c99e} 
+\index{JsonParse@{JsonParse}!nAlloc@{nAlloc}}
+\index{nAlloc@{nAlloc}!JsonParse@{JsonParse}}
+\doxysubsubsection{\texorpdfstring{nAlloc}{nAlloc}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} Json\+Parse\+::n\+Alloc}
+
+\Hypertarget{structJsonParse_a592f345704eb266e9b0af8d9bbf1a70f}\label{structJsonParse_a592f345704eb266e9b0af8d9bbf1a70f} 
+\index{JsonParse@{JsonParse}!nErr@{nErr}}
+\index{nErr@{nErr}!JsonParse@{JsonParse}}
+\doxysubsubsection{\texorpdfstring{nErr}{nErr}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Json\+Parse\+::n\+Err}
+
+\Hypertarget{structJsonParse_a5704ffdf361b602fc4fe798fb3f2951c}\label{structJsonParse_a5704ffdf361b602fc4fe798fb3f2951c} 
+\index{JsonParse@{JsonParse}!nJson@{nJson}}
+\index{nJson@{nJson}!JsonParse@{JsonParse}}
+\doxysubsubsection{\texorpdfstring{nJson}{nJson}}
+{\footnotesize\ttfamily int Json\+Parse\+::n\+Json}
+
+\Hypertarget{structJsonParse_a69965dede134a22e789788cd2433bebc}\label{structJsonParse_a69965dede134a22e789788cd2433bebc} 
+\index{JsonParse@{JsonParse}!nNode@{nNode}}
+\index{nNode@{nNode}!JsonParse@{JsonParse}}
+\doxysubsubsection{\texorpdfstring{nNode}{nNode}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} Json\+Parse\+::n\+Node}
+
+\Hypertarget{structJsonParse_aacba43ac2ddc7e66a30025a192d98c91}\label{structJsonParse_aacba43ac2ddc7e66a30025a192d98c91} 
+\index{JsonParse@{JsonParse}!oom@{oom}}
+\index{oom@{oom}!JsonParse@{JsonParse}}
+\doxysubsubsection{\texorpdfstring{oom}{oom}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Json\+Parse\+::oom}
+
+\Hypertarget{structJsonParse_a937ef1c213ea42291be21aca4e6702c5}\label{structJsonParse_a937ef1c213ea42291be21aca4e6702c5} 
+\index{JsonParse@{JsonParse}!zJson@{zJson}}
+\index{zJson@{zJson}!JsonParse@{JsonParse}}
+\doxysubsubsection{\texorpdfstring{zJson}{zJson}}
+{\footnotesize\ttfamily const char\texorpdfstring{$\ast$}{*} Json\+Parse\+::z\+Json}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/sqlite3/\mbox{\hyperlink{sqlite3_8c}{sqlite3.\+c}}\end{DoxyCompactItemize}

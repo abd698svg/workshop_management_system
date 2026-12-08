@@ -1,0 +1,226 @@
+\doxysection{googletest-\/options-\/test.cc}
+\hypertarget{googletest-options-test_8cc_source}{}\label{googletest-options-test_8cc_source}\index{build/\_deps/sqlitecpp-\/src/googletest/googletest/test/googletest-\/options-\/test.cc@{build/\_deps/sqlitecpp-\/src/googletest/googletest/test/googletest-\/options-\/test.cc}}
+\mbox{\hyperlink{googletest-options-test_8cc}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2008,\ Google\ Inc.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ All\ rights\ reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ \ \ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ copyright\ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ in\ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ distribution.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ \ \ \ \ *\ Neither\ the\ name\ of\ Google\ Inc.\ nor\ the\ names\ of\ its}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived\ from}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ "{}AS\ IS"{}\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ LIMITED\ TO,\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ A\ PARTICULAR\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ OWNER\ OR\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ SPECIAL,\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ LIMITED\ TO,\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,}}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY}}
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT}}
+\DoxyCodeLine{00027\ \textcolor{comment}{//\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE}}
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00029\ \textcolor{comment}{//}}
+\DoxyCodeLine{00030\ \textcolor{comment}{//\ Google\ Test\ UnitTestOptions\ tests}}
+\DoxyCodeLine{00031\ \textcolor{comment}{//}}
+\DoxyCodeLine{00032\ \textcolor{comment}{//\ This\ file\ tests\ classes\ and\ functions\ used\ internally\ by}}
+\DoxyCodeLine{00033\ \textcolor{comment}{//\ Google\ Test.\ \ They\ are\ subject\ to\ change\ without\ notice.}}
+\DoxyCodeLine{00034\ \textcolor{comment}{//}}
+\DoxyCodeLine{00035\ \textcolor{comment}{//\ This\ file\ is\ \#included\ from\ gtest.cc,\ to\ avoid\ changing\ build\ or}}
+\DoxyCodeLine{00036\ \textcolor{comment}{//\ make-\/files\ on\ Windows\ and\ other\ platforms.\ Do\ not\ \#include\ this\ file}}
+\DoxyCodeLine{00037\ \textcolor{comment}{//\ anywhere\ else!}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gtest_8h}{gtest/gtest.h}}"{}}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#if\ GTEST\_OS\_WINDOWS\_MOBILE}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#include\ <windows.h>}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#elif\ GTEST\_OS\_WINDOWS}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#include\ <direct.h>}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#elif\ GTEST\_OS\_OS2}}
+\DoxyCodeLine{00046\ \textcolor{comment}{//\ For\ strcasecmp\ on\ OS/2}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#include\ <strings.h>}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ GTEST\_OS\_WINDOWS\_MOBILE}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gtest-internal-inl_8h}{src/gtest-\/internal-\/inl.h}}"{}}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacetesting}{testing}}\ \{}
+\DoxyCodeLine{00053\ \textcolor{keyword}{namespace\ }internal\ \{}
+\DoxyCodeLine{00054\ \textcolor{keyword}{namespace\ }\{}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{comment}{//\ Turns\ the\ given\ relative\ path\ into\ an\ absolute\ path.}}
+\DoxyCodeLine{00057\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GetAbsolutePathOf}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{relative\_path}})\ \{}
+\DoxyCodeLine{00058\ \ \ \textcolor{keywordflow}{return}\ FilePath::ConcatPaths(FilePath::GetCurrentDir(),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{relative\_path}});}
+\DoxyCodeLine{00059\ \}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{comment}{//\ Testing\ UnitTestOptions::GetOutputFormat/GetOutputFile.}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{XmlOutputTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GetOutputFormatDefault}})\ \{}
+\DoxyCodeLine{00064\ \ \ \mbox{\hyperlink{gtest-port_8h_aa853dfc7a440ce6989b66d15baaee1a2}{GTEST\_FLAG\_SET}}(output,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00065\ \ \ \mbox{\hyperlink{gtest_8h_ad20f7b94ac5081e16f0005b94e95f0c6}{EXPECT\_STREQ}}(\textcolor{stringliteral}{"{}"{}},\ \mbox{\hyperlink{classtesting_1_1internal_1_1UnitTestOptions_ae7413a21296d885c6924650b51ac4f6d}{UnitTestOptions::GetOutputFormat}}().\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{c\_str}}());}
+\DoxyCodeLine{00066\ \}}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{XmlOutputTest}},\ GetOutputFormat)\ \{}
+\DoxyCodeLine{00069\ \ \ \mbox{\hyperlink{gtest-port_8h_aa853dfc7a440ce6989b66d15baaee1a2}{GTEST\_FLAG\_SET}}(output,\ \textcolor{stringliteral}{"{}xml:filename"{}});}
+\DoxyCodeLine{00070\ \ \ \mbox{\hyperlink{gtest_8h_ad20f7b94ac5081e16f0005b94e95f0c6}{EXPECT\_STREQ}}(\textcolor{stringliteral}{"{}xml"{}},\ \mbox{\hyperlink{classtesting_1_1internal_1_1UnitTestOptions_ae7413a21296d885c6924650b51ac4f6d}{UnitTestOptions::GetOutputFormat}}().\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{c\_str}}());}
+\DoxyCodeLine{00071\ \}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{XmlOutputTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GetOutputFileDefault}})\ \{}
+\DoxyCodeLine{00074\ \ \ \mbox{\hyperlink{gtest-port_8h_aa853dfc7a440ce6989b66d15baaee1a2}{GTEST\_FLAG\_SET}}(output,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00075\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GetAbsolutePathOf}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}test\_detail.xml"{}})).\textcolor{keywordtype}{string}(),}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1UnitTestOptions_a993fb30ad66104158c8c0ac508daca3f}{UnitTestOptions::GetAbsolutePathToOutputFile}}());}
+\DoxyCodeLine{00077\ \}}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{XmlOutputTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GetOutputFileSingleFile}})\ \{}
+\DoxyCodeLine{00080\ \ \ \mbox{\hyperlink{gtest-port_8h_aa853dfc7a440ce6989b66d15baaee1a2}{GTEST\_FLAG\_SET}}(output,\ \textcolor{stringliteral}{"{}xml:filename.abc"{}});}
+\DoxyCodeLine{00081\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GetAbsolutePathOf}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}filename.abc"{}})).\textcolor{keywordtype}{string}(),}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1UnitTestOptions_a993fb30ad66104158c8c0ac508daca3f}{UnitTestOptions::GetAbsolutePathToOutputFile}}());}
+\DoxyCodeLine{00083\ \}}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{XmlOutputTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GetOutputFileFromDirectoryPath}})\ \{}
+\DoxyCodeLine{00086\ \ \ \mbox{\hyperlink{gtest-port_8h_aa853dfc7a440ce6989b66d15baaee1a2}{GTEST\_FLAG\_SET}}(output,\ \textcolor{stringliteral}{"{}xml:path"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}});}
+\DoxyCodeLine{00087\ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected\_output\_file}}\ =}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GetAbsolutePathOf}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(std::string(\textcolor{stringliteral}{"{}path"{}})\ +\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ +}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a7a2bbf069f75bc99873976ad6fc356ad}{GetCurrentExecutableName}}().\textcolor{keywordtype}{string}()\ +\ \textcolor{stringliteral}{"{}.xml"{}}))}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \ \ .string();}
+\DoxyCodeLine{00091\ \ \ \textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{output\_file}}\ =}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1UnitTestOptions_a993fb30ad66104158c8c0ac508daca3f}{UnitTestOptions::GetAbsolutePathToOutputFile}}();}
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#if\ GTEST\_OS\_WINDOWS}}
+\DoxyCodeLine{00094\ \ \ \mbox{\hyperlink{gtest_8h_a740cab7e3eec5c178a64b4f558bde66e}{EXPECT\_STRCASEEQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected\_output\_file}}.c\_str(),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{output\_file}}.c\_str());}
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00096\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected\_output\_file}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{output\_file}}.c\_str());}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00098\ \}}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{OutputFileHelpersTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a7a2bbf069f75bc99873976ad6fc356ad}{GetCurrentExecutableName}})\ \{}
+\DoxyCodeLine{00101\ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{exe\_str}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a7a2bbf069f75bc99873976ad6fc356ad}{GetCurrentExecutableName}}().string();}
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\#if\ GTEST\_OS\_WINDOWS}}
+\DoxyCodeLine{00103\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{success}}\ =}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_strcmpi}}(\textcolor{stringliteral}{"{}googletest-\/options-\/test"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{exe\_str}}.c\_str())\ ==\ 0\ ||}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_strcmpi}}(\textcolor{stringliteral}{"{}gtest-\/options-\/ex\_test"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{exe\_str}}.c\_str())\ ==\ 0\ ||}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_strcmpi}}(\textcolor{stringliteral}{"{}gtest\_all\_test"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{exe\_str}}.c\_str())\ ==\ 0\ ||}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_strcmpi}}(\textcolor{stringliteral}{"{}gtest\_dll\_test"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{exe\_str}}.c\_str())\ ==\ 0;}
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#elif\ GTEST\_OS\_OS2}}
+\DoxyCodeLine{00109\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{success}}\ =}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{strcasecmp}}(\textcolor{stringliteral}{"{}googletest-\/options-\/test"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{exe\_str}}.c\_str())\ ==\ 0\ ||}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{strcasecmp}}(\textcolor{stringliteral}{"{}gtest-\/options-\/ex\_test"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{exe\_str}}.c\_str())\ ==\ 0\ ||}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{strcasecmp}}(\textcolor{stringliteral}{"{}gtest\_all\_test"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{exe\_str}}.c\_str())\ ==\ 0\ ||}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{strcasecmp}}(\textcolor{stringliteral}{"{}gtest\_dll\_test"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{exe\_str}}.c\_str())\ ==\ 0;}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#elif\ GTEST\_OS\_FUCHSIA}}
+\DoxyCodeLine{00115\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{success}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{exe\_str}}\ ==\ \textcolor{stringliteral}{"{}app"{}};}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00117\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{success}}\ =}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{exe\_str}}\ ==\ \textcolor{stringliteral}{"{}googletest-\/options-\/test"{}}\ ||\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{exe\_str}}\ ==\ \textcolor{stringliteral}{"{}gtest\_all\_test"{}}\ ||}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{exe\_str}}\ ==\ \textcolor{stringliteral}{"{}lt-\/gtest\_all\_test"{}}\ ||\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{exe\_str}}\ ==\ \textcolor{stringliteral}{"{}gtest\_dll\_test"{}};}
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ GTEST\_OS\_WINDOWS}}
+\DoxyCodeLine{00121\ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{success}})\ \mbox{\hyperlink{gtest_8h_a3e26a8d27caa386ed0ea7ce9d5b7c4ed}{FAIL}}()\ <<\ \textcolor{stringliteral}{"{}GetCurrentExecutableName()\ returns\ "{}}\ <<\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{exe\_str}};}
+\DoxyCodeLine{00122\ \}}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#if\ !GTEST\_OS\_FUCHSIA}}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \textcolor{keyword}{class\ }XmlOutputChangeDirTest\ :\ \textcolor{keyword}{public}\ Test\ \{}
+\DoxyCodeLine{00127\ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00128\ \ \ \textcolor{keywordtype}{void}\ SetUp()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00129\ \ \ \ \ \mbox{\hyperlink{googletest-options-test_8cc_aa5f13fd18a275d0a3117700f30bfb9ff}{original\_working\_dir\_}}\ =\ FilePath::GetCurrentDir();}
+\DoxyCodeLine{00130\ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_1_1posix_a1ddc8a4fc6bb21da372307485591a212}{posix::ChDir}}(\textcolor{stringliteral}{"{}.."{}});}
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{comment}{//\ This\ will\ make\ the\ test\ fail\ if\ run\ from\ the\ root\ directory.}}
+\DoxyCodeLine{00132\ \ \ \ \ \mbox{\hyperlink{gtest_8h_a6ae7443947f25abc58bfcfcfc56b0d75}{EXPECT\_NE}}(\mbox{\hyperlink{googletest-options-test_8cc_aa5f13fd18a275d0a3117700f30bfb9ff}{original\_working\_dir\_}}.string(),}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ FilePath::GetCurrentDir().string());}
+\DoxyCodeLine{00134\ \ \ \}}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \ \ \textcolor{keywordtype}{void}\ TearDown()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00137\ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_1_1posix_a1ddc8a4fc6bb21da372307485591a212}{posix::ChDir}}(\mbox{\hyperlink{googletest-options-test_8cc_aa5f13fd18a275d0a3117700f30bfb9ff}{original\_working\_dir\_}}.string().c\_str());}
+\DoxyCodeLine{00138\ \ \ \}}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00140\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{googletest-options-test_8cc_aa5f13fd18a275d0a3117700f30bfb9ff}{original\_working\_dir\_}};}
+\DoxyCodeLine{00141\ \};}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00143\ \mbox{\hyperlink{gtest_8h_a0ee66d464d1a06c20c1929cae09d8758}{TEST\_F}}(XmlOutputChangeDirTest,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{PreserveOriginalWorkingDirWithDefault}})\ \{}
+\DoxyCodeLine{00144\ \ \ \mbox{\hyperlink{gtest-port_8h_aa853dfc7a440ce6989b66d15baaee1a2}{GTEST\_FLAG\_SET}}(\mbox{\hyperlink{namespacegmock__output__test_a4277f8598ba3835393fe82e82d09375d}{output}},\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00145\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ FilePath::ConcatPaths(\mbox{\hyperlink{googletest-options-test_8cc_aa5f13fd18a275d0a3117700f30bfb9ff}{original\_working\_dir\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}test\_detail.xml"{}}))}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \ \ .\textcolor{keywordtype}{string}(),}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1UnitTestOptions_a993fb30ad66104158c8c0ac508daca3f}{UnitTestOptions::GetAbsolutePathToOutputFile}}());}
+\DoxyCodeLine{00149\ \}}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00151\ \mbox{\hyperlink{gtest_8h_a0ee66d464d1a06c20c1929cae09d8758}{TEST\_F}}(XmlOutputChangeDirTest,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{PreserveOriginalWorkingDirWithDefaultXML}})\ \{}
+\DoxyCodeLine{00152\ \ \ \mbox{\hyperlink{gtest-port_8h_aa853dfc7a440ce6989b66d15baaee1a2}{GTEST\_FLAG\_SET}}(output,\ \textcolor{stringliteral}{"{}xml"{}});}
+\DoxyCodeLine{00153\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ FilePath::ConcatPaths(\mbox{\hyperlink{googletest-options-test_8cc_aa5f13fd18a275d0a3117700f30bfb9ff}{original\_working\_dir\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}test\_detail.xml"{}}))}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \ \ .\textcolor{keywordtype}{string}(),}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1UnitTestOptions_a993fb30ad66104158c8c0ac508daca3f}{UnitTestOptions::GetAbsolutePathToOutputFile}}());}
+\DoxyCodeLine{00157\ \}}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00159\ \mbox{\hyperlink{gtest_8h_a0ee66d464d1a06c20c1929cae09d8758}{TEST\_F}}(XmlOutputChangeDirTest,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{PreserveOriginalWorkingDirWithRelativeFile}})\ \{}
+\DoxyCodeLine{00160\ \ \ \mbox{\hyperlink{gtest-port_8h_aa853dfc7a440ce6989b66d15baaee1a2}{GTEST\_FLAG\_SET}}(output,\ \textcolor{stringliteral}{"{}xml:filename.abc"{}});}
+\DoxyCodeLine{00161\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ FilePath::ConcatPaths(\mbox{\hyperlink{googletest-options-test_8cc_aa5f13fd18a275d0a3117700f30bfb9ff}{original\_working\_dir\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}filename.abc"{}}))}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \ \ .\textcolor{keywordtype}{string}(),}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1UnitTestOptions_a993fb30ad66104158c8c0ac508daca3f}{UnitTestOptions::GetAbsolutePathToOutputFile}}());}
+\DoxyCodeLine{00165\ \}}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00167\ \mbox{\hyperlink{gtest_8h_a0ee66d464d1a06c20c1929cae09d8758}{TEST\_F}}(XmlOutputChangeDirTest,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{PreserveOriginalWorkingDirWithRelativePath}})\ \{}
+\DoxyCodeLine{00168\ \ \ \mbox{\hyperlink{gtest-port_8h_aa853dfc7a440ce6989b66d15baaee1a2}{GTEST\_FLAG\_SET}}(output,\ \textcolor{stringliteral}{"{}xml:path"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}});}
+\DoxyCodeLine{00169\ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected\_output\_file}}\ =}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ FilePath::ConcatPaths(}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{googletest-options-test_8cc_aa5f13fd18a275d0a3117700f30bfb9ff}{original\_working\_dir\_}},}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(std::string(\textcolor{stringliteral}{"{}path"{}})\ +\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ +}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a7a2bbf069f75bc99873976ad6fc356ad}{GetCurrentExecutableName}}().\textcolor{keywordtype}{string}()\ +\ \textcolor{stringliteral}{"{}.xml"{}}))}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \ \ .string();}
+\DoxyCodeLine{00175\ \ \ \textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{output\_file}}\ =}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1UnitTestOptions_a993fb30ad66104158c8c0ac508daca3f}{UnitTestOptions::GetAbsolutePathToOutputFile}}();}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#if\ GTEST\_OS\_WINDOWS}}
+\DoxyCodeLine{00178\ \ \ \mbox{\hyperlink{gtest_8h_a740cab7e3eec5c178a64b4f558bde66e}{EXPECT\_STRCASEEQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected\_output\_file}}.c\_str(),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{output\_file}}.c\_str());}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00180\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected\_output\_file}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{output\_file}}.c\_str());}
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00182\ \}}
+\DoxyCodeLine{00183\ }
+\DoxyCodeLine{00184\ \mbox{\hyperlink{gtest_8h_a0ee66d464d1a06c20c1929cae09d8758}{TEST\_F}}(XmlOutputChangeDirTest,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{PreserveOriginalWorkingDirWithAbsoluteFile}})\ \{}
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\#if\ GTEST\_OS\_WINDOWS}}
+\DoxyCodeLine{00186\ \ \ \mbox{\hyperlink{gtest-port_8h_aa853dfc7a440ce6989b66d15baaee1a2}{GTEST\_FLAG\_SET}}(output,\ \textcolor{stringliteral}{"{}xml:c:\(\backslash\)\(\backslash\)tmp\(\backslash\)\(\backslash\)filename.abc"{}});}
+\DoxyCodeLine{00187\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}c:\(\backslash\)\(\backslash\)tmp\(\backslash\)\(\backslash\)filename.abc"{}}).\textcolor{keywordtype}{string}(),}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1UnitTestOptions_a993fb30ad66104158c8c0ac508daca3f}{UnitTestOptions::GetAbsolutePathToOutputFile}}());}
+\DoxyCodeLine{00189\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00190\ \ \ \mbox{\hyperlink{gtest-port_8h_aa853dfc7a440ce6989b66d15baaee1a2}{GTEST\_FLAG\_SET}}(output,\ \textcolor{stringliteral}{"{}xml:/tmp/filename.abc"{}});}
+\DoxyCodeLine{00191\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}/tmp/filename.abc"{}}).\textcolor{keywordtype}{string}(),}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1UnitTestOptions_a993fb30ad66104158c8c0ac508daca3f}{UnitTestOptions::GetAbsolutePathToOutputFile}}());}
+\DoxyCodeLine{00193\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00194\ \}}
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00196\ \mbox{\hyperlink{gtest_8h_a0ee66d464d1a06c20c1929cae09d8758}{TEST\_F}}(XmlOutputChangeDirTest,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{PreserveOriginalWorkingDirWithAbsolutePath}})\ \{}
+\DoxyCodeLine{00197\ \textcolor{preprocessor}{\#if\ GTEST\_OS\_WINDOWS}}
+\DoxyCodeLine{00198\ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{path}}\ =\ \textcolor{stringliteral}{"{}c:\(\backslash\)\(\backslash\)tmp\(\backslash\)\(\backslash\)"{}};}
+\DoxyCodeLine{00199\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00200\ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{path}}\ =\ \textcolor{stringliteral}{"{}/tmp/"{}};}
+\DoxyCodeLine{00201\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00202\ }
+\DoxyCodeLine{00203\ \ \ \mbox{\hyperlink{gtest-port_8h_aa853dfc7a440ce6989b66d15baaee1a2}{GTEST\_FLAG\_SET}}(output,\ \textcolor{stringliteral}{"{}xml:"{}}\ +\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{path}});}
+\DoxyCodeLine{00204\ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected\_output\_file}}\ =}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{path}}\ +\ \mbox{\hyperlink{namespacetesting_1_1internal_a7a2bbf069f75bc99873976ad6fc356ad}{GetCurrentExecutableName}}().string()\ +\ \textcolor{stringliteral}{"{}.xml"{}};}
+\DoxyCodeLine{00206\ \ \ \textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{output\_file}}\ =}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1UnitTestOptions_a993fb30ad66104158c8c0ac508daca3f}{UnitTestOptions::GetAbsolutePathToOutputFile}}();}
+\DoxyCodeLine{00208\ }
+\DoxyCodeLine{00209\ \textcolor{preprocessor}{\#if\ GTEST\_OS\_WINDOWS}}
+\DoxyCodeLine{00210\ \ \ \mbox{\hyperlink{gtest_8h_a740cab7e3eec5c178a64b4f558bde66e}{EXPECT\_STRCASEEQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected\_output\_file}}.c\_str(),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{output\_file}}.c\_str());}
+\DoxyCodeLine{00211\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00212\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected\_output\_file}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{output\_file}}.c\_str());}
+\DoxyCodeLine{00213\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00214\ \}}
+\DoxyCodeLine{00215\ }
+\DoxyCodeLine{00216\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ !GTEST\_OS\_FUCHSIA}}
+\DoxyCodeLine{00217\ }
+\DoxyCodeLine{00218\ \}\ \ \textcolor{comment}{//\ namespace}}
+\DoxyCodeLine{00219\ \}\ \ \textcolor{comment}{//\ namespace\ internal}}
+\DoxyCodeLine{00220\ \}\ \ \textcolor{comment}{//\ namespace\ testing}}
+
+\end{DoxyCode}

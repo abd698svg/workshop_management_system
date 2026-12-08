@@ -1,0 +1,5 @@
+<map id="SQLite::Statement::getBindParameterCount" name="SQLite::Statement::getBindParameterCount">
+<area shape="rect" id="Node000001" title="Return the number of bind parameters in the statement." alt="" coords="5,5,183,45"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#ace70e1a0095b7fd9852a6dd263c964a1" title=" " alt="" coords="231,5,407,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,23,217,23,217,28,183,28"/>
+</map>

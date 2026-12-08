@@ -1,0 +1,9 @@
+<map id="build/_deps/sqlitecpp&#45;src/include/SQLiteCpp/Exception.h" name="build/_deps/sqlitecpp&#45;src/include/SQLiteCpp/Exception.h">
+<area shape="rect" id="Node000001" title="Encapsulation of the error message from SQLite3 on a std::runtime_error." alt="" coords="203,5,371,60"/>
+<area shape="rect" id="Node000002" href="$SQLiteCppExport_8h.html" title="File with macros needed in the generation of Windows DLLs." alt="" coords="5,108,220,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="235,62,149,104,147,100,233,58"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="244,108,331,133"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="290,60,290,94,285,94,285,60"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="355,108,414,133"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="319,58,363,97,359,101,315,62"/>
+</map>

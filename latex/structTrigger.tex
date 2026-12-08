@@ -1,0 +1,111 @@
+\doxysection{Trigger Struct Reference}
+\hypertarget{structTrigger}{}\label{structTrigger}\index{Trigger@{Trigger}}
+
+
+Collaboration diagram for Trigger\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structTrigger__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTrigger_a9aecea5dadd7ae93b7f585c4b914791c}{z\+Name}}
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTrigger_ab9d5500f7fc43382e867733a2968ecae}{table}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structTrigger_a855d6b6a302d8d80e1d30ddd70fd403e}{op}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structTrigger_af0d10da140b068bfd76aaeb6607fa6cf}{tr\+\_\+tm}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structTrigger_af2144849ad284cb96fe45ab58504e9d1}{b\+Returning}}
+\item 
+\mbox{\hyperlink{structExpr}{Expr}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTrigger_a1b6cdd46e8b98562920d1acee86281ed}{p\+When}}
+\item 
+\mbox{\hyperlink{structIdList}{Id\+List}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTrigger_a8505fbdf63ca9eadf4b2585e99faa4e4}{p\+Columns}}
+\item 
+\mbox{\hyperlink{structSchema}{Schema}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTrigger_a83edbfa91ce6520a6ebc1a21acc2cd5e}{p\+Schema}}
+\item 
+\mbox{\hyperlink{structSchema}{Schema}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTrigger_a8e4a9b3f4bcc5c645e1777b3bb94a6d8}{p\+Tab\+Schema}}
+\item 
+\mbox{\hyperlink{structTriggerStep}{Trigger\+Step}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTrigger_a4206faaae6cdf1a2b22a2c9f15c88642}{step\+\_\+list}}
+\item 
+\mbox{\hyperlink{structTrigger}{Trigger}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTrigger_ac28107e1c45789e0146fe45867b8dfdb}{p\+Next}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structTrigger_af2144849ad284cb96fe45ab58504e9d1}\label{structTrigger_af2144849ad284cb96fe45ab58504e9d1} 
+\index{Trigger@{Trigger}!bReturning@{bReturning}}
+\index{bReturning@{bReturning}!Trigger@{Trigger}}
+\doxysubsubsection{\texorpdfstring{bReturning}{bReturning}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Trigger\+::b\+Returning}
+
+\Hypertarget{structTrigger_a855d6b6a302d8d80e1d30ddd70fd403e}\label{structTrigger_a855d6b6a302d8d80e1d30ddd70fd403e} 
+\index{Trigger@{Trigger}!op@{op}}
+\index{op@{op}!Trigger@{Trigger}}
+\doxysubsubsection{\texorpdfstring{op}{op}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Trigger\+::op}
+
+\Hypertarget{structTrigger_a8505fbdf63ca9eadf4b2585e99faa4e4}\label{structTrigger_a8505fbdf63ca9eadf4b2585e99faa4e4} 
+\index{Trigger@{Trigger}!pColumns@{pColumns}}
+\index{pColumns@{pColumns}!Trigger@{Trigger}}
+\doxysubsubsection{\texorpdfstring{pColumns}{pColumns}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structIdList}{Id\+List}}\texorpdfstring{$\ast$}{*} Trigger\+::p\+Columns}
+
+\Hypertarget{structTrigger_ac28107e1c45789e0146fe45867b8dfdb}\label{structTrigger_ac28107e1c45789e0146fe45867b8dfdb} 
+\index{Trigger@{Trigger}!pNext@{pNext}}
+\index{pNext@{pNext}!Trigger@{Trigger}}
+\doxysubsubsection{\texorpdfstring{pNext}{pNext}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structTrigger}{Trigger}}\texorpdfstring{$\ast$}{*} Trigger\+::p\+Next}
+
+\Hypertarget{structTrigger_a83edbfa91ce6520a6ebc1a21acc2cd5e}\label{structTrigger_a83edbfa91ce6520a6ebc1a21acc2cd5e} 
+\index{Trigger@{Trigger}!pSchema@{pSchema}}
+\index{pSchema@{pSchema}!Trigger@{Trigger}}
+\doxysubsubsection{\texorpdfstring{pSchema}{pSchema}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSchema}{Schema}}\texorpdfstring{$\ast$}{*} Trigger\+::p\+Schema}
+
+\Hypertarget{structTrigger_a8e4a9b3f4bcc5c645e1777b3bb94a6d8}\label{structTrigger_a8e4a9b3f4bcc5c645e1777b3bb94a6d8} 
+\index{Trigger@{Trigger}!pTabSchema@{pTabSchema}}
+\index{pTabSchema@{pTabSchema}!Trigger@{Trigger}}
+\doxysubsubsection{\texorpdfstring{pTabSchema}{pTabSchema}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSchema}{Schema}}\texorpdfstring{$\ast$}{*} Trigger\+::p\+Tab\+Schema}
+
+\Hypertarget{structTrigger_a1b6cdd46e8b98562920d1acee86281ed}\label{structTrigger_a1b6cdd46e8b98562920d1acee86281ed} 
+\index{Trigger@{Trigger}!pWhen@{pWhen}}
+\index{pWhen@{pWhen}!Trigger@{Trigger}}
+\doxysubsubsection{\texorpdfstring{pWhen}{pWhen}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExpr}{Expr}}\texorpdfstring{$\ast$}{*} Trigger\+::p\+When}
+
+\Hypertarget{structTrigger_a4206faaae6cdf1a2b22a2c9f15c88642}\label{structTrigger_a4206faaae6cdf1a2b22a2c9f15c88642} 
+\index{Trigger@{Trigger}!step\_list@{step\_list}}
+\index{step\_list@{step\_list}!Trigger@{Trigger}}
+\doxysubsubsection{\texorpdfstring{step\_list}{step\_list}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structTriggerStep}{Trigger\+Step}}\texorpdfstring{$\ast$}{*} Trigger\+::step\+\_\+list}
+
+\Hypertarget{structTrigger_ab9d5500f7fc43382e867733a2968ecae}\label{structTrigger_ab9d5500f7fc43382e867733a2968ecae} 
+\index{Trigger@{Trigger}!table@{table}}
+\index{table@{table}!Trigger@{Trigger}}
+\doxysubsubsection{\texorpdfstring{table}{table}}
+{\footnotesize\ttfamily char\texorpdfstring{$\ast$}{*} Trigger\+::table}
+
+\Hypertarget{structTrigger_af0d10da140b068bfd76aaeb6607fa6cf}\label{structTrigger_af0d10da140b068bfd76aaeb6607fa6cf} 
+\index{Trigger@{Trigger}!tr\_tm@{tr\_tm}}
+\index{tr\_tm@{tr\_tm}!Trigger@{Trigger}}
+\doxysubsubsection{\texorpdfstring{tr\_tm}{tr\_tm}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Trigger\+::tr\+\_\+tm}
+
+\Hypertarget{structTrigger_a9aecea5dadd7ae93b7f585c4b914791c}\label{structTrigger_a9aecea5dadd7ae93b7f585c4b914791c} 
+\index{Trigger@{Trigger}!zName@{zName}}
+\index{zName@{zName}!Trigger@{Trigger}}
+\doxysubsubsection{\texorpdfstring{zName}{zName}}
+{\footnotesize\ttfamily char\texorpdfstring{$\ast$}{*} Trigger\+::z\+Name}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/sqlite3/\mbox{\hyperlink{sqlite3_8c}{sqlite3.\+c}}\end{DoxyCompactItemize}

@@ -1,0 +1,11 @@
+<map id="GMockOutputTest" name="GMockOutputTest">
+<area shape="rect" id="Node000001" title=" " alt="" coords="89,683,218,748"/>
+<area shape="rect" id="Node000002" href="$classtesting_1_1Test.html" title=" " alt="" coords="5,155,187,620"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,633,150,682,145,683,137,634"/>
+<area shape="rect" id="Node000003" href="$classtesting_1_1NaggyMock.html" title=" " alt="" coords="211,307,355,467"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="259,469,201,621,179,669,174,667,196,619,254,467"/>
+<area shape="rect" id="Node000004" href="$classtesting_1_1internal_1_1NaggyMockImpl.html" title=" " alt="" coords="110,5,293,105"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="219,118,266,306,260,307,214,119"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="317,23,411,88"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="356,102,305,308,300,307,350,101"/>
+</map>

@@ -1,0 +1,41 @@
+<map id="sqlite3BtreeCommitPhaseOne" name="sqlite3BtreeCommitPhaseOne">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,258,224,283"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#afa05d700ca373993fe6b0525b867feff" title=" " alt="" coords="314,83,449,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,256,348,114,351,119,137,260"/>
+<area shape="rect" id="Node000004" href="$sqlite3_8c.html#a460e4f89d1aeef4b4d334cfe8165da89" title=" " alt="" coords="311,233,451,258"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="224,258,297,251,298,256,224,263"/>
+<area shape="rect" id="Node000005" href="$sqlite3_8c.html#ad063684e5abefe810af10ae1f6200f78" title=" " alt="" coords="272,282,491,307"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="224,278,259,281,258,286,224,283"/>
+<area shape="rect" id="Node000019" href="$sqlite3_8c.html#ac6c0a8a9bec3fa3595f1d4bba98a3010" title=" " alt="" coords="282,331,481,357"/>
+<area shape="poly" id="edge20_Node000001_Node000019" title=" " alt="" coords="156,281,273,316,310,326,309,331,271,321,154,286"/>
+<area shape="rect" id="Node000003" href="$sqlite3_8c.html#acf77da68932b6bc163c5e68547ecc3e7" title=" " alt="" coords="813,9,964,34"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="401,81,460,48,498,31,538,19,606,8,675,4,800,8,800,13,675,9,607,13,539,24,500,36,462,52,403,86"/>
+<area shape="rect" id="Node000006" href="$sqlite3_8c.html#a51c915452a70527bce99483f8eac02b8" title=" " alt="" coords="571,34,731,59"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="472,280,489,267,506,244,514,220,514,195,512,170,509,145,510,119,518,94,537,69,557,55,560,59,541,73,523,96,515,120,515,144,517,169,520,195,519,221,511,246,493,271,475,284"/>
+<area shape="rect" id="Node000007" href="$sqlite3_8c.html#a609068924de458ce924b87b332d8d67b" title=" " alt="" coords="590,83,713,109"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="471,280,489,267,503,250,510,232,512,194,514,156,522,137,537,118,555,106,576,98,577,103,558,110,540,122,526,139,519,157,517,195,515,233,508,253,492,271,473,284"/>
+<area shape="rect" id="Node000008" href="$sqlite3_8c.html#a50ad0b8241b366de18ec81266015c1e1" title=" " alt="" coords="557,133,745,158"/>
+<area shape="poly" id="edge8_Node000005_Node000008" title=" " alt="" coords="468,279,489,267,500,256,506,244,512,219,518,193,525,180,537,167,544,162,547,167,540,171,529,183,523,194,517,220,511,246,504,259,492,271,471,284"/>
+<area shape="rect" id="Node000009" href="$sqlite3_8c.html#af50553a65975a5e5b688ecde52c76261" title=" " alt="" coords="592,182,711,207"/>
+<area shape="poly" id="edge9_Node000005_Node000009" title=" " alt="" coords="460,279,489,267,504,255,512,242,522,229,537,216,578,201,579,206,540,221,526,233,517,245,508,259,492,272,462,284"/>
+<area shape="rect" id="Node000010" href="$sqlite3_8c.html#a251e030ce1bd2e552bc2dd66b1ac36d0" title=" " alt="" coords="539,231,764,257"/>
+<area shape="poly" id="edge10_Node000005_Node000010" title=" " alt="" coords="449,279,569,257,570,262,450,285"/>
+<area shape="rect" id="Node000011" href="$sqlite3_8c.html#aa8dad928f8e52b454c6d82bd2fe5c3fc" title=" " alt="" coords="812,331,965,357"/>
+<area shape="poly" id="edge11_Node000005_Node000011" title=" " alt="" coords="491,296,622,303,764,317,817,326,816,331,764,323,621,309,491,301"/>
+<area shape="rect" id="Node000012" href="$sqlite3_8c.html#a63d0693fc056b088572daedace58e82f" title=" " alt="" coords="561,333,741,358"/>
+<area shape="poly" id="edge12_Node000005_Node000012" title=" " alt="" coords="450,305,570,327,569,333,449,310"/>
+<area shape="rect" id="Node000013" href="$sqlite3_8c.html#aecc2658a23b4e995026b2b35306ba1f3" title=" " alt="" coords="589,382,714,407"/>
+<area shape="poly" id="edge13_Node000005_Node000013" title=" " alt="" coords="466,305,492,316,508,329,517,342,526,355,540,367,576,381,574,386,537,372,522,359,512,345,504,333,489,321,464,310"/>
+<area shape="rect" id="Node000014" href="$sqlite3_8c.html#aae2f1f5663f2ecf45a3f801ff07f5324" title=" " alt="" coords="585,431,718,457"/>
+<area shape="poly" id="edge14_Node000005_Node000014" title=" " alt="" coords="474,305,492,317,504,329,512,342,517,369,523,395,529,406,540,418,573,434,570,439,537,422,525,410,518,396,512,370,507,344,500,332,489,321,471,310"/>
+<area shape="rect" id="Node000016" href="$sqlite3_8c.html#aa9d040b7f24a8a5d99bf96863b52cd15" title=" " alt="" coords="582,481,721,506"/>
+<area shape="poly" id="edge17_Node000005_Node000016" title=" " alt="" coords="476,305,492,317,508,335,515,355,517,394,519,432,526,450,540,467,570,484,567,489,537,471,521,453,514,433,512,394,510,356,503,338,489,321,473,310"/>
+<area shape="rect" id="Node000017" href="$sqlite3_8c.html#a65aa4d4f73373a161a96fafe219b86a7" title=" " alt="" coords="568,530,735,555"/>
+<area shape="poly" id="edge18_Node000005_Node000017" title=" " alt="" coords="477,305,493,317,511,342,519,368,520,393,517,419,515,444,515,469,523,493,541,517,557,529,554,533,537,521,518,496,510,470,509,444,512,418,515,393,514,368,506,344,489,321,474,310"/>
+<area shape="rect" id="Node000018" href="$sqlite3_8c.html#a9fe5b4991391ec26e75fb59ee72704db" title=" " alt="" coords="568,579,735,605"/>
+<area shape="poly" id="edge19_Node000005_Node000018" title=" " alt="" coords="478,305,493,317,514,348,523,380,522,412,517,444,512,475,512,506,520,536,541,566,557,578,554,582,537,570,515,539,506,507,507,475,512,443,517,412,518,381,510,350,489,320,475,310"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="731,35,799,28,800,33,732,41"/>
+<area shape="poly" id="edge15_Node000014_Node000011" title=" " alt="" coords="718,431,763,418,814,391,858,363,861,367,817,396,765,422,719,436"/>
+<area shape="rect" id="Node000015" href="$sqlite3_8c.html#a3f01629ca3b49854944cecdd14dc3358" title=" " alt="" coords="831,431,946,457"/>
+<area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="718,441,817,441,817,447,718,447"/>
+</map>

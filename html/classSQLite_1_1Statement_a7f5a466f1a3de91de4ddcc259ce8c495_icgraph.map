@@ -1,0 +1,93 @@
+<map id="SQLite::Statement::bind" name="SQLite::Statement::bind">
+<area shape="rect" id="Node000001" title="Bind an int value to a parameter &quot;?&quot;, &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL prepared statement ..." alt="" coords="536,1069,712,1095"/>
+<area shape="rect" id="Node000002" href="$VariadicBind_8h.html#a5d667ef807f93ad0b23ae170ab32f3f8" title="Convenience function for calling Statement::bind(...) once for each argument given." alt="" coords="343,400,393,425"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="611,1058,372,427,377,425,616,1056"/>
+<area shape="rect" id="Node000019" href="$classMainFrame.html#ac1e932f8d9a922800186e5d76442ea22" title=" " alt="" coords="264,745,472,771"/>
+<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="616,1056,604,999,581,925,564,886,543,848,517,814,486,784,468,773,471,769,490,780,521,810,547,845,569,883,586,923,610,998,622,1055"/>
+<area shape="rect" id="Node000021" href="$classMainFrame.html#a348aff5d3516b6dde38e09fb3cc64b08" title=" " alt="" coords="248,795,488,820"/>
+<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="614,1056,599,1008,574,947,537,885,513,857,486,834,467,822,469,818,490,829,517,853,541,882,579,944,604,1006,619,1055"/>
+<area shape="rect" id="Node000022" href="$classMainFrame.html#a3798a210cda36ae3cd4d6c5c5a65380b" title=" " alt="" coords="257,844,479,869"/>
+<area shape="poly" id="edge22_Node000001_Node000022" title=" " alt="" coords="610,1058,591,1021,564,975,529,929,487,891,446,872,449,867,489,886,533,926,569,972,596,1018,615,1056"/>
+<area shape="rect" id="Node000023" href="$classExample.html#a7e498d3a1f17c94b5d91dffd4b6ad71a" title="List the rows where the &quot;weight&quot; column is greater than the provided aParamValue." alt="" coords="273,945,463,971"/>
+<area shape="poly" id="edge24_Node000001_Node000023" title=" " alt="" coords="598,1062,549,1022,519,1001,487,984,455,973,457,968,489,980,522,997,552,1017,601,1058"/>
+<area shape="rect" id="Node000024" href="$example1_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="75,844,130,869"/>
+<area shape="poly" id="edge26_Node000001_Node000024" title=" " alt="" coords="606,1059,558,996,525,962,487,935,437,922,334,902,130,864,131,859,335,897,438,917,489,930,528,958,562,992,610,1056"/>
+<area shape="rect" id="Node000025" href="$classAddOrderDialog.html#ab50303d8d47da018fc3be3cddaeacfce" title=" " alt="" coords="283,1044,453,1069"/>
+<area shape="poly" id="edge27_Node000001_Node000025" title=" " alt="" coords="522,1075,453,1068,454,1062,523,1069"/>
+<area shape="rect" id="Node000027" href="$classAddCustomerDialog.html#a470d06cacb3f399215d7d021049a6c41" title=" " alt="" coords="269,1093,467,1119"/>
+<area shape="poly" id="edge29_Node000001_Node000027" title=" " alt="" coords="522,1094,467,1099,467,1094,522,1089"/>
+<area shape="rect" id="Node000029" href="$classAddInventoryDialog.html#a4a6c2d3fd79e2a0b13cd424f327ed895" title=" " alt="" coords="293,1143,443,1183"/>
+<area shape="poly" id="edge31_Node000001_Node000029" title=" " alt="" coords="577,1102,489,1133,444,1146,443,1141,487,1127,575,1097"/>
+<area shape="rect" id="Node000031" href="$classSQLite_1_1Savepoint.html#a26eabfdedde20fffd1ac47e2d52094ff" title="Begins the SQLite savepoint." alt="" coords="295,1207,441,1247"/>
+<area shape="poly" id="edge33_Node000001_Node000031" title=" " alt="" coords="603,1107,554,1153,523,1177,489,1198,442,1216,440,1211,487,1193,520,1173,551,1149,600,1103"/>
+<area shape="rect" id="Node000032" href="$classSQLite_1_1Database.html#a0ed2d261436c390e54bd21a6e411f3df" title="Shortcut to test if a table exists." alt="" coords="261,995,475,1020"/>
+<area shape="poly" id="edge34_Node000001_Node000032" title=" " alt="" coords="579,1067,487,1034,441,1023,443,1018,489,1029,581,1061"/>
+<area shape="rect" id="Node000040" href="$Column__test_8cpp.html#aad4b90eb507dd3d300dd54fb506e7d12" title=" " alt="" coords="341,1272,395,1297"/>
+<area shape="poly" id="edge43_Node000001_Node000040" title=" " alt="" coords="613,1108,594,1143,567,1185,532,1227,489,1262,466,1273,441,1281,396,1287,395,1282,440,1275,464,1268,487,1257,528,1223,563,1182,590,1141,609,1106"/>
+<area shape="rect" id="Node000041" href="$Statement__test_8cpp.html#a63e2038d8a5a80baadfcbd0dbcc7cdee" title=" " alt="" coords="341,1321,395,1347"/>
+<area shape="poly" id="edge44_Node000001_Node000041" title=" " alt="" coords="618,1109,601,1153,575,1208,538,1264,515,1289,490,1311,467,1323,442,1331,396,1337,395,1332,441,1326,465,1318,486,1306,511,1285,534,1261,570,1206,596,1151,613,1107"/>
+<area shape="rect" id="Node000042" href="$Statement__test_8cpp.html#a89ad0e97aaba4e5de868b62cb4c3ec9f" title=" " alt="" coords="341,1371,395,1396"/>
+<area shape="poly" id="edge45_Node000001_Node000042" title=" " alt="" coords="621,1109,607,1163,583,1231,565,1267,544,1302,519,1334,490,1361,467,1374,442,1382,396,1387,395,1382,441,1377,465,1369,486,1357,515,1330,540,1299,561,1265,578,1229,602,1161,615,1108"/>
+<area shape="rect" id="Node000043" href="$Statement__test_8cpp.html#ae18865ceffeef70c2895666d67f73ebe" title=" " alt="" coords="341,1420,395,1445"/>
+<area shape="poly" id="edge46_Node000001_Node000043" title=" " alt="" coords="623,1109,612,1171,590,1253,572,1296,550,1339,523,1377,490,1411,467,1424,442,1432,396,1437,395,1431,441,1427,465,1419,486,1407,519,1374,546,1336,568,1294,585,1251,607,1170,617,1108"/>
+<area shape="rect" id="Node000044" href="$Statement__test_8cpp.html#a95e437077289fd31a05e5a4a67d1f098" title=" " alt="" coords="341,1469,395,1495"/>
+<area shape="poly" id="edge47_Node000001_Node000044" title=" " alt="" coords="624,1109,617,1179,596,1275,579,1325,556,1375,527,1421,490,1460,468,1474,443,1482,396,1486,395,1481,442,1477,465,1469,486,1456,523,1417,552,1372,574,1323,591,1273,612,1178,619,1108"/>
+<area shape="rect" id="Node000003" href="$classSQLite_1_1Statement.html#a949c6cb4d2620376d6afaf4c55e4b3e7" title="Bind a NULL value to a named parameter &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL prepared statement..." alt="" coords="15,5,191,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="360,387,346,318,316,225,295,175,269,127,236,82,198,44,181,33,183,29,202,40,241,79,273,124,300,173,321,223,351,316,365,386"/>
+<area shape="rect" id="Node000004" href="$classSQLite_1_1Statement.html#a921dbcb0e1df45cf5af9960517bb5faf" title="Bind a text value to a named parameter &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL prepared statement..." alt="" coords="15,55,191,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="358,387,341,326,310,247,288,204,263,164,233,126,198,93,179,82,182,78,202,89,237,122,267,161,293,202,315,244,346,325,363,386"/>
+<area shape="rect" id="Node000005" href="$classSQLite_1_1Statement.html#ad247d1e2775207aac22bc82807332e21" title="Bind a double (64bits float) value to a named parameter &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL p..." alt="" coords="15,104,191,129"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="356,388,336,335,303,269,257,200,229,169,198,143,178,132,181,127,202,138,233,166,261,197,307,266,340,333,361,386"/>
+<area shape="rect" id="Node000006" href="$classSQLite_1_1Statement.html#a3a86e4cc9fc26c2a1ad86f8ba3fb2951" title="Bind an int value to a named parameter &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL prepared statement..." alt="" coords="15,153,191,179"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="353,389,330,346,296,292,252,238,226,213,199,192,176,181,179,176,201,188,230,209,256,234,300,289,334,343,357,386"/>
+<area shape="rect" id="Node000007" href="$classSQLite_1_1Statement.html#a3fba6407d0252c847a16ac91a73b5164" title="Bind a 64bits int value to a named parameter &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL prepared sta..." alt="" coords="15,203,191,228"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="348,390,288,316,246,276,199,242,173,231,176,226,201,237,250,272,292,312,352,387"/>
+<area shape="rect" id="Node000008" href="$classSQLite_1_1Statement.html#a34f6445bf7a421efedf39a94459a099b" title="Bind a string value to a named parameter &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL prepared stateme..." alt="" coords="15,252,191,277"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="341,392,280,341,240,314,199,291,169,280,171,275,201,286,243,310,283,337,345,388"/>
+<area shape="rect" id="Node000009" href="$classSQLite_1_1Statement.html#a044a368059fb4af55ae79b371d4fe938" title="Bind a 32bits unsigned int value to a named parameter &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL pre..." alt="" coords="15,301,191,327"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="329,396,269,368,199,341,161,329,163,324,201,335,271,363,331,392"/>
+<area shape="rect" id="Node000010" href="$classSQLite_1_1Statement.html#a71bbd153c6235c9b89a275ead80ea2ee" title="Bind a binary blob value to a named parameter &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL prepared st..." alt="" coords="15,351,191,376"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="329,408,171,379,172,373,330,403"/>
+<area shape="rect" id="Node000011" href="$classSQLite_1_1Statement.html#a00d085bf57438b23205efb21c1e73aaa" title="Bind a NULL value to a named parameter &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL prepared statement..." alt="" coords="15,400,191,425"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="329,415,191,415,191,410,329,410"/>
+<area shape="rect" id="Node000012" href="$classSQLite_1_1Statement.html#af81c6b956f5aa821119cf593658c5657" title="Bind a text value to a named parameter &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL prepared statement..." alt="" coords="15,449,191,475"/>
+<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="330,422,172,452,171,447,329,417"/>
+<area shape="rect" id="Node000013" href="$classSQLite_1_1Statement.html#af1a480de642c469a543d33f1ce51ba1d" title="Bind a double (64bits float) value to a named parameter &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL p..." alt="" coords="15,499,191,524"/>
+<area shape="poly" id="edge12_Node000002_Node000013" title=" " alt="" coords="331,433,271,461,201,489,159,501,157,496,199,483,269,456,329,428"/>
+<area shape="rect" id="Node000014" href="$classSQLite_1_1Statement.html#aba10d24d50117889ecb974f1c095eca6" title="Bind an int value to a named parameter &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL prepared statement..." alt="" coords="15,548,191,573"/>
+<area shape="poly" id="edge13_Node000002_Node000014" title=" " alt="" coords="345,437,283,487,243,514,201,538,167,550,165,545,199,533,240,510,279,483,341,433"/>
+<area shape="rect" id="Node000015" href="$classSQLite_1_1Statement.html#a323db6ed461697a98b479668a33164ff" title="Bind a 64bits int value to a named parameter &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL prepared sta..." alt="" coords="15,597,191,623"/>
+<area shape="poly" id="edge14_Node000002_Node000015" title=" " alt="" coords="352,439,291,512,249,553,201,587,173,600,170,595,199,582,246,549,287,509,348,435"/>
+<area shape="rect" id="Node000016" href="$classSQLite_1_1Statement.html#a60eb719ac2acb3ee4efc756978963462" title="Bind a string value to a named parameter &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL prepared stateme..." alt="" coords="15,647,191,672"/>
+<area shape="poly" id="edge15_Node000002_Node000016" title=" " alt="" coords="357,439,334,482,300,535,255,590,229,615,201,636,176,649,173,644,199,632,226,611,251,586,296,532,330,479,353,436"/>
+<area shape="rect" id="Node000017" href="$classSQLite_1_1Statement.html#a7c1f97d551ad9a143527b2bba31fc448" title="Bind a 32bits unsigned int value to a named parameter &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL pre..." alt="" coords="15,696,191,721"/>
+<area shape="poly" id="edge16_Node000002_Node000017" title=" " alt="" coords="361,440,340,492,307,558,261,627,233,658,202,686,178,698,176,693,198,681,229,655,257,624,302,556,335,489,356,438"/>
+<area shape="rect" id="Node000018" href="$classSQLite_1_1Statement.html#ab6df7e135fb1899f952c2556f9b46cbe" title="Bind a binary blob value to a named parameter &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL prepared st..." alt="" coords="15,745,191,771"/>
+<area shape="poly" id="edge17_Node000002_Node000018" title=" " alt="" coords="363,439,346,500,314,580,293,622,267,663,237,702,202,735,180,748,177,743,198,731,233,698,263,660,288,620,309,578,341,498,358,438"/>
+<area shape="rect" id="Node000020" href="$classMainFrame.html#a00c85521dad6b24000967206bcc53688" title=" " alt="" coords="15,795,191,820"/>
+<area shape="poly" id="edge19_Node000019_Node000020" title=" " alt="" coords="286,776,172,797,171,792,285,771"/>
+<area shape="poly" id="edge21_Node000021_Node000020" title=" " alt="" coords="234,810,191,810,191,805,234,805"/>
+<area shape="poly" id="edge23_Node000022_Node000020" title=" " alt="" coords="285,844,171,823,172,817,286,839"/>
+<area shape="poly" id="edge25_Node000023_Node000024" title=" " alt="" coords="283,944,247,928,231,917,222,905,213,894,199,883,164,869,130,862,131,857,165,864,201,878,217,890,226,902,235,913,249,924,285,939"/>
+<area shape="rect" id="Node000026" href="$classAddOrderDialog.html#a65e527724fac53e34ada1c2fc8c5ab22" title=" " alt="" coords="5,1239,200,1279"/>
+<area shape="poly" id="edge28_Node000025_Node000026" title=" " alt="" coords="271,1069,250,1083,236,1099,228,1116,225,1152,223,1190,216,1209,202,1228,184,1241,181,1237,198,1224,211,1206,218,1189,220,1152,223,1115,231,1096,246,1079,268,1065"/>
+<area shape="rect" id="Node000028" href="$classAddCustomerDialog.html#a22cda32fa964ffb04748868fdd14a3cc" title=" " alt="" coords="23,1303,183,1343"/>
+<area shape="poly" id="edge30_Node000027_Node000028" title=" " alt="" coords="259,1126,250,1133,235,1152,227,1171,226,1210,224,1251,217,1272,202,1293,184,1307,181,1302,198,1289,212,1270,219,1250,220,1210,222,1170,230,1149,246,1129,256,1122"/>
+<area shape="rect" id="Node000030" href="$classAddInventoryDialog.html#a4c73e54e07efedd89c290dc99d9f5a78" title=" " alt="" coords="23,1367,182,1407"/>
+<area shape="poly" id="edge32_Node000029_Node000030" title=" " alt="" coords="281,1178,250,1197,235,1216,228,1235,226,1275,224,1316,217,1337,202,1357,184,1371,181,1367,198,1353,212,1334,219,1315,221,1275,223,1234,230,1214,246,1193,278,1173"/>
+<area shape="poly" id="edge35_Node000032_Node000024" title=" " alt="" coords="255,990,246,984,234,972,227,958,221,932,216,906,209,894,198,883,183,873,165,866,130,860,131,855,166,861,185,868,202,879,214,891,221,905,226,931,232,957,238,968,250,980,258,986"/>
+<area shape="rect" id="Node000033" href="$Database__test_8cpp.html#aae30bb1a2b08d21982c3164fac3d51b3" title=" " alt="" coords="75,893,130,919"/>
+<area shape="poly" id="edge36_Node000032_Node000033" title=" " alt="" coords="264,992,247,984,231,971,222,958,213,944,199,932,164,918,130,911,131,906,166,913,201,928,217,941,226,955,235,968,249,980,266,988"/>
+<area shape="rect" id="Node000034" href="$Database__test_8cpp.html#a426d8fe2a56b2951eac188dd6629ac51" title=" " alt="" coords="75,943,130,968"/>
+<area shape="poly" id="edge37_Node000032_Node000034" title=" " alt="" coords="289,995,130,963,131,958,290,989"/>
+<area shape="rect" id="Node000035" href="$Database__test_8cpp.html#ad2fb5b8d779a0fea86d1c05de8a64a3b" title=" " alt="" coords="75,992,130,1017"/>
+<area shape="poly" id="edge38_Node000032_Node000035" title=" " alt="" coords="247,1009,130,1008,130,1002,247,1003"/>
+<area shape="rect" id="Node000036" href="$Database__test_8cpp.html#a4a28c6468a7a20e38e163793c0e0c262" title=" " alt="" coords="75,1041,130,1067"/>
+<area shape="poly" id="edge39_Node000032_Node000036" title=" " alt="" coords="282,1025,131,1052,130,1047,281,1020"/>
+<area shape="rect" id="Node000037" href="$Database__test_8cpp.html#a1afa86af3fd9e9a743c6ad26161728ab" title=" " alt="" coords="75,1091,130,1116"/>
+<area shape="poly" id="edge40_Node000032_Node000037" title=" " alt="" coords="264,1027,249,1034,235,1044,226,1056,217,1068,201,1080,165,1095,131,1103,130,1098,164,1090,199,1076,213,1065,222,1053,231,1041,247,1029,262,1022"/>
+<area shape="rect" id="Node000038" href="$Database__test_8cpp.html#a33e30599f111f742cffede36a50b6126" title=" " alt="" coords="75,1140,130,1165"/>
+<area shape="poly" id="edge41_Node000032_Node000038" title=" " alt="" coords="256,1029,250,1033,239,1044,232,1055,226,1080,220,1105,213,1117,202,1129,185,1140,166,1147,131,1154,130,1149,165,1142,182,1135,198,1125,209,1114,215,1103,221,1078,227,1053,234,1041,246,1029,253,1024"/>
+<area shape="rect" id="Node000039" href="$Database__test_8cpp.html#ad2abbfd81e7d2681fd0edac0fcce0249" title=" " alt="" coords="75,1189,130,1215"/>
+<area shape="poly" id="edge42_Node000032_Node000039" title=" " alt="" coords="255,1029,250,1033,236,1050,229,1067,226,1104,224,1141,217,1160,202,1179,185,1190,167,1198,131,1204,130,1199,165,1193,183,1185,198,1175,212,1158,219,1140,221,1103,223,1066,231,1047,246,1029,251,1025"/>
+</map>

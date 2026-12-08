@@ -1,0 +1,155 @@
+\doxysection{Expr\+List\+::Expr\+List\+\_\+item Struct Reference}
+\hypertarget{structExprList_1_1ExprList__item}{}\label{structExprList_1_1ExprList__item}\index{ExprList::ExprList\_item@{ExprList::ExprList\_item}}
+
+
+Collaboration diagram for Expr\+List\+::Expr\+List\+\_\+item\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structExprList_1_1ExprList__item__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structExpr}{Expr}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structExprList_1_1ExprList__item_a75906cf3ff19e5bf16373fec7f3c79ad}{p\+Expr}}
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structExprList_1_1ExprList__item_abe958cd2aa5cd55af4608eed9a49eff4}{z\+EName}}
+\item 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+struct \{\\
+\>\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structExprList_1_1ExprList__item_af7a23f140f2d4e1ecf7b6cd0f661e1b7}{sortFlags}}\\
+\>unsigned \mbox{\hyperlink{structExprList_1_1ExprList__item_ac3a3f45623e41c80d9b379de67b86aa6}{eEName}}:2\\
+\>unsigned \mbox{\hyperlink{structExprList_1_1ExprList__item_a0100abfbd214ec2199dd25e4bce05dcb}{done}}:1\\
+\>unsigned \mbox{\hyperlink{structExprList_1_1ExprList__item_a066f924fb690e78cd2833770f737a13b}{reusable}}:1\\
+\>unsigned \mbox{\hyperlink{structExprList_1_1ExprList__item_adbcfef143e4f1de08ebc8ff7d38e6619}{bSorterRef}}:1\\
+\>unsigned \mbox{\hyperlink{structExprList_1_1ExprList__item_adae005240466d3f1f0e79c559faf23d4}{bNulls}}:1\\
+\>unsigned \mbox{\hyperlink{structExprList_1_1ExprList__item_a13c539a650cf2998dbbb7f0d1b4b336d}{bUsed}}:1\\
+\>unsigned \mbox{\hyperlink{structExprList_1_1ExprList__item_aac2805321c984b2fcc92ae5e5843635f}{bUsingTerm}}:1\\
+\>unsigned \mbox{\hyperlink{structExprList_1_1ExprList__item_a6e7e61b2a531884465b713bfef9f1c07}{bNoExpand}}: 1\\
+\} \mbox{\hyperlink{structExprList_1_1ExprList__item_a1f4e11ac8b7c8258056af9ce0e2d4ece}{fg}}\\
+
+\end{tabbing}\item 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+union \{\\
+\>struct \{\\
+\>\>\mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} \mbox{\hyperlink{structExprList_1_1ExprList__item_ae1d4a3f24152d41772694bebef2ef81c}{iOrderByCol}}\\
+\>\>\mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} \mbox{\hyperlink{structExprList_1_1ExprList__item_a06fc9fdfb94d35ec6ca742da23609239}{iAlias}}\\
+\>\} \mbox{\hyperlink{structExprList_1_1ExprList__item_a6e1a59573b467ee37585080a3c84f576}{x}}\\
+\>int \mbox{\hyperlink{structExprList_1_1ExprList__item_a3037a35df0c451b4fc9a78f8f27b9bf1}{iConstExprReg}}\\
+\} \mbox{\hyperlink{structExprList_1_1ExprList__item_abf91291463787f995aaa40b5d563cf44}{u}}\\
+
+\end{tabbing}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structExprList_1_1ExprList__item_a6e7e61b2a531884465b713bfef9f1c07}\label{structExprList_1_1ExprList__item_a6e7e61b2a531884465b713bfef9f1c07} 
+\index{ExprList::ExprList\_item@{ExprList::ExprList\_item}!bNoExpand@{bNoExpand}}
+\index{bNoExpand@{bNoExpand}!ExprList::ExprList\_item@{ExprList::ExprList\_item}}
+\doxysubsubsection{\texorpdfstring{bNoExpand}{bNoExpand}}
+{\footnotesize\ttfamily unsigned Expr\+List\+::\+Expr\+List\+\_\+item\+::b\+No\+Expand}
+
+\Hypertarget{structExprList_1_1ExprList__item_adae005240466d3f1f0e79c559faf23d4}\label{structExprList_1_1ExprList__item_adae005240466d3f1f0e79c559faf23d4} 
+\index{ExprList::ExprList\_item@{ExprList::ExprList\_item}!bNulls@{bNulls}}
+\index{bNulls@{bNulls}!ExprList::ExprList\_item@{ExprList::ExprList\_item}}
+\doxysubsubsection{\texorpdfstring{bNulls}{bNulls}}
+{\footnotesize\ttfamily unsigned Expr\+List\+::\+Expr\+List\+\_\+item\+::b\+Nulls}
+
+\Hypertarget{structExprList_1_1ExprList__item_adbcfef143e4f1de08ebc8ff7d38e6619}\label{structExprList_1_1ExprList__item_adbcfef143e4f1de08ebc8ff7d38e6619} 
+\index{ExprList::ExprList\_item@{ExprList::ExprList\_item}!bSorterRef@{bSorterRef}}
+\index{bSorterRef@{bSorterRef}!ExprList::ExprList\_item@{ExprList::ExprList\_item}}
+\doxysubsubsection{\texorpdfstring{bSorterRef}{bSorterRef}}
+{\footnotesize\ttfamily unsigned Expr\+List\+::\+Expr\+List\+\_\+item\+::b\+Sorter\+Ref}
+
+\Hypertarget{structExprList_1_1ExprList__item_a13c539a650cf2998dbbb7f0d1b4b336d}\label{structExprList_1_1ExprList__item_a13c539a650cf2998dbbb7f0d1b4b336d} 
+\index{ExprList::ExprList\_item@{ExprList::ExprList\_item}!bUsed@{bUsed}}
+\index{bUsed@{bUsed}!ExprList::ExprList\_item@{ExprList::ExprList\_item}}
+\doxysubsubsection{\texorpdfstring{bUsed}{bUsed}}
+{\footnotesize\ttfamily unsigned Expr\+List\+::\+Expr\+List\+\_\+item\+::b\+Used}
+
+\Hypertarget{structExprList_1_1ExprList__item_aac2805321c984b2fcc92ae5e5843635f}\label{structExprList_1_1ExprList__item_aac2805321c984b2fcc92ae5e5843635f} 
+\index{ExprList::ExprList\_item@{ExprList::ExprList\_item}!bUsingTerm@{bUsingTerm}}
+\index{bUsingTerm@{bUsingTerm}!ExprList::ExprList\_item@{ExprList::ExprList\_item}}
+\doxysubsubsection{\texorpdfstring{bUsingTerm}{bUsingTerm}}
+{\footnotesize\ttfamily unsigned Expr\+List\+::\+Expr\+List\+\_\+item\+::b\+Using\+Term}
+
+\Hypertarget{structExprList_1_1ExprList__item_a0100abfbd214ec2199dd25e4bce05dcb}\label{structExprList_1_1ExprList__item_a0100abfbd214ec2199dd25e4bce05dcb} 
+\index{ExprList::ExprList\_item@{ExprList::ExprList\_item}!done@{done}}
+\index{done@{done}!ExprList::ExprList\_item@{ExprList::ExprList\_item}}
+\doxysubsubsection{\texorpdfstring{done}{done}}
+{\footnotesize\ttfamily unsigned Expr\+List\+::\+Expr\+List\+\_\+item\+::done}
+
+\Hypertarget{structExprList_1_1ExprList__item_ac3a3f45623e41c80d9b379de67b86aa6}\label{structExprList_1_1ExprList__item_ac3a3f45623e41c80d9b379de67b86aa6} 
+\index{ExprList::ExprList\_item@{ExprList::ExprList\_item}!eEName@{eEName}}
+\index{eEName@{eEName}!ExprList::ExprList\_item@{ExprList::ExprList\_item}}
+\doxysubsubsection{\texorpdfstring{eEName}{eEName}}
+{\footnotesize\ttfamily unsigned Expr\+List\+::\+Expr\+List\+\_\+item\+::e\+EName}
+
+\Hypertarget{structExprList_1_1ExprList__item_a1f4e11ac8b7c8258056af9ce0e2d4ece}\label{structExprList_1_1ExprList__item_a1f4e11ac8b7c8258056af9ce0e2d4ece} 
+\index{ExprList::ExprList\_item@{ExprList::ExprList\_item}!fg@{fg}}
+\index{fg@{fg}!ExprList::ExprList\_item@{ExprList::ExprList\_item}}
+\doxysubsubsection{\texorpdfstring{[struct]}{[struct]}}
+{\footnotesize\ttfamily struct  \{ ... \}  Expr\+List\+::\+Expr\+List\+\_\+item\+::fg}
+
+\Hypertarget{structExprList_1_1ExprList__item_a06fc9fdfb94d35ec6ca742da23609239}\label{structExprList_1_1ExprList__item_a06fc9fdfb94d35ec6ca742da23609239} 
+\index{ExprList::ExprList\_item@{ExprList::ExprList\_item}!iAlias@{iAlias}}
+\index{iAlias@{iAlias}!ExprList::ExprList\_item@{ExprList::ExprList\_item}}
+\doxysubsubsection{\texorpdfstring{iAlias}{iAlias}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} Expr\+List\+::\+Expr\+List\+\_\+item\+::i\+Alias}
+
+\Hypertarget{structExprList_1_1ExprList__item_a3037a35df0c451b4fc9a78f8f27b9bf1}\label{structExprList_1_1ExprList__item_a3037a35df0c451b4fc9a78f8f27b9bf1} 
+\index{ExprList::ExprList\_item@{ExprList::ExprList\_item}!iConstExprReg@{iConstExprReg}}
+\index{iConstExprReg@{iConstExprReg}!ExprList::ExprList\_item@{ExprList::ExprList\_item}}
+\doxysubsubsection{\texorpdfstring{iConstExprReg}{iConstExprReg}}
+{\footnotesize\ttfamily int Expr\+List\+::\+Expr\+List\+\_\+item\+::i\+Const\+Expr\+Reg}
+
+\Hypertarget{structExprList_1_1ExprList__item_ae1d4a3f24152d41772694bebef2ef81c}\label{structExprList_1_1ExprList__item_ae1d4a3f24152d41772694bebef2ef81c} 
+\index{ExprList::ExprList\_item@{ExprList::ExprList\_item}!iOrderByCol@{iOrderByCol}}
+\index{iOrderByCol@{iOrderByCol}!ExprList::ExprList\_item@{ExprList::ExprList\_item}}
+\doxysubsubsection{\texorpdfstring{iOrderByCol}{iOrderByCol}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} Expr\+List\+::\+Expr\+List\+\_\+item\+::i\+Order\+By\+Col}
+
+\Hypertarget{structExprList_1_1ExprList__item_a75906cf3ff19e5bf16373fec7f3c79ad}\label{structExprList_1_1ExprList__item_a75906cf3ff19e5bf16373fec7f3c79ad} 
+\index{ExprList::ExprList\_item@{ExprList::ExprList\_item}!pExpr@{pExpr}}
+\index{pExpr@{pExpr}!ExprList::ExprList\_item@{ExprList::ExprList\_item}}
+\doxysubsubsection{\texorpdfstring{pExpr}{pExpr}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExpr}{Expr}}\texorpdfstring{$\ast$}{*} Expr\+List\+::\+Expr\+List\+\_\+item\+::p\+Expr}
+
+\Hypertarget{structExprList_1_1ExprList__item_a066f924fb690e78cd2833770f737a13b}\label{structExprList_1_1ExprList__item_a066f924fb690e78cd2833770f737a13b} 
+\index{ExprList::ExprList\_item@{ExprList::ExprList\_item}!reusable@{reusable}}
+\index{reusable@{reusable}!ExprList::ExprList\_item@{ExprList::ExprList\_item}}
+\doxysubsubsection{\texorpdfstring{reusable}{reusable}}
+{\footnotesize\ttfamily unsigned Expr\+List\+::\+Expr\+List\+\_\+item\+::reusable}
+
+\Hypertarget{structExprList_1_1ExprList__item_af7a23f140f2d4e1ecf7b6cd0f661e1b7}\label{structExprList_1_1ExprList__item_af7a23f140f2d4e1ecf7b6cd0f661e1b7} 
+\index{ExprList::ExprList\_item@{ExprList::ExprList\_item}!sortFlags@{sortFlags}}
+\index{sortFlags@{sortFlags}!ExprList::ExprList\_item@{ExprList::ExprList\_item}}
+\doxysubsubsection{\texorpdfstring{sortFlags}{sortFlags}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Expr\+List\+::\+Expr\+List\+\_\+item\+::sort\+Flags}
+
+\Hypertarget{structExprList_1_1ExprList__item_abf91291463787f995aaa40b5d563cf44}\label{structExprList_1_1ExprList__item_abf91291463787f995aaa40b5d563cf44} 
+\index{ExprList::ExprList\_item@{ExprList::ExprList\_item}!u@{u}}
+\index{u@{u}!ExprList::ExprList\_item@{ExprList::ExprList\_item}}
+\doxysubsubsection{\texorpdfstring{[union]}{[union]}}
+{\footnotesize\ttfamily union  \{ ... \}  Expr\+List\+::\+Expr\+List\+\_\+item\+::u}
+
+\Hypertarget{structExprList_1_1ExprList__item_a6e1a59573b467ee37585080a3c84f576}\label{structExprList_1_1ExprList__item_a6e1a59573b467ee37585080a3c84f576} 
+\index{ExprList::ExprList\_item@{ExprList::ExprList\_item}!x@{x}}
+\index{x@{x}!ExprList::ExprList\_item@{ExprList::ExprList\_item}}
+\doxysubsubsection{\texorpdfstring{[struct]}{[struct]}}
+{\footnotesize\ttfamily struct  \{ ... \}  Expr\+List\+::\+Expr\+List\+\_\+item\+::x}
+
+\Hypertarget{structExprList_1_1ExprList__item_abe958cd2aa5cd55af4608eed9a49eff4}\label{structExprList_1_1ExprList__item_abe958cd2aa5cd55af4608eed9a49eff4} 
+\index{ExprList::ExprList\_item@{ExprList::ExprList\_item}!zEName@{zEName}}
+\index{zEName@{zEName}!ExprList::ExprList\_item@{ExprList::ExprList\_item}}
+\doxysubsubsection{\texorpdfstring{zEName}{zEName}}
+{\footnotesize\ttfamily char\texorpdfstring{$\ast$}{*} Expr\+List\+::\+Expr\+List\+\_\+item\+::z\+EName}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/sqlite3/\mbox{\hyperlink{sqlite3_8c}{sqlite3.\+c}}\end{DoxyCompactItemize}

@@ -1,0 +1,281 @@
+\doxysection{SQLite\+::Backup Class Reference}
+\hypertarget{classSQLite_1_1Backup}{}\label{classSQLite_1_1Backup}\index{SQLite::Backup@{SQLite::Backup}}
+
+
+RAII encapsulation of a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} \doxylink{classSQLite_1_1Backup}{Backup} process.  
+
+
+
+
+{\ttfamily \#include $<$Backup.\+h$>$}
+
+
+
+Collaboration diagram for SQLite\+::Backup\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=229pt]{classSQLite_1_1Backup__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structSQLite_1_1Backup_1_1Deleter}{Deleter}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSQLite_1_1Backup_ab4ca77bd6be7fde8581dff8cc39c6d8d}{Backup}} (\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&a\+Dest\+Database, const char \texorpdfstring{$\ast$}{*}ap\+Dest\+Database\+Name, \mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&a\+Src\+Database, const char \texorpdfstring{$\ast$}{*}ap\+Src\+Database\+Name)
+\begin{DoxyCompactList}\small\item\em Initialize a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Backup}{Backup} object. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Backup_a7e16945fc2753bbc5636d9269f100a54}{Backup}} (\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&a\+Dest\+Database, const std\+::string \&a\+Dest\+Database\+Name, \mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&a\+Src\+Database, const std\+::string \&a\+Src\+Database\+Name)
+\begin{DoxyCompactList}\small\item\em Initialize a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Backup}{Backup} object. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Backup_a3eea1f2cb50e5456cf9c1eb8ca371c7e}{Backup}} (\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&a\+Dest\+Database, \mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&a\+Src\+Database)
+\begin{DoxyCompactList}\small\item\em Initialize a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Backup}{Backup} object for main databases. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Backup_a897e9decbc095539276ef02f265f3921}{Backup}} (const \mbox{\hyperlink{classSQLite_1_1Backup}{Backup}} \&)=delete
+\item 
+\mbox{\hyperlink{classSQLite_1_1Backup}{Backup}} \& \mbox{\hyperlink{classSQLite_1_1Backup_a80895d5cf53751d5602e8a2a7ae45b64}{operator=}} (const \mbox{\hyperlink{classSQLite_1_1Backup}{Backup}} \&)=delete
+\item 
+int \mbox{\hyperlink{classSQLite_1_1Backup_a445404c3efe7a35b8c602b4c2a62c5a3}{execute\+Step}} (const int a\+Num\+Page=-\/1)
+\begin{DoxyCompactList}\small\item\em Execute a step of backup with a given number of source pages to be copied. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Backup_a5f1781abbce561989b82672dceb19eff}{get\+Remaining\+Page\+Count}} () const
+\begin{DoxyCompactList}\small\item\em Return the number of source pages still to be backed up as of the most recent call to \doxylink{classSQLite_1_1Backup_a445404c3efe7a35b8c602b4c2a62c5a3}{execute\+Step()}. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Backup_aaf3783a2a138d55845b7d8dd0e3abc25}{get\+Total\+Page\+Count}} () const
+\begin{DoxyCompactList}\small\item\em Return the total number of pages in the source database as of the most recent call to \doxylink{classSQLite_1_1Backup_a445404c3efe7a35b8c602b4c2a62c5a3}{execute\+Step()}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{structsqlite3__backup}{sqlite3\+\_\+backup}}, \mbox{\hyperlink{structSQLite_1_1Backup_1_1Deleter}{Deleter}} $>$ \mbox{\hyperlink{classSQLite_1_1Backup_a08323487778cd93cfc5ca532bfde4bad}{mp\+SQLite\+Backup}}
+\begin{DoxyCompactList}\small\item\em Pointer to \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} \doxylink{classSQLite_1_1Backup}{Backup} Handle. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+RAII encapsulation of a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} \doxylink{classSQLite_1_1Backup}{Backup} process. 
+
+A \doxylink{classSQLite_1_1Backup}{Backup} object is used to backup a source database file to a destination database file in a safe and online way.
+
+See also the a reference implementation of live backup taken from the official site\+: \href{https://www.sqlite.org/backup.html}{\texttt{ https\+://www.\+sqlite.\+org/backup.\+html}} 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classSQLite_1_1Backup_ab4ca77bd6be7fde8581dff8cc39c6d8d}\label{classSQLite_1_1Backup_ab4ca77bd6be7fde8581dff8cc39c6d8d} 
+\index{SQLite::Backup@{SQLite::Backup}!Backup@{Backup}}
+\index{Backup@{Backup}!SQLite::Backup@{SQLite::Backup}}
+\doxysubsubsection{\texorpdfstring{Backup()}{Backup()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily SQLite\+::\+Backup\+::\+Backup (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&}]{a\+Dest\+Database,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Dest\+Database\+Name,  }\item[{\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&}]{a\+Src\+Database,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Src\+Database\+Name }\end{DoxyParamCaption})}
+
+
+
+Initialize a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Backup}{Backup} object. 
+
+Initialize a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Backup}{Backup} object for the source database and destination database. The database name is "{}main"{} for the main database, "{}temp"{} for the temporary database, or the name specified after the AS keyword in an ATTACH statement for an attached database.
+
+\doxylink{classSQLite_1_1Exception}{Exception} is thrown in case of error, then the \doxylink{classSQLite_1_1Backup}{Backup} object is NOT constructed.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Dest\+Database} & Destination database connection \\
+\hline
+\mbox{\texttt{ in}}  & {\em ap\+Dest\+Database\+Name} & Destination database name \\
+\hline
+\mbox{\texttt{ in}}  & {\em a\+Src\+Database} & Source database connection \\
+\hline
+\mbox{\texttt{ in}}  & {\em ap\+Src\+Database\+Name} & Source database name\\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Backup_ab4ca77bd6be7fde8581dff8cc39c6d8d_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Backup_a7e16945fc2753bbc5636d9269f100a54}\label{classSQLite_1_1Backup_a7e16945fc2753bbc5636d9269f100a54} 
+\index{SQLite::Backup@{SQLite::Backup}!Backup@{Backup}}
+\index{Backup@{Backup}!SQLite::Backup@{SQLite::Backup}}
+\doxysubsubsection{\texorpdfstring{Backup()}{Backup()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily SQLite\+::\+Backup\+::\+Backup (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&}]{a\+Dest\+Database,  }\item[{const std\+::string \&}]{a\+Dest\+Database\+Name,  }\item[{\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&}]{a\+Src\+Database,  }\item[{const std\+::string \&}]{a\+Src\+Database\+Name }\end{DoxyParamCaption})}
+
+
+
+Initialize a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Backup}{Backup} object. 
+
+Initialize a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Backup}{Backup} object for source database and destination database. The database name is "{}main"{} for the main database, "{}temp"{} for the temporary database, or the name specified after the AS keyword in an ATTACH statement for an attached database.
+
+\doxylink{classSQLite_1_1Exception}{Exception} is thrown in case of error, then the \doxylink{classSQLite_1_1Backup}{Backup} object is NOT constructed.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Dest\+Database} & Destination database connection \\
+\hline
+\mbox{\texttt{ in}}  & {\em a\+Dest\+Database\+Name} & Destination database name \\
+\hline
+\mbox{\texttt{ in}}  & {\em a\+Src\+Database} & Source database connection \\
+\hline
+\mbox{\texttt{ in}}  & {\em a\+Src\+Database\+Name} & Source database name\\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classSQLite_1_1Backup_a3eea1f2cb50e5456cf9c1eb8ca371c7e}\label{classSQLite_1_1Backup_a3eea1f2cb50e5456cf9c1eb8ca371c7e} 
+\index{SQLite::Backup@{SQLite::Backup}!Backup@{Backup}}
+\index{Backup@{Backup}!SQLite::Backup@{SQLite::Backup}}
+\doxysubsubsection{\texorpdfstring{Backup()}{Backup()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily SQLite\+::\+Backup\+::\+Backup (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&}]{a\+Dest\+Database,  }\item[{\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&}]{a\+Src\+Database }\end{DoxyParamCaption})}
+
+
+
+Initialize a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Backup}{Backup} object for main databases. 
+
+Initialize a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Backup}{Backup} object for source database and destination database. \doxylink{classSQLite_1_1Backup}{Backup} the main databases between the source and the destination.
+
+\doxylink{classSQLite_1_1Exception}{Exception} is thrown in case of error, then the \doxylink{classSQLite_1_1Backup}{Backup} object is NOT constructed.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Dest\+Database} & Destination database connection \\
+\hline
+\mbox{\texttt{ in}}  & {\em a\+Src\+Database} & Source database connection\\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classSQLite_1_1Backup_a897e9decbc095539276ef02f265f3921}\label{classSQLite_1_1Backup_a897e9decbc095539276ef02f265f3921} 
+\index{SQLite::Backup@{SQLite::Backup}!Backup@{Backup}}
+\index{Backup@{Backup}!SQLite::Backup@{SQLite::Backup}}
+\doxysubsubsection{\texorpdfstring{Backup()}{Backup()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily SQLite\+::\+Backup\+::\+Backup (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSQLite_1_1Backup}{Backup}} \&}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classSQLite_1_1Backup_a445404c3efe7a35b8c602b4c2a62c5a3}\label{classSQLite_1_1Backup_a445404c3efe7a35b8c602b4c2a62c5a3} 
+\index{SQLite::Backup@{SQLite::Backup}!executeStep@{executeStep}}
+\index{executeStep@{executeStep}!SQLite::Backup@{SQLite::Backup}}
+\doxysubsubsection{\texorpdfstring{executeStep()}{executeStep()}}
+{\footnotesize\ttfamily int SQLite\+::\+Backup\+::execute\+Step (\begin{DoxyParamCaption}\item[{const int}]{a\+Num\+Page = {\ttfamily -\/1} }\end{DoxyParamCaption})}
+
+
+
+Execute a step of backup with a given number of source pages to be copied. 
+
+\doxylink{classSQLite_1_1Exception}{Exception} is thrown when SQLITE\+\_\+\+IOERR\+\_\+\+XXX, SQLITE\+\_\+\+NOMEM, or SQLITE\+\_\+\+READONLY is returned in \doxylink{sqlite3_8c_a1699b75e98d082eebc465a9e64c35269}{sqlite3\+\_\+backup\+\_\+step()}. These errors are considered fatal, so there is no point in retrying the call to \doxylink{classSQLite_1_1Backup_a445404c3efe7a35b8c602b4c2a62c5a3}{execute\+Step()}.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Num\+Page} & The number of source pages to be copied, with a negative value meaning all remaining source pages\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+SQLITE\+\_\+\+OK/\+SQLITE\+\_\+\+DONE/\+SQLITE\+\_\+\+BUSY/\+SQLITE\+\_\+\+LOCKED
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Backup_a445404c3efe7a35b8c602b4c2a62c5a3_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Backup_a445404c3efe7a35b8c602b4c2a62c5a3_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Backup_a5f1781abbce561989b82672dceb19eff}\label{classSQLite_1_1Backup_a5f1781abbce561989b82672dceb19eff} 
+\index{SQLite::Backup@{SQLite::Backup}!getRemainingPageCount@{getRemainingPageCount}}
+\index{getRemainingPageCount@{getRemainingPageCount}!SQLite::Backup@{SQLite::Backup}}
+\doxysubsubsection{\texorpdfstring{getRemainingPageCount()}{getRemainingPageCount()}}
+{\footnotesize\ttfamily int SQLite\+::\+Backup\+::get\+Remaining\+Page\+Count (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Return the number of source pages still to be backed up as of the most recent call to \doxylink{classSQLite_1_1Backup_a445404c3efe7a35b8c602b4c2a62c5a3}{execute\+Step()}. 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Backup_a5f1781abbce561989b82672dceb19eff_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=321pt]{classSQLite_1_1Backup_a5f1781abbce561989b82672dceb19eff_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Backup_aaf3783a2a138d55845b7d8dd0e3abc25}\label{classSQLite_1_1Backup_aaf3783a2a138d55845b7d8dd0e3abc25} 
+\index{SQLite::Backup@{SQLite::Backup}!getTotalPageCount@{getTotalPageCount}}
+\index{getTotalPageCount@{getTotalPageCount}!SQLite::Backup@{SQLite::Backup}}
+\doxysubsubsection{\texorpdfstring{getTotalPageCount()}{getTotalPageCount()}}
+{\footnotesize\ttfamily int SQLite\+::\+Backup\+::get\+Total\+Page\+Count (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Return the total number of pages in the source database as of the most recent call to \doxylink{classSQLite_1_1Backup_a445404c3efe7a35b8c602b4c2a62c5a3}{execute\+Step()}. 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Backup_aaf3783a2a138d55845b7d8dd0e3abc25_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=291pt]{classSQLite_1_1Backup_aaf3783a2a138d55845b7d8dd0e3abc25_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Backup_a80895d5cf53751d5602e8a2a7ae45b64}\label{classSQLite_1_1Backup_a80895d5cf53751d5602e8a2a7ae45b64} 
+\index{SQLite::Backup@{SQLite::Backup}!operator=@{operator=}}
+\index{operator=@{operator=}!SQLite::Backup@{SQLite::Backup}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classSQLite_1_1Backup}{Backup}} \& SQLite\+::\+Backup\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSQLite_1_1Backup}{Backup}} \&}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classSQLite_1_1Backup_a08323487778cd93cfc5ca532bfde4bad}\label{classSQLite_1_1Backup_a08323487778cd93cfc5ca532bfde4bad} 
+\index{SQLite::Backup@{SQLite::Backup}!mpSQLiteBackup@{mpSQLiteBackup}}
+\index{mpSQLiteBackup@{mpSQLiteBackup}!SQLite::Backup@{SQLite::Backup}}
+\doxysubsubsection{\texorpdfstring{mpSQLiteBackup}{mpSQLiteBackup}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{structsqlite3__backup}{sqlite3\+\_\+backup}}, \mbox{\hyperlink{structSQLite_1_1Backup_1_1Deleter}{Deleter}}$>$ SQLite\+::\+Backup\+::mp\+SQLite\+Backup\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Pointer to \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} \doxylink{classSQLite_1_1Backup}{Backup} Handle. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/include/\+SQLite\+Cpp/\mbox{\hyperlink{Backup_8h}{Backup.\+h}}\item 
+build/\+\_\+deps/sqlitecpp-\/src/src/\mbox{\hyperlink{Backup_8cpp}{Backup.\+cpp}}\end{DoxyCompactItemize}

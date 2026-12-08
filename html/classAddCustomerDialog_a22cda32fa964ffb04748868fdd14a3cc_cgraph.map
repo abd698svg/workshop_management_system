@@ -1,0 +1,29 @@
+<map id="AddCustomerDialog::AddCustomerDialog" name="AddCustomerDialog::AddCustomerDialog">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,225,165,265"/>
+<area shape="rect" id="Node000002" href="$classAddCustomerDialog.html#a470d06cacb3f399215d7d021049a6c41" title=" " alt="" coords="213,233,411,258"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,243,200,243,200,248,166,248"/>
+<area shape="rect" id="Node000003" href="$classSQLite_1_1Statement.html#a7f5a466f1a3de91de4ddcc259ce8c495" title="Bind an int value to a parameter &quot;?&quot;, &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL prepared statement ..." alt="" coords="466,106,642,131"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="336,230,515,135,518,140,339,235"/>
+<area shape="rect" id="Node000007" href="$classSQLite_1_1Statement.html#a2ca15cd9402b145d41c3d3cd3ff3a95a" title="Execute a one&#45;step query with no expected result, and return the number of changes." alt="" coords="465,233,643,258"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="411,243,451,243,451,248,411,248"/>
+<area shape="rect" id="Node000012" href="$classSQLite_1_1Database.html#a62821a3825ba563ca590150b9dc61bfa" title="Get the rowid of the most recent successful INSERT into the database from the current connection." alt="" coords="459,340,649,380"/>
+<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="341,256,500,332,498,337,339,260"/>
+<area shape="rect" id="Node000004" href="$classSQLite_1_1Statement.html#aab29b5e4eaba416ebbbeb15ef3ebd03a" title="Check if a return code equals SQLITE_OK, else throw a SQLite::Exception with the SQLite error message..." alt="" coords="728,5,876,45"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="582,103,696,55,718,47,720,52,698,60,584,108"/>
+<area shape="rect" id="Node000005" href="$classSQLite_1_1Statement.html#a46e52722cbbc56191af59946c1c1f739" title="Return a prepared statement object." alt="" coords="717,69,887,109"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="642,106,703,98,704,104,642,111"/>
+<area shape="rect" id="Node000006" href="$sqlite3_8c.html#aa6d5cc21ec0004b2e0bdce3395590aad" title=" " alt="" coords="739,134,865,159"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="642,126,726,135,725,141,642,131"/>
+<area shape="rect" id="Node000008" href="$sqlite3_8c.html#a8d082cca92afdcfae0a00ddb7c965205" title=" " alt="" coords="739,183,865,209"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="618,230,725,209,726,214,619,235"/>
+<area shape="rect" id="Node000009" href="$sqlite3_8c.html#a79bd13f5c8b7a6ccc6fd76fc7fc2104c" title=" " alt="" coords="741,233,863,258"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="644,243,727,243,727,248,644,248"/>
+<area shape="rect" id="Node000010" href="$classSQLite_1_1Statement.html#a82e2e481bf33fc3f644a664f6da061d0" title="Try to execute a step of the prepared query to fetch one row of results, returning the sqlite result ..." alt="" coords="728,283,876,323"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="610,255,715,280,714,285,609,261"/>
+<area shape="rect" id="Node000011" href="$sqlite3_8c.html#ac1e491ce36b7471eb28387f7d3c74334" title=" " alt="" coords="955,290,1056,315"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="876,300,941,300,941,305,876,305"/>
+<area shape="rect" id="Node000013" href="$classSQLite_1_1Database.html#a4e3f0fc4409c10c9f458821bf207ac1b" title="Return raw pointer to SQLite Database Connection Handle." alt="" coords="697,347,907,373"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="649,357,684,357,684,363,649,363"/>
+<area shape="rect" id="Node000014" href="$sqlite3_8c.html#adb98868f8066d408f51db8bf8f6be192" title=" " alt="" coords="731,397,873,437"/>
+<area shape="poly" id="edge13_Node000012_Node000014" title=" " alt="" coords="642,377,719,395,717,401,641,383"/>
+</map>

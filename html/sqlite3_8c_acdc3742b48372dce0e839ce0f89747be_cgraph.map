@@ -1,0 +1,19 @@
+<map id="sqlite3_wal_autocheckpoint" name="sqlite3_wal_autocheckpoint">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,55,208,80"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#ae5daa17fd5cf12b57f22e73837fd6386" title=" " alt="" coords="275,5,409,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,52,267,31,268,36,168,57"/>
+<area shape="rect" id="Node000003" href="$sqlite3_8c.html#ab15308423296d719d75dca4c0ef182a7" title=" " alt="" coords="259,55,425,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,65,245,65,245,70,208,70"/>
+<area shape="rect" id="Node000005" href="$sqlite3_8c.html#a4a9ed7c3fcab46b3d82eb79ede8c4f77" title=" " alt="" coords="256,116,428,141"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="157,77,280,110,279,115,156,83"/>
+<area shape="rect" id="Node000004" href="$sqlite3_8c.html#ac1fff729aec147d9825a4930042a626b" title=" " alt="" coords="476,41,684,67"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="425,60,462,58,462,63,426,65"/>
+<area shape="rect" id="Node000006" href="$sqlite3_8c.html#a5256a357264a12d3935888280d4b8fa0" title=" " alt="" coords="493,91,667,116"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="428,117,479,111,479,117,429,122"/>
+<area shape="rect" id="Node000008" href="$sqlite3_8c.html#a3344c0e2b1b6df701a1cb326602fac14" title=" " alt="" coords="485,140,675,165"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="429,135,471,139,471,144,428,140"/>
+<area shape="rect" id="Node000009" href="$sqlite3_8c.html#a4582127cc64d483dc66c7acf9d8d8fbb" title=" " alt="" coords="491,189,669,215"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="377,139,477,174,510,183,509,189,475,179,375,144"/>
+<area shape="rect" id="Node000007" href="$sqlite3_8c.html#a074441ba2d0426a8684cc2d379e74163" title=" " alt="" coords="732,91,929,116"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="667,101,718,101,718,106,667,106"/>
+</map>

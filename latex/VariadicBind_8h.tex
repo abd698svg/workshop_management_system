@@ -1,0 +1,87 @@
+\doxysection{build/\+\_\+deps/sqlitecpp-\/src/include/\+SQLite\+Cpp/\+Variadic\+Bind.h File Reference}
+\hypertarget{VariadicBind_8h}{}\label{VariadicBind_8h}\index{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/VariadicBind.h@{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/VariadicBind.h}}
+
+
+Convenience function for Statement\+::bind(...)  
+
+
+{\ttfamily \#include $<$SQLite\+Cpp/\+Statement.\+h$>$}\newline
+Include dependency graph for Variadic\+Bind.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{VariadicBind_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{VariadicBind_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$class ... Args$>$ }\\void \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}} (\mbox{\hyperlink{classSQLite_1_1Statement}{SQLite\+::\+Statement}} \&query, const Args \&... args)
+\begin{DoxyCompactList}\small\item\em Convenience function for calling Statement\+::bind(...) once for each argument given. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Convenience function for Statement\+::bind(...) 
+
+Copyright (c) 2016 Paul Dreik (\href{mailto:github@pauldreik.se}{\texttt{ github@pauldreik.\+se}}) Copyright (c) 2016-\/2023 Sebastien Rombauts (\href{mailto:sebastien.rombauts@gmail.com}{\texttt{ sebastien.\+rombauts@gmail.\+com}}) Copyright (c) 2019 Maximilian Bachmann (\href{mailto:contact@maxbachmann.de}{\texttt{ contact@maxbachmann.\+de}})
+
+Distributed under the MIT License (MIT) (See accompanying file LICENSE.\+txt or copy at \href{http://opensource.org/licenses/MIT}{\texttt{ http\+://opensource.\+org/licenses/\+MIT}}) 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}\label{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8} 
+\index{VariadicBind.h@{VariadicBind.h}!bind@{bind}}
+\index{bind@{bind}!VariadicBind.h@{VariadicBind.h}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}}
+{\footnotesize\ttfamily template$<$class ... Args$>$ \\
+void bind (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSQLite_1_1Statement}{SQLite\+::\+Statement}} \&}]{query,  }\item[{const Args \&...}]{args }\end{DoxyParamCaption})}
+
+
+
+Convenience function for calling Statement\+::bind(...) once for each argument given. 
+
+This takes care of incrementing the index between each calls to bind.
+
+This feature requires a c++11 capable compiler.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{classSQLite_1_1Statement}{SQLite::Statement}}\ stm(\textcolor{stringliteral}{"{}SELECT\ *\ FROM\ MyTable\ WHERE\ colA>?\ \&\&\ colB=?\ \&\&\ colC<?"{}});}
+\DoxyCodeLine{SQLite::bind(stm,a,b,c);}
+\DoxyCodeLine{\textcolor{comment}{//...is\ equivalent\ to}}
+\DoxyCodeLine{stm.bind(1,a);}
+\DoxyCodeLine{stm.bind(2,b);}
+\DoxyCodeLine{stm.bind(3,c);}
+
+\end{DoxyCode}
+ 
+\begin{DoxyParams}{Parameters}
+{\em query} & statement \\
+\hline
+{\em args} & zero or more args to bind. \\
+\hline
+\end{DoxyParams}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8_icgraph}
+\end{center}
+\end{figure}

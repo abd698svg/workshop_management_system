@@ -1,0 +1,11 @@
+<map id="SQLite::Statement::getColumn" name="SQLite::Statement::getColumn">
+<area shape="rect" id="Node000001" title="Return a copy of the column data specified by its column name (less efficient than using an index)" alt="" coords="5,37,153,77"/>
+<area shape="rect" id="Node000002" href="$classSQLite_1_1Statement.html#adb0cbb4d299a36af8d854db85f39e4e5" title="Check if there is a row of result returned by executeStep(), else throw a SQLite::Exception." alt="" coords="201,5,349,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,43,187,37,188,42,154,48"/>
+<area shape="rect" id="Node000003" href="$classSQLite_1_1Statement.html#ad76ebca95db3765103c4ba0c4c0025d2" title="Return the index of the specified (potentially aliased) column name." alt="" coords="201,69,349,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="154,67,188,72,187,78,153,72"/>
+<area shape="rect" id="Node000004" href="$classSQLite_1_1Statement.html#a46e52722cbbc56191af59946c1c1f739" title="Return a prepared statement object." alt="" coords="397,40,567,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="349,76,383,71,384,77,350,81"/>
+<area shape="rect" id="Node000005" href="$sqlite3_8c.html#ae028927f18835d477095b23d53fc02d7" title=" " alt="" coords="399,105,565,130"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="350,97,386,102,385,107,349,102"/>
+</map>

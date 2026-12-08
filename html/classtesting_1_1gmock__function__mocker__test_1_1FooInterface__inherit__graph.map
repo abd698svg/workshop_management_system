@@ -1,0 +1,7 @@
+<map id="testing::gmock_function_mocker_test::FooInterface" name="testing::gmock_function_mocker_test::FooInterface">
+<area shape="rect" id="Node000001" title=" " alt="" coords="96,5,344,285"/>
+<area shape="rect" id="Node000002" href="$classtesting_1_1gmock__function__mocker__test_1_1LegacyMockFoo.html" title=" " alt="" coords="5,333,219,653"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,299,164,334,159,332,170,298"/>
+<area shape="rect" id="Node000003" href="$classtesting_1_1gmock__function__mocker__test_1_1MockFoo.html" title=" " alt="" coords="243,333,413,653"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="270,298,281,332,276,334,265,299"/>
+</map>

@@ -1,0 +1,19 @@
+<map id="testing::internal::GTestLog::~GTestLog" name="testing::internal::GTestLog::~GTestLog">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,91,164,131"/>
+<area shape="rect" id="Node000002" href="$namespacetesting_1_1internal_1_1posix.html#a69b8278c59359dd6a6f941b4643db9fb" title=" " alt="" coords="225,33,358,73"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,88,210,73,212,78,158,93"/>
+<area shape="rect" id="Node000003" href="$namespacetesting_1_1internal.html#a3316c24e8a79f5def3e85d763ae50854" title=" " alt="" coords="419,63,552,103"/>
+<area shape="poly" id="edge10_Node000001_Node000003" title=" " alt="" coords="164,103,405,86,405,91,164,108"/>
+<area shape="rect" id="Node000007" href="$classtesting_1_1internal_1_1GTestLog.html#a74935e7a0b424c4a6312fb73dafab6b5" title=" " alt="" coords="212,148,371,188"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="158,128,206,142,205,147,157,133"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="359,61,405,68,404,73,358,66"/>
+<area shape="poly" id="edge8_Node000003_Node000003" title=" " alt="" coords="451,63,449,53,454,44,467,38,485,36,507,39,519,46,516,51,505,44,485,41,468,43,458,48,454,54,456,62"/>
+<area shape="rect" id="Node000004" href="$namespacetesting_1_1internal.html#aa46ca46a5898b2ac75184c62e0355621" title=" " alt="" coords="600,63,733,103"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="552,89,586,89,586,94,552,94"/>
+<area shape="poly" id="edge6_Node000004_Node000003" title=" " alt="" coords="600,77,566,76,566,71,600,71"/>
+<area shape="rect" id="Node000005" href="$namespacetesting_1_1internal.html#a93a00bf550dcc6b1de870d24c624869c" title=" " alt="" coords="799,5,943,45"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="733,61,785,47,787,52,734,67"/>
+<area shape="rect" id="Node000006" href="$classtesting_1_1internal_1_1FailureReporterInterface.html#a0c43ec1946cb4ab51279c96ce1ad941d" title=" " alt="" coords="781,70,960,125"/>
+<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="734,85,768,87,767,93,733,90"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="799,31,704,39,600,53,564,62,563,56,600,48,704,33,798,26"/>
+</map>

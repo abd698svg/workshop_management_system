@@ -1,0 +1,37 @@
+\doxysection{Assertion.\+h}
+\hypertarget{Assertion_8h_source}{}\label{Assertion_8h_source}\index{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/Assertion.h@{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/Assertion.h}}
+\mbox{\hyperlink{Assertion_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <cassert>}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#ifdef\ SQLITECPP\_ENABLE\_ASSERT\_HANDLER}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ if\ an\ assert\ handler\ is\ provided\ by\ user\ code,\ use\ it\ instead\ of\ assert()}}
+\DoxyCodeLine{00025\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceSQLite}{SQLite}}}
+\DoxyCodeLine{00026\ \{}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ declaration\ of\ the\ assert\ handler\ to\ define\ in\ user\ code}}
+\DoxyCodeLine{00029\ \textcolor{keywordtype}{void}\ assertion\_failed(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apFile,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ apLine,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apFunc,}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apExpr,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apMsg);}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#ifdef\ \_MSC\_VER}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\ \ \ \ \#define\ \_\_func\_\_\ \_\_FUNCTION\_\_}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00035\ \textcolor{comment}{//\ call\ the\ assert\ handler\ provided\ by\ user\ code}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ SQLITECPP\_ASSERT(expression,\ message)\ \(\backslash\)}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\ \ \ \ if\ (!(expression))\ \ SQLite::assertion\_failed(\_\_FILE\_\_,\ \_\_LINE\_\_,\ \_\_func\_\_,\ \#expression,\ message)}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \}\ \textcolor{comment}{//\ namespace\ SQLite}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{comment}{//\ if\ no\ assert\ handler\ provided\ by\ user\ code,\ use\ standard\ assert()}}
+\DoxyCodeLine{00044\ \textcolor{comment}{//\ (note:\ in\ release\ mode\ assert()\ does\ nothing)}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#define\ SQLITECPP\_ASSERT(expression,\ message)\ \ \ assert(expression\ \&\&\ message)}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

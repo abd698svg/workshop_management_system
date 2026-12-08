@@ -1,0 +1,9 @@
+<map id="build/_deps/sqlitecpp&#45;src/include/SQLiteCpp/Backup.h" name="build/_deps/sqlitecpp&#45;src/include/SQLiteCpp/Backup.h">
+<area shape="rect" id="Node000001" title="Backup is used to backup a database file in a safe and online way." alt="" coords="186,5,354,60"/>
+<area shape="rect" id="Node000002" href="$Backup_8cpp.html" title="Backup is used to backup a database file in a safe and online way." alt="" coords="5,108,164,148"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,68,123,110,121,105,205,64"/>
+<area shape="rect" id="Node000003" href="$Database_8cpp.html" title="Management of a SQLite Database Connection." alt="" coords="189,108,351,148"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="273,74,273,108,267,108,267,74"/>
+<area shape="rect" id="Node000004" href="$Backup__test_8cpp.html" title="Test of a SQLite Backup." alt="" coords="375,108,567,148"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="340,63,432,105,429,110,338,68"/>
+</map>

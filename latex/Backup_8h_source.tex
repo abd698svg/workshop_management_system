@@ -1,0 +1,58 @@
+\doxysection{Backup.\+h}
+\hypertarget{Backup_8h_source}{}\label{Backup_8h_source}\index{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/Backup.h@{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/Backup.h}}
+\mbox{\hyperlink{Backup_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{SQLiteCppExport_8h}{SQLiteCpp/SQLiteCppExport.h}}>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{Database_8h}{SQLiteCpp/Database.h}}>}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ Forward\ declaration\ to\ avoid\ inclusion\ of\ <sqlite3.h>\ in\ a\ header}}
+\DoxyCodeLine{00021\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structsqlite3__backup}{sqlite3\_backup}};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceSQLite}{SQLite}}}
+\DoxyCodeLine{00024\ \{}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00035\ \textcolor{keyword}{class\ }\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \mbox{\hyperlink{classSQLite_1_1Backup}{Backup}}}
+\DoxyCodeLine{00036\ \{}
+\DoxyCodeLine{00037\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00054\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Backup}{Backup}}(\mbox{\hyperlink{classSQLite_1_1Database}{Database}}\&\ \ \ aDestDatabase,}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apDestDatabaseName,}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Database}{Database}}\&\ \ \ aSrcDatabase,}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apSrcDatabaseName);}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00075\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Backup}{Backup}}(\mbox{\hyperlink{classSQLite_1_1Database}{Database}}\&\ \ \ \ \ \ \ \ \ \ aDestDatabase,}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ aDestDatabaseName,}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Database}{Database}}\&\ \ \ \ \ \ \ \ \ \ aSrcDatabase,}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ aSrcDatabaseName);}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00093\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Backup}{Backup}}(\mbox{\hyperlink{classSQLite_1_1Database}{Database}}\&\ aDestDatabase,}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Database}{Database}}\&\ aSrcDatabase);}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{comment}{//\ Backup\ is\ non-\/copyable}}
+\DoxyCodeLine{00097\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Backup_a897e9decbc095539276ef02f265f3921}{Backup}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSQLite_1_1Backup}{Backup}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00098\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Backup}{Backup}}\&\ \mbox{\hyperlink{classSQLite_1_1Backup_a80895d5cf53751d5602e8a2a7ae45b64}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSQLite_1_1Backup}{Backup}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{keywordtype}{int}\ executeStep(\textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ aNumPage\ =\ -\/1);}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{keywordtype}{int}\ getRemainingPageCount()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00119\ \ \ \ \ \textcolor{keywordtype}{int}\ getTotalPageCount()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{comment}{//\ Deleter\ functor\ to\ use\ with\ smart\ pointers\ to\ close\ the\ SQLite\ database\ backup\ in\ an\ RAII\ fashion.}}
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structSQLite_1_1Backup_1_1Deleter}{Deleter}}}
+\DoxyCodeLine{00124\ \ \ \ \ \{}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ operator()(\mbox{\hyperlink{structsqlite3__backup}{sqlite3\_backup}}*\ apBackup);}
+\DoxyCodeLine{00126\ \ \ \ \ \};}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00128\ \ \ \ \ std::unique\_ptr<sqlite3\_backup,\ Deleter>\ \mbox{\hyperlink{classSQLite_1_1Backup_a08323487778cd93cfc5ca532bfde4bad}{mpSQLiteBackup}};\ \ \ \ }
+\DoxyCodeLine{00129\ \};}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \}\ \ \textcolor{comment}{//\ namespace\ SQLite}}
+
+\end{DoxyCode}

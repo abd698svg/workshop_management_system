@@ -1,0 +1,221 @@
+\doxysection{SQLite\+::Transaction Class Reference}
+\hypertarget{classSQLite_1_1Transaction}{}\label{classSQLite_1_1Transaction}\index{SQLite::Transaction@{SQLite::Transaction}}
+
+
+RAII encapsulation of a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Transaction}{Transaction}.  
+
+
+
+
+{\ttfamily \#include $<$Transaction.\+h$>$}
+
+
+
+Collaboration diagram for SQLite\+::Transaction\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=199pt]{classSQLite_1_1Transaction__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSQLite_1_1Transaction_a2c18ffe14d32584c88ea83a72243d412}{Transaction}} (\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&a\+Database)
+\begin{DoxyCompactList}\small\item\em Begins the \doxylink{namespaceSQLite}{SQLite} transaction using the default transaction behavior. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Transaction_a3968d58dc2b7d4dd9560df1f7f1aecf1}{Transaction}} (\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&a\+Database, \mbox{\hyperlink{namespaceSQLite_ac727ca038a8b27d44209b6dc6766b82a}{Transaction\+Behavior}} behavior)
+\begin{DoxyCompactList}\small\item\em Begins the \doxylink{namespaceSQLite}{SQLite} transaction with the specified behavior. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Transaction_ad905b0115b87b74acd118050782c578f}{Transaction}} (const \mbox{\hyperlink{classSQLite_1_1Transaction}{Transaction}} \&)=delete
+\item 
+\mbox{\hyperlink{classSQLite_1_1Transaction}{Transaction}} \& \mbox{\hyperlink{classSQLite_1_1Transaction_a3f11b3e9d5d89882e1325d45323364cc}{operator=}} (const \mbox{\hyperlink{classSQLite_1_1Transaction}{Transaction}} \&)=delete
+\item 
+\mbox{\hyperlink{classSQLite_1_1Transaction_aa8acc4eec795c393e267891d201925f5}{\texorpdfstring{$\sim$}{\string~}\+Transaction}} ()
+\begin{DoxyCompactList}\small\item\em Safely rollback the transaction if it has not been committed. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Transaction_a9b251d84198cdc2c0208ad566fec0287}{commit}} ()
+\begin{DoxyCompactList}\small\item\em Commit the transaction. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Transaction_a49a0988ac5a3726c72f005ce4015fadd}{rollback}} ()
+\begin{DoxyCompactList}\small\item\em Rollback the transaction. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \& \mbox{\hyperlink{classSQLite_1_1Transaction_aa39bbe47427e1dfbb46558dd610760b7}{m\+Database}}
+\begin{DoxyCompactList}\small\item\em Reference to the \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSQLite_1_1Transaction_a16dd9404fa93543ec85f347ff3be30c2}{mb\+Commited}} = false
+\begin{DoxyCompactList}\small\item\em True when commit has been called. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+RAII encapsulation of a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Transaction}{Transaction}. 
+
+A \doxylink{classSQLite_1_1Transaction}{Transaction} is a way to group multiple SQL statements into an atomic secured operation; either it succeeds, with all the changes committed to the database file, or if it fails, all the changes are rolled back to the initial state.
+
+Resource Acquisition Is Initialization (RAII) means that the \doxylink{classSQLite_1_1Transaction}{Transaction} begins in the constructor and is rolled back in the destructor (unless committed before), so that there is no need to worry about memory management or the validity of the underlying \doxylink{namespaceSQLite}{SQLite} Connection.
+
+This method also offers big performances improvements compared to individually executed statements.
+
+Thread-\/safety\+: a \doxylink{classSQLite_1_1Transaction}{Transaction} object shall not be shared by multiple threads, because \+: 1) in the \doxylink{namespaceSQLite}{SQLite} "{}\+Thread Safe"{} mode, "{}\+SQLite can be safely used by multiple threads    provided that no single database connection is used simultaneously in two or more threads."{} 2) the \doxylink{namespaceSQLite}{SQLite} "{}\+Serialized"{} mode is not supported by SQLite\+C++, because of the way it shares the underling \doxylink{namespaceSQLite}{SQLite} precompiled statement in a custom shared pointer (See the inner class "{}\+Statement\+::\+Ptr"{}). 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classSQLite_1_1Transaction_a2c18ffe14d32584c88ea83a72243d412}\label{classSQLite_1_1Transaction_a2c18ffe14d32584c88ea83a72243d412} 
+\index{SQLite::Transaction@{SQLite::Transaction}!Transaction@{Transaction}}
+\index{Transaction@{Transaction}!SQLite::Transaction@{SQLite::Transaction}}
+\doxysubsubsection{\texorpdfstring{Transaction()}{Transaction()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily SQLite\+::\+Transaction\+::\+Transaction (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&}]{a\+Database }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Begins the \doxylink{namespaceSQLite}{SQLite} transaction using the default transaction behavior. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Database} & the \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection\\
+\hline
+\end{DoxyParams}
+\doxylink{classSQLite_1_1Exception}{Exception} is thrown in case of error, then the \doxylink{classSQLite_1_1Transaction}{Transaction} is NOT initiated. Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Transaction_a2c18ffe14d32584c88ea83a72243d412_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Transaction_a3968d58dc2b7d4dd9560df1f7f1aecf1}\label{classSQLite_1_1Transaction_a3968d58dc2b7d4dd9560df1f7f1aecf1} 
+\index{SQLite::Transaction@{SQLite::Transaction}!Transaction@{Transaction}}
+\index{Transaction@{Transaction}!SQLite::Transaction@{SQLite::Transaction}}
+\doxysubsubsection{\texorpdfstring{Transaction()}{Transaction()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily SQLite\+::\+Transaction\+::\+Transaction (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&}]{a\+Database,  }\item[{\mbox{\hyperlink{namespaceSQLite_ac727ca038a8b27d44209b6dc6766b82a}{Transaction\+Behavior}}}]{behavior }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Begins the \doxylink{namespaceSQLite}{SQLite} transaction with the specified behavior. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Database} & the \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection \\
+\hline
+\mbox{\texttt{ in}}  & {\em behavior} & the requested transaction behavior\\
+\hline
+\end{DoxyParams}
+\doxylink{classSQLite_1_1Exception}{Exception} is thrown in case of error, then the \doxylink{classSQLite_1_1Transaction}{Transaction} is NOT initiated. Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Transaction_a3968d58dc2b7d4dd9560df1f7f1aecf1_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Transaction_ad905b0115b87b74acd118050782c578f}\label{classSQLite_1_1Transaction_ad905b0115b87b74acd118050782c578f} 
+\index{SQLite::Transaction@{SQLite::Transaction}!Transaction@{Transaction}}
+\index{Transaction@{Transaction}!SQLite::Transaction@{SQLite::Transaction}}
+\doxysubsubsection{\texorpdfstring{Transaction()}{Transaction()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily SQLite\+::\+Transaction\+::\+Transaction (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSQLite_1_1Transaction}{Transaction}} \&}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classSQLite_1_1Transaction_aa8acc4eec795c393e267891d201925f5}\label{classSQLite_1_1Transaction_aa8acc4eec795c393e267891d201925f5} 
+\index{SQLite::Transaction@{SQLite::Transaction}!````~Transaction@{\texorpdfstring{$\sim$}{\string~}Transaction}}
+\index{````~Transaction@{\texorpdfstring{$\sim$}{\string~}Transaction}!SQLite::Transaction@{SQLite::Transaction}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Transaction()}{\string~Transaction()}}
+{\footnotesize\ttfamily SQLite\+::\+Transaction\+::\texorpdfstring{$\sim$}{\string~}\+Transaction (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Safely rollback the transaction if it has not been committed. 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Transaction_aa8acc4eec795c393e267891d201925f5_cgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classSQLite_1_1Transaction_a9b251d84198cdc2c0208ad566fec0287}\label{classSQLite_1_1Transaction_a9b251d84198cdc2c0208ad566fec0287} 
+\index{SQLite::Transaction@{SQLite::Transaction}!commit@{commit}}
+\index{commit@{commit}!SQLite::Transaction@{SQLite::Transaction}}
+\doxysubsubsection{\texorpdfstring{commit()}{commit()}}
+{\footnotesize\ttfamily void SQLite\+::\+Transaction\+::commit (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Commit the transaction. 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Transaction_a9b251d84198cdc2c0208ad566fec0287_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=267pt]{classSQLite_1_1Transaction_a9b251d84198cdc2c0208ad566fec0287_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Transaction_a3f11b3e9d5d89882e1325d45323364cc}\label{classSQLite_1_1Transaction_a3f11b3e9d5d89882e1325d45323364cc} 
+\index{SQLite::Transaction@{SQLite::Transaction}!operator=@{operator=}}
+\index{operator=@{operator=}!SQLite::Transaction@{SQLite::Transaction}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classSQLite_1_1Transaction}{Transaction}} \& SQLite\+::\+Transaction\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSQLite_1_1Transaction}{Transaction}} \&}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classSQLite_1_1Transaction_a49a0988ac5a3726c72f005ce4015fadd}\label{classSQLite_1_1Transaction_a49a0988ac5a3726c72f005ce4015fadd} 
+\index{SQLite::Transaction@{SQLite::Transaction}!rollback@{rollback}}
+\index{rollback@{rollback}!SQLite::Transaction@{SQLite::Transaction}}
+\doxysubsubsection{\texorpdfstring{rollback()}{rollback()}}
+{\footnotesize\ttfamily void SQLite\+::\+Transaction\+::rollback (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Rollback the transaction. 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Transaction_a49a0988ac5a3726c72f005ce4015fadd_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=267pt]{classSQLite_1_1Transaction_a49a0988ac5a3726c72f005ce4015fadd_icgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classSQLite_1_1Transaction_a16dd9404fa93543ec85f347ff3be30c2}\label{classSQLite_1_1Transaction_a16dd9404fa93543ec85f347ff3be30c2} 
+\index{SQLite::Transaction@{SQLite::Transaction}!mbCommited@{mbCommited}}
+\index{mbCommited@{mbCommited}!SQLite::Transaction@{SQLite::Transaction}}
+\doxysubsubsection{\texorpdfstring{mbCommited}{mbCommited}}
+{\footnotesize\ttfamily bool SQLite\+::\+Transaction\+::mb\+Commited = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+True when commit has been called. 
+
+\Hypertarget{classSQLite_1_1Transaction_aa39bbe47427e1dfbb46558dd610760b7}\label{classSQLite_1_1Transaction_aa39bbe47427e1dfbb46558dd610760b7} 
+\index{SQLite::Transaction@{SQLite::Transaction}!mDatabase@{mDatabase}}
+\index{mDatabase@{mDatabase}!SQLite::Transaction@{SQLite::Transaction}}
+\doxysubsubsection{\texorpdfstring{mDatabase}{mDatabase}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classSQLite_1_1Database}{Database}}\& SQLite\+::\+Transaction\+::m\+Database\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Reference to the \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/include/\+SQLite\+Cpp/\mbox{\hyperlink{Transaction_8h}{Transaction.\+h}}\item 
+build/\+\_\+deps/sqlitecpp-\/src/src/\mbox{\hyperlink{Transaction_8cpp}{Transaction.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,130 @@
+\doxysection{testing\+::internal\+::Param\+Iterator\+Interface\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classtesting_1_1internal_1_1ParamIteratorInterface}{}\label{classtesting_1_1internal_1_1ParamIteratorInterface}\index{testing::internal::ParamIteratorInterface$<$ T $>$@{testing::internal::ParamIteratorInterface$<$ T $>$}}
+
+
+{\ttfamily \#include $<$gtest-\/param-\/util.\+h$>$}
+
+
+
+Inheritance diagram for testing\+::internal\+::Param\+Iterator\+Interface\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1ParamIteratorInterface__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for testing\+::internal\+::Param\+Iterator\+Interface\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=229pt]{classtesting_1_1internal_1_1ParamIteratorInterface__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{virtual}} \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface_adf6ba49e6b54a6e3b15dbd5733988bef}{\texorpdfstring{$\sim$}{\string~}\+Param\+Iterator\+Interface}} ()
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{virtual}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface}{Param\+Generator\+Interface}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface_a717c299a43b4db6c85b94b827276b8a1}{Base\+Generator}} () \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} =0
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{virtual}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface_a600dbd35fcb551463e379516a1abea48}{Advance}} ()=0
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{virtual}} \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{Param\+Iterator\+Interface}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface_a1a320971ce300a235669fa340b7dda3f}{Clone}} () \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} =0
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{virtual}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} T \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface_a7a4cac3986c1c59a048f24f5c5e26bf4}{Current}} () \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} =0
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{virtual}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}} \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface_a9d811697a752d46f7bd6a0082f9040a3}{Equals}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{Param\+Iterator\+Interface}} \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}}) \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} =0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classtesting_1_1internal_1_1ParamIteratorInterface_adf6ba49e6b54a6e3b15dbd5733988bef}\label{classtesting_1_1internal_1_1ParamIteratorInterface_adf6ba49e6b54a6e3b15dbd5733988bef} 
+\index{testing::internal::ParamIteratorInterface$<$ T $>$@{testing::internal::ParamIteratorInterface$<$ T $>$}!````~ParamIteratorInterface@{\texorpdfstring{$\sim$}{\string~}ParamIteratorInterface}}
+\index{````~ParamIteratorInterface@{\texorpdfstring{$\sim$}{\string~}ParamIteratorInterface}!testing::internal::ParamIteratorInterface$<$ T $>$@{testing::internal::ParamIteratorInterface$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}ParamIteratorInterface()}{\string~ParamIteratorInterface()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{virtual}} \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{testing\+::internal\+::\+Param\+Iterator\+Interface}}$<$ T $>$\+::\texorpdfstring{$\sim$}{\string~}\mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{Param\+Iterator\+Interface}} (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classtesting_1_1internal_1_1ParamIteratorInterface_a600dbd35fcb551463e379516a1abea48}\label{classtesting_1_1internal_1_1ParamIteratorInterface_a600dbd35fcb551463e379516a1abea48} 
+\index{testing::internal::ParamIteratorInterface$<$ T $>$@{testing::internal::ParamIteratorInterface$<$ T $>$}!Advance@{Advance}}
+\index{Advance@{Advance}!testing::internal::ParamIteratorInterface$<$ T $>$@{testing::internal::ParamIteratorInterface$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{Advance()}{Advance()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{virtual}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{testing\+::internal\+::\+Param\+Iterator\+Interface}}$<$ T $>$\+::\+Advance (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implemented in \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_ad17bd99e352c43b8ab654a4ad479d06e}{testing\+::internal\+::\+Range\+Generator$<$ T, Increment\+T $>$\+::\+Iterator}}, \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_a5ff56489536cf5d90ed0ac07ffeb476b}{testing\+::internal\+::\+Values\+In\+Iterator\+Range\+Generator$<$ T $>$\+::\+Iterator}}, and \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl_3_01IndexSequence_3_01I_8_8_8_01_4_01_4_a167e8b38118c8635d5849daf924a517b}{testing\+::internal\+::\+Cartesian\+Product\+Generator$<$ T $>$\+::\+Iterator\+Impl$<$ Index\+Sequence$<$ I... $>$ $>$}}.
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1ParamIteratorInterface_a600dbd35fcb551463e379516a1abea48_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1ParamIteratorInterface_a717c299a43b4db6c85b94b827276b8a1}\label{classtesting_1_1internal_1_1ParamIteratorInterface_a717c299a43b4db6c85b94b827276b8a1} 
+\index{testing::internal::ParamIteratorInterface$<$ T $>$@{testing::internal::ParamIteratorInterface$<$ T $>$}!BaseGenerator@{BaseGenerator}}
+\index{BaseGenerator@{BaseGenerator}!testing::internal::ParamIteratorInterface$<$ T $>$@{testing::internal::ParamIteratorInterface$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{BaseGenerator()}{BaseGenerator()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{virtual}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface}{Param\+Generator\+Interface}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{testing\+::internal\+::\+Param\+Iterator\+Interface}}$<$ T $>$\+::\+Base\+Generator (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implemented in \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a2c601d710f4c5dd87caaad40e4fca813}{testing\+::internal\+::\+Range\+Generator$<$ T, Increment\+T $>$\+::\+Iterator}}, \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_abd03050f1b7a526bfaa6b71b6de61392}{testing\+::internal\+::\+Values\+In\+Iterator\+Range\+Generator$<$ T $>$\+::\+Iterator}}, and \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl_3_01IndexSequence_3_01I_8_8_8_01_4_01_4_a0262bcb7fabcc60246163af93b7b95e4}{testing\+::internal\+::\+Cartesian\+Product\+Generator$<$ T $>$\+::\+Iterator\+Impl$<$ Index\+Sequence$<$ I... $>$ $>$}}.
+
+\Hypertarget{classtesting_1_1internal_1_1ParamIteratorInterface_a1a320971ce300a235669fa340b7dda3f}\label{classtesting_1_1internal_1_1ParamIteratorInterface_a1a320971ce300a235669fa340b7dda3f} 
+\index{testing::internal::ParamIteratorInterface$<$ T $>$@{testing::internal::ParamIteratorInterface$<$ T $>$}!Clone@{Clone}}
+\index{Clone@{Clone}!testing::internal::ParamIteratorInterface$<$ T $>$@{testing::internal::ParamIteratorInterface$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{Clone()}{Clone()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{virtual}} \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{Param\+Iterator\+Interface}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{testing\+::internal\+::\+Param\+Iterator\+Interface}}$<$ T $>$\+::\+Clone (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implemented in \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a088063ac177810a3ab3cff7ec13bfd54}{testing\+::internal\+::\+Range\+Generator$<$ T, Increment\+T $>$\+::\+Iterator}}, \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_aee36bc67b3346d6f2cb2f939a6bfa4c4}{testing\+::internal\+::\+Values\+In\+Iterator\+Range\+Generator$<$ T $>$\+::\+Iterator}}, and \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl_3_01IndexSequence_3_01I_8_8_8_01_4_01_4_a5dac073f403a3350863662c344c3d513}{testing\+::internal\+::\+Cartesian\+Product\+Generator$<$ T $>$\+::\+Iterator\+Impl$<$ Index\+Sequence$<$ I... $>$ $>$}}.
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1ParamIteratorInterface_a1a320971ce300a235669fa340b7dda3f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1ParamIteratorInterface_a7a4cac3986c1c59a048f24f5c5e26bf4}\label{classtesting_1_1internal_1_1ParamIteratorInterface_a7a4cac3986c1c59a048f24f5c5e26bf4} 
+\index{testing::internal::ParamIteratorInterface$<$ T $>$@{testing::internal::ParamIteratorInterface$<$ T $>$}!Current@{Current}}
+\index{Current@{Current}!testing::internal::ParamIteratorInterface$<$ T $>$@{testing::internal::ParamIteratorInterface$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{Current()}{Current()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{virtual}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} T \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{testing\+::internal\+::\+Param\+Iterator\+Interface}}$<$ T $>$\+::\+Current (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implemented in \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a0f7a6c380022b37bcc36952c512cddb0}{testing\+::internal\+::\+Range\+Generator$<$ T, Increment\+T $>$\+::\+Iterator}}, \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_a3435eaf94148394a341d492820628d3b}{testing\+::internal\+::\+Values\+In\+Iterator\+Range\+Generator$<$ T $>$\+::\+Iterator}}, and \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl_3_01IndexSequence_3_01I_8_8_8_01_4_01_4_ab815499ef3d11196724a36e905e085f5}{testing\+::internal\+::\+Cartesian\+Product\+Generator$<$ T $>$\+::\+Iterator\+Impl$<$ Index\+Sequence$<$ I... $>$ $>$}}.
+
+\Hypertarget{classtesting_1_1internal_1_1ParamIteratorInterface_a9d811697a752d46f7bd6a0082f9040a3}\label{classtesting_1_1internal_1_1ParamIteratorInterface_a9d811697a752d46f7bd6a0082f9040a3} 
+\index{testing::internal::ParamIteratorInterface$<$ T $>$@{testing::internal::ParamIteratorInterface$<$ T $>$}!Equals@{Equals}}
+\index{Equals@{Equals}!testing::internal::ParamIteratorInterface$<$ T $>$@{testing::internal::ParamIteratorInterface$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{Equals()}{Equals()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{virtual}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}} \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{testing\+::internal\+::\+Param\+Iterator\+Interface}}$<$ T $>$\+::\+Equals (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{Param\+Iterator\+Interface}}$<$ T $>$ \&}]{other }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implemented in \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a534406abbddb137d7672c2b53d5bff0b}{testing\+::internal\+::\+Range\+Generator$<$ T, Increment\+T $>$\+::\+Iterator}}, and \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_a75604bc318aca22ff8607b68bfb44e96}{testing\+::internal\+::\+Values\+In\+Iterator\+Range\+Generator$<$ T $>$\+::\+Iterator}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/googletest/googletest/include/gtest/internal/\mbox{\hyperlink{gtest-param-util_8h}{gtest-\/param-\/util.\+h}}\end{DoxyCompactItemize}

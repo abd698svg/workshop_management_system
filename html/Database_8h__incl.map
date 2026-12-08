@@ -1,0 +1,31 @@
+<map id="build/_deps/sqlitecpp&#45;src/include/SQLiteCpp/Database.h" name="build/_deps/sqlitecpp&#45;src/include/SQLiteCpp/Database.h">
+<area shape="rect" id="Node000001" title="Management of a SQLite Database Connection." alt="" coords="573,5,741,60"/>
+<area shape="rect" id="Node000002" href="$SQLiteCppExport_8h.html" title="File with macros needed in the generation of Windows DLLs." alt="" coords="5,328,220,353"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="573,55,495,75,404,103,309,139,218,184,168,213,150,230,132,256,121,285,116,314,111,313,116,284,128,253,146,227,165,209,215,179,307,134,403,98,494,70,572,50"/>
+<area shape="rect" id="Node000003" href="$Column_8h.html" title="Encapsulation of a Column in a row of the result pointed by the prepared SQLite::Statement." alt="" coords="455,108,610,133"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="620,62,563,102,560,98,617,58"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="681,255,758,280"/>
+<area shape="poly" id="edge17_Node000001_Node000010" title=" " alt="" coords="666,59,715,241,710,242,661,61"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="813,108,884,133"/>
+<area shape="poly" id="edge18_Node000001_Node000011" title=" " alt="" coords="716,58,811,100,809,105,714,63"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="455,133,385,147,305,170,225,206,188,229,155,256,134,285,121,316,117,314,129,282,151,253,185,225,222,201,303,165,383,142,454,128"/>
+<area shape="rect" id="Node000004" href="$Statement_8h.html" title="A prepared SQLite Statement is a compiled SQL query ready to be executed, pointing to a row of result..." alt="" coords="385,181,558,207"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="525,135,492,173,488,169,521,132"/>
+<area shape="rect" id="Node000005" href="$Exception_8h.html" title="Encapsulation of the error message from SQLite3 on a std::runtime_error." alt="" coords="201,255,371,280"/>
+<area shape="poly" id="edge14_Node000003_Node000005" title=" " alt="" coords="488,136,432,155,374,184,336,214,306,246,302,242,332,210,371,179,430,150,486,131"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="379,328,438,353"/>
+<area shape="poly" id="edge15_Node000003_Node000007" title=" " alt="" coords="583,131,657,153,697,168,733,186,762,206,781,228,785,241,786,254,781,268,772,282,750,298,716,312,628,329,532,338,452,342,451,336,532,333,628,324,715,306,747,294,768,278,777,266,780,253,780,242,776,231,758,210,730,190,695,173,656,158,582,136"/>
+<area shape="poly" id="edge16_Node000003_Node000010" title=" " alt="" coords="550,132,695,244,692,248,546,136"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="384,202,338,209,287,219,237,235,190,257,155,286,129,318,125,315,151,282,187,252,235,230,286,214,337,203,384,197"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="443,209,330,252,328,247,441,204"/>
+<area shape="poly" id="edge11_Node000004_Node000007" title=" " alt="" coords="465,208,436,256,417,315,412,313,432,254,460,206"/>
+<area shape="rect" id="Node000008" href="$Utils_8h.html" title="Definition of the SQLITECPP_PURE_FUNC macro." alt="" coords="521,255,656,280"/>
+<area shape="poly" id="edge10_Node000004_Node000008" title=" " alt="" coords="492,204,559,245,556,250,489,209"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="446,255,497,280"/>
+<area shape="poly" id="edge12_Node000004_Node000009" title=" " alt="" coords="474,207,474,241,469,241,469,207"/>
+<area shape="poly" id="edge13_Node000004_Node000010" title=" " alt="" coords="512,204,668,249,667,254,510,209"/>
+<area shape="poly" id="edge7_Node000005_Node000002" title=" " alt="" coords="259,282,155,325,153,320,257,278"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="244,328,331,353"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="289,280,290,314,284,315,284,280"/>
+<area shape="poly" id="edge9_Node000005_Node000007" title=" " alt="" coords="307,278,378,319,376,323,304,282"/>
+</map>

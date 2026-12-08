@@ -1,0 +1,21 @@
+<map id="AddInventoryDialog::OnOK" name="AddInventoryDialog::OnOK">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,164,156,204"/>
+<area shape="rect" id="Node000002" href="$classSQLite_1_1Statement.html#a7f5a466f1a3de91de4ddcc259ce8c495" title="Bind an int value to a parameter &quot;?&quot;, &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL prepared statement ..." alt="" coords="205,122,381,147"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,164,224,148,225,153,157,169"/>
+<area shape="rect" id="Node000006" href="$classSQLite_1_1Statement.html#a2ca15cd9402b145d41c3d3cd3ff3a95a" title="Execute a one&#45;step query with no expected result, and return the number of changes." alt="" coords="204,195,383,221"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="156,190,191,194,190,199,156,195"/>
+<area shape="rect" id="Node000003" href="$classSQLite_1_1Statement.html#aab29b5e4eaba416ebbbeb15ef3ebd03a" title="Check if a return code equals SQLITE_OK, else throw a SQLite::Exception with the SQLite error message..." alt="" coords="441,5,589,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="314,120,365,89,429,55,445,48,447,53,432,60,368,93,316,124"/>
+<area shape="rect" id="Node000004" href="$classSQLite_1_1Statement.html#a46e52722cbbc56191af59946c1c1f739" title="Return a prepared statement object." alt="" coords="431,69,600,109"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="356,119,416,107,417,112,357,125"/>
+<area shape="rect" id="Node000005" href="$sqlite3_8c.html#aa6d5cc21ec0004b2e0bdce3395590aad" title=" " alt="" coords="453,134,578,159"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="381,137,439,140,439,145,381,142"/>
+<area shape="rect" id="Node000007" href="$sqlite3_8c.html#a8d082cca92afdcfae0a00ddb7c965205" title=" " alt="" coords="452,183,579,209"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="383,200,437,198,438,203,383,206"/>
+<area shape="rect" id="Node000008" href="$sqlite3_8c.html#a79bd13f5c8b7a6ccc6fd76fc7fc2104c" title=" " alt="" coords="454,233,577,258"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="370,218,441,230,440,236,369,223"/>
+<area shape="rect" id="Node000009" href="$classSQLite_1_1Statement.html#a82e2e481bf33fc3f644a664f6da061d0" title="Try to execute a step of the prepared query to fetch one row of results, returning the sqlite result ..." alt="" coords="441,283,589,323"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="322,218,432,268,449,275,446,280,430,273,320,223"/>
+<area shape="rect" id="Node000010" href="$sqlite3_8c.html#ac1e491ce36b7471eb28387f7d3c74334" title=" " alt="" coords="648,290,749,315"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="590,300,634,300,634,305,590,305"/>
+</map>

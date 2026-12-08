@@ -1,0 +1,7 @@
+<map id="SQLite::Column::getUInt" name="SQLite::Column::getUInt">
+<area shape="rect" id="Node000001" title="Return the 32bits unsigned integer value of the column (note that SQLite3 does not support unsigned 6..." alt="" coords="5,5,184,31"/>
+<area shape="rect" id="Node000002" href="$classSQLite_1_1Column.html#a41f0f17c59f84a354e5ff01341622a2b" title="Return the 64bits integer value of the column (note that SQLite3 does not support unsigned 64bits)." alt="" coords="232,5,416,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,15,218,15,218,21,184,21"/>
+<area shape="rect" id="Node000003" href="$sqlite3_8c.html#a371c1b2329e2b7b64743a95fa5e60c5c" title=" " alt="" coords="464,5,625,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="417,15,450,15,450,21,417,21"/>
+</map>

@@ -1,0 +1,119 @@
+\doxysection{Upsert Struct Reference}
+\hypertarget{structUpsert}{}\label{structUpsert}\index{Upsert@{Upsert}}
+
+
+Collaboration diagram for Upsert\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{structUpsert__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structExprList}{Expr\+List}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUpsert_a502a6faab50ddbaa3be7c40560cc387c}{p\+Upsert\+Target}}
+\item 
+\mbox{\hyperlink{structExpr}{Expr}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUpsert_a5ed0e4530676e8e083a1367de0431ccf}{p\+Upsert\+Target\+Where}}
+\item 
+\mbox{\hyperlink{structExprList}{Expr\+List}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUpsert_a67a83b82a792661bf71e166233371bf6}{p\+Upsert\+Set}}
+\item 
+\mbox{\hyperlink{structExpr}{Expr}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUpsert_a961b481398a4c9ff4fe2de2b4c91de60}{p\+Upsert\+Where}}
+\item 
+\mbox{\hyperlink{structUpsert}{Upsert}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUpsert_a574a2d74bc547300d1c1af7c65d9d7b5}{p\+Next\+Upsert}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structUpsert_a6c7753965457537179ef994004b9a244}{is\+Do\+Update}}
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUpsert_aa20d8f17bcacf8f4c536246f0b61835b}{p\+To\+Free}}
+\item 
+\mbox{\hyperlink{structIndex}{Index}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUpsert_a9524aa52c709d36baff2fed94a814cc9}{p\+Upsert\+Idx}}
+\item 
+\mbox{\hyperlink{structSrcList}{Src\+List}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUpsert_a85cde42e4ea925d0f7ec3bde6302d0d6}{p\+Upsert\+Src}}
+\item 
+int \mbox{\hyperlink{structUpsert_ae04e06c0d34138e9f77c8d1a56322aa9}{reg\+Data}}
+\item 
+int \mbox{\hyperlink{structUpsert_a8650f83a9c55c609980deffed8c3ced8}{i\+Data\+Cur}}
+\item 
+int \mbox{\hyperlink{structUpsert_afa03ce78400b1f607648bb2739df88ec}{i\+Idx\+Cur}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structUpsert_a8650f83a9c55c609980deffed8c3ced8}\label{structUpsert_a8650f83a9c55c609980deffed8c3ced8} 
+\index{Upsert@{Upsert}!iDataCur@{iDataCur}}
+\index{iDataCur@{iDataCur}!Upsert@{Upsert}}
+\doxysubsubsection{\texorpdfstring{iDataCur}{iDataCur}}
+{\footnotesize\ttfamily int Upsert\+::i\+Data\+Cur}
+
+\Hypertarget{structUpsert_afa03ce78400b1f607648bb2739df88ec}\label{structUpsert_afa03ce78400b1f607648bb2739df88ec} 
+\index{Upsert@{Upsert}!iIdxCur@{iIdxCur}}
+\index{iIdxCur@{iIdxCur}!Upsert@{Upsert}}
+\doxysubsubsection{\texorpdfstring{iIdxCur}{iIdxCur}}
+{\footnotesize\ttfamily int Upsert\+::i\+Idx\+Cur}
+
+\Hypertarget{structUpsert_a6c7753965457537179ef994004b9a244}\label{structUpsert_a6c7753965457537179ef994004b9a244} 
+\index{Upsert@{Upsert}!isDoUpdate@{isDoUpdate}}
+\index{isDoUpdate@{isDoUpdate}!Upsert@{Upsert}}
+\doxysubsubsection{\texorpdfstring{isDoUpdate}{isDoUpdate}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Upsert\+::is\+Do\+Update}
+
+\Hypertarget{structUpsert_a574a2d74bc547300d1c1af7c65d9d7b5}\label{structUpsert_a574a2d74bc547300d1c1af7c65d9d7b5} 
+\index{Upsert@{Upsert}!pNextUpsert@{pNextUpsert}}
+\index{pNextUpsert@{pNextUpsert}!Upsert@{Upsert}}
+\doxysubsubsection{\texorpdfstring{pNextUpsert}{pNextUpsert}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structUpsert}{Upsert}}\texorpdfstring{$\ast$}{*} Upsert\+::p\+Next\+Upsert}
+
+\Hypertarget{structUpsert_aa20d8f17bcacf8f4c536246f0b61835b}\label{structUpsert_aa20d8f17bcacf8f4c536246f0b61835b} 
+\index{Upsert@{Upsert}!pToFree@{pToFree}}
+\index{pToFree@{pToFree}!Upsert@{Upsert}}
+\doxysubsubsection{\texorpdfstring{pToFree}{pToFree}}
+{\footnotesize\ttfamily void\texorpdfstring{$\ast$}{*} Upsert\+::p\+To\+Free}
+
+\Hypertarget{structUpsert_a9524aa52c709d36baff2fed94a814cc9}\label{structUpsert_a9524aa52c709d36baff2fed94a814cc9} 
+\index{Upsert@{Upsert}!pUpsertIdx@{pUpsertIdx}}
+\index{pUpsertIdx@{pUpsertIdx}!Upsert@{Upsert}}
+\doxysubsubsection{\texorpdfstring{pUpsertIdx}{pUpsertIdx}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structIndex}{Index}}\texorpdfstring{$\ast$}{*} Upsert\+::p\+Upsert\+Idx}
+
+\Hypertarget{structUpsert_a67a83b82a792661bf71e166233371bf6}\label{structUpsert_a67a83b82a792661bf71e166233371bf6} 
+\index{Upsert@{Upsert}!pUpsertSet@{pUpsertSet}}
+\index{pUpsertSet@{pUpsertSet}!Upsert@{Upsert}}
+\doxysubsubsection{\texorpdfstring{pUpsertSet}{pUpsertSet}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExprList}{Expr\+List}}\texorpdfstring{$\ast$}{*} Upsert\+::p\+Upsert\+Set}
+
+\Hypertarget{structUpsert_a85cde42e4ea925d0f7ec3bde6302d0d6}\label{structUpsert_a85cde42e4ea925d0f7ec3bde6302d0d6} 
+\index{Upsert@{Upsert}!pUpsertSrc@{pUpsertSrc}}
+\index{pUpsertSrc@{pUpsertSrc}!Upsert@{Upsert}}
+\doxysubsubsection{\texorpdfstring{pUpsertSrc}{pUpsertSrc}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSrcList}{Src\+List}}\texorpdfstring{$\ast$}{*} Upsert\+::p\+Upsert\+Src}
+
+\Hypertarget{structUpsert_a502a6faab50ddbaa3be7c40560cc387c}\label{structUpsert_a502a6faab50ddbaa3be7c40560cc387c} 
+\index{Upsert@{Upsert}!pUpsertTarget@{pUpsertTarget}}
+\index{pUpsertTarget@{pUpsertTarget}!Upsert@{Upsert}}
+\doxysubsubsection{\texorpdfstring{pUpsertTarget}{pUpsertTarget}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExprList}{Expr\+List}}\texorpdfstring{$\ast$}{*} Upsert\+::p\+Upsert\+Target}
+
+\Hypertarget{structUpsert_a5ed0e4530676e8e083a1367de0431ccf}\label{structUpsert_a5ed0e4530676e8e083a1367de0431ccf} 
+\index{Upsert@{Upsert}!pUpsertTargetWhere@{pUpsertTargetWhere}}
+\index{pUpsertTargetWhere@{pUpsertTargetWhere}!Upsert@{Upsert}}
+\doxysubsubsection{\texorpdfstring{pUpsertTargetWhere}{pUpsertTargetWhere}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExpr}{Expr}}\texorpdfstring{$\ast$}{*} Upsert\+::p\+Upsert\+Target\+Where}
+
+\Hypertarget{structUpsert_a961b481398a4c9ff4fe2de2b4c91de60}\label{structUpsert_a961b481398a4c9ff4fe2de2b4c91de60} 
+\index{Upsert@{Upsert}!pUpsertWhere@{pUpsertWhere}}
+\index{pUpsertWhere@{pUpsertWhere}!Upsert@{Upsert}}
+\doxysubsubsection{\texorpdfstring{pUpsertWhere}{pUpsertWhere}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExpr}{Expr}}\texorpdfstring{$\ast$}{*} Upsert\+::p\+Upsert\+Where}
+
+\Hypertarget{structUpsert_ae04e06c0d34138e9f77c8d1a56322aa9}\label{structUpsert_ae04e06c0d34138e9f77c8d1a56322aa9} 
+\index{Upsert@{Upsert}!regData@{regData}}
+\index{regData@{regData}!Upsert@{Upsert}}
+\doxysubsubsection{\texorpdfstring{regData}{regData}}
+{\footnotesize\ttfamily int Upsert\+::reg\+Data}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/sqlite3/\mbox{\hyperlink{sqlite3_8c}{sqlite3.\+c}}\end{DoxyCompactItemize}

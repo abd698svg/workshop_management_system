@@ -1,0 +1,11 @@
+<map id="SQLite::operator&lt;&lt;" name="SQLite::operator&lt;&lt;">
+<area shape="rect" id="Node000001" title="Standard std::ostream text inserter." alt="" coords="5,31,155,56"/>
+<area shape="rect" id="Node000002" href="$classSQLite_1_1Column.html#ac638594b2538706f635034470af61742" title="Return the number of bytes used by the text (or blob) value of the column." alt="" coords="203,5,391,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,32,189,28,189,33,155,37"/>
+<area shape="rect" id="Node000004" href="$classSQLite_1_1Column.html#a64634396c7e50f08d4560a58654be588" title="Return a pointer to the text value (NULL terminated string) of the column." alt="" coords="207,55,386,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="155,49,194,53,193,59,155,54"/>
+<area shape="rect" id="Node000003" href="$sqlite3_8c.html#a001421375b25195e3f80871dcb1be172" title=" " alt="" coords="439,5,603,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="391,15,425,15,425,21,391,21"/>
+<area shape="rect" id="Node000005" href="$sqlite3_8c.html#aee36f5eaf67b425ddf6f9b7a2004d018" title=" " alt="" coords="443,55,598,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="386,65,430,65,430,70,386,70"/>
+</map>

@@ -1,0 +1,237 @@
+\doxysection{Expr Struct Reference}
+\hypertarget{structExpr}{}\label{structExpr}\index{Expr@{Expr}}
+
+
+Collaboration diagram for Expr\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structExpr__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structExpr_a101c55ddb6c149d95f0327831eb78225}{op}}
+\item 
+char \mbox{\hyperlink{structExpr_ad8f1faf0b235ffa1aae90034e0d5c85d}{aff\+Expr}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structExpr_a0eacba0a2a6977e434b096b1cb9d5b9e}{op2}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} \mbox{\hyperlink{structExpr_aebac9ee7e6aa7adca63969d3ba8d0ded}{flags}}
+\item 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+union \{\\
+\>char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structExpr_af1f6b0c5fcfdd18a41f682b74e13c950}{zToken}}\\
+\>int \mbox{\hyperlink{structExpr_a9ea4dff760e0008488807701c6102605}{iValue}}\\
+\} \mbox{\hyperlink{structExpr_aa1aae19ba6604af7c6e304fd70d92773}{u}}\\
+
+\end{tabbing}\item 
+\mbox{\hyperlink{structExpr}{Expr}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structExpr_a0a78282ae0d696f4a25013a12e38b1ba}{p\+Left}}
+\item 
+\mbox{\hyperlink{structExpr}{Expr}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structExpr_aa08c218d5b0b6f8882e8bf9ec8822a08}{p\+Right}}
+\item 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+union \{\\
+\>\mbox{\hyperlink{structExprList}{ExprList}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structExpr_ac7107bf192a8080b919350925cc35dd8}{pList}}\\
+\>\mbox{\hyperlink{structSelect}{Select}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structExpr_a54e5186fdf157f8b4ae178919d8ff6b3}{pSelect}}\\
+\} \mbox{\hyperlink{structExpr_a8096c0fffff760ba0f35889b007c95c0}{x}}\\
+
+\end{tabbing}\item 
+int \mbox{\hyperlink{structExpr_a5a893ea309f801f23404e7e5ac02732b}{n\+Height}}
+\item 
+int \mbox{\hyperlink{structExpr_af8e273f4d7d173bfb5996ed09054611c}{i\+Table}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a8f09a8707e1c321e17c3625018c599ce}{yn\+Var}} \mbox{\hyperlink{structExpr_ad19251a8eb6db3cf0bdffe0dcb07eeba}{i\+Column}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a7b32340f65cd15f029caad258fb3355c}{i16}} \mbox{\hyperlink{structExpr_a9fe0ed6360b0a4cf5b67ab8def922033}{i\+Agg}}
+\item 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+union \{\\
+\>int \mbox{\hyperlink{structExpr_a93a48b00f0a6a7dfce05aeefc41e25e3}{iJoin}}\\
+\>int \mbox{\hyperlink{structExpr_a983b3fb27f0c0017b942f38749ee77db}{iOfst}}\\
+\} \mbox{\hyperlink{structExpr_a65da6faf5fb753f276bbb7e86232c7db}{w}}\\
+
+\end{tabbing}\item 
+\mbox{\hyperlink{structAggInfo}{Agg\+Info}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structExpr_a4fde82477256ee85f3a906263549082a}{p\+Agg\+Info}}
+\item 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+union \{\\
+\>\mbox{\hyperlink{structTable}{Table}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structExpr_a27c8824b41d853eeeebe61cf3ac1ae5a}{pTab}}\\
+\>\mbox{\hyperlink{structWindow}{Window}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structExpr_ab20f317c03ee3a78fe0b10bd306f6a26}{pWin}}\\
+\>struct \{\\
+\>\>int \mbox{\hyperlink{structExpr_a5d6de5cfa5b98166d0b0155e68b70ca0}{iAddr}}\\
+\>\>int \mbox{\hyperlink{structExpr_aec6c804f97e61be1e091862ee9bf4aad}{regReturn}}\\
+\>\} \mbox{\hyperlink{structExpr_a7f017d598c5fd1b62c4d9675366c1085}{sub}}\\
+\} \mbox{\hyperlink{structExpr_a2db42b9b56a7f97c3e47a93e8580107b}{y}}\\
+
+\end{tabbing}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structExpr_ad8f1faf0b235ffa1aae90034e0d5c85d}\label{structExpr_ad8f1faf0b235ffa1aae90034e0d5c85d} 
+\index{Expr@{Expr}!affExpr@{affExpr}}
+\index{affExpr@{affExpr}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{affExpr}{affExpr}}
+{\footnotesize\ttfamily char Expr\+::aff\+Expr}
+
+\Hypertarget{structExpr_aebac9ee7e6aa7adca63969d3ba8d0ded}\label{structExpr_aebac9ee7e6aa7adca63969d3ba8d0ded} 
+\index{Expr@{Expr}!flags@{flags}}
+\index{flags@{flags}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{flags}{flags}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} Expr\+::flags}
+
+\Hypertarget{structExpr_a5d6de5cfa5b98166d0b0155e68b70ca0}\label{structExpr_a5d6de5cfa5b98166d0b0155e68b70ca0} 
+\index{Expr@{Expr}!iAddr@{iAddr}}
+\index{iAddr@{iAddr}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{iAddr}{iAddr}}
+{\footnotesize\ttfamily int Expr\+::i\+Addr}
+
+\Hypertarget{structExpr_a9fe0ed6360b0a4cf5b67ab8def922033}\label{structExpr_a9fe0ed6360b0a4cf5b67ab8def922033} 
+\index{Expr@{Expr}!iAgg@{iAgg}}
+\index{iAgg@{iAgg}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{iAgg}{iAgg}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a7b32340f65cd15f029caad258fb3355c}{i16}} Expr\+::i\+Agg}
+
+\Hypertarget{structExpr_ad19251a8eb6db3cf0bdffe0dcb07eeba}\label{structExpr_ad19251a8eb6db3cf0bdffe0dcb07eeba} 
+\index{Expr@{Expr}!iColumn@{iColumn}}
+\index{iColumn@{iColumn}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{iColumn}{iColumn}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a8f09a8707e1c321e17c3625018c599ce}{yn\+Var}} Expr\+::i\+Column}
+
+\Hypertarget{structExpr_a93a48b00f0a6a7dfce05aeefc41e25e3}\label{structExpr_a93a48b00f0a6a7dfce05aeefc41e25e3} 
+\index{Expr@{Expr}!iJoin@{iJoin}}
+\index{iJoin@{iJoin}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{iJoin}{iJoin}}
+{\footnotesize\ttfamily int Expr\+::i\+Join}
+
+\Hypertarget{structExpr_a983b3fb27f0c0017b942f38749ee77db}\label{structExpr_a983b3fb27f0c0017b942f38749ee77db} 
+\index{Expr@{Expr}!iOfst@{iOfst}}
+\index{iOfst@{iOfst}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{iOfst}{iOfst}}
+{\footnotesize\ttfamily int Expr\+::i\+Ofst}
+
+\Hypertarget{structExpr_af8e273f4d7d173bfb5996ed09054611c}\label{structExpr_af8e273f4d7d173bfb5996ed09054611c} 
+\index{Expr@{Expr}!iTable@{iTable}}
+\index{iTable@{iTable}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{iTable}{iTable}}
+{\footnotesize\ttfamily int Expr\+::i\+Table}
+
+\Hypertarget{structExpr_a9ea4dff760e0008488807701c6102605}\label{structExpr_a9ea4dff760e0008488807701c6102605} 
+\index{Expr@{Expr}!iValue@{iValue}}
+\index{iValue@{iValue}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{iValue}{iValue}}
+{\footnotesize\ttfamily int Expr\+::i\+Value}
+
+\Hypertarget{structExpr_a5a893ea309f801f23404e7e5ac02732b}\label{structExpr_a5a893ea309f801f23404e7e5ac02732b} 
+\index{Expr@{Expr}!nHeight@{nHeight}}
+\index{nHeight@{nHeight}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{nHeight}{nHeight}}
+{\footnotesize\ttfamily int Expr\+::n\+Height}
+
+\Hypertarget{structExpr_a101c55ddb6c149d95f0327831eb78225}\label{structExpr_a101c55ddb6c149d95f0327831eb78225} 
+\index{Expr@{Expr}!op@{op}}
+\index{op@{op}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{op}{op}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Expr\+::op}
+
+\Hypertarget{structExpr_a0eacba0a2a6977e434b096b1cb9d5b9e}\label{structExpr_a0eacba0a2a6977e434b096b1cb9d5b9e} 
+\index{Expr@{Expr}!op2@{op2}}
+\index{op2@{op2}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{op2}{op2}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Expr\+::op2}
+
+\Hypertarget{structExpr_a4fde82477256ee85f3a906263549082a}\label{structExpr_a4fde82477256ee85f3a906263549082a} 
+\index{Expr@{Expr}!pAggInfo@{pAggInfo}}
+\index{pAggInfo@{pAggInfo}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{pAggInfo}{pAggInfo}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAggInfo}{Agg\+Info}}\texorpdfstring{$\ast$}{*} Expr\+::p\+Agg\+Info}
+
+\Hypertarget{structExpr_a0a78282ae0d696f4a25013a12e38b1ba}\label{structExpr_a0a78282ae0d696f4a25013a12e38b1ba} 
+\index{Expr@{Expr}!pLeft@{pLeft}}
+\index{pLeft@{pLeft}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{pLeft}{pLeft}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExpr}{Expr}}\texorpdfstring{$\ast$}{*} Expr\+::p\+Left}
+
+\Hypertarget{structExpr_ac7107bf192a8080b919350925cc35dd8}\label{structExpr_ac7107bf192a8080b919350925cc35dd8} 
+\index{Expr@{Expr}!pList@{pList}}
+\index{pList@{pList}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{pList}{pList}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExprList}{Expr\+List}}\texorpdfstring{$\ast$}{*} Expr\+::p\+List}
+
+\Hypertarget{structExpr_aa08c218d5b0b6f8882e8bf9ec8822a08}\label{structExpr_aa08c218d5b0b6f8882e8bf9ec8822a08} 
+\index{Expr@{Expr}!pRight@{pRight}}
+\index{pRight@{pRight}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{pRight}{pRight}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExpr}{Expr}}\texorpdfstring{$\ast$}{*} Expr\+::p\+Right}
+
+\Hypertarget{structExpr_a54e5186fdf157f8b4ae178919d8ff6b3}\label{structExpr_a54e5186fdf157f8b4ae178919d8ff6b3} 
+\index{Expr@{Expr}!pSelect@{pSelect}}
+\index{pSelect@{pSelect}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{pSelect}{pSelect}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSelect}{Select}}\texorpdfstring{$\ast$}{*} Expr\+::p\+Select}
+
+\Hypertarget{structExpr_a27c8824b41d853eeeebe61cf3ac1ae5a}\label{structExpr_a27c8824b41d853eeeebe61cf3ac1ae5a} 
+\index{Expr@{Expr}!pTab@{pTab}}
+\index{pTab@{pTab}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{pTab}{pTab}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structTable}{Table}}\texorpdfstring{$\ast$}{*} Expr\+::p\+Tab}
+
+\Hypertarget{structExpr_ab20f317c03ee3a78fe0b10bd306f6a26}\label{structExpr_ab20f317c03ee3a78fe0b10bd306f6a26} 
+\index{Expr@{Expr}!pWin@{pWin}}
+\index{pWin@{pWin}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{pWin}{pWin}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structWindow}{Window}}\texorpdfstring{$\ast$}{*} Expr\+::p\+Win}
+
+\Hypertarget{structExpr_aec6c804f97e61be1e091862ee9bf4aad}\label{structExpr_aec6c804f97e61be1e091862ee9bf4aad} 
+\index{Expr@{Expr}!regReturn@{regReturn}}
+\index{regReturn@{regReturn}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{regReturn}{regReturn}}
+{\footnotesize\ttfamily int Expr\+::reg\+Return}
+
+\Hypertarget{structExpr_a7f017d598c5fd1b62c4d9675366c1085}\label{structExpr_a7f017d598c5fd1b62c4d9675366c1085} 
+\index{Expr@{Expr}!sub@{sub}}
+\index{sub@{sub}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{[struct]}{[struct]}}
+{\footnotesize\ttfamily struct  \{ ... \}  Expr\+::sub}
+
+\Hypertarget{structExpr_aa1aae19ba6604af7c6e304fd70d92773}\label{structExpr_aa1aae19ba6604af7c6e304fd70d92773} 
+\index{Expr@{Expr}!u@{u}}
+\index{u@{u}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{[union]}{[union]}}
+{\footnotesize\ttfamily union  \{ ... \}  Expr\+::u}
+
+\Hypertarget{structExpr_a65da6faf5fb753f276bbb7e86232c7db}\label{structExpr_a65da6faf5fb753f276bbb7e86232c7db} 
+\index{Expr@{Expr}!w@{w}}
+\index{w@{w}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{[union]}{[union]}}
+{\footnotesize\ttfamily union  \{ ... \}  Expr\+::w}
+
+\Hypertarget{structExpr_a8096c0fffff760ba0f35889b007c95c0}\label{structExpr_a8096c0fffff760ba0f35889b007c95c0} 
+\index{Expr@{Expr}!x@{x}}
+\index{x@{x}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{[union]}{[union]}}
+{\footnotesize\ttfamily union  \{ ... \}  Expr\+::x}
+
+\Hypertarget{structExpr_a2db42b9b56a7f97c3e47a93e8580107b}\label{structExpr_a2db42b9b56a7f97c3e47a93e8580107b} 
+\index{Expr@{Expr}!y@{y}}
+\index{y@{y}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{[union]}{[union]}}
+{\footnotesize\ttfamily union  \{ ... \}  Expr\+::y}
+
+\Hypertarget{structExpr_af1f6b0c5fcfdd18a41f682b74e13c950}\label{structExpr_af1f6b0c5fcfdd18a41f682b74e13c950} 
+\index{Expr@{Expr}!zToken@{zToken}}
+\index{zToken@{zToken}!Expr@{Expr}}
+\doxysubsubsection{\texorpdfstring{zToken}{zToken}}
+{\footnotesize\ttfamily char\texorpdfstring{$\ast$}{*} Expr\+::z\+Token}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/sqlite3/\mbox{\hyperlink{sqlite3_8c}{sqlite3.\+c}}\end{DoxyCompactItemize}

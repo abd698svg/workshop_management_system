@@ -1,0 +1,241 @@
+\doxysection{build/\+\_\+deps/sqlitecpp-\/src/tests/\+Database\+\_\+test.cpp File Reference}
+\hypertarget{Database__test_8cpp}{}\label{Database__test_8cpp}\index{build/\_deps/sqlitecpp-\/src/tests/Database\_test.cpp@{build/\_deps/sqlitecpp-\/src/tests/Database\_test.cpp}}
+
+
+Test of a SQLite\+Cpp Database.  
+
+
+{\ttfamily \#include $<$SQLite\+Cpp/\+Database.\+h$>$}\newline
+{\ttfamily \#include $<$sqlite3.\+h$>$}\newline
+{\ttfamily \#include $<$gtest/gtest.\+h$>$}\newline
+{\ttfamily \#include $<$cstdio$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+Include dependency graph for Database\+\_\+test.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Database__test_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{Database__test_8cpp_ad2fb5b8d779a0fea86d1c05de8a64a3b}{TEST}} (Database, ctor\+Exec\+Create\+Drop\+Exist)
+\item 
+\mbox{\hyperlink{Database__test_8cpp_a426d8fe2a56b2951eac188dd6629ac51}{TEST}} (Database, create\+Close\+Reopen)
+\item 
+\mbox{\hyperlink{Database__test_8cpp_a33e30599f111f742cffede36a50b6126}{TEST}} (Database, in\+Memory)
+\item 
+\mbox{\hyperlink{Database__test_8cpp_aae30bb1a2b08d21982c3164fac3d51b3}{TEST}} (Database, backup)
+\item 
+\mbox{\hyperlink{Database__test_8cpp_a1afa86af3fd9e9a743c6ad26161728ab}{TEST}} (Database, exec)
+\item 
+\mbox{\hyperlink{Database__test_8cpp_ad2abbfd81e7d2681fd0edac0fcce0249}{TEST}} (Database, try\+Exec)
+\item 
+\mbox{\hyperlink{Database__test_8cpp_ad533aef9a1ecaa2b633bfac35c4ffa69}{TEST}} (Database, exec\+And\+Get)
+\item 
+\mbox{\hyperlink{Database__test_8cpp_a213a3f75fa02d91a965ac6b712766f8a}{TEST}} (Database, exec\+Exception)
+\item 
+\mbox{\hyperlink{Database__test_8cpp_aaeaaafed93d63c630ce6d9f4f7202b7d}{TEST}} (Database, try\+Exec\+Error)
+\item 
+\mbox{\hyperlink{Database__test_8cpp_aa484f36577fea074d60b4022543d3cc4}{TEST}} (Database, create\+Function)
+\item 
+\mbox{\hyperlink{Database__test_8cpp_aae031c979c69ac0a5df2e60373537c3d}{TEST}} (Database, load\+Extension)
+\item 
+\mbox{\hyperlink{Database__test_8cpp_ac41f9df2260b8a15a638ca411eec42fd}{TEST}} (Database, get\+Header\+Info)
+\item 
+\mbox{\hyperlink{Database__test_8cpp_a4a28c6468a7a20e38e163793c0e0c262}{TEST}} (Database, encrypt\+And\+Decrypt)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Test of a SQLite\+Cpp Database. 
+
+Copyright (c) 2012-\/2023 Sebastien Rombauts (\href{mailto:sebastien.rombauts@gmail.com}{\texttt{ sebastien.\+rombauts@gmail.\+com}})
+
+Distributed under the MIT License (MIT) (See accompanying file LICENSE.\+txt or copy at \href{http://opensource.org/licenses/MIT}{\texttt{ http\+://opensource.\+org/licenses/\+MIT}}) 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{Database__test_8cpp_aae30bb1a2b08d21982c3164fac3d51b3}\label{Database__test_8cpp_aae30bb1a2b08d21982c3164fac3d51b3} 
+\index{Database\_test.cpp@{Database\_test.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!Database\_test.cpp@{Database\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [1/13]}}
+{\footnotesize\ttfamily TEST (\begin{DoxyParamCaption}\item[{Database}]{,  }\item[{backup}]{ }\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Database__test_8cpp_aae30bb1a2b08d21982c3164fac3d51b3_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{Database__test_8cpp_a426d8fe2a56b2951eac188dd6629ac51}\label{Database__test_8cpp_a426d8fe2a56b2951eac188dd6629ac51} 
+\index{Database\_test.cpp@{Database\_test.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!Database\_test.cpp@{Database\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [2/13]}}
+{\footnotesize\ttfamily TEST (\begin{DoxyParamCaption}\item[{Database}]{,  }\item[{create\+Close\+Reopen}]{ }\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Database__test_8cpp_a426d8fe2a56b2951eac188dd6629ac51_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{Database__test_8cpp_aa484f36577fea074d60b4022543d3cc4}\label{Database__test_8cpp_aa484f36577fea074d60b4022543d3cc4} 
+\index{Database\_test.cpp@{Database\_test.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!Database\_test.cpp@{Database\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [3/13]}}
+{\footnotesize\ttfamily TEST (\begin{DoxyParamCaption}\item[{Database}]{,  }\item[{create\+Function}]{ }\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Database__test_8cpp_aa484f36577fea074d60b4022543d3cc4_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{Database__test_8cpp_ad2fb5b8d779a0fea86d1c05de8a64a3b}\label{Database__test_8cpp_ad2fb5b8d779a0fea86d1c05de8a64a3b} 
+\index{Database\_test.cpp@{Database\_test.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!Database\_test.cpp@{Database\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [4/13]}}
+{\footnotesize\ttfamily TEST (\begin{DoxyParamCaption}\item[{Database}]{,  }\item[{ctor\+Exec\+Create\+Drop\+Exist}]{ }\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Database__test_8cpp_ad2fb5b8d779a0fea86d1c05de8a64a3b_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{Database__test_8cpp_a4a28c6468a7a20e38e163793c0e0c262}\label{Database__test_8cpp_a4a28c6468a7a20e38e163793c0e0c262} 
+\index{Database\_test.cpp@{Database\_test.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!Database\_test.cpp@{Database\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [5/13]}}
+{\footnotesize\ttfamily TEST (\begin{DoxyParamCaption}\item[{Database}]{,  }\item[{encrypt\+And\+Decrypt}]{ }\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Database__test_8cpp_a4a28c6468a7a20e38e163793c0e0c262_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{Database__test_8cpp_a1afa86af3fd9e9a743c6ad26161728ab}\label{Database__test_8cpp_a1afa86af3fd9e9a743c6ad26161728ab} 
+\index{Database\_test.cpp@{Database\_test.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!Database\_test.cpp@{Database\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [6/13]}}
+{\footnotesize\ttfamily TEST (\begin{DoxyParamCaption}\item[{Database}]{,  }\item[{exec}]{ }\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Database__test_8cpp_a1afa86af3fd9e9a743c6ad26161728ab_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{Database__test_8cpp_ad533aef9a1ecaa2b633bfac35c4ffa69}\label{Database__test_8cpp_ad533aef9a1ecaa2b633bfac35c4ffa69} 
+\index{Database\_test.cpp@{Database\_test.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!Database\_test.cpp@{Database\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [7/13]}}
+{\footnotesize\ttfamily TEST (\begin{DoxyParamCaption}\item[{Database}]{,  }\item[{exec\+And\+Get}]{ }\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Database__test_8cpp_ad533aef9a1ecaa2b633bfac35c4ffa69_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{Database__test_8cpp_a213a3f75fa02d91a965ac6b712766f8a}\label{Database__test_8cpp_a213a3f75fa02d91a965ac6b712766f8a} 
+\index{Database\_test.cpp@{Database\_test.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!Database\_test.cpp@{Database\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [8/13]}}
+{\footnotesize\ttfamily TEST (\begin{DoxyParamCaption}\item[{Database}]{,  }\item[{exec\+Exception}]{ }\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Database__test_8cpp_a213a3f75fa02d91a965ac6b712766f8a_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{Database__test_8cpp_ac41f9df2260b8a15a638ca411eec42fd}\label{Database__test_8cpp_ac41f9df2260b8a15a638ca411eec42fd} 
+\index{Database\_test.cpp@{Database\_test.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!Database\_test.cpp@{Database\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [9/13]}}
+{\footnotesize\ttfamily TEST (\begin{DoxyParamCaption}\item[{Database}]{,  }\item[{get\+Header\+Info}]{ }\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Database__test_8cpp_ac41f9df2260b8a15a638ca411eec42fd_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{Database__test_8cpp_a33e30599f111f742cffede36a50b6126}\label{Database__test_8cpp_a33e30599f111f742cffede36a50b6126} 
+\index{Database\_test.cpp@{Database\_test.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!Database\_test.cpp@{Database\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [10/13]}}
+{\footnotesize\ttfamily TEST (\begin{DoxyParamCaption}\item[{Database}]{,  }\item[{in\+Memory}]{ }\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Database__test_8cpp_a33e30599f111f742cffede36a50b6126_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{Database__test_8cpp_aae031c979c69ac0a5df2e60373537c3d}\label{Database__test_8cpp_aae031c979c69ac0a5df2e60373537c3d} 
+\index{Database\_test.cpp@{Database\_test.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!Database\_test.cpp@{Database\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [11/13]}}
+{\footnotesize\ttfamily TEST (\begin{DoxyParamCaption}\item[{Database}]{,  }\item[{load\+Extension}]{ }\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Database__test_8cpp_aae031c979c69ac0a5df2e60373537c3d_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{Database__test_8cpp_ad2abbfd81e7d2681fd0edac0fcce0249}\label{Database__test_8cpp_ad2abbfd81e7d2681fd0edac0fcce0249} 
+\index{Database\_test.cpp@{Database\_test.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!Database\_test.cpp@{Database\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [12/13]}}
+{\footnotesize\ttfamily TEST (\begin{DoxyParamCaption}\item[{Database}]{,  }\item[{try\+Exec}]{ }\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Database__test_8cpp_ad2abbfd81e7d2681fd0edac0fcce0249_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{Database__test_8cpp_aaeaaafed93d63c630ce6d9f4f7202b7d}\label{Database__test_8cpp_aaeaaafed93d63c630ce6d9f4f7202b7d} 
+\index{Database\_test.cpp@{Database\_test.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!Database\_test.cpp@{Database\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [13/13]}}
+{\footnotesize\ttfamily TEST (\begin{DoxyParamCaption}\item[{Database}]{,  }\item[{try\+Exec\+Error}]{ }\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Database__test_8cpp_aaeaaafed93d63c630ce6d9f4f7202b7d_cgraph}
+\end{center}
+\end{figure}

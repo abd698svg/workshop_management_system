@@ -1,0 +1,289 @@
+\doxysection{Statement.\+h}
+\hypertarget{Statement_8h_source}{}\label{Statement_8h_source}\index{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/Statement.h@{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/Statement.h}}
+\mbox{\hyperlink{Statement_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{SQLiteCppExport_8h}{SQLiteCpp/SQLiteCppExport.h}}>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{Exception_8h}{SQLiteCpp/Exception.h}}>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{Utils_8h}{SQLiteCpp/Utils.h}}>}\ \textcolor{comment}{//\ SQLITECPP\_PURE\_FUNC}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ Forward\ declarations\ to\ avoid\ inclusion\ of\ <sqlite3.h>\ in\ a\ header}}
+\DoxyCodeLine{00022\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structsqlite3}{sqlite3}};}
+\DoxyCodeLine{00023\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceSQLite}{SQLite}}}
+\DoxyCodeLine{00026\ \{}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ Forward\ declaration}}
+\DoxyCodeLine{00029\ \textcolor{keyword}{class\ }Database;}
+\DoxyCodeLine{00030\ \textcolor{keyword}{class\ }\mbox{\hyperlink{structColumn}{Column}};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespaceSQLite_a93a8218a1378c4c6548f7e3fe78d7775}{OK}};\ }
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00051\ \textcolor{keyword}{class\ }\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \mbox{\hyperlink{classSQLite_1_1Statement}{Statement}}}
+\DoxyCodeLine{00052\ \{}
+\DoxyCodeLine{00053\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00062\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Statement}{Statement}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSQLite_1_1Database}{Database}}\&\ aDatabase,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apQuery);}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00072\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Statement_a9e9901647d148f96623a59af3e0f60ee}{Statement}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSQLite_1_1Database}{Database}}\&\ aDatabase,\ \textcolor{keyword}{const}\ std::string\&\ aQuery)\ :}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Statement}{Statement}}(aDatabase,\ aQuery.c\_str())}
+\DoxyCodeLine{00074\ \ \ \ \ \{\}}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{comment}{//\ Statement\ is\ non-\/copyable}}
+\DoxyCodeLine{00077\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Statement_a567c8ae3d2565ab65cdbd22a32eeb8fc}{Statement}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSQLite_1_1Statement}{Statement}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00078\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Statement}{Statement}}\&\ \mbox{\hyperlink{classSQLite_1_1Statement_adf563a886e49a0100c29da4e097baaa6}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSQLite_1_1Statement}{Statement}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{comment}{//\ TODO:\ Change\ Statement\ move\ constructor\ to\ default}}
+\DoxyCodeLine{00081\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Statement}{Statement}}(\mbox{\hyperlink{classSQLite_1_1Statement}{Statement}}\&\&\ aStatement)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{00082\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Statement}{Statement}}\&\ \mbox{\hyperlink{classSQLite_1_1Statement_afe1436a3531d1c98d86b5f2b254b0211}{operator=}}(\mbox{\hyperlink{classSQLite_1_1Statement}{Statement}}\&\&\ aStatement)\ \textcolor{keyword}{noexcept}\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00086\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Statement_ad271ce93ef44b75e7f8ac1cf04925356}{\string~Statement}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordtype}{void}\ reset();}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordtype}{int}\ tryReset()\ noexcept;}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keywordtype}{void}\ clearBindings();\ \textcolor{comment}{//\ throw(SQLite::Exception)}}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{comment}{//\ Bind\ a\ value\ to\ a\ parameter\ of\ the\ SQL\ statement,}}
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{comment}{//\ in\ the\ form\ "{}?"{}\ (unnamed),\ "{}?NNN"{},\ "{}:VVV"{},\ "{}@VVV"{}\ or\ "{}\$VVV"{}.}}
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{comment}{//\ Can\ use\ the\ parameter\ index,\ starting\ from\ "{}1"{},\ to\ the\ higher\ NNN\ value,}}
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{comment}{//\ or\ the\ complete\ parameter\ name\ "{}?NNN"{},\ "{}:VVV"{},\ "{}@VVV"{}\ or\ "{}\$VVV"{}}}
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{comment}{//\ (prefixed\ with\ the\ corresponding\ sign\ "{}?"{},\ "{}:"{},\ "{}@"{}\ or\ "{}\$"{})}}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{comment}{//\ Note\ that\ for\ text\ and\ blob\ values,\ the\ SQLITE\_TRANSIENT\ flag\ is\ used,}}
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{comment}{//\ which\ tell\ the\ sqlite\ library\ to\ make\ its\ own\ copy\ of\ the\ data\ before\ the\ bind()\ call\ returns.}}
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{comment}{//\ This\ choice\ is\ done\ to\ prevent\ any\ common\ misuses,\ like\ passing\ a\ pointer\ to\ a}}
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{comment}{//\ dynamic\ allocated\ and\ temporary\ variable\ (a\ std::string\ for\ instance).}}
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{comment}{//\ This\ is\ under-\/optimized\ for\ static\ data\ (a\ static\ text\ define\ in\ code)}}
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{comment}{//\ as\ well\ as\ for\ dynamic\ allocated\ buffer\ which\ could\ be\ transfer\ to\ sqlite}}
+\DoxyCodeLine{00119\ \ \ \ \ \textcolor{comment}{//\ instead\ of\ being\ copied.}}
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{comment}{//\ =>\ if\ you\ know\ what\ you\ are\ doing,\ use\ bindNoCopy()\ instead\ of\ bind()}}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00122\ \ \ \ \ \mbox{\hyperlink{Utils_8h_aca1d9943318615149839b20dd8f2aedf}{SQLITECPP\_PURE\_FUNC}}}
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{keywordtype}{int}\ getIndex(const\ \textcolor{keywordtype}{char}\ *\ const\ apName)\ const;}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(const\ \textcolor{keywordtype}{int}\ aIndex,\ const\ int32\_t\ \ \ \ \ \ \ aValue);}
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(const\ \textcolor{keywordtype}{int}\ aIndex,\ const\ uint32\_t\ \ \ \ \ \ aValue);}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(const\ \textcolor{keywordtype}{int}\ aIndex,\ const\ int64\_t\ \ \ \ \ \ \ aValue);}
+\DoxyCodeLine{00140\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(const\ \textcolor{keywordtype}{int}\ aIndex,\ const\ \textcolor{keywordtype}{double}\ \ \ \ \ \ \ \ aValue);}
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(const\ \textcolor{keywordtype}{int}\ aIndex,\ const\ \mbox{\hyperlink{namespacestd}{std}}::\textcolor{keywordtype}{string}\&\ \ aValue);}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(const\ \textcolor{keywordtype}{int}\ aIndex,\ const\ \textcolor{keywordtype}{char}*\ \ \ \ \ \ \ \ \ apValue);}
+\DoxyCodeLine{00158\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(const\ \textcolor{keywordtype}{int}\ aIndex,\ const\ \textcolor{keywordtype}{void}*\ \ \ \ \ \ \ \ \ apValue,\ const\ \textcolor{keywordtype}{int}\ aSize);}
+\DoxyCodeLine{00166\ \ \ \ \ \textcolor{keywordtype}{void}\ bindNoCopy(const\ \textcolor{keywordtype}{int}\ aIndex,\ const\ \mbox{\hyperlink{namespacestd}{std}}::\textcolor{keywordtype}{string}\&\ \ \ \ aValue);}
+\DoxyCodeLine{00174\ \ \ \ \ \textcolor{keywordtype}{void}\ bindNoCopy(const\ \textcolor{keywordtype}{int}\ aIndex,\ const\ \textcolor{keywordtype}{char}*\ \ \ \ \ \ \ \ \ \ \ apValue);}
+\DoxyCodeLine{00180\ \ \ \ \ \textcolor{keywordtype}{void}\ bindNoCopy(const\ \textcolor{keywordtype}{int}\ aIndex,\ const\ \textcolor{keywordtype}{void}*\ \ \ \ \ \ \ \ \ \ \ apValue,\ const\ \textcolor{keywordtype}{int}\ aSize);}
+\DoxyCodeLine{00186\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(const\ \textcolor{keywordtype}{int}\ aIndex);}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00191\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(const\ \textcolor{keywordtype}{char}*\ apName,\ const\ int32\_t\ \ \ \ \ \ \ \ \ aValue)}
+\DoxyCodeLine{00192\ \ \ \ \ \{}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(getIndex(apName),\ aValue);}
+\DoxyCodeLine{00194\ \ \ \ \ \}}
+\DoxyCodeLine{00198\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_a044a368059fb4af55ae79b371d4fe938}{bind}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apName,\ \textcolor{keyword}{const}\ uint32\_t\ \ \ \ \ \ \ \ aValue)}
+\DoxyCodeLine{00199\ \ \ \ \ \{}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(getIndex(apName),\ aValue);}
+\DoxyCodeLine{00201\ \ \ \ \ \}}
+\DoxyCodeLine{00205\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_a3fba6407d0252c847a16ac91a73b5164}{bind}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apName,\ \textcolor{keyword}{const}\ int64\_t\ \ \ \ \ \ \ \ \ aValue)}
+\DoxyCodeLine{00206\ \ \ \ \ \{}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(getIndex(apName),\ aValue);}
+\DoxyCodeLine{00208\ \ \ \ \ \}}
+\DoxyCodeLine{00212\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_ad247d1e2775207aac22bc82807332e21}{bind}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apName,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ \ \ \ \ \ \ \ \ \ aValue)}
+\DoxyCodeLine{00213\ \ \ \ \ \{}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(getIndex(apName),\ aValue);}
+\DoxyCodeLine{00215\ \ \ \ \ \}}
+\DoxyCodeLine{00221\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_a34f6445bf7a421efedf39a94459a099b}{bind}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apName,\ \textcolor{keyword}{const}\ std::string\&\ \ \ \ aValue)}
+\DoxyCodeLine{00222\ \ \ \ \ \{}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(getIndex(apName),\ aValue);}
+\DoxyCodeLine{00224\ \ \ \ \ \}}
+\DoxyCodeLine{00230\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_a921dbcb0e1df45cf5af9960517bb5faf}{bind}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apName,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \ \ \ \ \ \ \ \ \ \ apValue)}
+\DoxyCodeLine{00231\ \ \ \ \ \{}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(getIndex(apName),\ apValue);}
+\DoxyCodeLine{00233\ \ \ \ \ \}}
+\DoxyCodeLine{00239\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_a71bbd153c6235c9b89a275ead80ea2ee}{bind}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apName,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*\ \ \ \ \ \ \ \ \ \ \ apValue,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ aSize)}
+\DoxyCodeLine{00240\ \ \ \ \ \{}
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(getIndex(apName),\ apValue,\ aSize);}
+\DoxyCodeLine{00242\ \ \ \ \ \}}
+\DoxyCodeLine{00250\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_a8a7f3fe40a4f4f16a4cfcc38b58efe9a}{bindNoCopy}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apName,\ \textcolor{keyword}{const}\ std::string\&\ \ aValue)}
+\DoxyCodeLine{00251\ \ \ \ \ \{}
+\DoxyCodeLine{00252\ \ \ \ \ \ \ \ \ bindNoCopy(getIndex(apName),\ aValue);}
+\DoxyCodeLine{00253\ \ \ \ \ \}}
+\DoxyCodeLine{00261\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_a4e60a3ed3437b9f98003b07d14fa7f40}{bindNoCopy}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apName,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \ \ \ \ \ \ \ \ apValue)}
+\DoxyCodeLine{00262\ \ \ \ \ \{}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ bindNoCopy(getIndex(apName),\ apValue);}
+\DoxyCodeLine{00264\ \ \ \ \ \}}
+\DoxyCodeLine{00270\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_a952f1c540d14e21f1c39c5ce87e3f73c}{bindNoCopy}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apName,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*\ \ \ \ \ \ \ \ \ apValue,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ aSize)}
+\DoxyCodeLine{00271\ \ \ \ \ \{}
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ bindNoCopy(getIndex(apName),\ apValue,\ aSize);}
+\DoxyCodeLine{00273\ \ \ \ \ \}}
+\DoxyCodeLine{00279\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_a949c6cb4d2620376d6afaf4c55e4b3e7}{bind}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apName)\ \textcolor{comment}{//\ bind\ NULL\ value}}
+\DoxyCodeLine{00280\ \ \ \ \ \{}
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(getIndex(apName));}
+\DoxyCodeLine{00282\ \ \ \ \ \}}
+\DoxyCodeLine{00283\ }
+\DoxyCodeLine{00284\ }
+\DoxyCodeLine{00288\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_aba10d24d50117889ecb974f1c095eca6}{bind}}(\textcolor{keyword}{const}\ std::string\&\ aName,\ \textcolor{keyword}{const}\ int32\_t\ \ \ \ \ \ \ \ \ aValue)}
+\DoxyCodeLine{00289\ \ \ \ \ \{}
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(aName.c\_str(),\ aValue);}
+\DoxyCodeLine{00291\ \ \ \ \ \}}
+\DoxyCodeLine{00295\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_a7c1f97d551ad9a143527b2bba31fc448}{bind}}(\textcolor{keyword}{const}\ std::string\&\ aName,\ \textcolor{keyword}{const}\ uint32\_t\ \ \ \ \ \ \ \ aValue)}
+\DoxyCodeLine{00296\ \ \ \ \ \{}
+\DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(aName.c\_str(),\ aValue);}
+\DoxyCodeLine{00298\ \ \ \ \ \}}
+\DoxyCodeLine{00302\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_a323db6ed461697a98b479668a33164ff}{bind}}(\textcolor{keyword}{const}\ std::string\&\ aName,\ \textcolor{keyword}{const}\ int64\_t\ \ \ \ \ \ \ \ \ aValue)}
+\DoxyCodeLine{00303\ \ \ \ \ \{}
+\DoxyCodeLine{00304\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(aName.c\_str(),\ aValue);}
+\DoxyCodeLine{00305\ \ \ \ \ \}}
+\DoxyCodeLine{00309\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_af1a480de642c469a543d33f1ce51ba1d}{bind}}(\textcolor{keyword}{const}\ std::string\&\ aName,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ \ \ \ \ \ \ \ \ \ aValue)}
+\DoxyCodeLine{00310\ \ \ \ \ \{}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(aName.c\_str(),\ aValue);}
+\DoxyCodeLine{00312\ \ \ \ \ \}}
+\DoxyCodeLine{00318\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_a60eb719ac2acb3ee4efc756978963462}{bind}}(\textcolor{keyword}{const}\ std::string\&\ aName,\ \textcolor{keyword}{const}\ std::string\&\ \ \ \ aValue)}
+\DoxyCodeLine{00319\ \ \ \ \ \{}
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(aName.c\_str(),\ aValue);}
+\DoxyCodeLine{00321\ \ \ \ \ \}}
+\DoxyCodeLine{00327\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_af81c6b956f5aa821119cf593658c5657}{bind}}(\textcolor{keyword}{const}\ std::string\&\ aName,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \ \ \ \ \ \ \ \ \ \ apValue)}
+\DoxyCodeLine{00328\ \ \ \ \ \{}
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(aName.c\_str(),\ apValue);}
+\DoxyCodeLine{00330\ \ \ \ \ \}}
+\DoxyCodeLine{00336\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_ab6df7e135fb1899f952c2556f9b46cbe}{bind}}(\textcolor{keyword}{const}\ std::string\&\ aName,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*\ \ \ \ \ \ \ \ \ \ \ apValue,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ aSize)}
+\DoxyCodeLine{00337\ \ \ \ \ \{}
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(aName.c\_str(),\ apValue,\ aSize);}
+\DoxyCodeLine{00339\ \ \ \ \ \}}
+\DoxyCodeLine{00347\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_a4df68d0e4d2f1e2187251747ddd26e3b}{bindNoCopy}}(\textcolor{keyword}{const}\ std::string\&\ aName,\ \textcolor{keyword}{const}\ std::string\&\ aValue)}
+\DoxyCodeLine{00348\ \ \ \ \ \{}
+\DoxyCodeLine{00349\ \ \ \ \ \ \ \ \ bindNoCopy(aName.c\_str(),\ aValue);}
+\DoxyCodeLine{00350\ \ \ \ \ \}}
+\DoxyCodeLine{00358\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_a1f52e04185f50efb98710274e09a3257}{bindNoCopy}}(\textcolor{keyword}{const}\ std::string\&\ aName,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \ \ \ \ \ \ \ apValue)}
+\DoxyCodeLine{00359\ \ \ \ \ \{}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ bindNoCopy(aName.c\_str(),\ apValue);}
+\DoxyCodeLine{00361\ \ \ \ \ \}}
+\DoxyCodeLine{00367\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_a7896bcd1309c82f77467f5d33549e073}{bindNoCopy}}(\textcolor{keyword}{const}\ std::string\&\ aName,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*\ \ \ \ \ \ \ \ apValue,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ aSize)}
+\DoxyCodeLine{00368\ \ \ \ \ \{}
+\DoxyCodeLine{00369\ \ \ \ \ \ \ \ \ bindNoCopy(aName.c\_str(),\ apValue,\ aSize);}
+\DoxyCodeLine{00370\ \ \ \ \ \}}
+\DoxyCodeLine{00376\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_a00d085bf57438b23205efb21c1e73aaa}{bind}}(\textcolor{keyword}{const}\ std::string\&\ aName)\ \textcolor{comment}{//\ bind\ NULL\ value}}
+\DoxyCodeLine{00377\ \ \ \ \ \{}
+\DoxyCodeLine{00378\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(aName.c\_str());}
+\DoxyCodeLine{00379\ \ \ \ \ \}}
+\DoxyCodeLine{00380\ }
+\DoxyCodeLine{00382\ }
+\DoxyCodeLine{00400\ \ \ \ \ \textcolor{keywordtype}{bool}\ executeStep();}
+\DoxyCodeLine{00401\ }
+\DoxyCodeLine{00413\ \ \ \ \ \textcolor{keywordtype}{int}\ tryExecuteStep()\ noexcept;}
+\DoxyCodeLine{00414\ }
+\DoxyCodeLine{00435\ \ \ \ \ \textcolor{keywordtype}{int}\ exec();}
+\DoxyCodeLine{00436\ }
+\DoxyCodeLine{00438\ }
+\DoxyCodeLine{00464\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Column}{Column}}\ \ getColumn(const\ \textcolor{keywordtype}{int}\ aIndex)\ const;}
+\DoxyCodeLine{00465\ }
+\DoxyCodeLine{00495\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Column}{Column}}\ \ getColumn(const\ \textcolor{keywordtype}{char}*\ apName)\ const;}
+\DoxyCodeLine{00496\ }
+\DoxyCodeLine{00497\ \textcolor{preprocessor}{\#if\ \_\_cplusplus\ >=\ 201402L\ ||\ (defined(\_MSC\_VER)\ \&\&\ \_MSC\_VER\ >=\ 1900)\ }\textcolor{comment}{//\ c++14:\ Visual\ Studio\ 2015}}
+\DoxyCodeLine{00517\ \ \ \ \ template<typename\ T,\ int\ N>}
+\DoxyCodeLine{00518\ \ \ \ \ T\ \ \ \ \ \ \ getColumns();}
+\DoxyCodeLine{00519\ }
+\DoxyCodeLine{00520\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00525\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}...\ Is>}
+\DoxyCodeLine{00526\ \ \ \ \ T\ \ \ \ \ \ \ getColumns(\textcolor{keyword}{const}\ std::integer\_sequence<int,\ Is...>);}
+\DoxyCodeLine{00527\ }
+\DoxyCodeLine{00528\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00529\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00530\ }
+\DoxyCodeLine{00540\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ isColumnNull(\textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ aIndex)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00541\ }
+\DoxyCodeLine{00551\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ isColumnNull(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apName)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00552\ }
+\DoxyCodeLine{00562\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ getColumnName(\textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ aIndex)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00563\ }
+\DoxyCodeLine{00564\ \textcolor{preprocessor}{\#ifdef\ SQLITE\_ENABLE\_COLUMN\_METADATA}}
+\DoxyCodeLine{00574\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ getColumnOriginName(\textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ aIndex)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00575\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00576\ }
+\DoxyCodeLine{00586\ \ \ \ \ \textcolor{keywordtype}{int}\ getColumnIndex(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apName)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00587\ }
+\DoxyCodeLine{00588\ }
+\DoxyCodeLine{00602\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ getColumnDeclaredType(\textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ aIndex)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00603\ }
+\DoxyCodeLine{00604\ }
+\DoxyCodeLine{00606\ \ \ \ \ \textcolor{keywordtype}{int}\ getChanges()\ const\ noexcept;}
+\DoxyCodeLine{00607\ }
+\DoxyCodeLine{00608\ }
+\DoxyCodeLine{00610\ }
+\DoxyCodeLine{00612\ \ \ \ \ const\ \mbox{\hyperlink{namespacestd}{std}}::\textcolor{keywordtype}{string}\&\ getQuery()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00613\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{00614\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ mQuery;}
+\DoxyCodeLine{00615\ \ \ \ \ \}}
+\DoxyCodeLine{00616\ }
+\DoxyCodeLine{00617\ \ \ \ \ \textcolor{comment}{//\ Return\ a\ UTF-\/8\ string\ containing\ the\ SQL\ text\ of\ prepared\ statement\ with\ bound\ parameters\ expanded.}}
+\DoxyCodeLine{00618\ \ \ \ \ std::string\ getExpandedSQL()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00619\ }
+\DoxyCodeLine{00621\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classSQLite_1_1Statement_a22128492b4d69ff338af6c04c750e564}{getColumnCount}}()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00622\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{00623\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ mColumnCount;}
+\DoxyCodeLine{00624\ \ \ \ \ \}}
+\DoxyCodeLine{00626\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classSQLite_1_1Statement_a99d5387b13c94a7fb0a9569f9e6dadf3}{hasRow}}()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00627\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{00628\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ mbHasRow;}
+\DoxyCodeLine{00629\ \ \ \ \ \}}
+\DoxyCodeLine{00631\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classSQLite_1_1Statement_a539966beb1d7bf39ffe4948d8348cdc5}{isDone}}()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00632\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{00633\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ mbDone;}
+\DoxyCodeLine{00634\ \ \ \ \ \}}
+\DoxyCodeLine{00635\ }
+\DoxyCodeLine{00637\ \ \ \ \ \textcolor{keywordtype}{int}\ getBindParameterCount()\ const\ noexcept;}
+\DoxyCodeLine{00638\ }
+\DoxyCodeLine{00640\ \ \ \ \ \textcolor{keywordtype}{int}\ getErrorCode()\ const\ noexcept;}
+\DoxyCodeLine{00642\ \ \ \ \ \textcolor{keywordtype}{int}\ getExtendedErrorCode()\ const\ noexcept;}
+\DoxyCodeLine{00644\ \ \ \ \ const\ \textcolor{keywordtype}{char}*\ getErrorMsg()\ const\ noexcept;}
+\DoxyCodeLine{00645\ }
+\DoxyCodeLine{00647\ \ \ \ \ using\ \mbox{\hyperlink{classSQLite_1_1Statement_aad4bd40a1c2cf107ae1587a86d596d6f}{TStatementPtr}}\ =\ \mbox{\hyperlink{namespacestd}{std}}::shared\_ptr<\mbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}>;}
+\DoxyCodeLine{00648\ }
+\DoxyCodeLine{00649\ private:}
+\DoxyCodeLine{00655\ \ \ \ \ \textcolor{keywordtype}{void}\ check(const\ \textcolor{keywordtype}{int}\ aRet)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00656\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{00657\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{namespaceSQLite_a93a8218a1378c4c6548f7e3fe78d7775}{SQLite::OK}}\ !=\ aRet)}
+\DoxyCodeLine{00658\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00659\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classSQLite_1_1Exception}{SQLite::Exception}}(mpSQLite,\ aRet);}
+\DoxyCodeLine{00660\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00661\ \ \ \ \ \}}
+\DoxyCodeLine{00662\ }
+\DoxyCodeLine{00666\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_adb0cbb4d299a36af8d854db85f39e4e5}{checkRow}}()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00667\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{00668\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{false}\ ==\ mbHasRow)}
+\DoxyCodeLine{00669\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00670\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classSQLite_1_1Exception}{SQLite::Exception}}(\textcolor{stringliteral}{"{}No\ row\ to\ get\ a\ column\ from.\ executeStep()\ was\ not\ called,\ or\ returned\ false."{}});}
+\DoxyCodeLine{00671\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00672\ \ \ \ \ \}}
+\DoxyCodeLine{00673\ }
+\DoxyCodeLine{00677\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Statement_aaf8dc48b37a892c89641bdf38eb802a4}{checkIndex}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ aIndex)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00678\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{00679\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((aIndex\ <\ 0)\ ||\ (aIndex\ >=\ mColumnCount))}
+\DoxyCodeLine{00680\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00681\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classSQLite_1_1Exception}{SQLite::Exception}}(\textcolor{stringliteral}{"{}Column\ index\ out\ of\ range."{}});}
+\DoxyCodeLine{00682\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00683\ \ \ \ \ \}}
+\DoxyCodeLine{00684\ }
+\DoxyCodeLine{00690\ \ \ \ \ TStatementPtr\ prepareStatement();}
+\DoxyCodeLine{00691\ }
+\DoxyCodeLine{00698\ \ \ \ \ \mbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\_stmt}}*\ getPreparedStatement()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00699\ }
+\DoxyCodeLine{00700\ \ \ \ \ std::string\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Statement_a55dca3d708ab6da6bfd86dbb7bec3197}{mQuery}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00701\ \ \ \ \ \mbox{\hyperlink{structsqlite3}{sqlite3}}*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Statement_aa0fe582a3fb27a96417f9a952d142e9b}{mpSQLite}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00702\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Statement_aad4bd40a1c2cf107ae1587a86d596d6f}{TStatementPtr}}\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Statement_af7b9e1eb5ac4024ed95ba433b2ee856b}{mpPreparedStatement}};\ \ \ \ }
+\DoxyCodeLine{00703\ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ mColumnCount\ =\ 0;\ \ \ \ \ \ \ }
+\DoxyCodeLine{00704\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ mbHasRow\ =\ \textcolor{keyword}{false};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00705\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ mbDone\ =\ \textcolor{keyword}{false};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00706\ }
+\DoxyCodeLine{00708\ \ \ \ \ \textcolor{keyword}{mutable}\ std::map<std::string,\ int>\ \ \mbox{\hyperlink{classSQLite_1_1Statement_a08db6e59419d994b495faa431f2942f6}{mColumnNames}};}
+\DoxyCodeLine{00709\ \};}
+\DoxyCodeLine{00710\ }
+\DoxyCodeLine{00711\ \}\ \ \textcolor{comment}{//\ namespace\ SQLite}}
+
+\end{DoxyCode}

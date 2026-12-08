@@ -1,0 +1,9 @@
+<map id="sqlite3BtreeSetAutoVacuum" name="sqlite3BtreeSetAutoVacuum">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,209,56"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#afa05d700ca373993fe6b0525b867feff" title=" " alt="" coords="260,5,395,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,29,246,25,247,30,210,34"/>
+<area shape="rect" id="Node000004" href="$sqlite3_8c.html#a460e4f89d1aeef4b4d334cfe8165da89" title=" " alt="" coords="257,55,397,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="210,52,244,56,243,61,209,57"/>
+<area shape="rect" id="Node000003" href="$sqlite3_8c.html#acf77da68932b6bc163c5e68547ecc3e7" title=" " alt="" coords="445,5,596,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="395,15,431,15,431,21,395,21"/>
+</map>

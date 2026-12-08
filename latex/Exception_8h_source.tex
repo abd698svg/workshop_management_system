@@ -1,0 +1,60 @@
+\doxysection{Exception.\+h}
+\hypertarget{Exception_8h_source}{}\label{Exception_8h_source}\index{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/Exception.h@{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/Exception.h}}
+\mbox{\hyperlink{Exception_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{SQLiteCppExport_8h}{SQLiteCpp/SQLiteCppExport.h}}>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <stdexcept>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ Forward\ declaration\ to\ avoid\ inclusion\ of\ <sqlite3.h>\ in\ a\ header}}
+\DoxyCodeLine{00018\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structsqlite3}{sqlite3}};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceSQLite}{SQLite}}}
+\DoxyCodeLine{00021\ \{}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{class\ }\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \mbox{\hyperlink{classSQLite_1_1Exception}{Exception}}\ :\ \textcolor{keyword}{public}\ std::runtime\_error}
+\DoxyCodeLine{00027\ \{}
+\DoxyCodeLine{00028\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00035\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Exception}{Exception}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ aErrorMessage,\ \textcolor{keywordtype}{int}\ ret);}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Exception_a38f8ddd045a8401d97b588997b9ae212}{Exception}}(\textcolor{keyword}{const}\ std::string\&\ aErrorMessage,\ \textcolor{keywordtype}{int}\ ret)\ :}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Exception}{Exception}}(aErrorMessage.c\_str(),\ ret)}
+\DoxyCodeLine{00039\ \ \ \ \ \{}
+\DoxyCodeLine{00040\ \ \ \ \ \}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classSQLite_1_1Exception_a159bb8d81091115f06e9b2dfa8048918}{Exception}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ aErrorMessage)\ :}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Exception}{Exception}}(aErrorMessage,\ -\/1)\ \textcolor{comment}{//\ 0\ would\ be\ SQLITE\_OK,\ which\ doesn't\ make\ sense}}
+\DoxyCodeLine{00049\ \ \ \ \ \{}
+\DoxyCodeLine{00050\ \ \ \ \ \}}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classSQLite_1_1Exception_aaae5744156a01a752ca62309b3f416c3}{Exception}}(\textcolor{keyword}{const}\ std::string\&\ aErrorMessage)\ :}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Exception}{Exception}}(aErrorMessage.c\_str(),\ -\/1)\ \textcolor{comment}{//\ 0\ would\ be\ SQLITE\_OK,\ which\ doesn't\ make\ sense}}
+\DoxyCodeLine{00053\ \ \ \ \ \{}
+\DoxyCodeLine{00054\ \ \ \ \ \}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classSQLite_1_1Exception}{Exception}}(\mbox{\hyperlink{structsqlite3}{sqlite3}}*\ apSQLite);}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00069\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Exception}{Exception}}(\mbox{\hyperlink{structsqlite3}{sqlite3}}*\ apSQLite,\ \textcolor{keywordtype}{int}\ ret);}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classSQLite_1_1Exception_ab559c67055dc9f66ffcadb3d17a13a7a}{getErrorCode}}()\ const\ noexcept}
+\DoxyCodeLine{00073\ \ \ \ \ \{}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ mErrcode;}
+\DoxyCodeLine{00075\ \ \ \ \ \}}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classSQLite_1_1Exception_a4d23f3e1096e782e1019f7bae8f3a93a}{getExtendedErrorCode}}()\ const\ noexcept}
+\DoxyCodeLine{00079\ \ \ \ \ \{}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ mExtendedErrcode;}
+\DoxyCodeLine{00081\ \ \ \ \ \}}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ getErrorStr()\ const\ noexcept;}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ private:}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keywordtype}{int}\ mErrcode;\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{int}\ mExtendedErrcode;\ }
+\DoxyCodeLine{00089\ \};}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \}\ \ \textcolor{comment}{//\ namespace\ SQLite}}
+
+\end{DoxyCode}

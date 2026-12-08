@@ -1,0 +1,28 @@
+\doxysection{Utils.\+h}
+\hypertarget{Utils_8h_source}{}\label{Utils_8h_source}\index{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/Utils.h@{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/Utils.h}}
+\mbox{\hyperlink{Utils_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ macro\ taken\ from\ https://github.com/nemequ/hedley/blob/master/hedley.h\ that\ was\ in\ public\ domain\ at\ this\ time}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#if\ defined(\_\_GNUC\_\_)\ ||\ defined(\_\_GNUG\_\_)\ ||\ defined(\_\_clang\_\_)\ ||\(\backslash\)}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{(defined(\_\_INTEL\_COMPILER)\ \&\&\ \_\_INTEL\_COMPILER\ >\ 1600)\ ||\(\backslash\)}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{(defined(\_\_ARMCC\_VERSION)\ \&\&\ \_\_ARMCC\_VERSION\ >\ 4010000)\ ||\(\backslash\)}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{(\(\backslash\)}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\ \ \ \ defined(\_\_TI\_COMPILER\_VERSION\_\_)\ \&\&\ (\(\backslash\)}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \_\_TI\_COMPILER\_VERSION\_\_\ >\ 8003000\ ||\(\backslash\)}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ (\_\_TI\_COMPILER\_VERSION\_\_\ >\ 7003000\ \&\&\ defined(\_\_TI\_GNU\_ATTRIBUTE\_SUPPORT\_\_))\(\backslash\)}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\ \ \ \ )\(\backslash\)}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{)}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#if\ defined(\_\_has\_attribute)}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#if\ !defined(SQLITECPP\_PURE\_FUNC)\ \&\&\ \_\_has\_attribute(pure)}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ SQLITECPP\_PURE\_FUNC\ \_\_attribute\_\_((pure))}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#if\ !defined(SQLITECPP\_PURE\_FUNC)}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ SQLITECPP\_PURE\_FUNC}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

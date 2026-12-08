@@ -1,0 +1,198 @@
+\doxysection{gmock-\/matchers\+\_\+test.h}
+\hypertarget{gmock-matchers__test_8h_source}{}\label{gmock-matchers__test_8h_source}\index{build/\_deps/sqlitecpp-\/src/googletest/googlemock/test/gmock-\/matchers\_test.h@{build/\_deps/sqlitecpp-\/src/googletest/googlemock/test/gmock-\/matchers\_test.h}}
+\mbox{\hyperlink{gmock-matchers__test_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2007,\ Google\ Inc.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ All\ rights\ reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ \ \ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ copyright\ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ in\ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ distribution.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ \ \ \ \ *\ Neither\ the\ name\ of\ Google\ Inc.\ nor\ the\ names\ of\ its}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived\ from}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ "{}AS\ IS"{}\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ LIMITED\ TO,\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ A\ PARTICULAR\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ OWNER\ OR\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ SPECIAL,\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ LIMITED\ TO,\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,}}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY}}
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT}}
+\DoxyCodeLine{00027\ \textcolor{comment}{//\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE}}
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{comment}{//\ Google\ Mock\ -\/\ a\ framework\ for\ writing\ C++\ mock\ classes.}}
+\DoxyCodeLine{00031\ \textcolor{comment}{//}}
+\DoxyCodeLine{00032\ \textcolor{comment}{//\ This\ file\ tests\ some\ commonly\ used\ argument\ matchers.}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#ifndef\ GOOGLEMOCK\_TEST\_GMOCK\_MATCHERS\_TEST\_H\_}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#define\ GOOGLEMOCK\_TEST\_GMOCK\_MATCHERS\_TEST\_H\_}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#include\ <string.h>}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#include\ <time.h>}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#include\ <array>}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#include\ <deque>}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#include\ <forward\_list>}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#include\ <iterator>}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#include\ <limits>}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#include\ <list>}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#include\ <set>}}
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#include\ <type\_traits>}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#include\ <unordered\_set>}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#include\ <utility>}}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gmock-matchers_8h}{gmock/gmock-\/matchers.h}}"{}}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gmock-more-matchers_8h}{gmock/gmock-\/more-\/matchers.h}}"{}}}
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gmock_8h}{gmock/gmock.h}}"{}}}
+\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gtest-spi_8h}{gtest/gtest-\/spi.h}}"{}}}
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gtest_8h}{gtest/gtest.h}}"{}}}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacetesting}{testing}}\ \{}
+\DoxyCodeLine{00067\ \textcolor{keyword}{namespace\ }gmock\_matchers\_test\ \{}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \textcolor{keyword}{using\ }std::greater;}
+\DoxyCodeLine{00070\ \textcolor{keyword}{using\ }std::less;}
+\DoxyCodeLine{00071\ \textcolor{keyword}{using\ }std::list;}
+\DoxyCodeLine{00072\ \textcolor{keyword}{using\ }std::make\_pair;}
+\DoxyCodeLine{00073\ \textcolor{keyword}{using\ }std::map;}
+\DoxyCodeLine{00074\ \textcolor{keyword}{using\ }std::multimap;}
+\DoxyCodeLine{00075\ \textcolor{keyword}{using\ }std::multiset;}
+\DoxyCodeLine{00076\ \textcolor{keyword}{using\ }std::ostream;}
+\DoxyCodeLine{00077\ \textcolor{keyword}{using\ }std::pair;}
+\DoxyCodeLine{00078\ \textcolor{keyword}{using\ }std::set;}
+\DoxyCodeLine{00079\ \textcolor{keyword}{using\ }std::stringstream;}
+\DoxyCodeLine{00080\ \textcolor{keyword}{using\ }std::vector;}
+\DoxyCodeLine{00081\ \textcolor{keyword}{using\ }testing::internal::DummyMatchResultListener;}
+\DoxyCodeLine{00082\ \textcolor{keyword}{using\ }testing::internal::ElementMatcherPair;}
+\DoxyCodeLine{00083\ \textcolor{keyword}{using\ }testing::internal::ElementMatcherPairs;}
+\DoxyCodeLine{00084\ \textcolor{keyword}{using\ }testing::internal::ElementsAreArrayMatcher;}
+\DoxyCodeLine{00085\ \textcolor{keyword}{using\ }testing::internal::ExplainMatchFailureTupleTo;}
+\DoxyCodeLine{00086\ \textcolor{keyword}{using\ }testing::internal::FloatingEqMatcher;}
+\DoxyCodeLine{00087\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_1_1internal_a0b5ca34cad987efb767ee62300489e6d}{testing::internal::FormatMatcherDescription}};}
+\DoxyCodeLine{00088\ \textcolor{keyword}{using\ }testing::internal::IsReadableTypeName;}
+\DoxyCodeLine{00089\ \textcolor{keyword}{using\ }testing::internal::MatchMatrix;}
+\DoxyCodeLine{00090\ \textcolor{keyword}{using\ }testing::internal::PredicateFormatterFromMatcher;}
+\DoxyCodeLine{00091\ \textcolor{keyword}{using\ }\mbox{\hyperlink{classtesting_1_1internal_1_1RE}{testing::internal::RE}};}
+\DoxyCodeLine{00092\ \textcolor{keyword}{using\ }testing::internal::StreamMatchResultListener;}
+\DoxyCodeLine{00093\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_1_1internal_a0bc587b0c4e6a800cdff5c014b0fe90a}{testing::internal::Strings}};}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \textcolor{comment}{//\ Helper\ for\ testing\ container-\/valued\ matchers\ in\ mock\ method\ context.\ It\ is}}
+\DoxyCodeLine{00096\ \textcolor{comment}{//\ important\ to\ test\ matchers\ in\ this\ context,\ since\ it\ requires\ additional\ type}}
+\DoxyCodeLine{00097\ \textcolor{comment}{//\ deduction\ beyond\ what\ EXPECT\_THAT\ does,\ thus\ making\ it\ more\ restrictive.}}
+\DoxyCodeLine{00098\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1ContainerHelper}{ContainerHelper}}\ \{}
+\DoxyCodeLine{00099\ \ \ \mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1ContainerHelper_acfc73c96f0d82484649c6037e2e71d38}{MOCK\_METHOD1}}(Call,\ \textcolor{keywordtype}{void}(std::vector<std::unique\_ptr<int>>));}
+\DoxyCodeLine{00100\ \};}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \textcolor{comment}{//\ For\ testing\ ExplainMatchResultTo().}}
+\DoxyCodeLine{00103\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00104\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1GtestGreaterThanMatcher}{GtestGreaterThanMatcher}}\ \{}
+\DoxyCodeLine{00105\ \ \ \textcolor{keyword}{using\ }\mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1GtestGreaterThanMatcher_a6d5955d1c75d6f56729af925aa1fc294}{is\_gtest\_matcher}}\ =\ void;}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1GtestGreaterThanMatcher_a4274ad4c7b7daf8911553bfb13bc607b}{DescribeTo}}(ostream*\ os)\textcolor{keyword}{\ const\ }\{\ *os\ <<\ \textcolor{stringliteral}{"{}is\ >\ "{}}\ <<\ \mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1GtestGreaterThanMatcher_a697cd7885fad63d9e54e7648e3c3065f}{rhs}};\ \}}
+\DoxyCodeLine{00108\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1GtestGreaterThanMatcher_ad872d939e52bfc52348debf8cb1bd65d}{DescribeNegationTo}}(ostream*\ os)\textcolor{keyword}{\ const\ }\{\ *os\ <<\ \textcolor{stringliteral}{"{}is\ <=\ "{}}\ <<\ \mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1GtestGreaterThanMatcher_a697cd7885fad63d9e54e7648e3c3065f}{rhs}};\ \}}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1GtestGreaterThanMatcher_aca3d131caab12c50ea825de1d5755361}{MatchAndExplain}}(T\ lhs,\ MatchResultListener*\ listener)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{keywordflow}{if}\ (lhs\ >\ \mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1GtestGreaterThanMatcher_a697cd7885fad63d9e54e7648e3c3065f}{rhs}})\ \{}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ *listener\ <<\ \textcolor{stringliteral}{"{}which\ is\ "{}}\ <<\ (lhs\ -\/\ \mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1GtestGreaterThanMatcher_a697cd7885fad63d9e54e7648e3c3065f}{rhs}})\ <<\ \textcolor{stringliteral}{"{}\ more\ than\ "{}}\ <<\ \mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1GtestGreaterThanMatcher_a697cd7885fad63d9e54e7648e3c3065f}{rhs}};}
+\DoxyCodeLine{00113\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (lhs\ ==\ \mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1GtestGreaterThanMatcher_a697cd7885fad63d9e54e7648e3c3065f}{rhs}})\ \{}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ *listener\ <<\ \textcolor{stringliteral}{"{}which\ is\ the\ same\ as\ "{}}\ <<\ \mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1GtestGreaterThanMatcher_a697cd7885fad63d9e54e7648e3c3065f}{rhs}};}
+\DoxyCodeLine{00115\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ *listener\ <<\ \textcolor{stringliteral}{"{}which\ is\ "{}}\ <<\ (\mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1GtestGreaterThanMatcher_a697cd7885fad63d9e54e7648e3c3065f}{rhs}}\ -\/\ lhs)\ <<\ \textcolor{stringliteral}{"{}\ less\ than\ "{}}\ <<\ \mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1GtestGreaterThanMatcher_a697cd7885fad63d9e54e7648e3c3065f}{rhs}};}
+\DoxyCodeLine{00117\ \ \ \ \ \}}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \ \ \ \ \textcolor{keywordflow}{return}\ lhs\ >\ \mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1GtestGreaterThanMatcher_a697cd7885fad63d9e54e7648e3c3065f}{rhs}};}
+\DoxyCodeLine{00120\ \ \ \}}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00122\ \ \ T\ \mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1GtestGreaterThanMatcher_a697cd7885fad63d9e54e7648e3c3065f}{rhs}};}
+\DoxyCodeLine{00123\ \};}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00126\ \mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1GtestGreaterThanMatcher}{GtestGreaterThanMatcher<typename\ std::decay<T>::type}}>\ \mbox{\hyperlink{namespacetesting_1_1gmock__matchers__test_a382b15c448c9e006bdf38943dd964cf0}{GtestGreaterThan}}(}
+\DoxyCodeLine{00127\ \ \ \ \ T\&\&\ rhs)\ \{}
+\DoxyCodeLine{00128\ \ \ \textcolor{keywordflow}{return}\ \{rhs\};}
+\DoxyCodeLine{00129\ \}}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \textcolor{comment}{//\ As\ the\ matcher\ above,\ but\ using\ the\ base\ class\ with\ virtual\ functions.}}
+\DoxyCodeLine{00132\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00133\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1gmock__matchers__test_1_1GreaterThanMatcher}{GreaterThanMatcher}}\ :\ \textcolor{keyword}{public}\ MatcherInterface<T>\ \{}
+\DoxyCodeLine{00134\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00135\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classtesting_1_1gmock__matchers__test_1_1GreaterThanMatcher_af06b6ed514af34080c9ffc8c9a78e9f9}{GreaterThanMatcher}}(T\ rhs)\ :\ \mbox{\hyperlink{classtesting_1_1gmock__matchers__test_1_1GreaterThanMatcher_a905e948b5bc3ffa36c72980163ff6381}{impl\_}}\{rhs\}\ \{\}}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtesting_1_1gmock__matchers__test_1_1GreaterThanMatcher_a11873f311fab1a3ac7a99f5203367c6d}{DescribeTo}}(ostream*\ os)\textcolor{keyword}{\ const\ override\ }\{\ \mbox{\hyperlink{classtesting_1_1gmock__matchers__test_1_1GreaterThanMatcher_a905e948b5bc3ffa36c72980163ff6381}{impl\_}}.DescribeTo(os);\ \}}
+\DoxyCodeLine{00138\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtesting_1_1gmock__matchers__test_1_1GreaterThanMatcher_a98f817b955a8de0552fcc7784d3175f7}{DescribeNegationTo}}(ostream*\ os)\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00139\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1gmock__matchers__test_1_1GreaterThanMatcher_a905e948b5bc3ffa36c72980163ff6381}{impl\_}}.DescribeNegationTo(os);}
+\DoxyCodeLine{00140\ \ \ \}}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classtesting_1_1gmock__matchers__test_1_1GreaterThanMatcher_a170507a0d249714295816c17cfa69b0c}{MatchAndExplain}}(T\ lhs,\ MatchResultListener*\ listener)\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classtesting_1_1gmock__matchers__test_1_1GreaterThanMatcher_a905e948b5bc3ffa36c72980163ff6381}{impl\_}}.MatchAndExplain(lhs,\ listener);}
+\DoxyCodeLine{00144\ \ \ \}}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00147\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structtesting_1_1gmock__matchers__test_1_1GtestGreaterThanMatcher}{GtestGreaterThanMatcher<T>}}\ \mbox{\hyperlink{classtesting_1_1gmock__matchers__test_1_1GreaterThanMatcher_a905e948b5bc3ffa36c72980163ff6381}{impl\_}};}
+\DoxyCodeLine{00148\ \};}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00150\ \textcolor{comment}{//\ Names\ and\ instantiates\ a\ new\ instance\ of\ GTestMatcherTestP.}}
+\DoxyCodeLine{00151\ \textcolor{preprocessor}{\#define\ INSTANTIATE\_GTEST\_MATCHER\_TEST\_P(TestSuite)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00152\ \textcolor{preprocessor}{\ \ using\ TestSuite\#\#P\ =\ GTestMatcherTestP;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\ \ INSTANTIATE\_TEST\_SUITE\_P(MatcherInterface,\ TestSuite\#\#P,\ Values(false));\ \ \(\backslash\)}}
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\ \ INSTANTIATE\_TEST\_SUITE\_P(GtestMatcher,\ TestSuite\#\#P,\ Values(true))}}
+\DoxyCodeLine{00155\ }
+\DoxyCodeLine{00156\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1gmock__matchers__test_1_1GTestMatcherTestP}{GTestMatcherTestP}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classtesting_1_1TestWithParam}{testing::TestWithParam}}<bool>\ \{}
+\DoxyCodeLine{00157\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00158\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00159\ \ \ \mbox{\hyperlink{classtesting_1_1Matcher}{Matcher<T>}}\ \mbox{\hyperlink{classtesting_1_1gmock__matchers__test_1_1GTestMatcherTestP_af989409f056d84fe5b224ebf3fd4101b}{GreaterThan}}(T\ n)\ \{}
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classtesting_1_1gmock__matchers__test_1_1GTestMatcherTestP_a18eb70db33421abf2da52e899a25caa2}{use\_gtest\_matcher\_}})\ \{}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacetesting_1_1gmock__matchers__test_a382b15c448c9e006bdf38943dd964cf0}{GtestGreaterThan}}(n);}
+\DoxyCodeLine{00162\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ MakeMatcher(\textcolor{keyword}{new}\ \mbox{\hyperlink{classtesting_1_1gmock__matchers__test_1_1GreaterThanMatcher}{GreaterThanMatcher<T>}}(n));}
+\DoxyCodeLine{00164\ \ \ \ \ \}}
+\DoxyCodeLine{00165\ \ \ \}}
+\DoxyCodeLine{00166\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classtesting_1_1gmock__matchers__test_1_1GTestMatcherTestP_a18eb70db33421abf2da52e899a25caa2}{use\_gtest\_matcher\_}}\ =\ \mbox{\hyperlink{classtesting_1_1WithParamInterface_a14a1882601b41bd53cdcb36e5e36de3d}{GetParam}}();}
+\DoxyCodeLine{00167\ \};}
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00169\ \textcolor{comment}{//\ Returns\ the\ description\ of\ the\ given\ matcher.}}
+\DoxyCodeLine{00170\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00171\ std::string\ \mbox{\hyperlink{namespacetesting_1_1gmock__matchers__test_a738a538e1705ea49670aeb3ed25108e6}{Describe}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1Matcher}{Matcher<T>}}\&\ m)\ \{}
+\DoxyCodeLine{00172\ \ \ \textcolor{keywordflow}{return}\ DescribeMatcher<T>(m);}
+\DoxyCodeLine{00173\ \}}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00175\ \textcolor{comment}{//\ Returns\ the\ description\ of\ the\ negation\ of\ the\ given\ matcher.}}
+\DoxyCodeLine{00176\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00177\ std::string\ \mbox{\hyperlink{namespacetesting_1_1gmock__matchers__test_a96c18b92dede79060a7303fe5d178faf}{DescribeNegation}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1Matcher}{Matcher<T>}}\&\ m)\ \{}
+\DoxyCodeLine{00178\ \ \ \textcolor{keywordflow}{return}\ DescribeMatcher<T>(m,\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00179\ \}}
+\DoxyCodeLine{00180\ }
+\DoxyCodeLine{00181\ \textcolor{comment}{//\ Returns\ the\ reason\ why\ x\ matches,\ or\ doesn't\ match,\ m.}}
+\DoxyCodeLine{00182\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ MatcherType,\ \textcolor{keyword}{typename}\ Value>}
+\DoxyCodeLine{00183\ std::string\ \mbox{\hyperlink{namespacetesting_1_1gmock__matchers__test_a54e38d7df891801181af4c2acc38c3d5}{Explain}}(\textcolor{keyword}{const}\ MatcherType\&\ m,\ \textcolor{keyword}{const}\ Value\&\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_a6150e0515f7202e2fb518f7206ed97dc}{x}})\ \{}
+\DoxyCodeLine{00184\ \ \ StringMatchResultListener\ listener;}
+\DoxyCodeLine{00185\ \ \ ExplainMatchResult(m,\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_a6150e0515f7202e2fb518f7206ed97dc}{x}},\ \&listener);}
+\DoxyCodeLine{00186\ \ \ \textcolor{keywordflow}{return}\ listener.str();}
+\DoxyCodeLine{00187\ \}}
+\DoxyCodeLine{00188\ }
+\DoxyCodeLine{00189\ \}\ \ \textcolor{comment}{//\ namespace\ gmock\_matchers\_test}}
+\DoxyCodeLine{00190\ \}\ \ \textcolor{comment}{//\ namespace\ testing}}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00192\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ GOOGLEMOCK\_TEST\_GMOCK\_MATCHERS\_TEST\_H\_}}
+
+\end{DoxyCode}

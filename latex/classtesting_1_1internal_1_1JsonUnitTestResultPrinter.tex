@@ -1,0 +1,381 @@
+\doxysection{testing\+::internal\+::Json\+Unit\+Test\+Result\+Printer Class Reference}
+\hypertarget{classtesting_1_1internal_1_1JsonUnitTestResultPrinter}{}\label{classtesting_1_1internal_1_1JsonUnitTestResultPrinter}\index{testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}}
+
+
+Inheritance diagram for testing\+::internal\+::Json\+Unit\+Test\+Result\+Printer\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for testing\+::internal\+::Json\+Unit\+Test\+Result\+Printer\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a273623decde1be18db45e95594f9d501}{Json\+Unit\+Test\+Result\+Printer}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{output\+\_\+file}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a9716a1dd5a3608181748c1b6f039c365}{On\+Test\+Iteration\+End}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unit\+\_\+test}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{iteration}}) \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{override}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener}{testing\+::\+Empty\+Test\+Event\+Listener}}}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_ac3f5033fcd82080edb45f546ce9854fe}{On\+Test\+Program\+Start}} (const \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_a31edf103561e8b4d747656bc2d927661}{On\+Test\+Iteration\+Start}} (const \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&, int) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_a6e498ae763ac8c1a46bd861e0b7ff3f5}{On\+Environments\+Set\+Up\+Start}} (const \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_a9b4e781c0b38065a55c2fd163724ba69}{On\+Environments\+Set\+Up\+End}} (const \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_a1e32e4bd4857822b6b50e6900aa5c651}{On\+Test\+Suite\+Start}} (const \mbox{\hyperlink{classtesting_1_1TestSuite}{Test\+Suite}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_a7f9a84967fde01000b7a56e9e84b6052}{On\+Test\+Case\+Start}} (const \mbox{\hyperlink{namespacetesting_a54bf2d7c5c42950cbed8ac510ad43832}{Test\+Case}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_a1d8c7f3f1f92826f668edae1bc5aadf4}{On\+Test\+Start}} (const \mbox{\hyperlink{classtesting_1_1TestInfo}{Test\+Info}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_a200fee280ddf30644aa5b1056edc2563}{On\+Test\+Disabled}} (const \mbox{\hyperlink{classtesting_1_1TestInfo}{Test\+Info}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_ab95992f0a0b3741d59a24c3a7115fa60}{On\+Test\+Part\+Result}} (const Test\+Part\+Result \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_a709d7077c086c877d214231bc520ef90}{On\+Test\+End}} (const \mbox{\hyperlink{classtesting_1_1TestInfo}{Test\+Info}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_aefdb73682d290791461e186d864db718}{On\+Test\+Suite\+End}} (const \mbox{\hyperlink{classtesting_1_1TestSuite}{Test\+Suite}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_abe05cc74c1081ed51e2c84b73013299e}{On\+Test\+Case\+End}} (const \mbox{\hyperlink{namespacetesting_a54bf2d7c5c42950cbed8ac510ad43832}{Test\+Case}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_a320780451eac9178434b7c77d948ecbd}{On\+Environments\+Tear\+Down\+Start}} (const \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_ad9984052e82c3ae26395a2d9480326d2}{On\+Environments\+Tear\+Down\+End}} (const \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_aaa9d683e8e0c850af67a0b92d785ddb9}{On\+Test\+Program\+End}} (const \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&) override
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classtesting_1_1TestEventListener}{testing\+::\+Test\+Event\+Listener}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual \mbox{\hyperlink{classtesting_1_1TestEventListener_a4512d19e7a108ec4926239ec1ea85d63}{\texorpdfstring{$\sim$}{\string~}\+Test\+Event\+Listener}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a7dcd37f4feff122ff05d4fc716949ca2}{Print\+Json\+Test\+List}} (\+::std\+::ostream \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{stream}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::vector$<$ \mbox{\hyperlink{classtesting_1_1TestSuite}{Test\+Suite}} \texorpdfstring{$\ast$}{*} $>$ \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\+\_\+suites}})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a66b5e4d46f3fcb0af55dd8d49ab49b49}{Json\+Unit\+Test\+Result\+Printer}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter}{Json\+Unit\+Test\+Result\+Printer}} \&)=\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{delete}}
+\item 
+\mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter}{Json\+Unit\+Test\+Result\+Printer}} \& \mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a76569d7105da57451a057a0ccab92be0}{operator=}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter}{Json\+Unit\+Test\+Result\+Printer}} \&)=\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{delete}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} std\+::string \mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a1db1a765a0ed6402d9585f2fe131fde6}{Escape\+Json}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&str)
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a63dcc481aba7d2305fad8ad9d4d8090c}{Output\+Json\+Key}} (std\+::ostream \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{stream}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{element\+\_\+name}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&name, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{value}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{indent}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{comma}}=\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{true}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a312b071e5ed3913b854490b1e427d326}{Output\+Json\+Key}} (std\+::ostream \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{stream}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{element\+\_\+name}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&name, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}} \mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{value}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{indent}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{comma}}=\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{true}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a4f8a37da48f6b0783e5ee0c761286d68}{Output\+Json\+Test\+Suite\+For\+Test\+Result}} (\+::std\+::ostream \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{stream}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestResult}{Test\+Result}} \&result)
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a0e2c78c5dec3b4810c132483e66b9a27}{Output\+Json\+Test\+Result}} (\+::std\+::ostream \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{stream}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestResult}{Test\+Result}} \&result)
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_aca28dc59e9fbf804c9efa97e022d15e1}{Output\+Json\+Test\+Info}} (\+::std\+::ostream \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{stream}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}test\+\_\+suite\+\_\+name, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestInfo}{Test\+Info}} \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\+\_\+info}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_ab4fe00e4900f5189beba931f035ae48c}{Print\+Json\+Test\+Suite}} (\+::std\+::ostream \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{stream}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestSuite}{Test\+Suite}} \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\+\_\+suite}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a18b5f31f180d47044871e0dd4ec38a00}{Print\+Json\+Unit\+Test}} (\+::std\+::ostream \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{stream}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unit\+\_\+test}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} std\+::string \mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_af6c2baf27486ffa5ac7fd328044ec235}{Test\+Properties\+As\+Json}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestResult}{Test\+Result}} \&result, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{indent}})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a0471c1f94083f864b5e4d98fd9e80207}{output\+\_\+file\+\_\+}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a273623decde1be18db45e95594f9d501}\label{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a273623decde1be18db45e95594f9d501} 
+\index{testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}!JsonUnitTestResultPrinter@{JsonUnitTestResultPrinter}}
+\index{JsonUnitTestResultPrinter@{JsonUnitTestResultPrinter}!testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{JsonUnitTestResultPrinter()}{JsonUnitTestResultPrinter()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily testing\+::internal\+::\+Json\+Unit\+Test\+Result\+Printer\+::\+Json\+Unit\+Test\+Result\+Printer (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}}]{output\+\_\+file }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a273623decde1be18db45e95594f9d501_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a66b5e4d46f3fcb0af55dd8d49ab49b49}\label{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a66b5e4d46f3fcb0af55dd8d49ab49b49} 
+\index{testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}!JsonUnitTestResultPrinter@{JsonUnitTestResultPrinter}}
+\index{JsonUnitTestResultPrinter@{JsonUnitTestResultPrinter}!testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{JsonUnitTestResultPrinter()}{JsonUnitTestResultPrinter()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily testing\+::internal\+::\+Json\+Unit\+Test\+Result\+Printer\+::\+Json\+Unit\+Test\+Result\+Printer (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter}{Json\+Unit\+Test\+Result\+Printer}} \&}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [delete]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a1db1a765a0ed6402d9585f2fe131fde6}\label{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a1db1a765a0ed6402d9585f2fe131fde6} 
+\index{testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}!EscapeJson@{EscapeJson}}
+\index{EscapeJson@{EscapeJson}!testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{EscapeJson()}{EscapeJson()}}
+{\footnotesize\ttfamily std\+::string testing\+::internal\+::\+Json\+Unit\+Test\+Result\+Printer\+::\+Escape\+Json (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&}]{str }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a1db1a765a0ed6402d9585f2fe131fde6_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a1db1a765a0ed6402d9585f2fe131fde6_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a9716a1dd5a3608181748c1b6f039c365}\label{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a9716a1dd5a3608181748c1b6f039c365} 
+\index{testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}!OnTestIterationEnd@{OnTestIterationEnd}}
+\index{OnTestIterationEnd@{OnTestIterationEnd}!testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{OnTestIterationEnd()}{OnTestIterationEnd()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Json\+Unit\+Test\+Result\+Printer\+::\+On\+Test\+Iteration\+End (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&}]{unit\+\_\+test,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}}}]{iteration }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_aae9c5c61e476f0c421402fb1dde434d2}{testing\+::\+Empty\+Test\+Event\+Listener}}.
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a9716a1dd5a3608181748c1b6f039c365_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a76569d7105da57451a057a0ccab92be0}\label{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a76569d7105da57451a057a0ccab92be0} 
+\index{testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}!operator=@{operator=}}
+\index{operator=@{operator=}!testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter}{Json\+Unit\+Test\+Result\+Printer}} \& testing\+::internal\+::\+Json\+Unit\+Test\+Result\+Printer\+::operator= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1internal_1_1JsonUnitTestResultPrinter}{Json\+Unit\+Test\+Result\+Printer}} \&}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [delete]}}
+
+\Hypertarget{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a63dcc481aba7d2305fad8ad9d4d8090c}\label{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a63dcc481aba7d2305fad8ad9d4d8090c} 
+\index{testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}!OutputJsonKey@{OutputJsonKey}}
+\index{OutputJsonKey@{OutputJsonKey}!testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{OutputJsonKey()}{OutputJsonKey()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Json\+Unit\+Test\+Result\+Printer\+::\+Output\+Json\+Key (\begin{DoxyParamCaption}\item[{std\+::ostream \texorpdfstring{$\ast$}{*}}]{stream,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&}]{element\+\_\+name,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&}]{name,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&}]{value,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&}]{indent,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}}}]{comma = {\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{true}}} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a63dcc481aba7d2305fad8ad9d4d8090c_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a63dcc481aba7d2305fad8ad9d4d8090c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a312b071e5ed3913b854490b1e427d326}\label{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a312b071e5ed3913b854490b1e427d326} 
+\index{testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}!OutputJsonKey@{OutputJsonKey}}
+\index{OutputJsonKey@{OutputJsonKey}!testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{OutputJsonKey()}{OutputJsonKey()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Json\+Unit\+Test\+Result\+Printer\+::\+Output\+Json\+Key (\begin{DoxyParamCaption}\item[{std\+::ostream \texorpdfstring{$\ast$}{*}}]{stream,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&}]{element\+\_\+name,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&}]{name,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}}}]{value,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&}]{indent,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}}}]{comma = {\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{true}}} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a312b071e5ed3913b854490b1e427d326_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_aca28dc59e9fbf804c9efa97e022d15e1}\label{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_aca28dc59e9fbf804c9efa97e022d15e1} 
+\index{testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}!OutputJsonTestInfo@{OutputJsonTestInfo}}
+\index{OutputJsonTestInfo@{OutputJsonTestInfo}!testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{OutputJsonTestInfo()}{OutputJsonTestInfo()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Json\+Unit\+Test\+Result\+Printer\+::\+Output\+Json\+Test\+Info (\begin{DoxyParamCaption}\item[{\+::std\+::ostream \texorpdfstring{$\ast$}{*}}]{stream,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}}]{test\+\_\+suite\+\_\+name,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestInfo}{Test\+Info}} \&}]{test\+\_\+info }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_aca28dc59e9fbf804c9efa97e022d15e1_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_aca28dc59e9fbf804c9efa97e022d15e1_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a0e2c78c5dec3b4810c132483e66b9a27}\label{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a0e2c78c5dec3b4810c132483e66b9a27} 
+\index{testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}!OutputJsonTestResult@{OutputJsonTestResult}}
+\index{OutputJsonTestResult@{OutputJsonTestResult}!testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{OutputJsonTestResult()}{OutputJsonTestResult()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Json\+Unit\+Test\+Result\+Printer\+::\+Output\+Json\+Test\+Result (\begin{DoxyParamCaption}\item[{\+::std\+::ostream \texorpdfstring{$\ast$}{*}}]{stream,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestResult}{Test\+Result}} \&}]{result }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a0e2c78c5dec3b4810c132483e66b9a27_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a0e2c78c5dec3b4810c132483e66b9a27_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a4f8a37da48f6b0783e5ee0c761286d68}\label{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a4f8a37da48f6b0783e5ee0c761286d68} 
+\index{testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}!OutputJsonTestSuiteForTestResult@{OutputJsonTestSuiteForTestResult}}
+\index{OutputJsonTestSuiteForTestResult@{OutputJsonTestSuiteForTestResult}!testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{OutputJsonTestSuiteForTestResult()}{OutputJsonTestSuiteForTestResult()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Json\+Unit\+Test\+Result\+Printer\+::\+Output\+Json\+Test\+Suite\+For\+Test\+Result (\begin{DoxyParamCaption}\item[{\+::std\+::ostream \texorpdfstring{$\ast$}{*}}]{stream,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestResult}{Test\+Result}} \&}]{result }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a4f8a37da48f6b0783e5ee0c761286d68_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a4f8a37da48f6b0783e5ee0c761286d68_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a7dcd37f4feff122ff05d4fc716949ca2}\label{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a7dcd37f4feff122ff05d4fc716949ca2} 
+\index{testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}!PrintJsonTestList@{PrintJsonTestList}}
+\index{PrintJsonTestList@{PrintJsonTestList}!testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{PrintJsonTestList()}{PrintJsonTestList()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Json\+Unit\+Test\+Result\+Printer\+::\+Print\+Json\+Test\+List (\begin{DoxyParamCaption}\item[{\+::std\+::ostream \texorpdfstring{$\ast$}{*}}]{stream,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::vector$<$ \mbox{\hyperlink{classtesting_1_1TestSuite}{Test\+Suite}} \texorpdfstring{$\ast$}{*} $>$ \&}]{test\+\_\+suites }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a7dcd37f4feff122ff05d4fc716949ca2_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a7dcd37f4feff122ff05d4fc716949ca2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_ab4fe00e4900f5189beba931f035ae48c}\label{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_ab4fe00e4900f5189beba931f035ae48c} 
+\index{testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}!PrintJsonTestSuite@{PrintJsonTestSuite}}
+\index{PrintJsonTestSuite@{PrintJsonTestSuite}!testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{PrintJsonTestSuite()}{PrintJsonTestSuite()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Json\+Unit\+Test\+Result\+Printer\+::\+Print\+Json\+Test\+Suite (\begin{DoxyParamCaption}\item[{\+::std\+::ostream \texorpdfstring{$\ast$}{*}}]{stream,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestSuite}{Test\+Suite}} \&}]{test\+\_\+suite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_ab4fe00e4900f5189beba931f035ae48c_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_ab4fe00e4900f5189beba931f035ae48c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a18b5f31f180d47044871e0dd4ec38a00}\label{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a18b5f31f180d47044871e0dd4ec38a00} 
+\index{testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}!PrintJsonUnitTest@{PrintJsonUnitTest}}
+\index{PrintJsonUnitTest@{PrintJsonUnitTest}!testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{PrintJsonUnitTest()}{PrintJsonUnitTest()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Json\+Unit\+Test\+Result\+Printer\+::\+Print\+Json\+Unit\+Test (\begin{DoxyParamCaption}\item[{\+::std\+::ostream \texorpdfstring{$\ast$}{*}}]{stream,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&}]{unit\+\_\+test }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a18b5f31f180d47044871e0dd4ec38a00_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a18b5f31f180d47044871e0dd4ec38a00_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_af6c2baf27486ffa5ac7fd328044ec235}\label{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_af6c2baf27486ffa5ac7fd328044ec235} 
+\index{testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}!TestPropertiesAsJson@{TestPropertiesAsJson}}
+\index{TestPropertiesAsJson@{TestPropertiesAsJson}!testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{TestPropertiesAsJson()}{TestPropertiesAsJson()}}
+{\footnotesize\ttfamily std\+::string testing\+::internal\+::\+Json\+Unit\+Test\+Result\+Printer\+::\+Test\+Properties\+As\+Json (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestResult}{Test\+Result}} \&}]{result,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&}]{indent }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_af6c2baf27486ffa5ac7fd328044ec235_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_af6c2baf27486ffa5ac7fd328044ec235_icgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a0471c1f94083f864b5e4d98fd9e80207}\label{classtesting_1_1internal_1_1JsonUnitTestResultPrinter_a0471c1f94083f864b5e4d98fd9e80207} 
+\index{testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}!output\_file\_@{output\_file\_}}
+\index{output\_file\_@{output\_file\_}!testing::internal::JsonUnitTestResultPrinter@{testing::internal::JsonUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{output\_file\_}{output\_file\_}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string testing\+::internal\+::\+Json\+Unit\+Test\+Result\+Printer\+::output\+\_\+file\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/googletest/googletest/src/\mbox{\hyperlink{gtest_8cc}{gtest.\+cc}}\end{DoxyCompactItemize}

@@ -1,0 +1,7 @@
+<map id="SQLite::Backup::getRemainingPageCount" name="SQLite::Backup::getRemainingPageCount">
+<area shape="rect" id="Node000001" title="Return the number of source pages still to be backed up as of the most recent call to executeStep()." alt="" coords="108,23,327,63"/>
+<area shape="rect" id="Node000002" href="$Backup__test_8cpp.html#a42933950dc7e6f9d5609996b94735975" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,29,60,24,60,19,94,24"/>
+<area shape="rect" id="Node000003" href="$Backup__test_8cpp.html#ad71e6935c7346986d9e2238f15777cea" title=" " alt="" coords="5,55,60,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="94,62,60,67,60,61,94,57"/>
+</map>

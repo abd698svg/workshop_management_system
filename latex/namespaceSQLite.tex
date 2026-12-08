@@ -1,0 +1,360 @@
+\doxysection{SQLite Namespace Reference}
+\hypertarget{namespaceSQLite}{}\label{namespaceSQLite}\index{SQLite@{SQLite}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classSQLite_1_1Backup}{Backup}}
+\begin{DoxyCompactList}\small\item\em RAII encapsulation of a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} \doxylink{classSQLite_1_1Backup}{Backup} process. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classSQLite_1_1Column}{Column}}
+\begin{DoxyCompactList}\small\item\em Encapsulation of a \doxylink{classSQLite_1_1Column}{Column} in a row of the result pointed by the prepared \doxylink{classSQLite_1_1Statement}{Statement}. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classSQLite_1_1Database}{Database}}
+\begin{DoxyCompactList}\small\item\em RAII management of a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classSQLite_1_1Exception}{Exception}}
+\begin{DoxyCompactList}\small\item\em Encapsulation of the error message from SQLite3, based on std\+::runtime\+\_\+error. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structSQLite_1_1Header}{Header}}
+\item 
+class \mbox{\hyperlink{classSQLite_1_1Savepoint}{Savepoint}}
+\begin{DoxyCompactList}\small\item\em RAII encapsulation of a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Savepoint}{Savepoint}. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classSQLite_1_1Statement}{Statement}}
+\begin{DoxyCompactList}\small\item\em RAII encapsulation of a prepared \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Statement}{Statement}. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classSQLite_1_1Transaction}{Transaction}}
+\begin{DoxyCompactList}\small\item\em RAII encapsulation of a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Transaction}{Transaction}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{namespaceSQLite_ac727ca038a8b27d44209b6dc6766b82a}{Transaction\+Behavior}} \{ \mbox{\hyperlink{namespaceSQLite_ac727ca038a8b27d44209b6dc6766b82aae3d9a2ed4146353ae729818f8bcc329d}{DEFERRED}}
+, \mbox{\hyperlink{namespaceSQLite_ac727ca038a8b27d44209b6dc6766b82aae35884a2445bc4ae2df52f188763273c}{IMMEDIATE}}
+, \mbox{\hyperlink{namespaceSQLite_ac727ca038a8b27d44209b6dc6766b82aaf45c3a0bb3687ed8e221253b3fd4a2ce}{EXCLUSIVE}}
+ \}
+\begin{DoxyCompactList}\small\item\em Transaction behaviors when opening an \doxylink{namespaceSQLite}{SQLite} transaction. Names correspond directly to the behavior. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} std\+::ostream \& \mbox{\hyperlink{namespaceSQLite_a3b9f699287807cc8a4c71f5dcdad9ddc}{operator$<$$<$}} (std\+::ostream \&a\+Stream, const \mbox{\hyperlink{classSQLite_1_1Column}{Column}} \&a\+Column)
+\begin{DoxyCompactList}\small\item\em Standard std\+::ostream text inserter. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{namespaceSQLite_a8e3d10176c311d04e1d6f6654f7c4d9c}{get\+Lib\+Version}} () noexcept
+\begin{DoxyCompactList}\small\item\em Return \doxylink{namespaceSQLite}{SQLite} version string using runtime call to the compiled library. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} int \mbox{\hyperlink{namespaceSQLite_ae38f630c66311045a919f6af68f77ff7}{get\+Lib\+Version\+Number}} () noexcept
+\begin{DoxyCompactList}\small\item\em Return \doxylink{namespaceSQLite}{SQLite} version number using runtime call to the compiled library. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} const int \mbox{\hyperlink{namespaceSQLite_a3f5bf9e941bf7ca8575daa4bb310fe70}{INTEGER}} = \mbox{\hyperlink{sqlite3_8c_a7453d71905f10fa330940428f8abe21c}{SQLITE\+\_\+\+INTEGER}}
+\begin{DoxyCompactList}\small\item\em SQLITE\+\_\+\+INTEGER. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} const int \mbox{\hyperlink{namespaceSQLite_a3dc4753cb92b68b4a971a3a9d04a07d9}{FLOAT}} = \mbox{\hyperlink{sqlite3_8c_a0f415018bddf6542e69792aee0357984}{SQLITE\+\_\+\+FLOAT}}
+\begin{DoxyCompactList}\small\item\em SQLITE\+\_\+\+FLOAT. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} const int \mbox{\hyperlink{namespaceSQLite_a80a6477232f9c09e65b4001eff1bee9d}{TEXT}} = \mbox{\hyperlink{sqlite3_8c_accfdca5d473931c3959bbdf4fc5c2ead}{SQLITE\+\_\+\+TEXT}}
+\begin{DoxyCompactList}\small\item\em SQLITE\+\_\+\+TEXT. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} const int \mbox{\hyperlink{namespaceSQLite_a35b6358c3ad238859c80cf7aa7291506}{BLOB}} = \mbox{\hyperlink{sqlite3_8c_a26c29a137b2a35bbde7048e5e48b794a}{SQLITE\+\_\+\+BLOB}}
+\begin{DoxyCompactList}\small\item\em SQLITE\+\_\+\+BLOB. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} const int \mbox{\hyperlink{namespaceSQLite_a0c73dc6e965c64739e0f69c8f9281a49}{Null}} = \mbox{\hyperlink{sqlite3_8c_afd180931f2d06d6c245791d187da5802}{SQLITE\+\_\+\+NULL}}
+\begin{DoxyCompactList}\small\item\em SQLITE\+\_\+\+NULL. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} const int \mbox{\hyperlink{namespaceSQLite_a3863c8e2210bc26716448c9d88555575}{OPEN\+\_\+\+READONLY}} = \mbox{\hyperlink{sqlite3_8c_a9f0b8777cdd16d53be7a2e1ccf759ff1}{SQLITE\+\_\+\+OPEN\+\_\+\+READONLY}}
+\begin{DoxyCompactList}\small\item\em The database is opened in read-\/only mode. If the database does not already exist, an error is returned. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} const int \mbox{\hyperlink{namespaceSQLite_a847dca53e89a9a25f807421fbc661c15}{OPEN\+\_\+\+READWRITE}} = \mbox{\hyperlink{sqlite3_8c_a3eb39cf04a78fae3b553b96d65f93419}{SQLITE\+\_\+\+OPEN\+\_\+\+READWRITE}}
+\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} const int \mbox{\hyperlink{namespaceSQLite_a3a9e35a208b2a1f78108ca910989b908}{OPEN\+\_\+\+CREATE}} = \mbox{\hyperlink{sqlite3_8c_a06cff06321a46ca610a29c8f125f9c08}{SQLITE\+\_\+\+OPEN\+\_\+\+CREATE}}
+\begin{DoxyCompactList}\small\item\em \doxylink{structWith}{With} OPEN\+\_\+\+READWRITE\+: The database is opened for reading and writing, and is created if it does not already exist. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} const int \mbox{\hyperlink{namespaceSQLite_a25124b0e73034c6d1647b9e574715c99}{OPEN\+\_\+\+URI}} = \mbox{\hyperlink{sqlite3_8c_ae2b6e42737bb13997e9831f840869c09}{SQLITE\+\_\+\+OPEN\+\_\+\+URI}}
+\begin{DoxyCompactList}\small\item\em Enable URI filename interpretation, parsed according to RFC 3986 (ex. "{}file\+:data.\+db?mode=ro\&cache=private"{}) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} const int \mbox{\hyperlink{namespaceSQLite_a63d3b11847cc67684cbfa0295876d341}{OPEN\+\_\+\+MEMORY}} = \mbox{\hyperlink{sqlite3_8c_a9c59ae89e4817133b90480495705dde5}{SQLITE\+\_\+\+OPEN\+\_\+\+MEMORY}}
+\begin{DoxyCompactList}\small\item\em Open in memory database. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} const int \mbox{\hyperlink{namespaceSQLite_adeb6610e76b9a675aaf4cc7eb3403b0f}{OPEN\+\_\+\+NOMUTEX}} = \mbox{\hyperlink{sqlite3_8c_ab4d0050d1ecf3e6da55e205c5f65aa5a}{SQLITE\+\_\+\+OPEN\+\_\+\+NOMUTEX}}
+\begin{DoxyCompactList}\small\item\em Open database in multi-\/thread threading mode. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} const int \mbox{\hyperlink{namespaceSQLite_ad0eedce0f10d69c0c0b4c711e4efe150}{OPEN\+\_\+\+FULLMUTEX}} = \mbox{\hyperlink{sqlite3_8c_a3a4f53ba5c88813a1c9b73d74d34835f}{SQLITE\+\_\+\+OPEN\+\_\+\+FULLMUTEX}}
+\begin{DoxyCompactList}\small\item\em Open database with thread-\/safety in serialized threading mode. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} const int \mbox{\hyperlink{namespaceSQLite_a32529cbf67d2aafac8e00021a0bed360}{OPEN\+\_\+\+SHAREDCACHE}} = \mbox{\hyperlink{sqlite3_8c_a540995e810bda217b8036c392c424cd0}{SQLITE\+\_\+\+OPEN\+\_\+\+SHAREDCACHE}}
+\begin{DoxyCompactList}\small\item\em Open database with shared cache enabled. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} const int \mbox{\hyperlink{namespaceSQLite_ad96946fb4ef909c94e758cde13af34c0}{OPEN\+\_\+\+PRIVATECACHE}} = \mbox{\hyperlink{sqlite3_8c_a0b840917c1c1f805d6c381ffd647f13f}{SQLITE\+\_\+\+OPEN\+\_\+\+PRIVATECACHE}}
+\begin{DoxyCompactList}\small\item\em Open database with shared cache disabled. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} const int \mbox{\hyperlink{namespaceSQLite_a86b4afd1e364ffe78c9d74489b74ab2b}{OPEN\+\_\+\+NOFOLLOW}} = 0
+\begin{DoxyCompactList}\small\item\em \doxylink{classSQLite_1_1Database}{Database} filename is not allowed to be a symbolic link (Note\+: only since SQlite 3.\+31.\+0 from 2020-\/01-\/22) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} const int \mbox{\hyperlink{namespaceSQLite_a93a8218a1378c4c6548f7e3fe78d7775}{OK}} = \mbox{\hyperlink{sqlite3_8c_a650d09c7bec7ddadb7c8aa3519dc842c}{SQLITE\+\_\+\+OK}}
+\begin{DoxyCompactList}\small\item\em SQLITE\+\_\+\+OK (used by check() bellow) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} const char \texorpdfstring{$\ast$}{*}const \mbox{\hyperlink{namespaceSQLite_ae806006f77074bba5aa7bd4a1fbf9ce6}{VERSION}} = \mbox{\hyperlink{sqlite3_8c_a6e57333282e68139027e478488708a30}{SQLITE\+\_\+\+VERSION}}
+\begin{DoxyCompactList}\small\item\em SQLITE\+\_\+\+VERSION string from \doxylink{sqlite3_8h}{sqlite3.\+h} used at compile time. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\+\_\+\+API}} const int \mbox{\hyperlink{namespaceSQLite_a08fb6fe6cb20d17ec03a773966873dd3}{VERSION\+\_\+\+NUMBER}} = \mbox{\hyperlink{sqlite3_8c_a0a788351282fc1c1d5200648442eb415}{SQLITE\+\_\+\+VERSION\+\_\+\+NUMBER}}
+\begin{DoxyCompactList}\small\item\em SQLITE\+\_\+\+VERSION\+\_\+\+NUMBER from \doxylink{sqlite3_8h}{sqlite3.\+h} used at compile time. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{namespaceSQLite_ac727ca038a8b27d44209b6dc6766b82a}\label{namespaceSQLite_ac727ca038a8b27d44209b6dc6766b82a} 
+\index{SQLite@{SQLite}!TransactionBehavior@{TransactionBehavior}}
+\index{TransactionBehavior@{TransactionBehavior}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{TransactionBehavior}{TransactionBehavior}}
+{\footnotesize\ttfamily enum class \mbox{\hyperlink{namespaceSQLite_ac727ca038a8b27d44209b6dc6766b82a}{SQLite\+::\+Transaction\+Behavior}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+\doxylink{classSQLite_1_1Transaction}{Transaction} behaviors when opening an \doxylink{namespaceSQLite}{SQLite} transaction. Names correspond directly to the behavior. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEFERRED@{DEFERRED}!SQLite@{SQLite}}\index{SQLite@{SQLite}!DEFERRED@{DEFERRED}}}\Hypertarget{namespaceSQLite_ac727ca038a8b27d44209b6dc6766b82aae3d9a2ed4146353ae729818f8bcc329d}\label{namespaceSQLite_ac727ca038a8b27d44209b6dc6766b82aae3d9a2ed4146353ae729818f8bcc329d} 
+DEFERRED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{IMMEDIATE@{IMMEDIATE}!SQLite@{SQLite}}\index{SQLite@{SQLite}!IMMEDIATE@{IMMEDIATE}}}\Hypertarget{namespaceSQLite_ac727ca038a8b27d44209b6dc6766b82aae35884a2445bc4ae2df52f188763273c}\label{namespaceSQLite_ac727ca038a8b27d44209b6dc6766b82aae35884a2445bc4ae2df52f188763273c} 
+IMMEDIATE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EXCLUSIVE@{EXCLUSIVE}!SQLite@{SQLite}}\index{SQLite@{SQLite}!EXCLUSIVE@{EXCLUSIVE}}}\Hypertarget{namespaceSQLite_ac727ca038a8b27d44209b6dc6766b82aaf45c3a0bb3687ed8e221253b3fd4a2ce}\label{namespaceSQLite_ac727ca038a8b27d44209b6dc6766b82aaf45c3a0bb3687ed8e221253b3fd4a2ce} 
+EXCLUSIVE&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{namespaceSQLite_a8e3d10176c311d04e1d6f6654f7c4d9c}\label{namespaceSQLite_a8e3d10176c311d04e1d6f6654f7c4d9c} 
+\index{SQLite@{SQLite}!getLibVersion@{getLibVersion}}
+\index{getLibVersion@{getLibVersion}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{getLibVersion()}{getLibVersion()}}
+{\footnotesize\ttfamily const char \texorpdfstring{$\ast$}{*} SQLite\+::get\+Lib\+Version (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Return \doxylink{namespaceSQLite}{SQLite} version string using runtime call to the compiled library. 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=339pt]{namespaceSQLite_a8e3d10176c311d04e1d6f6654f7c4d9c_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=277pt]{namespaceSQLite_a8e3d10176c311d04e1d6f6654f7c4d9c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespaceSQLite_ae38f630c66311045a919f6af68f77ff7}\label{namespaceSQLite_ae38f630c66311045a919f6af68f77ff7} 
+\index{SQLite@{SQLite}!getLibVersionNumber@{getLibVersionNumber}}
+\index{getLibVersionNumber@{getLibVersionNumber}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{getLibVersionNumber()}{getLibVersionNumber()}}
+{\footnotesize\ttfamily int SQLite\+::get\+Lib\+Version\+Number (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Return \doxylink{namespaceSQLite}{SQLite} version number using runtime call to the compiled library. 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespaceSQLite_ae38f630c66311045a919f6af68f77ff7_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespaceSQLite_a3b9f699287807cc8a4c71f5dcdad9ddc}\label{namespaceSQLite_a3b9f699287807cc8a4c71f5dcdad9ddc} 
+\index{SQLite@{SQLite}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}}
+{\footnotesize\ttfamily std\+::ostream \& SQLite\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{a\+Stream,  }\item[{const \mbox{\hyperlink{classSQLite_1_1Column}{Column}} \&}]{a\+Column }\end{DoxyParamCaption})}
+
+
+
+Standard std\+::ostream text inserter. 
+
+Insert the text value of the \doxylink{classSQLite_1_1Column}{Column} object, using get\+Text(), into the provided stream.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Stream} & Stream to use \\
+\hline
+\mbox{\texttt{ in}}  & {\em a\+Column} & \doxylink{classSQLite_1_1Column}{Column} object to insert into the provided stream\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Reference to the stream used 
+\end{DoxyReturn}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespaceSQLite_a3b9f699287807cc8a4c71f5dcdad9ddc_cgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespaceSQLite_a35b6358c3ad238859c80cf7aa7291506}\label{namespaceSQLite_a35b6358c3ad238859c80cf7aa7291506} 
+\index{SQLite@{SQLite}!BLOB@{BLOB}}
+\index{BLOB@{BLOB}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{BLOB}{BLOB}}
+{\footnotesize\ttfamily const int SQLite\+::\+BLOB = \mbox{\hyperlink{sqlite3_8c_a26c29a137b2a35bbde7048e5e48b794a}{SQLITE\+\_\+\+BLOB}}}
+
+
+
+SQLITE\+\_\+\+BLOB. 
+
+\Hypertarget{namespaceSQLite_a3dc4753cb92b68b4a971a3a9d04a07d9}\label{namespaceSQLite_a3dc4753cb92b68b4a971a3a9d04a07d9} 
+\index{SQLite@{SQLite}!FLOAT@{FLOAT}}
+\index{FLOAT@{FLOAT}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{FLOAT}{FLOAT}}
+{\footnotesize\ttfamily const int SQLite\+::\+FLOAT = \mbox{\hyperlink{sqlite3_8c_a0f415018bddf6542e69792aee0357984}{SQLITE\+\_\+\+FLOAT}}}
+
+
+
+SQLITE\+\_\+\+FLOAT. 
+
+\Hypertarget{namespaceSQLite_a3f5bf9e941bf7ca8575daa4bb310fe70}\label{namespaceSQLite_a3f5bf9e941bf7ca8575daa4bb310fe70} 
+\index{SQLite@{SQLite}!INTEGER@{INTEGER}}
+\index{INTEGER@{INTEGER}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{INTEGER}{INTEGER}}
+{\footnotesize\ttfamily const int SQLite\+::\+INTEGER = \mbox{\hyperlink{sqlite3_8c_a7453d71905f10fa330940428f8abe21c}{SQLITE\+\_\+\+INTEGER}}}
+
+
+
+SQLITE\+\_\+\+INTEGER. 
+
+\Hypertarget{namespaceSQLite_a0c73dc6e965c64739e0f69c8f9281a49}\label{namespaceSQLite_a0c73dc6e965c64739e0f69c8f9281a49} 
+\index{SQLite@{SQLite}!Null@{Null}}
+\index{Null@{Null}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{Null}{Null}}
+{\footnotesize\ttfamily const int SQLite\+::\+Null = \mbox{\hyperlink{sqlite3_8c_afd180931f2d06d6c245791d187da5802}{SQLITE\+\_\+\+NULL}}}
+
+
+
+SQLITE\+\_\+\+NULL. 
+
+\Hypertarget{namespaceSQLite_a93a8218a1378c4c6548f7e3fe78d7775}\label{namespaceSQLite_a93a8218a1378c4c6548f7e3fe78d7775} 
+\index{SQLite@{SQLite}!OK@{OK}}
+\index{OK@{OK}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{OK}{OK}}
+{\footnotesize\ttfamily const int SQLite\+::\+OK = \mbox{\hyperlink{sqlite3_8c_a650d09c7bec7ddadb7c8aa3519dc842c}{SQLITE\+\_\+\+OK}}}
+
+
+
+SQLITE\+\_\+\+OK (used by check() bellow) 
+
+SQLITE\+\_\+\+OK. \Hypertarget{namespaceSQLite_a3a9e35a208b2a1f78108ca910989b908}\label{namespaceSQLite_a3a9e35a208b2a1f78108ca910989b908} 
+\index{SQLite@{SQLite}!OPEN\_CREATE@{OPEN\_CREATE}}
+\index{OPEN\_CREATE@{OPEN\_CREATE}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{OPEN\_CREATE}{OPEN\_CREATE}}
+{\footnotesize\ttfamily const int SQLite\+::\+OPEN\+\_\+\+CREATE = \mbox{\hyperlink{sqlite3_8c_a06cff06321a46ca610a29c8f125f9c08}{SQLITE\+\_\+\+OPEN\+\_\+\+CREATE}}}
+
+
+
+\doxylink{structWith}{With} OPEN\+\_\+\+READWRITE\+: The database is opened for reading and writing, and is created if it does not already exist. 
+
+\Hypertarget{namespaceSQLite_ad0eedce0f10d69c0c0b4c711e4efe150}\label{namespaceSQLite_ad0eedce0f10d69c0c0b4c711e4efe150} 
+\index{SQLite@{SQLite}!OPEN\_FULLMUTEX@{OPEN\_FULLMUTEX}}
+\index{OPEN\_FULLMUTEX@{OPEN\_FULLMUTEX}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{OPEN\_FULLMUTEX}{OPEN\_FULLMUTEX}}
+{\footnotesize\ttfamily const int SQLite\+::\+OPEN\+\_\+\+FULLMUTEX = \mbox{\hyperlink{sqlite3_8c_a3a4f53ba5c88813a1c9b73d74d34835f}{SQLITE\+\_\+\+OPEN\+\_\+\+FULLMUTEX}}}
+
+
+
+Open database with thread-\/safety in serialized threading mode. 
+
+\Hypertarget{namespaceSQLite_a63d3b11847cc67684cbfa0295876d341}\label{namespaceSQLite_a63d3b11847cc67684cbfa0295876d341} 
+\index{SQLite@{SQLite}!OPEN\_MEMORY@{OPEN\_MEMORY}}
+\index{OPEN\_MEMORY@{OPEN\_MEMORY}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{OPEN\_MEMORY}{OPEN\_MEMORY}}
+{\footnotesize\ttfamily const int SQLite\+::\+OPEN\+\_\+\+MEMORY = \mbox{\hyperlink{sqlite3_8c_a9c59ae89e4817133b90480495705dde5}{SQLITE\+\_\+\+OPEN\+\_\+\+MEMORY}}}
+
+
+
+Open in memory database. 
+
+\Hypertarget{namespaceSQLite_a86b4afd1e364ffe78c9d74489b74ab2b}\label{namespaceSQLite_a86b4afd1e364ffe78c9d74489b74ab2b} 
+\index{SQLite@{SQLite}!OPEN\_NOFOLLOW@{OPEN\_NOFOLLOW}}
+\index{OPEN\_NOFOLLOW@{OPEN\_NOFOLLOW}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{OPEN\_NOFOLLOW}{OPEN\_NOFOLLOW}}
+{\footnotesize\ttfamily const int SQLite\+::\+OPEN\+\_\+\+NOFOLLOW = 0}
+
+
+
+\doxylink{classSQLite_1_1Database}{Database} filename is not allowed to be a symbolic link (Note\+: only since SQlite 3.\+31.\+0 from 2020-\/01-\/22) 
+
+\Hypertarget{namespaceSQLite_adeb6610e76b9a675aaf4cc7eb3403b0f}\label{namespaceSQLite_adeb6610e76b9a675aaf4cc7eb3403b0f} 
+\index{SQLite@{SQLite}!OPEN\_NOMUTEX@{OPEN\_NOMUTEX}}
+\index{OPEN\_NOMUTEX@{OPEN\_NOMUTEX}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{OPEN\_NOMUTEX}{OPEN\_NOMUTEX}}
+{\footnotesize\ttfamily const int SQLite\+::\+OPEN\+\_\+\+NOMUTEX = \mbox{\hyperlink{sqlite3_8c_ab4d0050d1ecf3e6da55e205c5f65aa5a}{SQLITE\+\_\+\+OPEN\+\_\+\+NOMUTEX}}}
+
+
+
+Open database in multi-\/thread threading mode. 
+
+\Hypertarget{namespaceSQLite_ad96946fb4ef909c94e758cde13af34c0}\label{namespaceSQLite_ad96946fb4ef909c94e758cde13af34c0} 
+\index{SQLite@{SQLite}!OPEN\_PRIVATECACHE@{OPEN\_PRIVATECACHE}}
+\index{OPEN\_PRIVATECACHE@{OPEN\_PRIVATECACHE}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{OPEN\_PRIVATECACHE}{OPEN\_PRIVATECACHE}}
+{\footnotesize\ttfamily const int SQLite\+::\+OPEN\+\_\+\+PRIVATECACHE = \mbox{\hyperlink{sqlite3_8c_a0b840917c1c1f805d6c381ffd647f13f}{SQLITE\+\_\+\+OPEN\+\_\+\+PRIVATECACHE}}}
+
+
+
+Open database with shared cache disabled. 
+
+\Hypertarget{namespaceSQLite_a3863c8e2210bc26716448c9d88555575}\label{namespaceSQLite_a3863c8e2210bc26716448c9d88555575} 
+\index{SQLite@{SQLite}!OPEN\_READONLY@{OPEN\_READONLY}}
+\index{OPEN\_READONLY@{OPEN\_READONLY}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{OPEN\_READONLY}{OPEN\_READONLY}}
+{\footnotesize\ttfamily const int SQLite\+::\+OPEN\+\_\+\+READONLY = \mbox{\hyperlink{sqlite3_8c_a9f0b8777cdd16d53be7a2e1ccf759ff1}{SQLITE\+\_\+\+OPEN\+\_\+\+READONLY}}}
+
+
+
+The database is opened in read-\/only mode. If the database does not already exist, an error is returned. 
+
+\Hypertarget{namespaceSQLite_a847dca53e89a9a25f807421fbc661c15}\label{namespaceSQLite_a847dca53e89a9a25f807421fbc661c15} 
+\index{SQLite@{SQLite}!OPEN\_READWRITE@{OPEN\_READWRITE}}
+\index{OPEN\_READWRITE@{OPEN\_READWRITE}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{OPEN\_READWRITE}{OPEN\_READWRITE}}
+{\footnotesize\ttfamily const int SQLite\+::\+OPEN\+\_\+\+READWRITE = \mbox{\hyperlink{sqlite3_8c_a3eb39cf04a78fae3b553b96d65f93419}{SQLITE\+\_\+\+OPEN\+\_\+\+READWRITE}}}
+
+The database is opened for reading and writing if possible, or reading only if the file is write protected by the operating system. In either case the database must already exist, otherwise an error is returned. \Hypertarget{namespaceSQLite_a32529cbf67d2aafac8e00021a0bed360}\label{namespaceSQLite_a32529cbf67d2aafac8e00021a0bed360} 
+\index{SQLite@{SQLite}!OPEN\_SHAREDCACHE@{OPEN\_SHAREDCACHE}}
+\index{OPEN\_SHAREDCACHE@{OPEN\_SHAREDCACHE}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{OPEN\_SHAREDCACHE}{OPEN\_SHAREDCACHE}}
+{\footnotesize\ttfamily const int SQLite\+::\+OPEN\+\_\+\+SHAREDCACHE = \mbox{\hyperlink{sqlite3_8c_a540995e810bda217b8036c392c424cd0}{SQLITE\+\_\+\+OPEN\+\_\+\+SHAREDCACHE}}}
+
+
+
+Open database with shared cache enabled. 
+
+\Hypertarget{namespaceSQLite_a25124b0e73034c6d1647b9e574715c99}\label{namespaceSQLite_a25124b0e73034c6d1647b9e574715c99} 
+\index{SQLite@{SQLite}!OPEN\_URI@{OPEN\_URI}}
+\index{OPEN\_URI@{OPEN\_URI}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{OPEN\_URI}{OPEN\_URI}}
+{\footnotesize\ttfamily const int SQLite\+::\+OPEN\+\_\+\+URI = \mbox{\hyperlink{sqlite3_8c_ae2b6e42737bb13997e9831f840869c09}{SQLITE\+\_\+\+OPEN\+\_\+\+URI}}}
+
+
+
+Enable URI filename interpretation, parsed according to RFC 3986 (ex. "{}file\+:data.\+db?mode=ro\&cache=private"{}) 
+
+\Hypertarget{namespaceSQLite_a80a6477232f9c09e65b4001eff1bee9d}\label{namespaceSQLite_a80a6477232f9c09e65b4001eff1bee9d} 
+\index{SQLite@{SQLite}!TEXT@{TEXT}}
+\index{TEXT@{TEXT}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{TEXT}{TEXT}}
+{\footnotesize\ttfamily const int SQLite\+::\+TEXT = \mbox{\hyperlink{sqlite3_8c_accfdca5d473931c3959bbdf4fc5c2ead}{SQLITE\+\_\+\+TEXT}}}
+
+
+
+SQLITE\+\_\+\+TEXT. 
+
+\Hypertarget{namespaceSQLite_ae806006f77074bba5aa7bd4a1fbf9ce6}\label{namespaceSQLite_ae806006f77074bba5aa7bd4a1fbf9ce6} 
+\index{SQLite@{SQLite}!VERSION@{VERSION}}
+\index{VERSION@{VERSION}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{VERSION}{VERSION}}
+{\footnotesize\ttfamily const char \texorpdfstring{$\ast$}{*}const SQLite\+::\+VERSION = \mbox{\hyperlink{sqlite3_8c_a6e57333282e68139027e478488708a30}{SQLITE\+\_\+\+VERSION}}}
+
+
+
+SQLITE\+\_\+\+VERSION string from \doxylink{sqlite3_8h}{sqlite3.\+h} used at compile time. 
+
+\Hypertarget{namespaceSQLite_a08fb6fe6cb20d17ec03a773966873dd3}\label{namespaceSQLite_a08fb6fe6cb20d17ec03a773966873dd3} 
+\index{SQLite@{SQLite}!VERSION\_NUMBER@{VERSION\_NUMBER}}
+\index{VERSION\_NUMBER@{VERSION\_NUMBER}!SQLite@{SQLite}}
+\doxysubsubsection{\texorpdfstring{VERSION\_NUMBER}{VERSION\_NUMBER}}
+{\footnotesize\ttfamily const int SQLite\+::\+VERSION\+\_\+\+NUMBER = \mbox{\hyperlink{sqlite3_8c_a0a788351282fc1c1d5200648442eb415}{SQLITE\+\_\+\+VERSION\+\_\+\+NUMBER}}}
+
+
+
+SQLITE\+\_\+\+VERSION\+\_\+\+NUMBER from \doxylink{sqlite3_8h}{sqlite3.\+h} used at compile time. 
+

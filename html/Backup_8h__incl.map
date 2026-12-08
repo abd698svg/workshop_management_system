@@ -1,0 +1,36 @@
+<map id="build/_deps/sqlitecpp&#45;src/include/SQLiteCpp/Backup.h" name="build/_deps/sqlitecpp&#45;src/include/SQLiteCpp/Backup.h">
+<area shape="rect" id="Node000001" title="Backup is used to backup a database file in a safe and online way." alt="" coords="615,5,783,60"/>
+<area shape="rect" id="Node000002" href="$SQLiteCppExport_8h.html" title="File with macros needed in the generation of Windows DLLs." alt="" coords="46,401,261,427"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="614,38,441,48,341,58,241,73,150,93,76,119,47,135,26,152,13,172,8,193,8,268,11,290,18,310,45,344,80,372,115,393,113,397,77,377,41,348,14,312,6,291,3,269,3,192,8,170,22,149,44,131,73,114,149,88,240,67,340,53,441,43,614,33"/>
+<area shape="rect" id="Node000003" href="$Database_8h.html" title="Management of a SQLite Database Connection." alt="" coords="429,108,595,133"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="643,62,550,105,548,100,641,58"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="681,401,740,427"/>
+<area shape="poly" id="edge21_Node000001_Node000008" title=" " alt="" coords="771,58,812,80,851,110,867,128,879,147,888,169,891,193,891,269,888,315,880,335,865,355,840,376,811,391,754,409,753,404,809,386,837,371,861,351,876,332,883,314,885,269,885,193,883,170,875,150,863,131,847,114,809,85,768,63"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="773,328,851,353"/>
+<area shape="poly" id="edge22_Node000001_Node000011" title=" " alt="" coords="711,59,805,314,800,316,706,61"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="471,136,402,160,319,199,277,225,237,255,202,290,173,329,162,358,157,387,151,387,156,357,168,327,198,286,234,251,274,221,316,195,400,155,469,131"/>
+<area shape="rect" id="Node000004" href="$Column_8h.html" title="Encapsulation of a Column in a row of the result pointed by the prepared SQLite::Statement." alt="" coords="435,181,589,207"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="515,134,515,168,509,168,509,134"/>
+<area shape="poly" id="edge19_Node000003_Node000011" title=" " alt="" coords="540,131,633,179,690,213,743,253,774,284,799,315,794,318,770,287,740,257,687,217,631,183,537,136"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="43,181,114,207"/>
+<area shape="poly" id="edge20_Node000003_Node000012" title=" " alt="" coords="432,136,134,184,129,185,128,180,133,179,432,131"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="454,209,394,225,326,250,258,284,226,306,197,330,176,358,163,389,158,387,171,356,193,326,222,301,255,280,324,245,393,220,452,204"/>
+<area shape="rect" id="Node000005" href="$Statement_8h.html" title="A prepared SQLite Statement is a compiled SQL query ready to be executed, pointing to a row of result..." alt="" coords="425,255,599,280"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="515,207,515,241,509,241,509,207"/>
+<area shape="rect" id="Node000006" href="$Exception_8h.html" title="Encapsulation of the error message from SQLite3 on a std::runtime_error." alt="" coords="243,328,413,353"/>
+<area shape="poly" id="edge16_Node000004_Node000006" title=" " alt="" coords="491,209,454,230,415,257,379,288,349,319,345,316,376,284,412,253,451,226,488,205"/>
+<area shape="poly" id="edge17_Node000004_Node000008" title=" " alt="" coords="539,205,574,223,616,250,657,285,690,327,703,357,710,387,705,388,698,359,686,329,653,288,613,254,572,228,537,209"/>
+<area shape="poly" id="edge18_Node000004_Node000011" title=" " alt="" coords="568,204,635,223,705,252,753,284,792,316,788,320,750,288,703,257,633,228,566,209"/>
+<area shape="poly" id="edge7_Node000005_Node000002" title=" " alt="" coords="426,276,379,282,329,293,279,308,232,330,197,359,170,391,166,388,193,355,229,326,277,303,328,288,378,277,425,271"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="483,283,372,325,370,320,481,278"/>
+<area shape="poly" id="edge13_Node000005_Node000008" title=" " alt="" coords="562,278,612,296,637,309,660,326,686,356,703,387,699,390,682,359,657,330,634,314,610,301,560,283"/>
+<area shape="rect" id="Node000009" href="$Utils_8h.html" title="Definition of the SQLITECPP_PURE_FUNC macro." alt="" coords="513,328,647,353"/>
+<area shape="poly" id="edge12_Node000005_Node000009" title=" " alt="" coords="525,278,561,316,557,320,521,282"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="437,328,488,353"/>
+<area shape="poly" id="edge14_Node000005_Node000010" title=" " alt="" coords="506,282,481,318,476,315,502,279"/>
+<area shape="poly" id="edge15_Node000005_Node000011" title=" " alt="" coords="561,277,760,324,759,330,560,283"/>
+<area shape="poly" id="edge9_Node000006_Node000002" title=" " alt="" coords="301,356,196,398,194,394,299,351"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="285,401,371,427"/>
+<area shape="poly" id="edge10_Node000006_Node000007" title=" " alt="" coords="331,354,331,388,325,388,325,354"/>
+<area shape="poly" id="edge11_Node000006_Node000008" title=" " alt="" coords="390,351,668,402,667,407,389,356"/>
+</map>

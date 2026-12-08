@@ -1,0 +1,76 @@
+\doxysection{testing\+::internal\+::Do\+All\+Action\texorpdfstring{$<$}{<} Final\+Action \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classtesting_1_1internal_1_1DoAllAction_3_01FinalAction_01_4}{}\label{classtesting_1_1internal_1_1DoAllAction_3_01FinalAction_01_4}\index{testing::internal::DoAllAction$<$ FinalAction $>$@{testing::internal::DoAllAction$<$ FinalAction $>$}}
+
+
+Collaboration diagram for testing\+::internal\+::Do\+All\+Action\texorpdfstring{$<$}{<} Final\+Action \texorpdfstring{$>$}{>}\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=227pt]{classtesting_1_1internal_1_1DoAllAction_3_01FinalAction_01_4__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structtesting_1_1internal_1_1DoAllAction_3_01FinalAction_01_4_1_1UserConstructorTag}{User\+Constructor\+Tag}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ }\\\mbox{\hyperlink{classtesting_1_1internal_1_1DoAllAction_3_01FinalAction_01_4_a3b684657848bea3f1b498a1c9b65a346}{Do\+All\+Action}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{User\+Constructor\+Tag}}, T \&\&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{action}})
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}} , typename... Args, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} std\+::enable\+\_\+if$<$ std\+::is\+\_\+convertible$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Final\+Action}}, \mbox{\hyperlink{classtesting_1_1OnceAction}{Once\+Action}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}}(Args...)$>$ $>$\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{\+::value}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}} $>$\+::type  = 0$>$ }\\\mbox{\hyperlink{classtesting_1_1internal_1_1DoAllAction_3_01FinalAction_01_4_a15c6ce41453fb2668717ca2f69a0ef06}{operator Once\+Action$<$ R}} (Args...)$>$() \&\&
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}} , typename... Args, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} std\+::enable\+\_\+if$<$ std\+::is\+\_\+convertible$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Final\+Action}} \&, \mbox{\hyperlink{classtesting_1_1Action}{Action}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}}(Args...)$>$ $>$\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{\+::value}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}} $>$\+::type  = 0$>$ }\\\mbox{\hyperlink{classtesting_1_1internal_1_1DoAllAction_3_01FinalAction_01_4_acc23595cbb083c3d6f2af3a13ca4d948}{operator Action$<$ R}} (Args...)$>$() \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Final\+Action}} \mbox{\hyperlink{classtesting_1_1internal_1_1DoAllAction_3_01FinalAction_01_4_a5f86fd2d99070888882b7da6cb219832}{final\+\_\+action\+\_\+}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classtesting_1_1internal_1_1DoAllAction_3_01FinalAction_01_4_a3b684657848bea3f1b498a1c9b65a346}\label{classtesting_1_1internal_1_1DoAllAction_3_01FinalAction_01_4_a3b684657848bea3f1b498a1c9b65a346} 
+\index{testing::internal::DoAllAction$<$ FinalAction $>$@{testing::internal::DoAllAction$<$ FinalAction $>$}!DoAllAction@{DoAllAction}}
+\index{DoAllAction@{DoAllAction}!testing::internal::DoAllAction$<$ FinalAction $>$@{testing::internal::DoAllAction$<$ FinalAction $>$}}
+\doxysubsubsection{\texorpdfstring{DoAllAction()}{DoAllAction()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Final\+Action}} $>$ \\
+template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ \\
+\mbox{\hyperlink{classtesting_1_1internal_1_1DoAllAction}{testing\+::internal\+::\+Do\+All\+Action}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Final\+Action}} $>$\+::\+Do\+All\+Action (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{User\+Constructor\+Tag}}}]{,  }\item[{T \&\&}]{action }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classtesting_1_1internal_1_1DoAllAction_3_01FinalAction_01_4_acc23595cbb083c3d6f2af3a13ca4d948}\label{classtesting_1_1internal_1_1DoAllAction_3_01FinalAction_01_4_acc23595cbb083c3d6f2af3a13ca4d948} 
+\index{testing::internal::DoAllAction$<$ FinalAction $>$@{testing::internal::DoAllAction$<$ FinalAction $>$}!operator Action$<$ R@{operator Action$<$ R}}
+\index{operator Action$<$ R@{operator Action$<$ R}!testing::internal::DoAllAction$<$ FinalAction $>$@{testing::internal::DoAllAction$<$ FinalAction $>$}}
+\doxysubsubsection{\texorpdfstring{operator Action$<$ R()}{operator Action< R()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Final\+Action}} $>$ \\
+template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}} , typename... Args, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} std\+::enable\+\_\+if$<$ std\+::is\+\_\+convertible$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Final\+Action}} \&, \mbox{\hyperlink{classtesting_1_1Action}{Action}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}}(Args...)$>$ $>$\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{\+::value}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}} $>$\+::type  = 0$>$ \\
+\mbox{\hyperlink{classtesting_1_1internal_1_1DoAllAction}{testing\+::internal\+::\+Do\+All\+Action}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Final\+Action}} $>$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\+::operator}} \mbox{\hyperlink{classtesting_1_1Action}{Action}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}} (\begin{DoxyParamCaption}\item[{Args...}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classtesting_1_1internal_1_1DoAllAction_3_01FinalAction_01_4_a15c6ce41453fb2668717ca2f69a0ef06}\label{classtesting_1_1internal_1_1DoAllAction_3_01FinalAction_01_4_a15c6ce41453fb2668717ca2f69a0ef06} 
+\index{testing::internal::DoAllAction$<$ FinalAction $>$@{testing::internal::DoAllAction$<$ FinalAction $>$}!operator OnceAction$<$ R@{operator OnceAction$<$ R}}
+\index{operator OnceAction$<$ R@{operator OnceAction$<$ R}!testing::internal::DoAllAction$<$ FinalAction $>$@{testing::internal::DoAllAction$<$ FinalAction $>$}}
+\doxysubsubsection{\texorpdfstring{operator OnceAction$<$ R()}{operator OnceAction< R()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Final\+Action}} $>$ \\
+template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}} , typename... Args, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} std\+::enable\+\_\+if$<$ std\+::is\+\_\+convertible$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Final\+Action}}, \mbox{\hyperlink{classtesting_1_1OnceAction}{Once\+Action}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}}(Args...)$>$ $>$\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{\+::value}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}} $>$\+::type  = 0$>$ \\
+\mbox{\hyperlink{classtesting_1_1internal_1_1DoAllAction}{testing\+::internal\+::\+Do\+All\+Action}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Final\+Action}} $>$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\+::operator}} \mbox{\hyperlink{classtesting_1_1OnceAction}{Once\+Action}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}} (\begin{DoxyParamCaption}\item[{Args...}]{ }\end{DoxyParamCaption}) \&\&\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classtesting_1_1internal_1_1DoAllAction_3_01FinalAction_01_4_a5f86fd2d99070888882b7da6cb219832}\label{classtesting_1_1internal_1_1DoAllAction_3_01FinalAction_01_4_a5f86fd2d99070888882b7da6cb219832} 
+\index{testing::internal::DoAllAction$<$ FinalAction $>$@{testing::internal::DoAllAction$<$ FinalAction $>$}!final\_action\_@{final\_action\_}}
+\index{final\_action\_@{final\_action\_}!testing::internal::DoAllAction$<$ FinalAction $>$@{testing::internal::DoAllAction$<$ FinalAction $>$}}
+\doxysubsubsection{\texorpdfstring{final\_action\_}{final\_action\_}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Final\+Action}} $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Final\+Action}} \mbox{\hyperlink{classtesting_1_1internal_1_1DoAllAction}{testing\+::internal\+::\+Do\+All\+Action}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Final\+Action}} $>$\+::final\+\_\+action\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/googletest/googlemock/include/gmock/\mbox{\hyperlink{gmock-actions_8h}{gmock-\/actions.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,244 @@
+\doxysection{Table Struct Reference}
+\hypertarget{structTable}{}\label{structTable}\index{Table@{Table}}
+
+
+Collaboration diagram for Table\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{structTable__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTable_a20ca62607d6da596b1016b76cf677809}{z\+Name}}
+\item 
+\mbox{\hyperlink{structColumn}{Column}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTable_a87ec3b706ecf9545bd9ed582a12ce3e7}{a\+Col}}
+\item 
+\mbox{\hyperlink{structIndex}{Index}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTable_a5dffd0c9e8f0265d6a47b32bd0e6d59f}{p\+Index}}
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTable_ac95c0c7b04f2c8367beb98d386d4228f}{z\+Col\+Aff}}
+\item 
+\mbox{\hyperlink{structExprList}{Expr\+List}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTable_a4513ad39c4adad36fdf5dd3c6cb70a12}{p\+Check}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_aec0c653e8dd16e4639caf2f8ea54f55c}{Pgno}} \mbox{\hyperlink{structTable_a1efeceb1b3e9a315f92ebf2bddda7118}{tnum}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} \mbox{\hyperlink{structTable_add919ac83c180478ae8fd62e9ecfbdd3}{n\+Tab\+Ref}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} \mbox{\hyperlink{structTable_ad5bb11ce3d3751eb53a72f3bcdb3efef}{tab\+Flags}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a7b32340f65cd15f029caad258fb3355c}{i16}} \mbox{\hyperlink{structTable_af5e592498393a990cb1344555fa86409}{i\+PKey}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a7b32340f65cd15f029caad258fb3355c}{i16}} \mbox{\hyperlink{structTable_a1a8346811ba23fdfd90c5b54076bbefb}{n\+Col}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a7b32340f65cd15f029caad258fb3355c}{i16}} \mbox{\hyperlink{structTable_a1d8eaaf44e5be087a20c233cf03b6f87}{n\+NVCol}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_aa0f9b3b63ad120ac15b96785b05ce733}{Log\+Est}} \mbox{\hyperlink{structTable_ae3835f1c227f6f14ec412d04fae854aa}{n\+Row\+Log\+Est}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_aa0f9b3b63ad120ac15b96785b05ce733}{Log\+Est}} \mbox{\hyperlink{structTable_a141c547347c585b17f9ca2664967ab75}{sz\+Tab\+Row}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structTable_add1b22425db781d976d25b4465a2965a}{key\+Conf}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structTable_a07202ae9d28bec8d9f9fe652d23e855d}{e\+Tab\+Type}}
+\item 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+union \{\\
+\>struct \{\\
+\>\>int \mbox{\hyperlink{structTable_ab6f1ad10bce5c20faca55cd0a9c3f1ff}{addColOffset}}\\
+\>\>\mbox{\hyperlink{structFKey}{FKey}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTable_a37ccce5ee6d530001d49c82788c6616d}{pFKey}}\\
+\>\>\mbox{\hyperlink{structExprList}{ExprList}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTable_a05aa785b9f87fca941960826d39b72e8}{pDfltList}}\\
+\>\} \mbox{\hyperlink{structTable_af50e56489b30e3d637a76e72070fa423}{tab}}\\
+\>struct \{\\
+\>\>\mbox{\hyperlink{structSelect}{Select}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTable_a39d620182fe2174fc97d04094421fa60}{pSelect}}\\
+\>\} \mbox{\hyperlink{structTable_ac44eb1b7cbe2d371aa3fcc5cbf25f767}{view}}\\
+\>struct \{\\
+\>\>int \mbox{\hyperlink{structTable_a91f3192b4edbee5b48e2e36dfdc77705}{nArg}}\\
+\>\>char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTable_a6e9c4d5e987fdf56df9a215d3b68c755}{azArg}}\\
+\>\>\mbox{\hyperlink{structVTable}{VTable}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTable_a014df12a630edfabe69b896378cbd96f}{p}}\\
+\>\} \mbox{\hyperlink{structTable_ad4d316e034155f40ddb9652027eeb39a}{vtab}}\\
+\} \mbox{\hyperlink{structTable_ad09c1348022ee3858e3a19e9723000d7}{u}}\\
+
+\end{tabbing}\item 
+\mbox{\hyperlink{structTrigger}{Trigger}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTable_aca61c40bb0164f2c6fc3406c28988660}{p\+Trigger}}
+\item 
+\mbox{\hyperlink{structSchema}{Schema}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTable_a1d6ce038a061722cebaeba0f3ffceacf}{p\+Schema}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structTable_a87ec3b706ecf9545bd9ed582a12ce3e7}\label{structTable_a87ec3b706ecf9545bd9ed582a12ce3e7} 
+\index{Table@{Table}!aCol@{aCol}}
+\index{aCol@{aCol}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{aCol}{aCol}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structColumn}{Column}}\texorpdfstring{$\ast$}{*} Table\+::a\+Col}
+
+\Hypertarget{structTable_ab6f1ad10bce5c20faca55cd0a9c3f1ff}\label{structTable_ab6f1ad10bce5c20faca55cd0a9c3f1ff} 
+\index{Table@{Table}!addColOffset@{addColOffset}}
+\index{addColOffset@{addColOffset}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{addColOffset}{addColOffset}}
+{\footnotesize\ttfamily int Table\+::add\+Col\+Offset}
+
+\Hypertarget{structTable_a6e9c4d5e987fdf56df9a215d3b68c755}\label{structTable_a6e9c4d5e987fdf56df9a215d3b68c755} 
+\index{Table@{Table}!azArg@{azArg}}
+\index{azArg@{azArg}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{azArg}{azArg}}
+{\footnotesize\ttfamily char\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} Table\+::az\+Arg}
+
+\Hypertarget{structTable_a07202ae9d28bec8d9f9fe652d23e855d}\label{structTable_a07202ae9d28bec8d9f9fe652d23e855d} 
+\index{Table@{Table}!eTabType@{eTabType}}
+\index{eTabType@{eTabType}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{eTabType}{eTabType}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Table\+::e\+Tab\+Type}
+
+\Hypertarget{structTable_af5e592498393a990cb1344555fa86409}\label{structTable_af5e592498393a990cb1344555fa86409} 
+\index{Table@{Table}!iPKey@{iPKey}}
+\index{iPKey@{iPKey}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{iPKey}{iPKey}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a7b32340f65cd15f029caad258fb3355c}{i16}} Table\+::i\+PKey}
+
+\Hypertarget{structTable_add1b22425db781d976d25b4465a2965a}\label{structTable_add1b22425db781d976d25b4465a2965a} 
+\index{Table@{Table}!keyConf@{keyConf}}
+\index{keyConf@{keyConf}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{keyConf}{keyConf}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Table\+::key\+Conf}
+
+\Hypertarget{structTable_a91f3192b4edbee5b48e2e36dfdc77705}\label{structTable_a91f3192b4edbee5b48e2e36dfdc77705} 
+\index{Table@{Table}!nArg@{nArg}}
+\index{nArg@{nArg}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{nArg}{nArg}}
+{\footnotesize\ttfamily int Table\+::n\+Arg}
+
+\Hypertarget{structTable_a1a8346811ba23fdfd90c5b54076bbefb}\label{structTable_a1a8346811ba23fdfd90c5b54076bbefb} 
+\index{Table@{Table}!nCol@{nCol}}
+\index{nCol@{nCol}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{nCol}{nCol}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a7b32340f65cd15f029caad258fb3355c}{i16}} Table\+::n\+Col}
+
+\Hypertarget{structTable_a1d8eaaf44e5be087a20c233cf03b6f87}\label{structTable_a1d8eaaf44e5be087a20c233cf03b6f87} 
+\index{Table@{Table}!nNVCol@{nNVCol}}
+\index{nNVCol@{nNVCol}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{nNVCol}{nNVCol}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a7b32340f65cd15f029caad258fb3355c}{i16}} Table\+::n\+NVCol}
+
+\Hypertarget{structTable_ae3835f1c227f6f14ec412d04fae854aa}\label{structTable_ae3835f1c227f6f14ec412d04fae854aa} 
+\index{Table@{Table}!nRowLogEst@{nRowLogEst}}
+\index{nRowLogEst@{nRowLogEst}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{nRowLogEst}{nRowLogEst}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_aa0f9b3b63ad120ac15b96785b05ce733}{Log\+Est}} Table\+::n\+Row\+Log\+Est}
+
+\Hypertarget{structTable_add919ac83c180478ae8fd62e9ecfbdd3}\label{structTable_add919ac83c180478ae8fd62e9ecfbdd3} 
+\index{Table@{Table}!nTabRef@{nTabRef}}
+\index{nTabRef@{nTabRef}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{nTabRef}{nTabRef}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} Table\+::n\+Tab\+Ref}
+
+\Hypertarget{structTable_a014df12a630edfabe69b896378cbd96f}\label{structTable_a014df12a630edfabe69b896378cbd96f} 
+\index{Table@{Table}!p@{p}}
+\index{p@{p}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{p}{p}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structVTable}{VTable}}\texorpdfstring{$\ast$}{*} Table\+::p}
+
+\Hypertarget{structTable_a4513ad39c4adad36fdf5dd3c6cb70a12}\label{structTable_a4513ad39c4adad36fdf5dd3c6cb70a12} 
+\index{Table@{Table}!pCheck@{pCheck}}
+\index{pCheck@{pCheck}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{pCheck}{pCheck}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExprList}{Expr\+List}}\texorpdfstring{$\ast$}{*} Table\+::p\+Check}
+
+\Hypertarget{structTable_a05aa785b9f87fca941960826d39b72e8}\label{structTable_a05aa785b9f87fca941960826d39b72e8} 
+\index{Table@{Table}!pDfltList@{pDfltList}}
+\index{pDfltList@{pDfltList}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{pDfltList}{pDfltList}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExprList}{Expr\+List}}\texorpdfstring{$\ast$}{*} Table\+::p\+Dflt\+List}
+
+\Hypertarget{structTable_a37ccce5ee6d530001d49c82788c6616d}\label{structTable_a37ccce5ee6d530001d49c82788c6616d} 
+\index{Table@{Table}!pFKey@{pFKey}}
+\index{pFKey@{pFKey}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{pFKey}{pFKey}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structFKey}{FKey}}\texorpdfstring{$\ast$}{*} Table\+::p\+FKey}
+
+\Hypertarget{structTable_a5dffd0c9e8f0265d6a47b32bd0e6d59f}\label{structTable_a5dffd0c9e8f0265d6a47b32bd0e6d59f} 
+\index{Table@{Table}!pIndex@{pIndex}}
+\index{pIndex@{pIndex}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{pIndex}{pIndex}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structIndex}{Index}}\texorpdfstring{$\ast$}{*} Table\+::p\+Index}
+
+\Hypertarget{structTable_a1d6ce038a061722cebaeba0f3ffceacf}\label{structTable_a1d6ce038a061722cebaeba0f3ffceacf} 
+\index{Table@{Table}!pSchema@{pSchema}}
+\index{pSchema@{pSchema}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{pSchema}{pSchema}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSchema}{Schema}}\texorpdfstring{$\ast$}{*} Table\+::p\+Schema}
+
+\Hypertarget{structTable_a39d620182fe2174fc97d04094421fa60}\label{structTable_a39d620182fe2174fc97d04094421fa60} 
+\index{Table@{Table}!pSelect@{pSelect}}
+\index{pSelect@{pSelect}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{pSelect}{pSelect}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSelect}{Select}}\texorpdfstring{$\ast$}{*} Table\+::p\+Select}
+
+\Hypertarget{structTable_aca61c40bb0164f2c6fc3406c28988660}\label{structTable_aca61c40bb0164f2c6fc3406c28988660} 
+\index{Table@{Table}!pTrigger@{pTrigger}}
+\index{pTrigger@{pTrigger}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{pTrigger}{pTrigger}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structTrigger}{Trigger}}\texorpdfstring{$\ast$}{*} Table\+::p\+Trigger}
+
+\Hypertarget{structTable_a141c547347c585b17f9ca2664967ab75}\label{structTable_a141c547347c585b17f9ca2664967ab75} 
+\index{Table@{Table}!szTabRow@{szTabRow}}
+\index{szTabRow@{szTabRow}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{szTabRow}{szTabRow}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_aa0f9b3b63ad120ac15b96785b05ce733}{Log\+Est}} Table\+::sz\+Tab\+Row}
+
+\Hypertarget{structTable_af50e56489b30e3d637a76e72070fa423}\label{structTable_af50e56489b30e3d637a76e72070fa423} 
+\index{Table@{Table}!tab@{tab}}
+\index{tab@{tab}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{[struct]}{[struct]}}
+{\footnotesize\ttfamily struct  \{ ... \}  Table\+::tab}
+
+\Hypertarget{structTable_ad5bb11ce3d3751eb53a72f3bcdb3efef}\label{structTable_ad5bb11ce3d3751eb53a72f3bcdb3efef} 
+\index{Table@{Table}!tabFlags@{tabFlags}}
+\index{tabFlags@{tabFlags}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{tabFlags}{tabFlags}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} Table\+::tab\+Flags}
+
+\Hypertarget{structTable_a1efeceb1b3e9a315f92ebf2bddda7118}\label{structTable_a1efeceb1b3e9a315f92ebf2bddda7118} 
+\index{Table@{Table}!tnum@{tnum}}
+\index{tnum@{tnum}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{tnum}{tnum}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_aec0c653e8dd16e4639caf2f8ea54f55c}{Pgno}} Table\+::tnum}
+
+\Hypertarget{structTable_ad09c1348022ee3858e3a19e9723000d7}\label{structTable_ad09c1348022ee3858e3a19e9723000d7} 
+\index{Table@{Table}!u@{u}}
+\index{u@{u}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{[union]}{[union]}}
+{\footnotesize\ttfamily union  \{ ... \}  Table\+::u}
+
+\Hypertarget{structTable_ac44eb1b7cbe2d371aa3fcc5cbf25f767}\label{structTable_ac44eb1b7cbe2d371aa3fcc5cbf25f767} 
+\index{Table@{Table}!view@{view}}
+\index{view@{view}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{[struct]}{[struct]}}
+{\footnotesize\ttfamily struct  \{ ... \}  Table\+::view}
+
+\Hypertarget{structTable_ad4d316e034155f40ddb9652027eeb39a}\label{structTable_ad4d316e034155f40ddb9652027eeb39a} 
+\index{Table@{Table}!vtab@{vtab}}
+\index{vtab@{vtab}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{[struct]}{[struct]}}
+{\footnotesize\ttfamily struct  \{ ... \}  Table\+::vtab}
+
+\Hypertarget{structTable_ac95c0c7b04f2c8367beb98d386d4228f}\label{structTable_ac95c0c7b04f2c8367beb98d386d4228f} 
+\index{Table@{Table}!zColAff@{zColAff}}
+\index{zColAff@{zColAff}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{zColAff}{zColAff}}
+{\footnotesize\ttfamily char\texorpdfstring{$\ast$}{*} Table\+::z\+Col\+Aff}
+
+\Hypertarget{structTable_a20ca62607d6da596b1016b76cf677809}\label{structTable_a20ca62607d6da596b1016b76cf677809} 
+\index{Table@{Table}!zName@{zName}}
+\index{zName@{zName}!Table@{Table}}
+\doxysubsubsection{\texorpdfstring{zName}{zName}}
+{\footnotesize\ttfamily char\texorpdfstring{$\ast$}{*} Table\+::z\+Name}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/sqlite3/\mbox{\hyperlink{sqlite3_8c}{sqlite3.\+c}}\end{DoxyCompactItemize}

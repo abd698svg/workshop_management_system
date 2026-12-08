@@ -1,0 +1,11 @@
+<map id="sqlite3PagerRollback" name="sqlite3PagerRollback">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,55,164,80"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#a8b5f1920b6a8b564a47e243868f2c8d4" title=" " alt="" coords="212,55,379,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,65,198,65,198,70,164,70"/>
+<area shape="rect" id="Node000003" href="$sqlite3_8c.html#ab732400d8022b48df1b7b3ee41be045d" title=" " alt="" coords="441,5,600,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="353,52,448,31,449,36,355,57"/>
+<area shape="rect" id="Node000004" href="$sqlite3_8c.html#a50ad0b8241b366de18ec81266015c1e1" title=" " alt="" coords="427,55,615,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="379,65,413,65,413,70,379,70"/>
+<area shape="rect" id="Node000005" href="$sqlite3_8c.html#ab14e17fc93b09d52b42c433c47eb3b68" title=" " alt="" coords="451,104,590,129"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="355,77,449,98,448,104,353,83"/>
+</map>

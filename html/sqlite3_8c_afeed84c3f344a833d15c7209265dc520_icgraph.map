@@ -1,0 +1,22 @@
+<map id="sqlite3ValueFree" name="sqlite3ValueFree">
+<area shape="rect" id="Node000001" title=" " alt="" coords="924,84,1055,109"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#a3260341c2ef82787acca48414a1d03a1" title=" " alt="" coords="695,5,846,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="953,80,875,44,837,33,838,28,877,40,955,75"/>
+<area shape="rect" id="Node000003" href="$sqlite3_8c.html#a392e1e5be904b01216faae16a77c2c31" title=" " alt="" coords="665,55,876,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="910,89,865,83,866,77,911,83"/>
+<area shape="rect" id="Node000004" href="$sqlite3_8c.html#afe3a37c29dcb0fe9fc15fe07a3976f59" title=" " alt="" coords="667,105,874,145"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="911,109,874,114,874,109,910,104"/>
+<area shape="rect" id="Node000010" href="$sqlite3_8c.html#a111391370f58f8e6a6eca51fd34d62ed" title=" " alt="" coords="317,169,433,195"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="960,120,921,141,877,159,817,173,755,183,632,193,520,194,433,190,433,184,520,189,631,188,754,178,816,168,875,154,919,137,957,115"/>
+<area shape="rect" id="Node000005" href="$sqlite3_8c.html#a801195c0f771d40bb4be1e40f3b88945" title=" " alt="" coords="497,116,617,141"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="654,130,618,130,618,125,654,124"/>
+<area shape="rect" id="Node000006" href="$classSQLite_1_1Statement.html#a4a4bf2de49812ae910d04b2cf1b404ce" title="Prepare statement object." alt="" coords="301,55,449,95"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="499,115,443,98,445,93,501,109"/>
+<area shape="rect" id="Node000007" href="$sqlite3_8c.html#a5183ff3c8b5311c7332250013ee018b3" title=" " alt="" coords="304,120,447,145"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="484,133,447,134,447,128,484,128"/>
+<area shape="poly" id="edge9_Node000005_Node000010" title=" " alt="" coords="501,148,420,172,419,167,499,143"/>
+<area shape="rect" id="Node000008" href="$sqlite3_8c.html#a269debec14d3614b0d03a77c5a2e6d9a" title=" " alt="" coords="140,120,253,145"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="291,135,254,135,254,130,291,130"/>
+<area shape="rect" id="Node000009" href="$sqlite3_8c.html#aed74e3dc765631a833f522f425ff5a48" title=" " alt="" coords="5,120,92,145"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="126,135,92,135,92,130,126,130"/>
+</map>

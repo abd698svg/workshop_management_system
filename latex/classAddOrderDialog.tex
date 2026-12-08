@@ -1,0 +1,170 @@
+\doxysection{Add\+Order\+Dialog Class Reference}
+\hypertarget{classAddOrderDialog}{}\label{classAddOrderDialog}\index{AddOrderDialog@{AddOrderDialog}}
+
+
+{\ttfamily \#include $<$Workshop\+App.\+h$>$}
+
+
+
+Inheritance diagram for Add\+Order\+Dialog\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=237pt]{classAddOrderDialog__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Add\+Order\+Dialog\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=237pt]{classAddOrderDialog__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAddOrderDialog_a65e527724fac53e34ada1c2fc8c5ab22}{Add\+Order\+Dialog}} (wx\+Window \texorpdfstring{$\ast$}{*}parent)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classAddOrderDialog_ab50303d8d47da018fc3be3cddaeacfce}{On\+OK}} (wx\+Command\+Event \&event)
+\item 
+void \mbox{\hyperlink{classAddOrderDialog_a47f8ab23a9456b4cdc48779b9de1e062}{Load\+Customers\+Into\+Choice}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+wx\+Choice \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classAddOrderDialog_a218c576883e9c3eb4dc3ed4ebaa342d5}{m\+\_\+cust\+Choice}}
+\item 
+wx\+Text\+Ctrl \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classAddOrderDialog_a350638c46a2928ff136aae424ad3181f}{m\+\_\+item\+Ctrl}}
+\item 
+wx\+Choice \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classAddOrderDialog_adea6d65996a0f6057fdfbc1f061750b7}{m\+\_\+stage\+Choice}}
+\item 
+wx\+Text\+Ctrl \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classAddOrderDialog_ae859a1872807a6dcbbac113f6c1205e3}{m\+\_\+delivery\+Ctrl}}
+\item 
+wx\+Text\+Ctrl \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classAddOrderDialog_a5627dedaa29ec22a9e9ee574fead810e}{m\+\_\+deposit\+Ctrl}}
+\item 
+wx\+Choice \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classAddOrderDialog_a93fba8bfe02bfb8e677efa11bf8e64cd}{m\+\_\+fin\+Choice}}
+\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{classAddOrderDialog_a8b646d37c11f36007355bbf6faa44086}{m\+\_\+customer\+Ids}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classAddOrderDialog_a65e527724fac53e34ada1c2fc8c5ab22}\label{classAddOrderDialog_a65e527724fac53e34ada1c2fc8c5ab22} 
+\index{AddOrderDialog@{AddOrderDialog}!AddOrderDialog@{AddOrderDialog}}
+\index{AddOrderDialog@{AddOrderDialog}!AddOrderDialog@{AddOrderDialog}}
+\doxysubsubsection{\texorpdfstring{AddOrderDialog()}{AddOrderDialog()}}
+{\footnotesize\ttfamily Add\+Order\+Dialog\+::\+Add\+Order\+Dialog (\begin{DoxyParamCaption}\item[{wx\+Window \texorpdfstring{$\ast$}{*}}]{parent }\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classAddOrderDialog_a65e527724fac53e34ada1c2fc8c5ab22_cgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classAddOrderDialog_a47f8ab23a9456b4cdc48779b9de1e062}\label{classAddOrderDialog_a47f8ab23a9456b4cdc48779b9de1e062} 
+\index{AddOrderDialog@{AddOrderDialog}!LoadCustomersIntoChoice@{LoadCustomersIntoChoice}}
+\index{LoadCustomersIntoChoice@{LoadCustomersIntoChoice}!AddOrderDialog@{AddOrderDialog}}
+\doxysubsubsection{\texorpdfstring{LoadCustomersIntoChoice()}{LoadCustomersIntoChoice()}}
+{\footnotesize\ttfamily void Add\+Order\+Dialog\+::\+Load\+Customers\+Into\+Choice (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classAddOrderDialog_a47f8ab23a9456b4cdc48779b9de1e062_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classAddOrderDialog_a47f8ab23a9456b4cdc48779b9de1e062_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classAddOrderDialog_ab50303d8d47da018fc3be3cddaeacfce}\label{classAddOrderDialog_ab50303d8d47da018fc3be3cddaeacfce} 
+\index{AddOrderDialog@{AddOrderDialog}!OnOK@{OnOK}}
+\index{OnOK@{OnOK}!AddOrderDialog@{AddOrderDialog}}
+\doxysubsubsection{\texorpdfstring{OnOK()}{OnOK()}}
+{\footnotesize\ttfamily void Add\+Order\+Dialog\+::\+On\+OK (\begin{DoxyParamCaption}\item[{wx\+Command\+Event \&}]{event }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classAddOrderDialog_ab50303d8d47da018fc3be3cddaeacfce_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classAddOrderDialog_ab50303d8d47da018fc3be3cddaeacfce_icgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classAddOrderDialog_a218c576883e9c3eb4dc3ed4ebaa342d5}\label{classAddOrderDialog_a218c576883e9c3eb4dc3ed4ebaa342d5} 
+\index{AddOrderDialog@{AddOrderDialog}!m\_custChoice@{m\_custChoice}}
+\index{m\_custChoice@{m\_custChoice}!AddOrderDialog@{AddOrderDialog}}
+\doxysubsubsection{\texorpdfstring{m\_custChoice}{m\_custChoice}}
+{\footnotesize\ttfamily wx\+Choice\texorpdfstring{$\ast$}{*} Add\+Order\+Dialog\+::m\+\_\+cust\+Choice\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classAddOrderDialog_a8b646d37c11f36007355bbf6faa44086}\label{classAddOrderDialog_a8b646d37c11f36007355bbf6faa44086} 
+\index{AddOrderDialog@{AddOrderDialog}!m\_customerIds@{m\_customerIds}}
+\index{m\_customerIds@{m\_customerIds}!AddOrderDialog@{AddOrderDialog}}
+\doxysubsubsection{\texorpdfstring{m\_customerIds}{m\_customerIds}}
+{\footnotesize\ttfamily std\+::vector$<$int$>$ Add\+Order\+Dialog\+::m\+\_\+customer\+Ids\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classAddOrderDialog_ae859a1872807a6dcbbac113f6c1205e3}\label{classAddOrderDialog_ae859a1872807a6dcbbac113f6c1205e3} 
+\index{AddOrderDialog@{AddOrderDialog}!m\_deliveryCtrl@{m\_deliveryCtrl}}
+\index{m\_deliveryCtrl@{m\_deliveryCtrl}!AddOrderDialog@{AddOrderDialog}}
+\doxysubsubsection{\texorpdfstring{m\_deliveryCtrl}{m\_deliveryCtrl}}
+{\footnotesize\ttfamily wx\+Text\+Ctrl\texorpdfstring{$\ast$}{*} Add\+Order\+Dialog\+::m\+\_\+delivery\+Ctrl\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classAddOrderDialog_a5627dedaa29ec22a9e9ee574fead810e}\label{classAddOrderDialog_a5627dedaa29ec22a9e9ee574fead810e} 
+\index{AddOrderDialog@{AddOrderDialog}!m\_depositCtrl@{m\_depositCtrl}}
+\index{m\_depositCtrl@{m\_depositCtrl}!AddOrderDialog@{AddOrderDialog}}
+\doxysubsubsection{\texorpdfstring{m\_depositCtrl}{m\_depositCtrl}}
+{\footnotesize\ttfamily wx\+Text\+Ctrl\texorpdfstring{$\ast$}{*} Add\+Order\+Dialog\+::m\+\_\+deposit\+Ctrl\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classAddOrderDialog_a93fba8bfe02bfb8e677efa11bf8e64cd}\label{classAddOrderDialog_a93fba8bfe02bfb8e677efa11bf8e64cd} 
+\index{AddOrderDialog@{AddOrderDialog}!m\_finChoice@{m\_finChoice}}
+\index{m\_finChoice@{m\_finChoice}!AddOrderDialog@{AddOrderDialog}}
+\doxysubsubsection{\texorpdfstring{m\_finChoice}{m\_finChoice}}
+{\footnotesize\ttfamily wx\+Choice\texorpdfstring{$\ast$}{*} Add\+Order\+Dialog\+::m\+\_\+fin\+Choice\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classAddOrderDialog_a350638c46a2928ff136aae424ad3181f}\label{classAddOrderDialog_a350638c46a2928ff136aae424ad3181f} 
+\index{AddOrderDialog@{AddOrderDialog}!m\_itemCtrl@{m\_itemCtrl}}
+\index{m\_itemCtrl@{m\_itemCtrl}!AddOrderDialog@{AddOrderDialog}}
+\doxysubsubsection{\texorpdfstring{m\_itemCtrl}{m\_itemCtrl}}
+{\footnotesize\ttfamily wx\+Text\+Ctrl\texorpdfstring{$\ast$}{*} Add\+Order\+Dialog\+::m\+\_\+item\+Ctrl\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classAddOrderDialog_adea6d65996a0f6057fdfbc1f061750b7}\label{classAddOrderDialog_adea6d65996a0f6057fdfbc1f061750b7} 
+\index{AddOrderDialog@{AddOrderDialog}!m\_stageChoice@{m\_stageChoice}}
+\index{m\_stageChoice@{m\_stageChoice}!AddOrderDialog@{AddOrderDialog}}
+\doxysubsubsection{\texorpdfstring{m\_stageChoice}{m\_stageChoice}}
+{\footnotesize\ttfamily wx\+Choice\texorpdfstring{$\ast$}{*} Add\+Order\+Dialog\+::m\+\_\+stage\+Choice\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{WorkshopApp_8h}{Workshop\+App.\+h}}\item 
+\mbox{\hyperlink{Dialogs_8cpp}{Dialogs.\+cpp}}\end{DoxyCompactItemize}

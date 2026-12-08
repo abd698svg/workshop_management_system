@@ -1,0 +1,42 @@
+\doxysection{Savepoint.\+h}
+\hypertarget{Savepoint_8h_source}{}\label{Savepoint_8h_source}\index{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/Savepoint.h@{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/Savepoint.h}}
+\mbox{\hyperlink{Savepoint_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{SQLiteCppExport_8h}{SQLiteCpp/SQLiteCppExport.h}}>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{Exception_8h}{SQLiteCpp/Exception.h}}>}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceSQLite}{SQLite}}}
+\DoxyCodeLine{00019\ \{}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ Forward\ declaration}}
+\DoxyCodeLine{00022\ \textcolor{keyword}{class\ }Database;}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00057\ \textcolor{keyword}{class\ }\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \mbox{\hyperlink{classSQLite_1_1Savepoint}{Savepoint}}}
+\DoxyCodeLine{00058\ \{}
+\DoxyCodeLine{00059\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00069\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Savepoint}{Savepoint}}(\mbox{\hyperlink{classSQLite_1_1Database}{Database}}\&\ aDatabase,\ \textcolor{keyword}{const}\ std::string\&\ aName);}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{comment}{//\ Savepoint\ is\ non-\/copyable}}
+\DoxyCodeLine{00072\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Savepoint_a257e5af5b40746c77c99ef561cc26c09}{Savepoint}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSQLite_1_1Savepoint}{Savepoint}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00073\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Savepoint}{Savepoint}}\&\ \mbox{\hyperlink{classSQLite_1_1Savepoint_a2c8d5727185dac18ab169f1493e9482a}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSQLite_1_1Savepoint}{Savepoint}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00078\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Savepoint}{\string~Savepoint}}();}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keywordtype}{void}\ release();}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{void}\ rollbackTo();}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{comment}{//\ @deprecated\ same\ as\ rollbackTo();}}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Savepoint_a1a198713cba1da035684909bca23376e}{rollback}}()\ \{\ rollbackTo();\ \}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00093\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Database}{Database}}\&\ \ \ \mbox{\hyperlink{classSQLite_1_1Savepoint_a933850efbd3a683269c606ad2e0fcd40}{mDatabase}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00094\ \ \ \ \ std::string\ \mbox{\hyperlink{classSQLite_1_1Savepoint_a3154a501079b3790796735301eb9ab83}{msName}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ mbReleased\ =\ \textcolor{keyword}{false};\ }
+\DoxyCodeLine{00096\ \};}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \}\ \ \textcolor{comment}{//\ namespace\ SQLite}}
+
+\end{DoxyCode}

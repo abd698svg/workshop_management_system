@@ -1,0 +1,9 @@
+<map id="SQLite::Statement::bind" name="SQLite::Statement::bind">
+<area shape="rect" id="Node000001" title="Bind an int value to a parameter &quot;?&quot;, &quot;?NNN&quot;, &quot;:VVV&quot;, &quot;@VVV&quot; or &quot;$VVV&quot; in the SQL prepared statement ..." alt="" coords="5,77,181,102"/>
+<area shape="rect" id="Node000002" href="$classSQLite_1_1Statement.html#aab29b5e4eaba416ebbbeb15ef3ebd03a" title="Check if a return code equals SQLITE_OK, else throw a SQLite::Exception with the SQLite error message..." alt="" coords="240,5,388,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="138,74,231,47,232,52,139,79"/>
+<area shape="rect" id="Node000003" href="$classSQLite_1_1Statement.html#a46e52722cbbc56191af59946c1c1f739" title="Return a prepared statement object." alt="" coords="229,69,399,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="181,87,215,87,215,92,181,92"/>
+<area shape="rect" id="Node000004" href="$sqlite3_8c.html#aa6d5cc21ec0004b2e0bdce3395590aad" title=" " alt="" coords="251,134,377,159"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="144,99,252,128,251,133,142,105"/>
+</map>

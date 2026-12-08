@@ -1,0 +1,12 @@
+<map id="Wal" name="Wal">
+<area shape="rect" id="Node000001" title=" " alt="" coords="213,676,339,941"/>
+<area shape="rect" id="Node000002" href="$structsqlite3__vfs.html" title=" " alt="" coords="5,333,131,599"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,568,206,688,201,691,128,571"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="132,434,150,444,155,454,157,466,155,480,147,490,143,487,150,478,152,466,150,455,146,448,129,439"/>
+<area shape="rect" id="Node000003" href="$structsqlite3__file.html" title=" " alt="" coords="233,433,319,499"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="279,499,279,660,273,660,273,499"/>
+<area shape="rect" id="Node000004" href="$structsqlite3__io__methods.html" title=" " alt="" coords="192,5,360,271"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="279,271,279,416,273,416,273,271"/>
+<area shape="rect" id="Node000005" href="$structWalIndexHdr.html" title=" " alt="" coords="343,333,465,599"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="363,600,344,653,340,662,335,660,339,651,358,598"/>
+</map>

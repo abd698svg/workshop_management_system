@@ -1,0 +1,297 @@
+\chapter{SQLite\+C++}
+\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README}{}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README}\index{SQLiteC++@{SQLiteC++}}
+\href{https://github.com/SRombauts/SQLiteCpp/releases}{\texttt{ }} \href{https://github.com/SRombauts/SQLiteCpp/blob/master/LICENSE.txt}{\texttt{ }} \href{https://travis-ci.org/SRombauts/SQLiteCpp}{\texttt{ }} \href{https://ci.appveyor.com/project/SbastienRombauts/SQLiteCpp}{\texttt{ }} \href{https://github.com/SRombauts/SQLiteCpp/actions}{\texttt{ }} \href{https://coveralls.io/github/SRombauts/SQLiteCpp}{\texttt{ }} \href{https://scan.coverity.com/projects/srombauts-sqlitecpp}{\texttt{ }} \href{https://gitter.im/SRombauts/SQLiteCpp?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge}{\texttt{ }}
+
+SQLite\+C++ (SQLite\+Cpp) is a lean and easy to use C++ SQLite3 wrapper.
+
+$<$meta name="{}keywords"{} content="{}sqlite, sqlite3, C, library, wrapper C++"{}$>$\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md0}{}\doxysection{\texorpdfstring{About SQLite\+C++\+:}{About SQLiteC++:}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md0}
+SQLite\+C++ offers an encapsulation around the native C APIs of \doxylink{namespaceSQLite}{SQLite}, with a few intuitive and well documented C++ classes.\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md1}{}\doxysubsection{\texorpdfstring{License\+:}{License:}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md1}
+Copyright (c) 2012-\/2023 Sébastien Rombauts (\href{mailto:sebastien.rombauts@gmail.com}{\texttt{ sebastien.\+rombauts@gmail.\+com}}) \href{https://www.paypal.me/SRombauts}{\texttt{ }}
+
+Distributed under the MIT License (MIT) (See accompanying file LICENSE.\+txt or copy at \href{http://opensource.org/licenses/MIT}{\texttt{ http\+://opensource.\+org/licenses/\+MIT}})\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md2}{}\doxysubsubsection{\texorpdfstring{Note on redistribution of SQLite source files}{Note on redistribution of SQLite source files}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md2}
+As stated by the MIT License, you are welcome to reuse, modify, and redistribute the SQLite\+Cpp source code the way you want it to, be it a git submodule, a subdirectory, or a selection of some source files.
+
+I would love a mention in your README, a web link to the \doxylink{namespaceSQLite}{SQLite} repository, and a mention of the author, but none of those are mandatory.\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md3}{}\doxysubsection{\texorpdfstring{About SQLite underlying library\+:}{About SQLite underlying library:}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md3}
+\doxylink{namespaceSQLite}{SQLite} is a library that implements a serverless transactional SQL database engine. It is the most widely deployed SQL database engine in the world. All of the code and documentation in \doxylink{namespaceSQLite}{SQLite} has been dedicated to the public domain by the authors. \href{http://www.sqlite.org/about.html}{\texttt{ http\+://www.\+sqlite.\+org/about.\+html}}\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md4}{}\doxysubsection{\texorpdfstring{The goals of SQLite\+C++ are\+:}{The goals of SQLiteC++ are:}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md4}
+
+\begin{DoxyItemize}
+\item to offer the best of the existing simple C++ \doxylink{namespaceSQLite}{SQLite} wrappers
+\item to be elegantly written with good C++11 design, STL, exceptions and RAII idiom
+\item to keep dependencies to a minimum (C++11 STL and SQLite3)
+\item to be portable
+\item to be light and fast
+\item to be thread-\/safe only as much as \doxylink{namespaceSQLite}{SQLite} "{}\+Multi-\/thread"{} mode (see below)
+\item to have a good unit test coverage
+\item to use API names sticking with those of the \doxylink{namespaceSQLite}{SQLite} library
+\item to be well documented with Doxygen tags, and with some good examples
+\item to be well maintained
+\item to use a permissive MIT license, similar to BSD or Boost, for proprietary/commercial usage
+\end{DoxyItemize}
+
+It is designed using the Resource Acquisition Is Initialization (RAII) idiom (see \href{http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization}{\texttt{ http\+://en.\+wikipedia.\+org/wiki/\+Resource\+\_\+\+Acquisition\+\_\+\+Is\+\_\+\+Initialization}}), and throwing exceptions in case of \doxylink{namespaceSQLite}{SQLite} errors (except in destructors, where assert() are used instead). Each SQLite\+C++ object must be constructed with a valid \doxylink{namespaceSQLite}{SQLite} database connection, and then is always valid until destroyed.\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md5}{}\doxysubsection{\texorpdfstring{Supported platforms\+:}{Supported platforms:}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md5}
+Now requires a C++11 compiler. Use branch \href{https://github.com/SRombauts/SQLiteCpp/tree/sqlitecpp-2.x}{\texttt{ sqlitecpp-\/2.\+x}} for latest pre-\/\+C++11 developments.
+
+Developments and tests are done under the following OSs\+:
+\begin{DoxyItemize}
+\item Ubuntu 14.\+04, 16.\+04 and 18.\+04 (Travis CI and Github Actions)
+\item Windows 10, and Windows Server 2012 R2, Windows Server 2016, Windows Server 2022 (App\+Veyor and Github Actions)
+\item Mac\+OS 10.\+11 and 11.\+7 (Travis CI and Github Actions)
+\item Valgrind memcheck tool
+\end{DoxyItemize}
+
+And the following IDEs/\+Compilers
+\begin{DoxyItemize}
+\item GCC 4.\+8.\+4, 5.\+3.\+0, 7.\+1.\+1 and latest eg 9.\+4 (C++11, C++14, C++17)
+\item Clang 5 and 7 (Travis CI)
+\item Apple\+Clang 8, 9 and 13 (Travis CI and Github Actions)
+\item Xcode 8 \& 9 (Travis CI)
+\item Visual Studio Community/\+Entreprise 2022, 2019, 2017, and 2015 (App\+Veyor and Github Actions)
+\end{DoxyItemize}\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md6}{}\doxysubsection{\texorpdfstring{Dependencies}{Dependencies}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md6}
+
+\begin{DoxyItemize}
+\item a modern C++11 STL implementation with GCC, Clang, or Visual Studio 2015
+\item exception support (the class Exception inherits from std\+::runtime\+\_\+error)
+\item the \doxylink{namespaceSQLite}{SQLite} library (3.\+7.\+15 minimum from 2012-\/12-\/12) either by linking to it dynamically or statically (install the libsqlite3-\/dev package under Debian/\+Ubuntu/\+Mint Linux), or by adding its source file in your project code base (source code provided in src/sqlite3 for Windows), with the {\ttfamily SQLITE\+\_\+\+ENABLE\+\_\+\+COLUMN\+\_\+\+METADATA} macro defined (see \href{http://www.sqlite.org/compile.html\#enable_column_metadata}{\texttt{ http\+://www.\+sqlite.\+org/compile.\+html\#enable\+\_\+column\+\_\+metadata}}).
+\end{DoxyItemize}\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md7}{}\doxysection{\texorpdfstring{Getting started}{Getting started}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md7}
+\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md8}{}\doxysubsection{\texorpdfstring{Installation}{Installation}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md8}
+To use this wrapper, you need to add the SQLite\+C++ source files from the src/ directory in your project code base, and compile/link against the sqlite library.
+
+The easiest way to do this is to add the wrapper as a library. The "{}\+CMake\+Lists.\+txt"{} file defining the static library is provided in the root directory, so you simply have to add\+\_\+subdirectory(\+SQLite\+Cpp) to you main CMake\+Lists.\+txt and link to the "{}\+SQLite\+Cpp"{} wrapper library.
+
+\doxylink{classExample}{Example} for Linux\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{add\_subdirectory(\$\{CMAKE\_CURRENT\_LIST\_DIR\}/thirdparty/SQLiteCpp)}
+\DoxyCodeLine{}
+\DoxyCodeLine{add\_executable(main\ src/main.cpp)}
+\DoxyCodeLine{target\_link\_libraries(main}
+\DoxyCodeLine{\ \ SQLiteCpp}
+\DoxyCodeLine{\ \ sqlite3}
+\DoxyCodeLine{\ \ pthread}
+\DoxyCodeLine{\ \ dl}
+\DoxyCodeLine{\ \ )}
+
+\end{DoxyCode}
+ Thus this SQLite\+Cpp repository can be directly used as a Git submodule. See the \href{https://github.com/SRombauts/SQLiteCpp_Example}{\texttt{ SQLite\+Cpp\+\_\+\+Example}} side repository for a standalone "{}from scratch"{} example.
+
+Under Debian/\+Ubuntu/\+Mint Linux, you can install the libsqlite3-\/dev package if you don\textquotesingle{}t want to use the embedded \doxylink{structsqlite3}{sqlite3} library.\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md9}{}\doxysubsection{\texorpdfstring{Building example and unit-\/tests\+:}{Building example and unit-tests:}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md9}
+Use git to clone the repository. Then init and update submodule "{}googletest"{}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{git\ clone\ https://github.com/SRombauts/SQLiteCpp.git}
+\DoxyCodeLine{cd\ SQLiteCpp}
+\DoxyCodeLine{git\ submodule\ init}
+\DoxyCodeLine{git\ submodule\ update}
+
+\end{DoxyCode}
+\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md10}{}\doxysubsection{\texorpdfstring{Installing SQLite\+Cpp (vcpkg)}{Installing SQLiteCpp (vcpkg)}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md10}
+Alternatively, you can build and install SQLite\+Cpp using \href{https://github.com/Microsoft/vcpkg/}{\texttt{ vcpkg}} dependency manager\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ or\ powershell}
+\DoxyCodeLine{git\ clone\ https://github.com/Microsoft/vcpkg.git}
+\DoxyCodeLine{cd\ vcpkg}
+\DoxyCodeLine{./bootstrap-\/vcpkg.sh}
+\DoxyCodeLine{./vcpkg\ integrate\ install}
+\DoxyCodeLine{./vcpkg\ install\ sqlitecpp}
+
+\end{DoxyCode}
+
+
+The SQLite\+Cpp port in vcpkg is kept up to date by Microsoft team members and community contributors. If the version is out of date, please \href{https://github.com/Microsoft/vcpkg}{\texttt{ create an issue or pull request}} on the vcpkg repository.\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md11}{}\doxysubsubsection{\texorpdfstring{Using SQLite\+Cpp on a system-\/wide installation}{Using SQLiteCpp on a system-wide installation}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md11}
+If you installed this package to your system, a {\ttfamily SQLite\+Cpp\+Config.\+cmake} file will be generated \& installed to your system. ~\newline
+ This file lets you link against the SQLite\+Cpp library for use in your Cmake project.
+
+Here\textquotesingle{}s an example of using this in your CMake\+Lists.\+txt 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ You\ can\ optionally\ define\ a\ minimum\ version\ in\ this\ call}
+\DoxyCodeLine{find\_package(SQLiteCpp\ REQUIRED)}
+\DoxyCodeLine{\#\ For\ this\ example,\ lets\ say\ you\ created\ an\ target\ with\ add\_executable\ (or\ add\_library)\ called\ "{}my\_target"{}}
+\DoxyCodeLine{\#\ You\ can\ optionally\ declare\ PUBLIC\ or\ PRIVATE\ linkage\ here,\ depending\ on\ your\ needs.}
+\DoxyCodeLine{target\_link\_libraries(my\_target\ PRIVATE\ SQLiteCpp)}
+
+\end{DoxyCode}
+\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md12}{}\doxysubsubsection{\texorpdfstring{CMake and tests}{CMake and tests}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md12}
+A CMake configuration file is also provided for multi-\/platform support and testing.
+
+Typical generic build for MS Visual Studio under Windows (from \href{build.bat}{\texttt{ build.\+bat}})\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mkdir\ build}
+\DoxyCodeLine{cd\ build}
+\DoxyCodeLine{}
+\DoxyCodeLine{cmake\ ..\ \ \ \ \ \ \ \ \#\ cmake\ ..\ -\/G\ "{}Visual\ Studio\ 16\ 2019"{}\ \ \ \ \#\ for\ Visual\ Studio\ 2019}
+\DoxyCodeLine{@REM\ Generate\ a\ Visual\ Studio\ solution\ for\ latest\ version\ found}
+\DoxyCodeLine{cmake\ -\/DSQLITECPP\_BUILD\_EXAMPLES=ON\ -\/DSQLITECPP\_BUILD\_TESTS=ON\ ..}
+\DoxyCodeLine{}
+\DoxyCodeLine{@REM\ Build\ default\ configuration\ (ie\ 'Debug')}
+\DoxyCodeLine{cmake\ -\/-\/build\ .}
+\DoxyCodeLine{}
+\DoxyCodeLine{@REM\ Build\ and\ run\ tests}
+\DoxyCodeLine{ctest\ -\/-\/output-\/on-\/failure}
+
+\end{DoxyCode}
+
+
+Generating the Linux Makefile, building in Debug and executing the tests (from \href{build.sh}{\texttt{ build.\+sh}})\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mkdir\ Debug}
+\DoxyCodeLine{cd\ Debug}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Generate\ a\ Makefile\ for\ GCC\ (or\ Clang,\ depanding\ on\ CC/CXX\ envvar)}
+\DoxyCodeLine{cmake\ -\/DSQLITECPP\_BUILD\_EXAMPLES=ON\ -\/DSQLITECPP\_BUILD\_TESTS=ON\ ..}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Build\ (ie\ 'make')}
+\DoxyCodeLine{cmake\ -\/-\/build\ .}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Build\ and\ run\ unit-\/tests\ (ie\ 'make\ test')}
+\DoxyCodeLine{ctest\ -\/-\/output-\/on-\/failure}
+
+\end{DoxyCode}
+\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md13}{}\doxysubsubsection{\texorpdfstring{CMake options}{CMake options}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md13}
+
+\begin{DoxyItemize}
+\item For more options on customizing the build, see the \href{https://github.com/SRombauts/SQLiteCpp/blob/master/CMakeLists.txt}{\texttt{ CMake\+Lists.\+txt}} file.
+\end{DoxyItemize}\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md14}{}\doxysubsubsection{\texorpdfstring{Troubleshooting}{Troubleshooting}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md14}
+Under Linux, if you get multiple linker errors like "{}undefined reference to sqlite3\+\_\+xxx"{}, it\textquotesingle{}s that you lack the "{}sqlite3"{} library\+: install the libsqlite3-\/dev package.
+
+If you get a single linker error "{}\+Column.\+cpp\+: undefined reference to sqlite3\+\_\+column\+\_\+origin\+\_\+name"{}, it\textquotesingle{}s that your "{}sqlite3"{} library was not compiled with the {\ttfamily SQLITE\+\_\+\+ENABLE\+\_\+\+COLUMN\+\_\+\+METADATA} macro defined (see \href{http://www.sqlite.org/compile.html\#enable_column_metadata}{\texttt{ http\+://www.\+sqlite.\+org/compile.\+html\#enable\+\_\+column\+\_\+metadata}}). You can\+:
+\begin{DoxyItemize}
+\item either recompile the \doxylink{structsqlite3}{sqlite3} library provided by your distribution yourself (seek help online)
+\item or turn off the {\ttfamily option(SQLITE\+\_\+\+ENABLE\+\_\+\+COLUMN\+\_\+\+METADATA "{}\+Enable Column\+::get\+Column\+Origin\+Name(). Require support from sqlite3 library."{} ON)} in \href{CMakeFiles.txt}{\texttt{ CMake\+Files.\+txt}} (or other build system scripts)
+\item or turn on the {\ttfamily option(SQLITECPP\+\_\+\+INTERNAL\+\_\+\+SQLITE "{}\+Add the internal SQLite3 source to the project."{} ON)} in \href{CMakeFiles.txt}{\texttt{ CMake\+Files.\+txt}}
+\end{DoxyItemize}\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md15}{}\doxysubsection{\texorpdfstring{Continuous Integration}{Continuous Integration}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md15}
+This project is continuously tested under Ubuntu Linux with the gcc and clang compilers using the Travis CI community service with the above CMake building and testing procedure. It is also tested in the same way under Windows Server 2012 R2 with Visual Studio 2013 compiler using the App\+Veyor continuous integration service.
+
+Detailed results can be seen online\+:
+\begin{DoxyItemize}
+\item \href{https://travis-ci.org/SRombauts/SQLiteCpp}{\texttt{ https\+://travis-\/ci.\+org/\+SRombauts/\+SQLite\+Cpp}}
+\item \href{https://ci.appveyor.com/project/SbastienRombauts/SQLiteCpp}{\texttt{ https\+://ci.\+appveyor.\+com/project/\+Sbastien\+Rombauts/\+SQLite\+Cpp}}
+\end{DoxyItemize}\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md16}{}\doxysubsection{\texorpdfstring{Thread-\/safety}{Thread-safety}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md16}
+\doxylink{namespaceSQLite}{SQLite} supports three modes of thread safety, as describe in "{}\+SQLite And Multiple Threads"{}\+: see \href{http://www.sqlite.org/threadsafe.html}{\texttt{ http\+://www.\+sqlite.\+org/threadsafe.\+html}}
+
+This SQLite\+C++ wrapper does no add any locks (no mutexes) nor any other thread-\/safety mechanism above the \doxylink{namespaceSQLite}{SQLite} library itself, by design, for lightness and speed.
+
+Thus, SQLite\+C++ naturally supports the "{}\+Multi Thread"{} mode of \doxylink{namespaceSQLite}{SQLite}\+: "{}\+In this mode, SQLite can be safely used by multiple threads provided that no single database connection is used simultaneously in two or more threads."{}
+
+But SQLite\+C++ does not support the fully thread-\/safe "{}\+Serialized"{} mode of \doxylink{namespaceSQLite}{SQLite}, because of the way it shares the underlying \doxylink{namespaceSQLite}{SQLite} precompiled statement in a custom shared pointer (See the inner class "{}\+Statement\+::\+Ptr"{}).\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md17}{}\doxysubsection{\texorpdfstring{Valgrind memcheck}{Valgrind memcheck}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md17}
+Run valgrind to search for memory leaks in your application, the SQLite\+Cpp wrapper, or the \doxylink{structsqlite3}{sqlite3} library. Execute the following command under Unix like OS (Linux, Mac\+OS or WSL2/\+Ubuntu under Windows Subsystem for Linux)\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{valgrind\ -\/-\/leak-\/check=full\ -\/-\/show-\/leak-\/kinds=all\ -\/-\/track-\/origins=yes\ -\/-\/verbose\ build/SQLiteCpp\_example1}
+
+\end{DoxyCode}
+
+
+or uncoment the line at the end of \href{build.sh}{\texttt{ build.\+sh}}\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md18}{}\doxysection{\texorpdfstring{Examples}{Examples}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md18}
+\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md19}{}\doxysubsection{\texorpdfstring{The first sample demonstrates how to query a database and get results\+:}{The first sample demonstrates how to query a database and get results:}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md19}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ ++}
+\DoxyCodeLine{\textcolor{keywordflow}{try}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ \textcolor{comment}{//\ Open\ a\ database\ file}}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{classSQLite_1_1Database}{SQLite::Database}}\ \ \ \ db(\textcolor{stringliteral}{"{}example.db3"{}});}
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ \textcolor{comment}{//\ Compile\ a\ SQL\ query,\ containing\ one\ parameter\ (index\ 1)}}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{classSQLite_1_1Statement}{SQLite::Statement}}\ \ \ query(db,\ \textcolor{stringliteral}{"{}SELECT\ *\ FROM\ test\ WHERE\ size\ >\ ?"{}});}
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ \textcolor{comment}{//\ Bind\ the\ integer\ value\ 6\ to\ the\ first\ parameter\ of\ the\ SQL\ query}}
+\DoxyCodeLine{\ \ \ \ query.bind(1,\ 6);}
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ \textcolor{comment}{//\ Loop\ to\ execute\ the\ query\ step\ by\ step,\ to\ get\ rows\ of\ result}}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{while}\ (query.executeStep())}
+\DoxyCodeLine{\ \ \ \ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{comment}{//\ Demonstrate\ how\ to\ get\ some\ typed\ column\ value}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{id}\ \ \ \ \ \ =\ query.getColumn(0);}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{value}}\ \ \ =\ query.getColumn(1);}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ size\ \ \ \ =\ query.getColumn(2);}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\ \ \ \ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}row:\ "{}}\ <<\ \textcolor{keywordtype}{id}\ <<\ \textcolor{stringliteral}{"{},\ "{}}\ <<\ \mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{value}}\ <<\ \textcolor{stringliteral}{"{},\ "{}}\ <<\ size\ <<\ std::endl;}
+\DoxyCodeLine{\ \ \ \ \}}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{\textcolor{keywordflow}{catch}\ (std::exception\&\ e)}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}exception:\ "{}}\ <<\ e.what()\ <<\ std::endl;}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md20}{}\doxysubsection{\texorpdfstring{The second sample shows how to manage a transaction\+:}{The second sample shows how to manage a transaction:}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md20}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ ++}
+\DoxyCodeLine{\textcolor{keywordflow}{try}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{classSQLite_1_1Database}{SQLite::Database}}\ \ \ \ db(\textcolor{stringliteral}{"{}transaction.db3"{}},\ \mbox{\hyperlink{namespaceSQLite_a847dca53e89a9a25f807421fbc661c15}{SQLite::OPEN\_READWRITE}}|\mbox{\hyperlink{namespaceSQLite_a3a9e35a208b2a1f78108ca910989b908}{SQLite::OPEN\_CREATE}});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ db.exec(\textcolor{stringliteral}{"{}DROP\ TABLE\ IF\ EXISTS\ test"{}});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \textcolor{comment}{//\ Begin\ transaction}}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{classSQLite_1_1Transaction}{SQLite::Transaction}}\ transaction(db);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ db.exec(\textcolor{stringliteral}{"{}CREATE\ TABLE\ test\ (id\ INTEGER\ PRIMARY\ KEY,\ value\ TEXT)"{}});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{int}\ nb\ =\ db.exec(\textcolor{stringliteral}{"{}INSERT\ INTO\ test\ VALUES\ (NULL,\ \(\backslash\)"{}test\(\backslash\)"{})"{}});}
+\DoxyCodeLine{\ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}INSERT\ INTO\ test\ VALUES\ (NULL,\ \(\backslash\)"{}test\(\backslash\)"{})\(\backslash\)"{},\ returned\ "{}}\ <<\ nb\ <<\ std::endl;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \textcolor{comment}{//\ Commit\ transaction}}
+\DoxyCodeLine{\ \ \ \ transaction.commit();}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{\textcolor{keywordflow}{catch}\ (std::exception\&\ e)}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}exception:\ "{}}\ <<\ e.what()\ <<\ std::endl;}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md21}{}\doxysubsection{\texorpdfstring{How to handle assertion in SQLite\+C++\+:}{How to handle assertion in SQLiteC++:}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md21}
+Exceptions shall not be used in destructors, so SQLite\+C++ uses \doxylink{Assertion_8h_ac82a53edd1a31ca0b89d17065289e56f}{SQLITECPP\+\_\+\+ASSERT()} to check for errors in destructors. If you don\textquotesingle{}t want assert() to be called, you have to enable and define an assert handler as shown below, and by setting the flag SQLITECPP\+\_\+\+ENABLE\+\_\+\+ASSERT\+\_\+\+HANDLER when compiling the lib.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ ++}
+\DoxyCodeLine{\textcolor{preprocessor}{\#ifdef\ SQLITECPP\_ENABLE\_ASSERT\_HANDLER}}
+\DoxyCodeLine{\textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceSQLite}{SQLite}}}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\textcolor{keywordtype}{void}\ assertion\_failed(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apFile,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{long}\ apLine,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apFunc,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apExpr,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apMsg)}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ \textcolor{comment}{//\ Print\ a\ message\ to\ the\ standard\ error\ output\ stream,\ and\ abort\ the\ program.}}
+\DoxyCodeLine{\ \ \ \ std::cerr\ <<\ apFile\ <<\ \textcolor{stringliteral}{"{}:"{}}\ <<\ apLine\ <<\ \textcolor{stringliteral}{"{}:"{}}\ <<\ \textcolor{stringliteral}{"{}\ error:\ assertion\ failed\ ("{}}\ <<\ apExpr\ <<\ \textcolor{stringliteral}{"{})\ in\ "{}}\ <<\ apFunc\ <<\ \textcolor{stringliteral}{"{}()\ with\ message\ \(\backslash\)"{}"{}}\ <<\ apMsg\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\ \ \ \ std::abort();}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}
+\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md22}{}\doxysection{\texorpdfstring{How to contribute}{How to contribute}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md22}
+\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md23}{}\doxysubsection{\texorpdfstring{Git\+Hub website}{GitHub website}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md23}
+The most efficient way to help and contribute to this wrapper project is to use the tools provided by Git\+Hub\+:
+\begin{DoxyItemize}
+\item please fill bug reports and feature requests here\+: \href{https://github.com/SRombauts/SQLiteCpp/issues}{\texttt{ https\+://github.\+com/\+SRombauts/\+SQLite\+Cpp/issues}}
+\item fork the repository, make some small changes and submit them with pull-\/request
+\end{DoxyItemize}\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md24}{}\doxysubsection{\texorpdfstring{Contact}{Contact}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md24}
+You can also email me directly, I will try to answer questions and requests whenever I get the time for it.\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md25}{}\doxysubsection{\texorpdfstring{Coding Style Guidelines}{Coding Style Guidelines}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md25}
+The source code use the Camel\+Case naming style variant where\+:
+\begin{DoxyItemize}
+\item type names (class, struct, typedef, enums...) begin with a capital letter
+\item files (.cpp/.h) are named like the class they contain
+\item function and variable names begin with a lower case letter
+\item member variables begin with a \textquotesingle{}m\textquotesingle{}, function arguments begin with a \textquotesingle{}a\textquotesingle{}, booleans with a \textquotesingle{}b\textquotesingle{}, pointers with a \textquotesingle{}p\textquotesingle{}
+\item each file, class, method and member variable is documented using Doxygen tags
+\item braces on their own line See also \href{http://www.appinf.com/download/CppCodingStyleGuide.pdf}{\texttt{ http\+://www.\+appinf.\+com/download/\+Cpp\+Coding\+Style\+Guide.\+pdf}} for good guidelines
+\end{DoxyItemize}\hypertarget{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md26}{}\doxysection{\texorpdfstring{See also -\/ Some other simple C++ SQLite wrappers\+:}{See also - Some other simple C++ SQLite wrappers:}}\label{md_build_2__deps_2sqlitecpp-src_2docs_2README_autotoc_md26}
+See bellow a short comparison of other wrappers done at the time of writing\+:
+\begin{DoxyItemize}
+\item \href{http://code.google.com/p/sqdbcpp/}{\texttt{ sqdbcpp}}\+: RAII design, simple, no dependencies, UTF-\/8/\+UTF-\/16, new BSD license
+\item \href{http://ed.am/dev/sqlite3cc}{\texttt{ sqlite3cc}}\+: uses boost, modern design, LPGPL
+\item \href{https://github.com/iwongu/sqlite3pp}{\texttt{ sqlite3pp}}\+: modern design inspired by boost, MIT License
+\item \href{http://sqlitepp.berlios.de/}{\texttt{ SQLite++}}\+: uses boost build system, Boost License 1.\+0
+\item \href{http://www.codeproject.com/Articles/6343/CppSQLite-C-Wrapper-for-SQLite/}{\texttt{ Cpp\+SQLite}}\+: famous Code Project but old design, BSD License
+\item \href{http://code.google.com/p/easysqlite/}{\texttt{ easy\+SQLite}}\+: manages table as structured objects, complex
+\item \href{https://github.com/keramer/sqlite_modern_cpp}{\texttt{ sqlite\+\_\+modern\+\_\+cpp}}\+: modern C++11, all in one file, MIT license
+\item \href{https://github.com/fnc12/sqlite_orm}{\texttt{ sqlite\+\_\+orm}}\+: modern C++14, header only all in one file, no raw string queries, BSD-\/3 license 
+\end{DoxyItemize}

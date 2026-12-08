@@ -1,0 +1,271 @@
+\doxysection{Database.\+h}
+\hypertarget{Database_8h_source}{}\label{Database_8h_source}\index{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/Database.h@{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/Database.h}}
+\mbox{\hyperlink{Database_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{SQLiteCppExport_8h}{SQLiteCpp/SQLiteCppExport.h}}>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{Column_8h}{SQLiteCpp/Column.h}}>}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ c++17:\ MinGW\ GCC\ version\ >\ 8}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ c++17:\ Visual\ Studio\ 2017\ version\ 15.7}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ c++17:\ macOS\ unless\ targetting\ compatibility\ with\ macOS\ <\ 10.15}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#ifndef\ SQLITECPP\_HAVE\_STD\_EXPERIMENTAL\_FILESYSTEM}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#if\ \_\_cplusplus\ >=\ 201703L}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\ \ \ \ \#if\ defined(\_\_MINGW32\_\_)\ ||\ defined(\_\_MINGW64\_\_)}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \#if\ \_\_GNUC\_\_\ >\ 8\ }\textcolor{comment}{//\ MinGW\ requires\ GCC\ version\ >\ 8\ for\ std::filesystem}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \#define\ SQLITECPP\_HAVE\_STD\_FILESYSTEM}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \#endif}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\ \ \ \ \#elif\ defined(\_\_MAC\_OS\_X\_VERSION\_MIN\_REQUIRED)\ \&\&\ \_\_MAC\_OS\_X\_VERSION\_MIN\_REQUIRED\ <\ 101500}}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ macOS\ clang\ won't\ let\ us\ touch\ std::filesystem\ if\ we're\ targetting\ earlier\ than\ 10.15}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\ \ \ \ \#elif\ defined(\_\_IPHONE\_OS\_VERSION\_MIN\_REQUIRED)\ \&\&\ defined(\_\_IPHONE\_13\_0)\ \&\&\ \(\backslash\)}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\_\_IPHONE\_OS\_VERSION\_MIN\_REQUIRED\ <\ \_\_IPHONE\_13\_0}}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ build\ for\ iOS\ clang\ won't\ let\ us\ touch\ std::filesystem\ if\ we're\ targetting\ earlier\ than\ iOS\ 13}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\ \ \ \ \#else}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \#define\ SQLITECPP\_HAVE\_STD\_FILESYSTEM}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\ \ \ \ \#endif}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#elif\ defined(\_MSVC\_LANG)\ \&\&\ \_MSVC\_LANG\ >=\ 201703L}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\ \ \ \ \#define\ SQLITECPP\_HAVE\_STD\_FILESYSTEM}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{comment}{//\ disable\ the\ support\ if\ the\ required\ header\ is\ not\ available}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#ifdef\ \_\_has\_include}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\ \ \ \ \#if\ !\_\_has\_include(<filesystem>)}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \#undef\ SQLITECPP\_HAVE\_STD\_FILESYSTEM}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\ \ \ \ \#endif}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\ \ \ \ \#if\ !\_\_has\_include(<experimental/filesystem>)}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \#undef\ SQLITECPP\_HAVE\_EXPERIMENTAL\_FILESYSTEM}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\ \ \ \ \#endif}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{comment}{//\ C++17\ allow\ to\ disable\ std::filesystem\ support}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#ifdef\ SQLITECPP\_DISABLE\_STD\_FILESYSTEM}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\ \ \ \ \#undef\ SQLITECPP\_HAVE\_STD\_FILESYSTEM}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\ \ \ \ \#undef\ SQLITECPP\_HAVE\_STD\_EXPERIMENTAL\_FILESYSTEM}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#ifdef\ SQLITECPP\_HAVE\_STD\_FILESYSTEM}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#include\ \ <filesystem>}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ c++17\ and\ a\ suitable\ compiler}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ SQLITECPP\_HAVE\_STD\_EXPERIMENTAL\_FILESYSTEM}}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#define\ SQLITECPP\_HAVE\_STD\_FILESYSTEM}}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#include\ \ <experimental/filesystem>}}
+\DoxyCodeLine{00061\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacestd}{std}}\ \{}
+\DoxyCodeLine{00062\ \textcolor{keyword}{namespace\ }filesystem\ =\ experimental::filesystem;}
+\DoxyCodeLine{00063\ \}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ SQLITECPP\_HAVE\_STD\_EXPERIMENTAL\_FILESYSTEM}}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#include\ <string.h>}}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \textcolor{comment}{//\ Forward\ declarations\ to\ avoid\ inclusion\ of\ <sqlite3.h>\ in\ a\ header}}
+\DoxyCodeLine{00071\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structsqlite3}{sqlite3}};}
+\DoxyCodeLine{00072\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structsqlite3__context}{sqlite3\_context}};}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#ifndef\ SQLITE\_USE\_LEGACY\_STRUCT\ }\textcolor{comment}{//\ Since\ SQLITE\ 3.19\ (used\ by\ default\ since\ SQLiteCpp\ 2.1.0)}}
+\DoxyCodeLine{00075\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structsqlite3__value}{sqlite3\_value}}\ \mbox{\hyperlink{structsqlite3__value}{sqlite3\_value}};}
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ Before\ SQLite\ 3.19\ (legacy\ struct\ forward\ declaration\ can\ be\ activated\ with\ CMake\ SQLITECPP\_LEGACY\_STRUCT\ var)}}
+\DoxyCodeLine{00077\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structsqlite3__value}{Mem}};}
+\DoxyCodeLine{00078\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structsqlite3__value}{Mem}}\ \mbox{\hyperlink{structsqlite3__value}{sqlite3\_value}};}
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceSQLite}{SQLite}}}
+\DoxyCodeLine{00083\ \{}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \textcolor{comment}{//\ Those\ public\ constants\ enable\ most\ usages\ of\ SQLiteCpp\ without\ including\ <sqlite3.h>\ in\ the\ client\ application.}}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00088\ \mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespaceSQLite_a3863c8e2210bc26716448c9d88555575}{OPEN\_READONLY}};\ \ \ \ \ \textcolor{comment}{//\ SQLITE\_OPEN\_READONLY}}
+\DoxyCodeLine{00091\ \mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespaceSQLite_a847dca53e89a9a25f807421fbc661c15}{OPEN\_READWRITE}};\ \ \ \ \textcolor{comment}{//\ SQLITE\_OPEN\_READWRITE}}
+\DoxyCodeLine{00093\ \mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespaceSQLite_a3a9e35a208b2a1f78108ca910989b908}{OPEN\_CREATE}};\ \ \ \ \ \ \ \textcolor{comment}{//\ SQLITE\_OPEN\_CREATE}}
+\DoxyCodeLine{00095\ \mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespaceSQLite_a25124b0e73034c6d1647b9e574715c99}{OPEN\_URI}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ SQLITE\_OPEN\_URI}}
+\DoxyCodeLine{00097\ \mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespaceSQLite_a63d3b11847cc67684cbfa0295876d341}{OPEN\_MEMORY}};\ \ \ \ \ \ \ \textcolor{comment}{//\ SQLITE\_OPEN\_MEMORY}}
+\DoxyCodeLine{00099\ \mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespaceSQLite_adeb6610e76b9a675aaf4cc7eb3403b0f}{OPEN\_NOMUTEX}};\ \ \ \ \ \ \textcolor{comment}{//\ SQLITE\_OPEN\_NOMUTEX}}
+\DoxyCodeLine{00101\ \mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespaceSQLite_ad0eedce0f10d69c0c0b4c711e4efe150}{OPEN\_FULLMUTEX}};\ \ \ \ \textcolor{comment}{//\ SQLITE\_OPEN\_FULLMUTEX}}
+\DoxyCodeLine{00103\ \mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespaceSQLite_a32529cbf67d2aafac8e00021a0bed360}{OPEN\_SHAREDCACHE}};\ \ \textcolor{comment}{//\ SQLITE\_OPEN\_SHAREDCACHE}}
+\DoxyCodeLine{00105\ \mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespaceSQLite_ad96946fb4ef909c94e758cde13af34c0}{OPEN\_PRIVATECACHE}};\ \textcolor{comment}{//\ SQLITE\_OPEN\_PRIVATECACHE}}
+\DoxyCodeLine{00107\ \mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespaceSQLite_a86b4afd1e364ffe78c9d74489b74ab2b}{OPEN\_NOFOLLOW}};\ \ \ \ \ \textcolor{comment}{//\ SQLITE\_OPEN\_NOFOLLOW}}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespaceSQLite_a93a8218a1378c4c6548f7e3fe78d7775}{OK}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespaceSQLite_ae806006f77074bba5aa7bd4a1fbf9ce6}{VERSION}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00113\ \mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespaceSQLite_a08fb6fe6cb20d17ec03a773966873dd3}{VERSION\_NUMBER}};\ }
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00116\ \mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{namespaceSQLite_a8e3d10176c311d04e1d6f6654f7c4d9c}{getLibVersion}}()\ noexcept;}
+\DoxyCodeLine{00118\ \mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \textcolor{keywordtype}{int}\ \ \ \mbox{\hyperlink{namespaceSQLite_ae38f630c66311045a919f6af68f77ff7}{getLibVersionNumber}}()\ noexcept;}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \textcolor{comment}{//\ Public\ structure\ for\ representing\ all\ fields\ contained\ within\ the\ SQLite\ header.}}
+\DoxyCodeLine{00121\ \textcolor{comment}{//\ Official\ documentation\ for\ fields:\ https://www.sqlite.org/fileformat.html\#the\_database\_header}}
+\DoxyCodeLine{00122\ struct\ \mbox{\hyperlink{structSQLite_1_1Header}{Header}}\ \{}
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ headerStr[16];}
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structSQLite_1_1Header_a81c9160c6d7c10b858e881863f1fd075}{pageSizeBytes}};}
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structSQLite_1_1Header_a88e70925908e5f5189ee9ae68e23745e}{fileFormatWriteVersion}};}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structSQLite_1_1Header_a7b169d236e11baa41cab969d6e5e6632}{fileFormatReadVersion}};}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structSQLite_1_1Header_a93452f738573dbfe0140a84668d38621}{reservedSpaceBytes}};}
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structSQLite_1_1Header_aa91bd38679dc58a5e36c9159695664c6}{maxEmbeddedPayloadFrac}};}
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structSQLite_1_1Header_ac6792457441c0248db13d6bdf547df49}{minEmbeddedPayloadFrac}};}
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structSQLite_1_1Header_a215779467afbab00846dea132d9397d6}{leafPayloadFrac}};}
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structSQLite_1_1Header_ad9d5f66168a45b657bc66b9ff7e1af47}{fileChangeCounter}};}
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \ \mbox{\hyperlink{structSQLite_1_1Header_ac08e32bb139e7d67dd3b6bdba4c6602a}{databaseSizePages}};}
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structSQLite_1_1Header_a28b028ea49a8f6a12df173fc6b44cdcb}{firstFreelistTrunkPage}};}
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structSQLite_1_1Header_a10b6f628e29bd1fea46f5ca98c87d369}{totalFreelistPages}};}
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structSQLite_1_1Header_a28c8480ce9a45327a54aa5a6436775df}{schemaCookie}};}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structSQLite_1_1Header_aa81553dd8926747936612691870fa3a7}{schemaFormatNumber}};}
+\DoxyCodeLine{00137\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structSQLite_1_1Header_a06be3227e59219adf2c25ff4a0edfd47}{defaultPageCacheSizeBytes}};}
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structSQLite_1_1Header_a43b16c992a32d87e123f430adf700d4f}{largestBTreePageNumber}};}
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structSQLite_1_1Header_afa91e016215099ca9b642bc3c99ec3cc}{databaseTextEncoding}};}
+\DoxyCodeLine{00140\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structSQLite_1_1Header_a72ca9a07106d2a1c5d55a354c9d3d7ad}{userVersion}};}
+\DoxyCodeLine{00141\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structSQLite_1_1Header_a32e5119fe96d24f9f2364abe0933c570}{incrementalVaccumMode}};}
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structSQLite_1_1Header_afba6a223b7769cf2af139867d436e649}{applicationId}};}
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structSQLite_1_1Header_ac0a8864a95e3a02569e424a75840da34}{versionValidFor}};}
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structSQLite_1_1Header_a1739129112a925b6a0c1480ecb02f230}{sqliteVersion}};}
+\DoxyCodeLine{00145\ \};}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00164\ \textcolor{keyword}{class\ }\mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \mbox{\hyperlink{classSQLite_1_1Database}{Database}}}
+\DoxyCodeLine{00165\ \{}
+\DoxyCodeLine{00166\ \ \ \ \ \textcolor{keyword}{friend}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classSQLite_1_1Statement}{Statement}};\ \textcolor{comment}{//\ Give\ Statement\ constructor\ access\ to\ the\ mSQLitePtr\ Connection\ Handle}}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00168\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00186\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Database}{Database}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apFilename,}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \ \ aFlags\ \ \ \ \ \ \ \ \ =\ \mbox{\hyperlink{namespaceSQLite_a3863c8e2210bc26716448c9d88555575}{SQLite::OPEN\_READONLY}},}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \ \ aBusyTimeoutMs\ =\ 0,}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apVfs\ \ \ \ \ \ \ \ \ \ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00190\ }
+\DoxyCodeLine{00208\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Database_a85e909abf22126b66b772b42c1d4f433}{Database}}(\textcolor{keyword}{const}\ std::string\&\ aFilename,}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ aFlags\ \ \ \ \ \ \ \ \ \ =\ \mbox{\hyperlink{namespaceSQLite_a3863c8e2210bc26716448c9d88555575}{SQLite::OPEN\_READONLY}},}
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ \ aBusyTimeoutMs\ \ =\ 0,}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ aVfs\ \ \ \ \ \ \ \ \ \ \ \ =\ \textcolor{stringliteral}{"{}"{}})\ :}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Database}{Database}}(aFilename.c\_str(),\ aFlags,\ aBusyTimeoutMs,\ aVfs.empty()\ ?\ nullptr\ :\ aVfs.c\_str())}
+\DoxyCodeLine{00213\ \ \ \ \ \{}
+\DoxyCodeLine{00214\ \ \ \ \ \}}
+\DoxyCodeLine{00215\ }
+\DoxyCodeLine{00216\ \textcolor{preprocessor}{\ \ \ \ \#ifdef\ SQLITECPP\_HAVE\_STD\_FILESYSTEM}}
+\DoxyCodeLine{00217\ }
+\DoxyCodeLine{00237\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Database}{Database}}(\textcolor{keyword}{const}\ std::filesystem::path\&\ apFilename,}
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \ \ aFlags\ \ \ \ \ \ \ \ \ =\ \mbox{\hyperlink{namespaceSQLite_a3863c8e2210bc26716448c9d88555575}{SQLite::OPEN\_READONLY}},}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \ \ aBusyTimeoutMs\ =\ 0,}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ aVfs\ \ \ \ \ \ \ \ \ \ \ \ =\ \textcolor{stringliteral}{"{}"{}})\ :}
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Database}{Database}}(reinterpret\_cast<const\ char*>(apFilename.u8string().c\_str()),}
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ aFlags,\ aBusyTimeoutMs,\ aVfs.empty()\ ?\ nullptr\ :\ aVfs.c\_str())}
+\DoxyCodeLine{00243\ \ \ \ \ \{}
+\DoxyCodeLine{00244\ \ \ \ \ \}}
+\DoxyCodeLine{00245\ }
+\DoxyCodeLine{00246\ \textcolor{preprocessor}{\ \ \ \ \#endif\ }\textcolor{comment}{//\ have\ std::filesystem}}
+\DoxyCodeLine{00247\ }
+\DoxyCodeLine{00248\ \ \ \ \ \textcolor{comment}{//\ Database\ is\ non-\/copyable}}
+\DoxyCodeLine{00249\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Database_a8dc147ccd27a5a574e788695775d76b7}{Database}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSQLite_1_1Database}{Database}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00250\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Database}{Database}}\&\ \mbox{\hyperlink{classSQLite_1_1Database_ab22cfafd8a07aefe5e6a3a7101c68edd}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSQLite_1_1Database}{Database}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00251\ }
+\DoxyCodeLine{00252\ \ \ \ \ \textcolor{comment}{//\ Database\ is\ movable}}
+\DoxyCodeLine{00253\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Database_ab4e84251330ab83e9e73eece708f37b9}{Database}}(\mbox{\hyperlink{classSQLite_1_1Database}{Database}}\&\&\ aDatabase)\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00254\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Database}{Database}}\&\ \mbox{\hyperlink{classSQLite_1_1Database_a83a0acbcea6ca52ba0031af190d45ef8}{operator=}}(\mbox{\hyperlink{classSQLite_1_1Database}{Database}}\&\&\ aDatabase)\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00255\ }
+\DoxyCodeLine{00264\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Database_a25d63a448c4cbfd1726ab8c396890a5d}{\string~Database}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00265\ }
+\DoxyCodeLine{00266\ \ \ \ \ \textcolor{comment}{//\ Deleter\ functor\ to\ use\ with\ smart\ pointers\ to\ close\ the\ SQLite\ database\ connection\ in\ an\ RAII\ fashion.}}
+\DoxyCodeLine{00267\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structSQLite_1_1Database_1_1Deleter}{Deleter}}}
+\DoxyCodeLine{00268\ \ \ \ \ \{}
+\DoxyCodeLine{00269\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{SQLiteCppExport_8h_aac80a1f3d6ad9533193403cb6f376a17}{SQLITECPP\_API}}\ \textcolor{keywordtype}{void}\ operator()(\mbox{\hyperlink{structsqlite3}{sqlite3}}*\ apSQLite);}
+\DoxyCodeLine{00270\ \ \ \ \ \};}
+\DoxyCodeLine{00271\ }
+\DoxyCodeLine{00285\ \ \ \ \ \textcolor{keywordtype}{void}\ setBusyTimeout(\textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ aBusyTimeoutMs);}
+\DoxyCodeLine{00286\ }
+\DoxyCodeLine{00306\ \ \ \ \ \textcolor{keywordtype}{int}\ exec(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apQueries);}
+\DoxyCodeLine{00307\ }
+\DoxyCodeLine{00327\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classSQLite_1_1Database_a9a9624afc44e434eca8f3b2bffad273e}{exec}}(\textcolor{keyword}{const}\ std::string\&\ aQueries)}
+\DoxyCodeLine{00328\ \ \ \ \ \{}
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ exec(aQueries.c\_str());}
+\DoxyCodeLine{00330\ \ \ \ \ \}}
+\DoxyCodeLine{00331\ }
+\DoxyCodeLine{00346\ \ \ \ \ \textcolor{keywordtype}{int}\ tryExec(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apQueries)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{00347\ }
+\DoxyCodeLine{00362\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classSQLite_1_1Database_a198fd88574a732eb1d633868fcd67a49}{tryExec}}(\textcolor{keyword}{const}\ std::string\&\ aQueries)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00363\ \ \ \ \ \{}
+\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ tryExec(aQueries.c\_str());}
+\DoxyCodeLine{00365\ \ \ \ \ \}}
+\DoxyCodeLine{00366\ }
+\DoxyCodeLine{00386\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Column}{Column}}\ execAndGet(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apQuery);}
+\DoxyCodeLine{00387\ }
+\DoxyCodeLine{00407\ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Column}{Column}}\ \mbox{\hyperlink{classSQLite_1_1Database_a1be6b77cc0a359b965e1ad5465da3809}{execAndGet}}(\textcolor{keyword}{const}\ std::string\&\ aQuery)}
+\DoxyCodeLine{00408\ \ \ \ \ \{}
+\DoxyCodeLine{00409\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ execAndGet(aQuery.c\_str());}
+\DoxyCodeLine{00410\ \ \ \ \ \}}
+\DoxyCodeLine{00411\ }
+\DoxyCodeLine{00423\ \ \ \ \ \textcolor{keywordtype}{bool}\ tableExists(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apTableName)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00424\ }
+\DoxyCodeLine{00436\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classSQLite_1_1Database_a14633e2e4728030e644ec54be04d9a92}{tableExists}}(\textcolor{keyword}{const}\ std::string\&\ aTableName)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00437\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{00438\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ tableExists(aTableName.c\_str());}
+\DoxyCodeLine{00439\ \ \ \ \ \}}
+\DoxyCodeLine{00440\ }
+\DoxyCodeLine{00449\ \ \ \ \ int64\_t\ getLastInsertRowid()\ const\ noexcept;}
+\DoxyCodeLine{00450\ }
+\DoxyCodeLine{00452\ \ \ \ \ \textcolor{keywordtype}{int}\ getChanges()\ const\ noexcept;}
+\DoxyCodeLine{00453\ }
+\DoxyCodeLine{00455\ \ \ \ \ \textcolor{keywordtype}{int}\ getTotalChanges()\ const\ noexcept;}
+\DoxyCodeLine{00456\ }
+\DoxyCodeLine{00458\ \ \ \ \ \textcolor{keywordtype}{int}\ getErrorCode()\ const\ noexcept;}
+\DoxyCodeLine{00460\ \ \ \ \ \textcolor{keywordtype}{int}\ getExtendedErrorCode()\ const\ noexcept;}
+\DoxyCodeLine{00462\ \ \ \ \ const\ \textcolor{keywordtype}{char}*\ getErrorMsg()\ const\ noexcept;}
+\DoxyCodeLine{00463\ }
+\DoxyCodeLine{00465\ \ \ \ \ const\ \mbox{\hyperlink{namespacestd}{std}}::\textcolor{keywordtype}{string}\&\ getFilename()\ const\ noexcept}
+\DoxyCodeLine{00466\ \ \ \ \ \{}
+\DoxyCodeLine{00467\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ mFilename;}
+\DoxyCodeLine{00468\ \ \ \ \ \}}
+\DoxyCodeLine{00469\ }
+\DoxyCodeLine{00475\ \ \ \ \ \mbox{\hyperlink{structsqlite3}{sqlite3}}*\ \mbox{\hyperlink{classSQLite_1_1Database_a4e3f0fc4409c10c9f458821bf207ac1b}{getHandle}}()\ const\ noexcept}
+\DoxyCodeLine{00476\ \ \ \ \ \{}
+\DoxyCodeLine{00477\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ mSQLitePtr.get();}
+\DoxyCodeLine{00478\ \ \ \ \ \}}
+\DoxyCodeLine{00479\ }
+\DoxyCodeLine{00499\ \ \ \ \ \textcolor{keywordtype}{void}\ createFunction(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apFuncName,}
+\DoxyCodeLine{00500\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \ \ \ \ \ \ aNbArg,}
+\DoxyCodeLine{00501\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ abDeterministic,}
+\DoxyCodeLine{00502\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}*\ \ \ \ \ \ \ apApp,}
+\DoxyCodeLine{00503\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ (*apFunc)(\mbox{\hyperlink{structsqlite3__context}{sqlite3\_context}}\ *,\ \textcolor{keywordtype}{int},\ \mbox{\hyperlink{structsqlite3__value}{sqlite3\_value}}\ **),}
+\DoxyCodeLine{00504\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ (*apStep)(\mbox{\hyperlink{structsqlite3__context}{sqlite3\_context}}\ *,\ \textcolor{keywordtype}{int},\ \mbox{\hyperlink{structsqlite3__value}{sqlite3\_value}}\ **)\ =\ \textcolor{keyword}{nullptr},}
+\DoxyCodeLine{00505\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ (*apFinal)(\mbox{\hyperlink{structsqlite3__context}{sqlite3\_context}}\ *)\ =\ \textcolor{keyword}{nullptr},\ \ \textcolor{comment}{//\ NOLINT(readability/casting)}}
+\DoxyCodeLine{00506\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ (*apDestroy)(\textcolor{keywordtype}{void}\ *)\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00507\ }
+\DoxyCodeLine{00523\ \ \ \ \ \textcolor{keywordtype}{void}\ loadExtension(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apExtensionName,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apEntryPointName);}
+\DoxyCodeLine{00524\ }
+\DoxyCodeLine{00536\ \ \ \ \ \textcolor{keywordtype}{void}\ key(\textcolor{keyword}{const}\ std::string\&\ aKey)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00537\ }
+\DoxyCodeLine{00552\ \ \ \ \ \textcolor{keywordtype}{void}\ rekey(\textcolor{keyword}{const}\ std::string\&\ aNewKey)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00553\ }
+\DoxyCodeLine{00568\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ isUnencrypted(\textcolor{keyword}{const}\ std::string\&\ aFilename);}
+\DoxyCodeLine{00569\ }
+\DoxyCodeLine{00583\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{structSQLite_1_1Header}{Header}}\ getHeaderInfo(\textcolor{keyword}{const}\ std::string\&\ aFilename);}
+\DoxyCodeLine{00584\ }
+\DoxyCodeLine{00585\ \ \ \ \ \textcolor{comment}{//\ Parse\ SQLite\ header\ data\ from\ a\ database\ file.}}
+\DoxyCodeLine{00586\ \ \ \ \ \mbox{\hyperlink{structSQLite_1_1Header}{Header}}\ \mbox{\hyperlink{classSQLite_1_1Database_a5f469e42f8535167f7390968a6ad3aa3}{getHeaderInfo}}()\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00587\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{00588\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ getHeaderInfo(mFilename);}
+\DoxyCodeLine{00589\ \ \ \ \ \}}
+\DoxyCodeLine{00590\ }
+\DoxyCodeLine{00594\ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{classSQLite_1_1Database_a72d6635887ad60944efe4c13f52aca4a}{BackupType}}\ \{\ Save,\ Load\ \};}
+\DoxyCodeLine{00595\ }
+\DoxyCodeLine{00605\ \ \ \ \ \textcolor{keywordtype}{void}\ backup(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ apFilename,\ BackupType\ aType);}
+\DoxyCodeLine{00606\ }
+\DoxyCodeLine{00610\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSQLite_1_1Database_a7fb6877d69907634c6c5b7251ffe9c37}{check}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ aRet)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00611\ \textcolor{keyword}{\ \ \ \ }\{}
+\DoxyCodeLine{00612\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{namespaceSQLite_a93a8218a1378c4c6548f7e3fe78d7775}{SQLite::OK}}\ !=\ aRet)}
+\DoxyCodeLine{00613\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00614\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classSQLite_1_1Exception}{SQLite::Exception}}(getHandle(),\ aRet);}
+\DoxyCodeLine{00615\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00616\ \ \ \ \ \}}
+\DoxyCodeLine{00617\ }
+\DoxyCodeLine{00618\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00619\ \ \ \ \ \textcolor{comment}{//\ TODO:\ perhaps\ switch\ to\ having\ Statement\ sharing\ a\ pointer\ to\ the\ Connexion}}
+\DoxyCodeLine{00620\ \ \ \ \ std::unique\_ptr<sqlite3,\ Deleter>\ \ \ \mbox{\hyperlink{classSQLite_1_1Database_adc8e8386a5d3a02929491edad44fe11a}{mSQLitePtr}};\ }
+\DoxyCodeLine{00621\ \ \ \ \ std::string\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSQLite_1_1Database_a16228b9581bddd5010da884d548d9b29}{mFilename}};\ \ }
+\DoxyCodeLine{00622\ \};}
+\DoxyCodeLine{00623\ }
+\DoxyCodeLine{00624\ \}\ \ \textcolor{comment}{//\ namespace\ SQLite}}
+
+\end{DoxyCode}

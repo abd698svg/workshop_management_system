@@ -1,0 +1,19 @@
+<map id="SQLite::Database::Database" name="SQLite::Database::Database">
+<area shape="rect" id="Node000001" title="Open the provided database UTF&#45;8 filename." alt="" coords="5,84,209,109"/>
+<area shape="rect" id="Node000002" href="$classSQLite_1_1Database.html#a1696433c36952762cdf3a8c6f86be0c9" title="Set a busy handler that sleeps for a specified amount of time when a table is locked." alt="" coords="257,47,452,87"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,82,243,78,244,83,210,87"/>
+<area shape="rect" id="Node000009" href="$sqlite3_8c.html#a140fe275b6975dc867cea50a65a217c4" title=" " alt="" coords="291,112,419,137"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="210,106,277,113,276,119,209,111"/>
+<area shape="rect" id="Node000003" href="$classSQLite_1_1Database.html#a7fb6877d69907634c6c5b7251ffe9c37" title="Check if aRet equal SQLITE_OK, else throw a SQLite::Exception with the SQLite error message." alt="" coords="515,5,695,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="452,46,526,31,527,36,453,51"/>
+<area shape="rect" id="Node000004" href="$classSQLite_1_1Database.html#a4e3f0fc4409c10c9f458821bf207ac1b" title="Return raw pointer to SQLite Database Connection Handle." alt="" coords="500,55,709,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="452,65,487,65,487,70,452,70"/>
+<area shape="rect" id="Node000005" href="$sqlite3_8c.html#afbaab449212d0c2ac951c908f4e37364" title=" " alt="" coords="523,104,686,129"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="453,84,527,99,526,104,452,89"/>
+<area shape="rect" id="Node000006" href="$sqlite3_8c.html#ae27e4c488c7a19f5aed1691eb49b5b00" title=" " alt="" coords="761,79,921,104"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="686,105,747,99,747,104,687,111"/>
+<area shape="rect" id="Node000007" href="$sqlite3_8c.html#ab15308423296d719d75dca4c0ef182a7" title=" " alt="" coords="757,128,924,153"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="687,122,744,128,743,133,686,128"/>
+<area shape="rect" id="Node000008" href="$sqlite3_8c.html#ac1fff729aec147d9825a4930042a626b" title=" " alt="" coords="972,128,1180,153"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="924,138,958,138,958,143,924,143"/>
+</map>

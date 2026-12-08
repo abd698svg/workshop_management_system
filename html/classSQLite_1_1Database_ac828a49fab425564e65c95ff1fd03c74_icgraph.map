@@ -1,0 +1,9 @@
+<map id="SQLite::Database::execAndGet" name="SQLite::Database::execAndGet">
+<area shape="rect" id="Node000001" title="Shortcut to execute a one step query and fetch the first column of the result." alt="" coords="108,55,328,80"/>
+<area shape="rect" id="Node000002" href="$example1_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,54,59,28,61,22,157,49"/>
+<area shape="rect" id="Node000003" href="$Database__test_8cpp.html#ad533aef9a1ecaa2b633bfac35c4ffa69" title=" " alt="" coords="5,55,60,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="94,70,60,70,60,65,94,65"/>
+<area shape="rect" id="Node000004" href="$Database__test_8cpp.html#a213a3f75fa02d91a965ac6b712766f8a" title=" " alt="" coords="5,104,60,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="157,86,61,112,59,107,156,81"/>
+</map>

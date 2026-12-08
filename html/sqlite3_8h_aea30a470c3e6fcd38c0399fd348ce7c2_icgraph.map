@@ -1,0 +1,11 @@
+<map id="sqlite3_create_function_v2" name="sqlite3_create_function_v2">
+<area shape="rect" id="Node000001" title=" " alt="" coords="507,42,704,67"/>
+<area shape="rect" id="Node000002" href="$classSQLite_1_1Database.html#af0acc6e6cfe2fd052c8a6dad5047d22e" title="Create or redefine a SQL function or aggregate in the sqlite database." alt="" coords="272,5,455,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="493,44,455,39,455,34,494,38"/>
+<area shape="rect" id="Node000004" href="$sqlite3_8c.html#a03692933621e0b16a4a02e1e426cf318" title=" " alt="" coords="268,70,459,95"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="494,70,459,74,459,69,493,65"/>
+<area shape="rect" id="Node000003" href="$Database__test_8cpp.html#aa484f36577fea074d60b4022543d3cc4" title=" " alt="" coords="85,13,140,38"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="258,28,140,28,140,23,258,23"/>
+<area shape="rect" id="Node000005" href="$sqlite3_8c.html#ae2cd832350344013bb71ad74b1eb276b" title=" " alt="" coords="5,63,220,103"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="254,85,220,85,220,80,254,80"/>
+</map>

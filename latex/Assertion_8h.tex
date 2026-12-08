@@ -1,0 +1,48 @@
+\doxysection{build/\+\_\+deps/sqlitecpp-\/src/include/\+SQLite\+Cpp/\+Assertion.h File Reference}
+\hypertarget{Assertion_8h}{}\label{Assertion_8h}\index{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/Assertion.h@{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/Assertion.h}}
+
+
+Definition of the \doxylink{Assertion_8h_ac82a53edd1a31ca0b89d17065289e56f}{SQLITECPP\+\_\+\+ASSERT()} macro.  
+
+
+{\ttfamily \#include $<$cassert$>$}\newline
+Include dependency graph for Assertion.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=206pt]{Assertion_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Assertion_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{Assertion_8h_ac82a53edd1a31ca0b89d17065289e56f}{SQLITECPP\+\_\+\+ASSERT}}(expression,  message)~assert(expression \&\& message)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Definition of the \doxylink{Assertion_8h_ac82a53edd1a31ca0b89d17065289e56f}{SQLITECPP\+\_\+\+ASSERT()} macro. 
+
+Copyright (c) 2012-\/2023 Sebastien Rombauts (\href{mailto:sebastien.rombauts@gmail.com}{\texttt{ sebastien.\+rombauts@gmail.\+com}})
+
+Distributed under the MIT License (MIT) (See accompanying file LICENSE.\+txt or copy at \href{http://opensource.org/licenses/MIT}{\texttt{ http\+://opensource.\+org/licenses/\+MIT}}) 
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{Assertion_8h_ac82a53edd1a31ca0b89d17065289e56f}\label{Assertion_8h_ac82a53edd1a31ca0b89d17065289e56f} 
+\index{Assertion.h@{Assertion.h}!SQLITECPP\_ASSERT@{SQLITECPP\_ASSERT}}
+\index{SQLITECPP\_ASSERT@{SQLITECPP\_ASSERT}!Assertion.h@{Assertion.h}}
+\doxysubsubsection{\texorpdfstring{SQLITECPP\_ASSERT}{SQLITECPP\_ASSERT}}
+{\footnotesize\ttfamily \#define SQLITECPP\+\_\+\+ASSERT(\begin{DoxyParamCaption}\item[{}]{expression,  }\item[{}]{message }\end{DoxyParamCaption})~assert(expression \&\& message)}
+
+SQLITECPP\+\_\+\+ASSERT \doxylink{Assertion_8h_ac82a53edd1a31ca0b89d17065289e56f}{SQLITECPP\+\_\+\+ASSERT()} is used in destructors, where exceptions shall not be thrown
+
+Define SQLITECPP\+\_\+\+ENABLE\+\_\+\+ASSERT\+\_\+\+HANDLER at the project level and define a SQLite\+::assertion\+\_\+failed() assertion handler to tell SQLite\+C++ to use it instead of assert() when an assertion fail. 

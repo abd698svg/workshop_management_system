@@ -1,0 +1,126 @@
+\doxysection{googletest-\/env-\/var-\/test Namespace Reference}
+\hypertarget{namespacegoogletest-env-var-test}{}\label{namespacegoogletest-env-var-test}\index{googletest-\/env-\/var-\/test@{googletest-\/env-\/var-\/test}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classgoogletest-env-var-test_1_1GTestEnvVarTest}{GTest\+Env\+Var\+Test}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacegoogletest-env-var-test_a4d52f60490407ff4ec6412bb6d576e55}{Assert\+Eq}} (expected, actual)
+\item 
+\mbox{\hyperlink{namespacegoogletest-env-var-test_af17c76d880428d0bf90120b61c03253b}{Set\+Env\+Var}} (env\+\_\+var, \mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{value}})
+\item 
+\mbox{\hyperlink{namespacegoogletest-env-var-test_a5cd4959495b25da1df71ef913583593b}{Get\+Flag}} (flag)
+\item 
+\mbox{\hyperlink{namespacegoogletest-env-var-test_a305b915bd3ec28d759e63a889b030e28}{Test\+Flag}} (flag, test\+\_\+val, default\+\_\+val)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+str \mbox{\hyperlink{namespacegoogletest-env-var-test_ab13bcc040e129dfd80ddad3e1eaf5e3a}{IS\+\_\+\+WINDOWS}} = \textquotesingle{}nt\textquotesingle{}
+\item 
+str \mbox{\hyperlink{namespacegoogletest-env-var-test_a4fe3ec7978d3c11a38faa9a9ea1d40ba}{IS\+\_\+\+LINUX}} = \textquotesingle{}Linux\textquotesingle{}
+\item 
+\mbox{\hyperlink{namespacegoogletest-env-var-test_a1973327f302e133104ae3ad3eecf17f3}{COMMAND}} = \mbox{\hyperlink{namespacegtest__test__utils_a239f43ff0e44144cb5a1e14f3453c273}{gtest\+\_\+test\+\_\+utils.\+Get\+Test\+Executable\+Path}}(\textquotesingle{}googletest-\/env-\/var-\/test\+\_\+\textquotesingle{})
+\item 
+\mbox{\hyperlink{namespacegoogletest-env-var-test_ade23d144de09227d3ee09500bddcffd2}{environ}} = os.\+environ.\+copy()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacegoogletest-env-var-test_a4d52f60490407ff4ec6412bb6d576e55}\label{namespacegoogletest-env-var-test_a4d52f60490407ff4ec6412bb6d576e55} 
+\index{googletest-\/env-\/var-\/test@{googletest-\/env-\/var-\/test}!AssertEq@{AssertEq}}
+\index{AssertEq@{AssertEq}!googletest-\/env-\/var-\/test@{googletest-\/env-\/var-\/test}}
+\doxysubsubsection{\texorpdfstring{AssertEq()}{AssertEq()}}
+{\footnotesize\ttfamily googletest-\/env-\/var-\/test.\+Assert\+Eq (\begin{DoxyParamCaption}\item[{}]{expected,  }\item[{}]{actual }\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacegoogletest-env-var-test_a4d52f60490407ff4ec6412bb6d576e55_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacegoogletest-env-var-test_a5cd4959495b25da1df71ef913583593b}\label{namespacegoogletest-env-var-test_a5cd4959495b25da1df71ef913583593b} 
+\index{googletest-\/env-\/var-\/test@{googletest-\/env-\/var-\/test}!GetFlag@{GetFlag}}
+\index{GetFlag@{GetFlag}!googletest-\/env-\/var-\/test@{googletest-\/env-\/var-\/test}}
+\doxysubsubsection{\texorpdfstring{GetFlag()}{GetFlag()}}
+{\footnotesize\ttfamily googletest-\/env-\/var-\/test.\+Get\+Flag (\begin{DoxyParamCaption}\item[{}]{flag }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Runs googletest-env-var-test_ and returns its output.\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacegoogletest-env-var-test_a5cd4959495b25da1df71ef913583593b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacegoogletest-env-var-test_af17c76d880428d0bf90120b61c03253b}\label{namespacegoogletest-env-var-test_af17c76d880428d0bf90120b61c03253b} 
+\index{googletest-\/env-\/var-\/test@{googletest-\/env-\/var-\/test}!SetEnvVar@{SetEnvVar}}
+\index{SetEnvVar@{SetEnvVar}!googletest-\/env-\/var-\/test@{googletest-\/env-\/var-\/test}}
+\doxysubsubsection{\texorpdfstring{SetEnvVar()}{SetEnvVar()}}
+{\footnotesize\ttfamily googletest-\/env-\/var-\/test.\+Set\+Env\+Var (\begin{DoxyParamCaption}\item[{}]{env\+\_\+var,  }\item[{}]{value }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Sets the env variable to 'value'; unsets it when 'value' is None.\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacegoogletest-env-var-test_af17c76d880428d0bf90120b61c03253b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacegoogletest-env-var-test_a305b915bd3ec28d759e63a889b030e28}\label{namespacegoogletest-env-var-test_a305b915bd3ec28d759e63a889b030e28} 
+\index{googletest-\/env-\/var-\/test@{googletest-\/env-\/var-\/test}!TestFlag@{TestFlag}}
+\index{TestFlag@{TestFlag}!googletest-\/env-\/var-\/test@{googletest-\/env-\/var-\/test}}
+\doxysubsubsection{\texorpdfstring{TestFlag()}{TestFlag()}}
+{\footnotesize\ttfamily googletest-\/env-\/var-\/test.\+Test\+Flag (\begin{DoxyParamCaption}\item[{}]{flag,  }\item[{}]{test\+\_\+val,  }\item[{}]{default\+\_\+val }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Verifies that the given flag is affected by the corresponding env var.\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=334pt]{namespacegoogletest-env-var-test_a305b915bd3ec28d759e63a889b030e28_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacegoogletest-env-var-test_a305b915bd3ec28d759e63a889b030e28_icgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacegoogletest-env-var-test_a1973327f302e133104ae3ad3eecf17f3}\label{namespacegoogletest-env-var-test_a1973327f302e133104ae3ad3eecf17f3} 
+\index{googletest-\/env-\/var-\/test@{googletest-\/env-\/var-\/test}!COMMAND@{COMMAND}}
+\index{COMMAND@{COMMAND}!googletest-\/env-\/var-\/test@{googletest-\/env-\/var-\/test}}
+\doxysubsubsection{\texorpdfstring{COMMAND}{COMMAND}}
+{\footnotesize\ttfamily googletest-\/env-\/var-\/test.\+COMMAND = \mbox{\hyperlink{namespacegtest__test__utils_a239f43ff0e44144cb5a1e14f3453c273}{gtest\+\_\+test\+\_\+utils.\+Get\+Test\+Executable\+Path}}(\textquotesingle{}googletest-\/env-\/var-\/test\+\_\+\textquotesingle{})}
+
+\Hypertarget{namespacegoogletest-env-var-test_ade23d144de09227d3ee09500bddcffd2}\label{namespacegoogletest-env-var-test_ade23d144de09227d3ee09500bddcffd2} 
+\index{googletest-\/env-\/var-\/test@{googletest-\/env-\/var-\/test}!environ@{environ}}
+\index{environ@{environ}!googletest-\/env-\/var-\/test@{googletest-\/env-\/var-\/test}}
+\doxysubsubsection{\texorpdfstring{environ}{environ}}
+{\footnotesize\ttfamily googletest-\/env-\/var-\/test.\+environ = os.\+environ.\+copy()}
+
+\Hypertarget{namespacegoogletest-env-var-test_a4fe3ec7978d3c11a38faa9a9ea1d40ba}\label{namespacegoogletest-env-var-test_a4fe3ec7978d3c11a38faa9a9ea1d40ba} 
+\index{googletest-\/env-\/var-\/test@{googletest-\/env-\/var-\/test}!IS\_LINUX@{IS\_LINUX}}
+\index{IS\_LINUX@{IS\_LINUX}!googletest-\/env-\/var-\/test@{googletest-\/env-\/var-\/test}}
+\doxysubsubsection{\texorpdfstring{IS\_LINUX}{IS\_LINUX}}
+{\footnotesize\ttfamily str googletest-\/env-\/var-\/test.\+IS\+\_\+\+LINUX = \textquotesingle{}Linux\textquotesingle{}}
+
+\Hypertarget{namespacegoogletest-env-var-test_ab13bcc040e129dfd80ddad3e1eaf5e3a}\label{namespacegoogletest-env-var-test_ab13bcc040e129dfd80ddad3e1eaf5e3a} 
+\index{googletest-\/env-\/var-\/test@{googletest-\/env-\/var-\/test}!IS\_WINDOWS@{IS\_WINDOWS}}
+\index{IS\_WINDOWS@{IS\_WINDOWS}!googletest-\/env-\/var-\/test@{googletest-\/env-\/var-\/test}}
+\doxysubsubsection{\texorpdfstring{IS\_WINDOWS}{IS\_WINDOWS}}
+{\footnotesize\ttfamily str googletest-\/env-\/var-\/test.\+IS\+\_\+\+WINDOWS = \textquotesingle{}nt\textquotesingle{}}
+

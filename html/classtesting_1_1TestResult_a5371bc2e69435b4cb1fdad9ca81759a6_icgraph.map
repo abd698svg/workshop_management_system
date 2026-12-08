@@ -1,0 +1,10 @@
+<map id="testing::TestResult::Clear" name="testing::TestResult::Clear">
+<area shape="rect" id="Node000001" title=" " alt="" coords="583,5,725,45"/>
+<area shape="rect" id="Node000002" href="$classtesting_1_1TestSuite.html#a87bb26673c51e952e4904afcfa418c51" title=" " alt="" coords="217,5,352,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="569,25,535,24,400,24,352,25,352,20,400,19,535,19,569,19"/>
+<area shape="rect" id="Node000004" href="$classtesting_1_1TestInfo.html#ac6d80865a3e68478aaf167058e6ca5c2" title=" " alt="" coords="400,33,535,73"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="570,41,535,46,535,41,569,35"/>
+<area shape="rect" id="Node000003" href="$classtesting_1_1TestSuite.html#ac369ed8314da7fc6a322c57e5d5537ed" title=" " alt="" coords="5,5,169,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="203,28,170,28,170,23,203,23"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="386,44,352,38,353,33,387,38"/>
+</map>

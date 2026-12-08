@@ -1,0 +1,19 @@
+<map id="sqlite3TriggerColmask" name="sqlite3TriggerColmask">
+<area shape="rect" id="Node000001" title=" " alt="" coords="909,128,1076,153"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#a913f601b869f821d854acbf8ad34e55f" title=" " alt="" coords="664,99,861,124"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="896,131,861,127,862,121,896,126"/>
+<area shape="rect" id="Node000007" href="$sqlite3_8c.html#a19e7cab6eef6a14795938a50413e3ae2" title=" " alt="" coords="245,156,358,181"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="896,147,358,169,358,164,895,142"/>
+<area shape="rect" id="Node000003" href="$sqlite3_8c.html#a2abd73c30ff75fad1ae05e8c1d168eb8" title=" " alt="" coords="448,24,591,49"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="706,97,561,52,562,47,708,92"/>
+<area shape="rect" id="Node000005" href="$sqlite3_8c.html#a44b069a0e8b2bbb67471e88992f7b471" title=" " alt="" coords="423,91,616,131"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="650,114,616,114,616,109,650,109"/>
+<area shape="rect" id="Node000004" href="$sqlite3_8c.html#a1218c6fc74e89152ceaa4760e82f5ef9" title=" " alt="" coords="228,5,375,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="434,32,375,27,375,22,434,27"/>
+<area shape="rect" id="Node000006" href="$sqlite3_8c.html#a62d01a898a15996d0a2275c60fbc3a07" title=" " alt="" coords="250,55,353,80"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="408,92,353,80,354,75,409,86"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="430,137,351,158,350,153,429,132"/>
+<area shape="rect" id="Node000008" href="$sqlite3_8c.html#a6aa82b01db727dd6d12363de3281bfef" title=" " alt="" coords="5,131,180,156"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="231,163,180,157,180,151,231,158"/>
+<area shape="poly" id="edge8_Node000008_Node000005" title=" " alt="" coords="194,133,422,116,423,121,194,138"/>
+</map>

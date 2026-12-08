@@ -1,0 +1,103 @@
+\doxysection{Sort\+Ctx Struct Reference}
+\hypertarget{structSortCtx}{}\label{structSortCtx}\index{SortCtx@{SortCtx}}
+
+
+Collaboration diagram for Sort\+Ctx\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structSortCtx__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structExprList}{Expr\+List}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSortCtx_a4c1f59510d6e08b38c958c358d31ba07}{p\+Order\+By}}
+\item 
+int \mbox{\hyperlink{structSortCtx_a32e424bbae6b3e56a0959738eaaaf1d2}{n\+OBSat}}
+\item 
+int \mbox{\hyperlink{structSortCtx_acaf1633a51ccc836edd0594f90ed501b}{i\+ECursor}}
+\item 
+int \mbox{\hyperlink{structSortCtx_a78017ace0acd29ba15652e389d9f90f6}{reg\+Return}}
+\item 
+int \mbox{\hyperlink{structSortCtx_abc19dcb503656023d5596aa31378e973}{label\+Bk\+Out}}
+\item 
+int \mbox{\hyperlink{structSortCtx_ad4c264de37b3f3b9bbff55e34659ef11}{addr\+Sort\+Index}}
+\item 
+int \mbox{\hyperlink{structSortCtx_a0f08fc3dd9df4320b3bb74461ca46759}{label\+Done}}
+\item 
+int \mbox{\hyperlink{structSortCtx_a4576d27cce98794fea57bf4ae029e8ef}{label\+OBLopt}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structSortCtx_aca4654bd8cf3789c3a1b05d144e3ce2c}{sort\+Flags}}
+\item 
+struct \mbox{\hyperlink{structRowLoadInfo}{Row\+Load\+Info}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSortCtx_a1c5e80e8999c8f48a5b9678635ac3b0e}{p\+Deferred\+Row\+Load}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structSortCtx_ad4c264de37b3f3b9bbff55e34659ef11}\label{structSortCtx_ad4c264de37b3f3b9bbff55e34659ef11} 
+\index{SortCtx@{SortCtx}!addrSortIndex@{addrSortIndex}}
+\index{addrSortIndex@{addrSortIndex}!SortCtx@{SortCtx}}
+\doxysubsubsection{\texorpdfstring{addrSortIndex}{addrSortIndex}}
+{\footnotesize\ttfamily int Sort\+Ctx\+::addr\+Sort\+Index}
+
+\Hypertarget{structSortCtx_acaf1633a51ccc836edd0594f90ed501b}\label{structSortCtx_acaf1633a51ccc836edd0594f90ed501b} 
+\index{SortCtx@{SortCtx}!iECursor@{iECursor}}
+\index{iECursor@{iECursor}!SortCtx@{SortCtx}}
+\doxysubsubsection{\texorpdfstring{iECursor}{iECursor}}
+{\footnotesize\ttfamily int Sort\+Ctx\+::i\+ECursor}
+
+\Hypertarget{structSortCtx_abc19dcb503656023d5596aa31378e973}\label{structSortCtx_abc19dcb503656023d5596aa31378e973} 
+\index{SortCtx@{SortCtx}!labelBkOut@{labelBkOut}}
+\index{labelBkOut@{labelBkOut}!SortCtx@{SortCtx}}
+\doxysubsubsection{\texorpdfstring{labelBkOut}{labelBkOut}}
+{\footnotesize\ttfamily int Sort\+Ctx\+::label\+Bk\+Out}
+
+\Hypertarget{structSortCtx_a0f08fc3dd9df4320b3bb74461ca46759}\label{structSortCtx_a0f08fc3dd9df4320b3bb74461ca46759} 
+\index{SortCtx@{SortCtx}!labelDone@{labelDone}}
+\index{labelDone@{labelDone}!SortCtx@{SortCtx}}
+\doxysubsubsection{\texorpdfstring{labelDone}{labelDone}}
+{\footnotesize\ttfamily int Sort\+Ctx\+::label\+Done}
+
+\Hypertarget{structSortCtx_a4576d27cce98794fea57bf4ae029e8ef}\label{structSortCtx_a4576d27cce98794fea57bf4ae029e8ef} 
+\index{SortCtx@{SortCtx}!labelOBLopt@{labelOBLopt}}
+\index{labelOBLopt@{labelOBLopt}!SortCtx@{SortCtx}}
+\doxysubsubsection{\texorpdfstring{labelOBLopt}{labelOBLopt}}
+{\footnotesize\ttfamily int Sort\+Ctx\+::label\+OBLopt}
+
+\Hypertarget{structSortCtx_a32e424bbae6b3e56a0959738eaaaf1d2}\label{structSortCtx_a32e424bbae6b3e56a0959738eaaaf1d2} 
+\index{SortCtx@{SortCtx}!nOBSat@{nOBSat}}
+\index{nOBSat@{nOBSat}!SortCtx@{SortCtx}}
+\doxysubsubsection{\texorpdfstring{nOBSat}{nOBSat}}
+{\footnotesize\ttfamily int Sort\+Ctx\+::n\+OBSat}
+
+\Hypertarget{structSortCtx_a1c5e80e8999c8f48a5b9678635ac3b0e}\label{structSortCtx_a1c5e80e8999c8f48a5b9678635ac3b0e} 
+\index{SortCtx@{SortCtx}!pDeferredRowLoad@{pDeferredRowLoad}}
+\index{pDeferredRowLoad@{pDeferredRowLoad}!SortCtx@{SortCtx}}
+\doxysubsubsection{\texorpdfstring{pDeferredRowLoad}{pDeferredRowLoad}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structRowLoadInfo}{Row\+Load\+Info}}\texorpdfstring{$\ast$}{*} Sort\+Ctx\+::p\+Deferred\+Row\+Load}
+
+\Hypertarget{structSortCtx_a4c1f59510d6e08b38c958c358d31ba07}\label{structSortCtx_a4c1f59510d6e08b38c958c358d31ba07} 
+\index{SortCtx@{SortCtx}!pOrderBy@{pOrderBy}}
+\index{pOrderBy@{pOrderBy}!SortCtx@{SortCtx}}
+\doxysubsubsection{\texorpdfstring{pOrderBy}{pOrderBy}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExprList}{Expr\+List}}\texorpdfstring{$\ast$}{*} Sort\+Ctx\+::p\+Order\+By}
+
+\Hypertarget{structSortCtx_a78017ace0acd29ba15652e389d9f90f6}\label{structSortCtx_a78017ace0acd29ba15652e389d9f90f6} 
+\index{SortCtx@{SortCtx}!regReturn@{regReturn}}
+\index{regReturn@{regReturn}!SortCtx@{SortCtx}}
+\doxysubsubsection{\texorpdfstring{regReturn}{regReturn}}
+{\footnotesize\ttfamily int Sort\+Ctx\+::reg\+Return}
+
+\Hypertarget{structSortCtx_aca4654bd8cf3789c3a1b05d144e3ce2c}\label{structSortCtx_aca4654bd8cf3789c3a1b05d144e3ce2c} 
+\index{SortCtx@{SortCtx}!sortFlags@{sortFlags}}
+\index{sortFlags@{sortFlags}!SortCtx@{SortCtx}}
+\doxysubsubsection{\texorpdfstring{sortFlags}{sortFlags}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Sort\+Ctx\+::sort\+Flags}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/sqlite3/\mbox{\hyperlink{sqlite3_8c}{sqlite3.\+c}}\end{DoxyCompactItemize}

@@ -1,0 +1,1802 @@
+\doxysection{SQLite\+::Statement Class Reference}
+\hypertarget{classSQLite_1_1Statement}{}\label{classSQLite_1_1Statement}\index{SQLite::Statement@{SQLite::Statement}}
+
+
+RAII encapsulation of a prepared \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Statement}{Statement}.  
+
+
+
+
+{\ttfamily \#include $<$Statement.\+h$>$}
+
+
+
+Collaboration diagram for SQLite\+::Statement\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+using \mbox{\hyperlink{classSQLite_1_1Statement_aad4bd40a1c2cf107ae1587a86d596d6f}{TStatement\+Ptr}} = std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\+\_\+stmt}} $>$
+\begin{DoxyCompactList}\small\item\em Shared pointer to \doxylink{namespaceSQLite}{SQLite} Prepared \doxylink{classSQLite_1_1Statement}{Statement} Object. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSQLite_1_1Statement_a65ae7fdc840cdeec7835946457c8db7b}{Statement}} (const \mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&a\+Database, const char \texorpdfstring{$\ast$}{*}ap\+Query)
+\begin{DoxyCompactList}\small\item\em Compile and register the SQL query for the provided \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Statement_a9e9901647d148f96623a59af3e0f60ee}{Statement}} (const \mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&a\+Database, const std\+::string \&a\+Query)
+\begin{DoxyCompactList}\small\item\em Compile and register the SQL query for the provided \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Statement_a567c8ae3d2565ab65cdbd22a32eeb8fc}{Statement}} (const \mbox{\hyperlink{classSQLite_1_1Statement}{Statement}} \&)=delete
+\item 
+\mbox{\hyperlink{classSQLite_1_1Statement}{Statement}} \& \mbox{\hyperlink{classSQLite_1_1Statement_adf563a886e49a0100c29da4e097baaa6}{operator=}} (const \mbox{\hyperlink{classSQLite_1_1Statement}{Statement}} \&)=delete
+\item 
+\mbox{\hyperlink{classSQLite_1_1Statement_ace98303e4e10b4b2a43aa0c3b5000f0e}{Statement}} (\mbox{\hyperlink{classSQLite_1_1Statement}{Statement}} \&\&a\+Statement) noexcept
+\item 
+\mbox{\hyperlink{classSQLite_1_1Statement}{Statement}} \& \mbox{\hyperlink{classSQLite_1_1Statement_afe1436a3531d1c98d86b5f2b254b0211}{operator=}} (\mbox{\hyperlink{classSQLite_1_1Statement}{Statement}} \&\&a\+Statement) noexcept=default
+\item 
+\mbox{\hyperlink{classSQLite_1_1Statement_ad271ce93ef44b75e7f8ac1cf04925356}{\texorpdfstring{$\sim$}{\string~}\+Statement}} ()=default
+\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a3709e610956f6bf1648cfaa7927fc4dd}{reset}} ()
+\item 
+int \mbox{\hyperlink{classSQLite_1_1Statement_ad5f4ee90ce8855e43eed4433d676e690}{try\+Reset}} () noexcept
+\begin{DoxyCompactList}\small\item\em Reset the statement. Returns the sqlite result code instead of throwing an exception on error. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_aa3aa3c02ec977aadf492b70ad4f89fc5}{clear\+Bindings}} ()
+\begin{DoxyCompactList}\small\item\em Clears away all the bindings of a prepared statement. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{Utils_8h_aca1d9943318615149839b20dd8f2aedf}{SQLITECPP\+\_\+\+PURE\+\_\+\+FUNC}} int \mbox{\hyperlink{classSQLite_1_1Statement_a1c1b9910a133c9a30cff9703dd1b3ad3}{get\+Index}} (const char \texorpdfstring{$\ast$}{*}const ap\+Name) const
+\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a7f5a466f1a3de91de4ddcc259ce8c495}{bind}} (const int a\+Index, const int32\+\_\+t a\+Value)
+\begin{DoxyCompactList}\small\item\em Bind an int value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a6e6145876b44a5dbda2d61fe5447493e}{bind}} (const int a\+Index, const uint32\+\_\+t a\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a 32bits unsigned int value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a12c6bf3336f8664ed85dcdaf997d246c}{bind}} (const int a\+Index, const int64\+\_\+t a\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a 64bits int value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a1c7869758e7280246e3241a5f94affeb}{bind}} (const int a\+Index, const double a\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a double (64bits float) value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_af0e1944016ab0181a2ecdb91e3d9c8d5}{bind}} (const int a\+Index, const std\+::string \&a\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a string value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a386a979e8500d9ffd84cdd2052557905}{bind}} (const int a\+Index, const char \texorpdfstring{$\ast$}{*}ap\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a text value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a65c31113619573cd8fca4d6d86e95b17}{bind}} (const int a\+Index, const void \texorpdfstring{$\ast$}{*}ap\+Value, const int a\+Size)
+\begin{DoxyCompactList}\small\item\em Bind a binary blob value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_aa64322f1f8378da45859d80fc4e6e51a}{bind\+No\+Copy}} (const int a\+Index, const std\+::string \&a\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a string value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_ad574a56d0a2c63bc216b70ff14048ac3}{bind\+No\+Copy}} (const int a\+Index, const char \texorpdfstring{$\ast$}{*}ap\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a text value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_af879bdaf7ec4de466a2702ef9518cf25}{bind\+No\+Copy}} (const int a\+Index, const void \texorpdfstring{$\ast$}{*}ap\+Value, const int a\+Size)
+\begin{DoxyCompactList}\small\item\em Bind a binary blob value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_af5fb758ef7fd97ea9f841fdda68987e0}{bind}} (const int a\+Index)
+\begin{DoxyCompactList}\small\item\em Bind a NULL value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a3a86e4cc9fc26c2a1ad86f8ba3fb2951}{bind}} (const char \texorpdfstring{$\ast$}{*}ap\+Name, const int32\+\_\+t a\+Value)
+\begin{DoxyCompactList}\small\item\em Bind an int value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a044a368059fb4af55ae79b371d4fe938}{bind}} (const char \texorpdfstring{$\ast$}{*}ap\+Name, const uint32\+\_\+t a\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a 32bits unsigned int value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a3fba6407d0252c847a16ac91a73b5164}{bind}} (const char \texorpdfstring{$\ast$}{*}ap\+Name, const int64\+\_\+t a\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a 64bits int value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_ad247d1e2775207aac22bc82807332e21}{bind}} (const char \texorpdfstring{$\ast$}{*}ap\+Name, const double a\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a double (64bits float) value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a34f6445bf7a421efedf39a94459a099b}{bind}} (const char \texorpdfstring{$\ast$}{*}ap\+Name, const std\+::string \&a\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a string value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a921dbcb0e1df45cf5af9960517bb5faf}{bind}} (const char \texorpdfstring{$\ast$}{*}ap\+Name, const char \texorpdfstring{$\ast$}{*}ap\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a text value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a71bbd153c6235c9b89a275ead80ea2ee}{bind}} (const char \texorpdfstring{$\ast$}{*}ap\+Name, const void \texorpdfstring{$\ast$}{*}ap\+Value, const int a\+Size)
+\begin{DoxyCompactList}\small\item\em Bind a binary blob value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a8a7f3fe40a4f4f16a4cfcc38b58efe9a}{bind\+No\+Copy}} (const char \texorpdfstring{$\ast$}{*}ap\+Name, const std\+::string \&a\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a string value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a4e60a3ed3437b9f98003b07d14fa7f40}{bind\+No\+Copy}} (const char \texorpdfstring{$\ast$}{*}ap\+Name, const char \texorpdfstring{$\ast$}{*}ap\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a text value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a952f1c540d14e21f1c39c5ce87e3f73c}{bind\+No\+Copy}} (const char \texorpdfstring{$\ast$}{*}ap\+Name, const void \texorpdfstring{$\ast$}{*}ap\+Value, const int a\+Size)
+\begin{DoxyCompactList}\small\item\em Bind a binary blob value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a949c6cb4d2620376d6afaf4c55e4b3e7}{bind}} (const char \texorpdfstring{$\ast$}{*}ap\+Name)
+\begin{DoxyCompactList}\small\item\em Bind a NULL value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_aba10d24d50117889ecb974f1c095eca6}{bind}} (const std\+::string \&a\+Name, const int32\+\_\+t a\+Value)
+\begin{DoxyCompactList}\small\item\em Bind an int value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a7c1f97d551ad9a143527b2bba31fc448}{bind}} (const std\+::string \&a\+Name, const uint32\+\_\+t a\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a 32bits unsigned int value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a323db6ed461697a98b479668a33164ff}{bind}} (const std\+::string \&a\+Name, const int64\+\_\+t a\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a 64bits int value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_af1a480de642c469a543d33f1ce51ba1d}{bind}} (const std\+::string \&a\+Name, const double a\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a double (64bits float) value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a60eb719ac2acb3ee4efc756978963462}{bind}} (const std\+::string \&a\+Name, const std\+::string \&a\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a string value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_af81c6b956f5aa821119cf593658c5657}{bind}} (const std\+::string \&a\+Name, const char \texorpdfstring{$\ast$}{*}ap\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a text value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_ab6df7e135fb1899f952c2556f9b46cbe}{bind}} (const std\+::string \&a\+Name, const void \texorpdfstring{$\ast$}{*}ap\+Value, const int a\+Size)
+\begin{DoxyCompactList}\small\item\em Bind a binary blob value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a4df68d0e4d2f1e2187251747ddd26e3b}{bind\+No\+Copy}} (const std\+::string \&a\+Name, const std\+::string \&a\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a string value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a1f52e04185f50efb98710274e09a3257}{bind\+No\+Copy}} (const std\+::string \&a\+Name, const char \texorpdfstring{$\ast$}{*}ap\+Value)
+\begin{DoxyCompactList}\small\item\em Bind a text value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a7896bcd1309c82f77467f5d33549e073}{bind\+No\+Copy}} (const std\+::string \&a\+Name, const void \texorpdfstring{$\ast$}{*}ap\+Value, const int a\+Size)
+\begin{DoxyCompactList}\small\item\em Bind a binary blob value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_a00d085bf57438b23205efb21c1e73aaa}{bind}} (const std\+::string \&a\+Name)
+\begin{DoxyCompactList}\small\item\em Bind a NULL value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step}} ()
+\begin{DoxyCompactList}\small\item\em Execute a step of the prepared query to fetch one row of results. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Statement_a82e2e481bf33fc3f644a664f6da061d0}{try\+Execute\+Step}} () noexcept
+\begin{DoxyCompactList}\small\item\em Try to execute a step of the prepared query to fetch one row of results, returning the sqlite result code. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Statement_a2ca15cd9402b145d41c3d3cd3ff3a95a}{exec}} ()
+\begin{DoxyCompactList}\small\item\em Execute a one-\/step query with no expected result, and return the number of changes. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Column}{Column}} \mbox{\hyperlink{classSQLite_1_1Statement_addf7a45a8975e32ea7b9eb7f0a39d753}{get\+Column}} (const int a\+Index) const
+\begin{DoxyCompactList}\small\item\em Return a copy of the column data specified by its index. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Column}{Column}} \mbox{\hyperlink{classSQLite_1_1Statement_a0feed0be41b759a17c2a4829bf225513}{get\+Column}} (const char \texorpdfstring{$\ast$}{*}ap\+Name) const
+\begin{DoxyCompactList}\small\item\em Return a copy of the column data specified by its column name (less efficient than using an index) \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSQLite_1_1Statement_a236f9688228539bffcbf186d458dacf5}{is\+Column\+Null}} (const int a\+Index) const
+\begin{DoxyCompactList}\small\item\em Test if the column value is NULL. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSQLite_1_1Statement_ad20d22bab3e8e32445f5b59b3d7d8692}{is\+Column\+Null}} (const char \texorpdfstring{$\ast$}{*}ap\+Name) const
+\begin{DoxyCompactList}\small\item\em Test if the column value is NULL. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classSQLite_1_1Statement_aa4f3340a90f09334e16776eec359a07c}{get\+Column\+Name}} (const int a\+Index) const
+\begin{DoxyCompactList}\small\item\em Return a pointer to the named assigned to the specified result column (potentially aliased) \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Statement_ad76ebca95db3765103c4ba0c4c0025d2}{get\+Column\+Index}} (const char \texorpdfstring{$\ast$}{*}ap\+Name) const
+\begin{DoxyCompactList}\small\item\em Return the index of the specified (potentially aliased) column name. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classSQLite_1_1Statement_ade58fe932d395744bf08880fee155513}{get\+Column\+Declared\+Type}} (const int a\+Index) const
+\begin{DoxyCompactList}\small\item\em Return the declared type of the specified result column for a SELECT statement. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Statement_abbd9bf03e53a1ede1a00affeb39604d4}{get\+Changes}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Get number of rows modified by last INSERT, UPDATE or DELETE statement (not DROP table). \end{DoxyCompactList}\item 
+const std\+::string \& \mbox{\hyperlink{classSQLite_1_1Statement_a6d5e5fc9fc9592f9085430237c26b707}{get\+Query}} () const
+\begin{DoxyCompactList}\small\item\em Return the UTF-\/8 SQL Query. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classSQLite_1_1Statement_a964928c2e11b274ae1daacc30a1df143}{get\+Expanded\+SQL}} () const
+\item 
+int \mbox{\hyperlink{classSQLite_1_1Statement_a22128492b4d69ff338af6c04c750e564}{get\+Column\+Count}} () const
+\begin{DoxyCompactList}\small\item\em Return the number of columns in the result set returned by the prepared statement. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSQLite_1_1Statement_a99d5387b13c94a7fb0a9569f9e6dadf3}{has\+Row}} () const
+\begin{DoxyCompactList}\small\item\em true when a row has been fetched with \doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()} \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSQLite_1_1Statement_a539966beb1d7bf39ffe4948d8348cdc5}{is\+Done}} () const
+\begin{DoxyCompactList}\small\item\em true when the last \doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()} had no more row to fetch \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Statement_a1c097cbfa7781a7dcb216943295c59a9}{get\+Bind\+Parameter\+Count}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return the number of bind parameters in the statement. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Statement_a15b86adfdb6cf5c1eeac29c499557858}{get\+Error\+Code}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return the numeric result code for the most recent failed API call (if any). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Statement_ab2980925e7aad3004bace7b5cc5e380b}{get\+Extended\+Error\+Code}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return the extended numeric result code for the most recent failed API call (if any). \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classSQLite_1_1Statement_ab9d9717431b4b37fab0a734734768540}{get\+Error\+Msg}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return UTF-\/8 encoded English language explanation of the most recent failed API call (if any). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_aab29b5e4eaba416ebbbeb15ef3ebd03a}{check}} (const int a\+Ret) const
+\begin{DoxyCompactList}\small\item\em Check if a return code equals SQLITE\+\_\+\+OK, else throw a \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception} with the \doxylink{namespaceSQLite}{SQLite} error message. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_adb0cbb4d299a36af8d854db85f39e4e5}{check\+Row}} () const
+\begin{DoxyCompactList}\small\item\em Check if there is a row of result returned by \doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()}, else throw a \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Statement_aaf8dc48b37a892c89641bdf38eb802a4}{check\+Index}} (const int a\+Index) const
+\begin{DoxyCompactList}\small\item\em Check if there is a \doxylink{classSQLite_1_1Column}{Column} index is in the range of columns in the result. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Statement_aad4bd40a1c2cf107ae1587a86d596d6f}{TStatement\+Ptr}} \mbox{\hyperlink{classSQLite_1_1Statement_a4a4bf2de49812ae910d04b2cf1b404ce}{prepare\+Statement}} ()
+\begin{DoxyCompactList}\small\item\em Prepare statement object. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\+\_\+stmt}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classSQLite_1_1Statement_a46e52722cbbc56191af59946c1c1f739}{get\+Prepared\+Statement}} () const
+\begin{DoxyCompactList}\small\item\em Return a prepared statement object. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{classSQLite_1_1Statement_a55dca3d708ab6da6bfd86dbb7bec3197}{m\+Query}}
+\begin{DoxyCompactList}\small\item\em UTF-\/8 SQL Query. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structsqlite3}{sqlite3}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classSQLite_1_1Statement_aa0fe582a3fb27a96417f9a952d142e9b}{mp\+SQLite}}
+\begin{DoxyCompactList}\small\item\em Pointer to \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection Handle. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Statement_aad4bd40a1c2cf107ae1587a86d596d6f}{TStatement\+Ptr}} \mbox{\hyperlink{classSQLite_1_1Statement_af7b9e1eb5ac4024ed95ba433b2ee856b}{mp\+Prepared\+Statement}}
+\begin{DoxyCompactList}\small\item\em Shared Pointer to the prepared \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Statement}{Statement} Object. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Statement_a136d1e6a0586f57605095a6f80c92451}{m\+Column\+Count}} = 0
+\begin{DoxyCompactList}\small\item\em Number of columns in the result of the prepared statement. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSQLite_1_1Statement_af615dbb9e1ce7c3108de980d1a18658e}{mb\+Has\+Row}} = false
+\begin{DoxyCompactList}\small\item\em true when a row has been fetched with \doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()} \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSQLite_1_1Statement_a82f9c3a94d9a3e2ff6a865c541e615aa}{mb\+Done}} = false
+\begin{DoxyCompactList}\small\item\em true when the last \doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()} had no more row to fetch \end{DoxyCompactList}\item 
+std\+::map$<$ std\+::string, int $>$ \mbox{\hyperlink{classSQLite_1_1Statement_a08db6e59419d994b495faa431f2942f6}{m\+Column\+Names}}
+\begin{DoxyCompactList}\small\item\em Map of columns index by name (mutable so get\+Column\+Index can be const) \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+RAII encapsulation of a prepared \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Statement}{Statement}. 
+
+A \doxylink{classSQLite_1_1Statement}{Statement} is a compiled SQL query ready to be executed step by step to provide results one row at a time.
+
+Resource Acquisition Is Initialization (RAII) means that the \doxylink{classSQLite_1_1Statement}{Statement} is compiled in the constructor and finalized in the destructor, so that there is no need to worry about memory management or the validity of the underlying \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Statement}{Statement}.
+
+Thread-\/safety\+: a \doxylink{classSQLite_1_1Statement}{Statement} object shall not be shared by multiple threads, because \+: 1) in the \doxylink{namespaceSQLite}{SQLite} "{}\+Thread Safe"{} mode, "{}\+SQLite can be safely used by multiple threads    provided that no single database connection is used simultaneously in two or more threads."{} 2) the \doxylink{namespaceSQLite}{SQLite} "{}\+Serialized"{} mode is not supported by SQLite\+C++, because of the way it shares the underling \doxylink{namespaceSQLite}{SQLite} precompiled statement in a custom shared pointer (See the inner class "{}\+Statement\+::\+Ptr"{}). 
+
+\doxysubsection{Member Typedef Documentation}
+\Hypertarget{classSQLite_1_1Statement_aad4bd40a1c2cf107ae1587a86d596d6f}\label{classSQLite_1_1Statement_aad4bd40a1c2cf107ae1587a86d596d6f} 
+\index{SQLite::Statement@{SQLite::Statement}!TStatementPtr@{TStatementPtr}}
+\index{TStatementPtr@{TStatementPtr}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{TStatementPtr}{TStatementPtr}}
+{\footnotesize\ttfamily using \mbox{\hyperlink{classSQLite_1_1Statement_aad4bd40a1c2cf107ae1587a86d596d6f}{SQLite\+::\+Statement\+::\+TStatement\+Ptr}} =  std\+::shared\+\_\+ptr$<$\mbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\+\_\+stmt}}$>$}
+
+
+
+Shared pointer to \doxylink{namespaceSQLite}{SQLite} Prepared \doxylink{classSQLite_1_1Statement}{Statement} Object. 
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classSQLite_1_1Statement_a65ae7fdc840cdeec7835946457c8db7b}\label{classSQLite_1_1Statement_a65ae7fdc840cdeec7835946457c8db7b} 
+\index{SQLite::Statement@{SQLite::Statement}!Statement@{Statement}}
+\index{Statement@{Statement}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{Statement()}{Statement()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily SQLite\+::\+Statement\+::\+Statement (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&}]{a\+Database,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Query }\end{DoxyParamCaption})}
+
+
+
+Compile and register the SQL query for the provided \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Database} & the \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection \\
+\hline
+\mbox{\texttt{ in}}  & {\em ap\+Query} & an UTF-\/8 encoded query string\\
+\hline
+\end{DoxyParams}
+\doxylink{classSQLite_1_1Exception}{Exception} is thrown in case of error, then the \doxylink{classSQLite_1_1Statement}{Statement} object is NOT constructed. Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a65ae7fdc840cdeec7835946457c8db7b_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a9e9901647d148f96623a59af3e0f60ee}\label{classSQLite_1_1Statement_a9e9901647d148f96623a59af3e0f60ee} 
+\index{SQLite::Statement@{SQLite::Statement}!Statement@{Statement}}
+\index{Statement@{Statement}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{Statement()}{Statement()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily SQLite\+::\+Statement\+::\+Statement (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&}]{a\+Database,  }\item[{const std\+::string \&}]{a\+Query }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Compile and register the SQL query for the provided \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Database} & the \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection \\
+\hline
+\mbox{\texttt{ in}}  & {\em a\+Query} & an UTF-\/8 encoded query string\\
+\hline
+\end{DoxyParams}
+\doxylink{classSQLite_1_1Exception}{Exception} is thrown in case of error, then the \doxylink{classSQLite_1_1Statement}{Statement} object is NOT constructed. \Hypertarget{classSQLite_1_1Statement_a567c8ae3d2565ab65cdbd22a32eeb8fc}\label{classSQLite_1_1Statement_a567c8ae3d2565ab65cdbd22a32eeb8fc} 
+\index{SQLite::Statement@{SQLite::Statement}!Statement@{Statement}}
+\index{Statement@{Statement}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{Statement()}{Statement()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily SQLite\+::\+Statement\+::\+Statement (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSQLite_1_1Statement}{Statement}} \&}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classSQLite_1_1Statement_ace98303e4e10b4b2a43aa0c3b5000f0e}\label{classSQLite_1_1Statement_ace98303e4e10b4b2a43aa0c3b5000f0e} 
+\index{SQLite::Statement@{SQLite::Statement}!Statement@{Statement}}
+\index{Statement@{Statement}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{Statement()}{Statement()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily SQLite\+::\+Statement\+::\+Statement (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSQLite_1_1Statement}{Statement}} \&\&}]{a\+Statement }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+\Hypertarget{classSQLite_1_1Statement_ad271ce93ef44b75e7f8ac1cf04925356}\label{classSQLite_1_1Statement_ad271ce93ef44b75e7f8ac1cf04925356} 
+\index{SQLite::Statement@{SQLite::Statement}!````~Statement@{\texorpdfstring{$\sim$}{\string~}Statement}}
+\index{````~Statement@{\texorpdfstring{$\sim$}{\string~}Statement}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Statement()}{\string~Statement()}}
+{\footnotesize\ttfamily SQLite\+::\+Statement\+::\texorpdfstring{$\sim$}{\string~}\+Statement (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+Finalize and unregister the SQL query from the \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection. The finalization will be done by the destructor of the last shared pointer 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classSQLite_1_1Statement_a949c6cb4d2620376d6afaf4c55e4b3e7}\label{classSQLite_1_1Statement_a949c6cb4d2620376d6afaf4c55e4b3e7} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [1/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Name }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a NULL value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSQLite_1_1Statement_aa3aa3c02ec977aadf492b70ad4f89fc5}{clear\+Bindings()} to set all bound parameters to NULL. 
+\end{DoxySeeAlso}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a949c6cb4d2620376d6afaf4c55e4b3e7_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a921dbcb0e1df45cf5af9960517bb5faf}\label{classSQLite_1_1Statement_a921dbcb0e1df45cf5af9960517bb5faf} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [2/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Name,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a text value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+\begin{DoxyNote}{Note}
+Uses the SQLITE\+\_\+\+TRANSIENT flag, making a copy of the data, for \doxylink{namespaceSQLite}{SQLite} internal use 
+\end{DoxyNote}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a921dbcb0e1df45cf5af9960517bb5faf_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_ad247d1e2775207aac22bc82807332e21}\label{classSQLite_1_1Statement_ad247d1e2775207aac22bc82807332e21} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [3/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Name,  }\item[{const double}]{a\+Value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a double (64bits float) value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_ad247d1e2775207aac22bc82807332e21_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a3a86e4cc9fc26c2a1ad86f8ba3fb2951}\label{classSQLite_1_1Statement_a3a86e4cc9fc26c2a1ad86f8ba3fb2951} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [4/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Name,  }\item[{const int32\+\_\+t}]{a\+Value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind an int value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a3a86e4cc9fc26c2a1ad86f8ba3fb2951_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a3fba6407d0252c847a16ac91a73b5164}\label{classSQLite_1_1Statement_a3fba6407d0252c847a16ac91a73b5164} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [5/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Name,  }\item[{const int64\+\_\+t}]{a\+Value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a 64bits int value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a3fba6407d0252c847a16ac91a73b5164_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a34f6445bf7a421efedf39a94459a099b}\label{classSQLite_1_1Statement_a34f6445bf7a421efedf39a94459a099b} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [6/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Name,  }\item[{const std\+::string \&}]{a\+Value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a string value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+\begin{DoxyNote}{Note}
+Uses the SQLITE\+\_\+\+TRANSIENT flag, making a copy of the data, for \doxylink{namespaceSQLite}{SQLite} internal use 
+\end{DoxyNote}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a34f6445bf7a421efedf39a94459a099b_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a044a368059fb4af55ae79b371d4fe938}\label{classSQLite_1_1Statement_a044a368059fb4af55ae79b371d4fe938} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [7/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Name,  }\item[{const uint32\+\_\+t}]{a\+Value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a 32bits unsigned int value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a044a368059fb4af55ae79b371d4fe938_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a71bbd153c6235c9b89a275ead80ea2ee}\label{classSQLite_1_1Statement_a71bbd153c6235c9b89a275ead80ea2ee} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [8/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Name,  }\item[{const void \texorpdfstring{$\ast$}{*}}]{ap\+Value,  }\item[{const int}]{a\+Size }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a binary blob value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+\begin{DoxyNote}{Note}
+Uses the SQLITE\+\_\+\+TRANSIENT flag, making a copy of the data, for \doxylink{namespaceSQLite}{SQLite} internal use 
+\end{DoxyNote}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a71bbd153c6235c9b89a275ead80ea2ee_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_af5fb758ef7fd97ea9f841fdda68987e0}\label{classSQLite_1_1Statement_af5fb758ef7fd97ea9f841fdda68987e0} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [9/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const int}]{a\+Index }\end{DoxyParamCaption})}
+
+
+
+Bind a NULL value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSQLite_1_1Statement_aa3aa3c02ec977aadf492b70ad4f89fc5}{clear\+Bindings()} to set all bound parameters to NULL. 
+\end{DoxySeeAlso}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_af5fb758ef7fd97ea9f841fdda68987e0_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a386a979e8500d9ffd84cdd2052557905}\label{classSQLite_1_1Statement_a386a979e8500d9ffd84cdd2052557905} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [10/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const int}]{a\+Index,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Value }\end{DoxyParamCaption})}
+
+
+
+Bind a text value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+\begin{DoxyNote}{Note}
+Uses the SQLITE\+\_\+\+TRANSIENT flag, making a copy of the data, for \doxylink{namespaceSQLite}{SQLite} internal use 
+\end{DoxyNote}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a386a979e8500d9ffd84cdd2052557905_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a1c7869758e7280246e3241a5f94affeb}\label{classSQLite_1_1Statement_a1c7869758e7280246e3241a5f94affeb} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [11/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const int}]{a\+Index,  }\item[{const double}]{a\+Value }\end{DoxyParamCaption})}
+
+
+
+Bind a double (64bits float) value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a1c7869758e7280246e3241a5f94affeb_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a7f5a466f1a3de91de4ddcc259ce8c495}\label{classSQLite_1_1Statement_a7f5a466f1a3de91de4ddcc259ce8c495} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [12/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const int}]{a\+Index,  }\item[{const int32\+\_\+t}]{a\+Value }\end{DoxyParamCaption})}
+
+
+
+Bind an int value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a7f5a466f1a3de91de4ddcc259ce8c495_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classSQLite_1_1Statement_a7f5a466f1a3de91de4ddcc259ce8c495_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a12c6bf3336f8664ed85dcdaf997d246c}\label{classSQLite_1_1Statement_a12c6bf3336f8664ed85dcdaf997d246c} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [13/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const int}]{a\+Index,  }\item[{const int64\+\_\+t}]{a\+Value }\end{DoxyParamCaption})}
+
+
+
+Bind a 64bits int value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a12c6bf3336f8664ed85dcdaf997d246c_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_af0e1944016ab0181a2ecdb91e3d9c8d5}\label{classSQLite_1_1Statement_af0e1944016ab0181a2ecdb91e3d9c8d5} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [14/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const int}]{a\+Index,  }\item[{const std\+::string \&}]{a\+Value }\end{DoxyParamCaption})}
+
+
+
+Bind a string value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+\begin{DoxyNote}{Note}
+Uses the SQLITE\+\_\+\+TRANSIENT flag, making a copy of the data, for \doxylink{namespaceSQLite}{SQLite} internal use 
+\end{DoxyNote}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_af0e1944016ab0181a2ecdb91e3d9c8d5_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a6e6145876b44a5dbda2d61fe5447493e}\label{classSQLite_1_1Statement_a6e6145876b44a5dbda2d61fe5447493e} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [15/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const int}]{a\+Index,  }\item[{const uint32\+\_\+t}]{a\+Value }\end{DoxyParamCaption})}
+
+
+
+Bind a 32bits unsigned int value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a6e6145876b44a5dbda2d61fe5447493e_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a65c31113619573cd8fca4d6d86e95b17}\label{classSQLite_1_1Statement_a65c31113619573cd8fca4d6d86e95b17} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [16/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const int}]{a\+Index,  }\item[{const void \texorpdfstring{$\ast$}{*}}]{ap\+Value,  }\item[{const int}]{a\+Size }\end{DoxyParamCaption})}
+
+
+
+Bind a binary blob value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+\begin{DoxyNote}{Note}
+Uses the SQLITE\+\_\+\+TRANSIENT flag, making a copy of the data, for \doxylink{namespaceSQLite}{SQLite} internal use 
+\end{DoxyNote}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a65c31113619573cd8fca4d6d86e95b17_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a00d085bf57438b23205efb21c1e73aaa}\label{classSQLite_1_1Statement_a00d085bf57438b23205efb21c1e73aaa} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [17/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Name }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a NULL value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSQLite_1_1Statement_aa3aa3c02ec977aadf492b70ad4f89fc5}{clear\+Bindings()} to set all bound parameters to NULL. 
+\end{DoxySeeAlso}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a00d085bf57438b23205efb21c1e73aaa_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_af81c6b956f5aa821119cf593658c5657}\label{classSQLite_1_1Statement_af81c6b956f5aa821119cf593658c5657} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [18/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Name,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a text value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+\begin{DoxyNote}{Note}
+Uses the SQLITE\+\_\+\+TRANSIENT flag, making a copy of the data, for \doxylink{namespaceSQLite}{SQLite} internal use 
+\end{DoxyNote}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_af81c6b956f5aa821119cf593658c5657_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_af1a480de642c469a543d33f1ce51ba1d}\label{classSQLite_1_1Statement_af1a480de642c469a543d33f1ce51ba1d} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [19/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Name,  }\item[{const double}]{a\+Value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a double (64bits float) value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_af1a480de642c469a543d33f1ce51ba1d_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_aba10d24d50117889ecb974f1c095eca6}\label{classSQLite_1_1Statement_aba10d24d50117889ecb974f1c095eca6} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [20/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Name,  }\item[{const int32\+\_\+t}]{a\+Value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind an int value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_aba10d24d50117889ecb974f1c095eca6_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a323db6ed461697a98b479668a33164ff}\label{classSQLite_1_1Statement_a323db6ed461697a98b479668a33164ff} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [21/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Name,  }\item[{const int64\+\_\+t}]{a\+Value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a 64bits int value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a323db6ed461697a98b479668a33164ff_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a60eb719ac2acb3ee4efc756978963462}\label{classSQLite_1_1Statement_a60eb719ac2acb3ee4efc756978963462} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [22/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Name,  }\item[{const std\+::string \&}]{a\+Value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a string value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+\begin{DoxyNote}{Note}
+Uses the SQLITE\+\_\+\+TRANSIENT flag, making a copy of the data, for \doxylink{namespaceSQLite}{SQLite} internal use 
+\end{DoxyNote}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a60eb719ac2acb3ee4efc756978963462_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a7c1f97d551ad9a143527b2bba31fc448}\label{classSQLite_1_1Statement_a7c1f97d551ad9a143527b2bba31fc448} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [23/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Name,  }\item[{const uint32\+\_\+t}]{a\+Value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a 32bits unsigned int value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a7c1f97d551ad9a143527b2bba31fc448_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_ab6df7e135fb1899f952c2556f9b46cbe}\label{classSQLite_1_1Statement_ab6df7e135fb1899f952c2556f9b46cbe} 
+\index{SQLite::Statement@{SQLite::Statement}!bind@{bind}}
+\index{bind@{bind}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}\hspace{0.1cm}{\footnotesize\ttfamily [24/24]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Name,  }\item[{const void \texorpdfstring{$\ast$}{*}}]{ap\+Value,  }\item[{const int}]{a\+Size }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a binary blob value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+\begin{DoxyNote}{Note}
+Uses the SQLITE\+\_\+\+TRANSIENT flag, making a copy of the data, for \doxylink{namespaceSQLite}{SQLite} internal use 
+\end{DoxyNote}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_ab6df7e135fb1899f952c2556f9b46cbe_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a4e60a3ed3437b9f98003b07d14fa7f40}\label{classSQLite_1_1Statement_a4e60a3ed3437b9f98003b07d14fa7f40} 
+\index{SQLite::Statement@{SQLite::Statement}!bindNoCopy@{bindNoCopy}}
+\index{bindNoCopy@{bindNoCopy}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bindNoCopy()}{bindNoCopy()}\hspace{0.1cm}{\footnotesize\ttfamily [1/9]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind\+No\+Copy (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Name,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a text value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+Main usage is with null-\/terminated literal text (aka in code static strings)
+
+\begin{DoxyWarning}{Warning}
+Uses the SQLITE\+\_\+\+STATIC flag, avoiding a copy of the data. The string must remains unchanged while executing the statement. 
+\end{DoxyWarning}
+\Hypertarget{classSQLite_1_1Statement_a8a7f3fe40a4f4f16a4cfcc38b58efe9a}\label{classSQLite_1_1Statement_a8a7f3fe40a4f4f16a4cfcc38b58efe9a} 
+\index{SQLite::Statement@{SQLite::Statement}!bindNoCopy@{bindNoCopy}}
+\index{bindNoCopy@{bindNoCopy}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bindNoCopy()}{bindNoCopy()}\hspace{0.1cm}{\footnotesize\ttfamily [2/9]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind\+No\+Copy (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Name,  }\item[{const std\+::string \&}]{a\+Value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a string value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+The string can contain null characters as it is binded using its size.
+
+\begin{DoxyWarning}{Warning}
+Uses the SQLITE\+\_\+\+STATIC flag, avoiding a copy of the data. The string must remains unchanged while executing the statement. 
+\end{DoxyWarning}
+\Hypertarget{classSQLite_1_1Statement_a952f1c540d14e21f1c39c5ce87e3f73c}\label{classSQLite_1_1Statement_a952f1c540d14e21f1c39c5ce87e3f73c} 
+\index{SQLite::Statement@{SQLite::Statement}!bindNoCopy@{bindNoCopy}}
+\index{bindNoCopy@{bindNoCopy}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bindNoCopy()}{bindNoCopy()}\hspace{0.1cm}{\footnotesize\ttfamily [3/9]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind\+No\+Copy (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Name,  }\item[{const void \texorpdfstring{$\ast$}{*}}]{ap\+Value,  }\item[{const int}]{a\+Size }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a binary blob value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+\begin{DoxyWarning}{Warning}
+Uses the SQLITE\+\_\+\+STATIC flag, avoiding a copy of the data. The string must remains unchanged while executing the statement. 
+\end{DoxyWarning}
+\Hypertarget{classSQLite_1_1Statement_ad574a56d0a2c63bc216b70ff14048ac3}\label{classSQLite_1_1Statement_ad574a56d0a2c63bc216b70ff14048ac3} 
+\index{SQLite::Statement@{SQLite::Statement}!bindNoCopy@{bindNoCopy}}
+\index{bindNoCopy@{bindNoCopy}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bindNoCopy()}{bindNoCopy()}\hspace{0.1cm}{\footnotesize\ttfamily [4/9]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind\+No\+Copy (\begin{DoxyParamCaption}\item[{const int}]{a\+Index,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Value }\end{DoxyParamCaption})}
+
+
+
+Bind a text value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+Main usage is with null-\/terminated literal text (aka in code static strings)
+
+\begin{DoxyWarning}{Warning}
+Uses the SQLITE\+\_\+\+STATIC flag, avoiding a copy of the data. The string must remains unchanged while executing the statement. 
+\end{DoxyWarning}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_ad574a56d0a2c63bc216b70ff14048ac3_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_aa64322f1f8378da45859d80fc4e6e51a}\label{classSQLite_1_1Statement_aa64322f1f8378da45859d80fc4e6e51a} 
+\index{SQLite::Statement@{SQLite::Statement}!bindNoCopy@{bindNoCopy}}
+\index{bindNoCopy@{bindNoCopy}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bindNoCopy()}{bindNoCopy()}\hspace{0.1cm}{\footnotesize\ttfamily [5/9]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind\+No\+Copy (\begin{DoxyParamCaption}\item[{const int}]{a\+Index,  }\item[{const std\+::string \&}]{a\+Value }\end{DoxyParamCaption})}
+
+
+
+Bind a string value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1). 
+
+The string can contain null characters as it is binded using its size.
+
+\begin{DoxyWarning}{Warning}
+Uses the SQLITE\+\_\+\+STATIC flag, avoiding a copy of the data. The string must remains unchanged while executing the statement. 
+\end{DoxyWarning}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_aa64322f1f8378da45859d80fc4e6e51a_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=268pt]{classSQLite_1_1Statement_aa64322f1f8378da45859d80fc4e6e51a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_af879bdaf7ec4de466a2702ef9518cf25}\label{classSQLite_1_1Statement_af879bdaf7ec4de466a2702ef9518cf25} 
+\index{SQLite::Statement@{SQLite::Statement}!bindNoCopy@{bindNoCopy}}
+\index{bindNoCopy@{bindNoCopy}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bindNoCopy()}{bindNoCopy()}\hspace{0.1cm}{\footnotesize\ttfamily [6/9]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind\+No\+Copy (\begin{DoxyParamCaption}\item[{const int}]{a\+Index,  }\item[{const void \texorpdfstring{$\ast$}{*}}]{ap\+Value,  }\item[{const int}]{a\+Size }\end{DoxyParamCaption})}
+
+
+
+Bind a binary blob value to a parameter "{}?"{}, "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+\begin{DoxyWarning}{Warning}
+Uses the SQLITE\+\_\+\+STATIC flag, avoiding a copy of the data. The string must remains unchanged while executing the statement. 
+\end{DoxyWarning}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_af879bdaf7ec4de466a2702ef9518cf25_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a1f52e04185f50efb98710274e09a3257}\label{classSQLite_1_1Statement_a1f52e04185f50efb98710274e09a3257} 
+\index{SQLite::Statement@{SQLite::Statement}!bindNoCopy@{bindNoCopy}}
+\index{bindNoCopy@{bindNoCopy}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bindNoCopy()}{bindNoCopy()}\hspace{0.1cm}{\footnotesize\ttfamily [7/9]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind\+No\+Copy (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Name,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a text value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+Main usage is with null-\/terminated literal text (aka in code static strings)
+
+\begin{DoxyWarning}{Warning}
+Uses the SQLITE\+\_\+\+STATIC flag, avoiding a copy of the data. The string must remains unchanged while executing the statement. 
+\end{DoxyWarning}
+\Hypertarget{classSQLite_1_1Statement_a4df68d0e4d2f1e2187251747ddd26e3b}\label{classSQLite_1_1Statement_a4df68d0e4d2f1e2187251747ddd26e3b} 
+\index{SQLite::Statement@{SQLite::Statement}!bindNoCopy@{bindNoCopy}}
+\index{bindNoCopy@{bindNoCopy}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bindNoCopy()}{bindNoCopy()}\hspace{0.1cm}{\footnotesize\ttfamily [8/9]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind\+No\+Copy (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Name,  }\item[{const std\+::string \&}]{a\+Value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a string value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+The string can contain null characters as it is binded using its size.
+
+\begin{DoxyWarning}{Warning}
+Uses the SQLITE\+\_\+\+STATIC flag, avoiding a copy of the data. The string must remains unchanged while executing the statement. 
+\end{DoxyWarning}
+\Hypertarget{classSQLite_1_1Statement_a7896bcd1309c82f77467f5d33549e073}\label{classSQLite_1_1Statement_a7896bcd1309c82f77467f5d33549e073} 
+\index{SQLite::Statement@{SQLite::Statement}!bindNoCopy@{bindNoCopy}}
+\index{bindNoCopy@{bindNoCopy}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{bindNoCopy()}{bindNoCopy()}\hspace{0.1cm}{\footnotesize\ttfamily [9/9]}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::bind\+No\+Copy (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Name,  }\item[{const void \texorpdfstring{$\ast$}{*}}]{ap\+Value,  }\item[{const int}]{a\+Size }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bind a binary blob value to a named parameter "{}?\+NNN"{}, "{}\+:\+VVV"{}, "{}@\+VVV"{} or "{}\$\+VVV"{} in the SQL prepared statement (a\+Index \texorpdfstring{$>$}{>}= 1) 
+
+\begin{DoxyWarning}{Warning}
+Uses the SQLITE\+\_\+\+STATIC flag, avoiding a copy of the data. The string must remains unchanged while executing the statement. 
+\end{DoxyWarning}
+\Hypertarget{classSQLite_1_1Statement_aab29b5e4eaba416ebbbeb15ef3ebd03a}\label{classSQLite_1_1Statement_aab29b5e4eaba416ebbbeb15ef3ebd03a} 
+\index{SQLite::Statement@{SQLite::Statement}!check@{check}}
+\index{check@{check}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{check()}{check()}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::check (\begin{DoxyParamCaption}\item[{const int}]{a\+Ret }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Check if a return code equals SQLITE\+\_\+\+OK, else throw a \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception} with the \doxylink{namespaceSQLite}{SQLite} error message. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Ret} & \doxylink{namespaceSQLite}{SQLite} return code to test against the SQLITE\+\_\+\+OK expected value \\
+\hline
+\end{DoxyParams}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classSQLite_1_1Statement_aab29b5e4eaba416ebbbeb15ef3ebd03a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_aaf8dc48b37a892c89641bdf38eb802a4}\label{classSQLite_1_1Statement_aaf8dc48b37a892c89641bdf38eb802a4} 
+\index{SQLite::Statement@{SQLite::Statement}!checkIndex@{checkIndex}}
+\index{checkIndex@{checkIndex}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{checkIndex()}{checkIndex()}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::check\+Index (\begin{DoxyParamCaption}\item[{const int}]{a\+Index }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Check if there is a \doxylink{classSQLite_1_1Column}{Column} index is in the range of columns in the result. 
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classSQLite_1_1Statement_aaf8dc48b37a892c89641bdf38eb802a4_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_adb0cbb4d299a36af8d854db85f39e4e5}\label{classSQLite_1_1Statement_adb0cbb4d299a36af8d854db85f39e4e5} 
+\index{SQLite::Statement@{SQLite::Statement}!checkRow@{checkRow}}
+\index{checkRow@{checkRow}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{checkRow()}{checkRow()}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::check\+Row (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Check if there is a row of result returned by \doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()}, else throw a \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}. 
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classSQLite_1_1Statement_adb0cbb4d299a36af8d854db85f39e4e5_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_aa3aa3c02ec977aadf492b70ad4f89fc5}\label{classSQLite_1_1Statement_aa3aa3c02ec977aadf492b70ad4f89fc5} 
+\index{SQLite::Statement@{SQLite::Statement}!clearBindings@{clearBindings}}
+\index{clearBindings@{clearBindings}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{clearBindings()}{clearBindings()}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::clear\+Bindings (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Clears away all the bindings of a prepared statement. 
+
+Contrary to the intuition of many, \doxylink{classSQLite_1_1Statement_a3709e610956f6bf1648cfaa7927fc4dd}{reset()} does not reset the bindings on a prepared statement. Use this routine to reset all parameters to NULL. Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_aa3aa3c02ec977aadf492b70ad4f89fc5_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=268pt]{classSQLite_1_1Statement_aa3aa3c02ec977aadf492b70ad4f89fc5_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a2ca15cd9402b145d41c3d3cd3ff3a95a}\label{classSQLite_1_1Statement_a2ca15cd9402b145d41c3d3cd3ff3a95a} 
+\index{SQLite::Statement@{SQLite::Statement}!exec@{exec}}
+\index{exec@{exec}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{exec()}{exec()}}
+{\footnotesize\ttfamily int SQLite\+::\+Statement\+::exec (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Execute a one-\/step query with no expected result, and return the number of changes. 
+
+This method is useful for any kind of statements other than the Data Query Language (DQL) "{}\+SELECT"{} \+:
+\begin{DoxyItemize}
+\item Data Definition Language (DDL) statements "{}\+CREATE"{}, "{}\+ALTER"{} and "{}\+DROP"{}
+\item Data Manipulation Language (DML) statements "{}\+INSERT"{}, "{}\+UPDATE"{} and "{}\+DELETE"{}
+\item Data Control Language (DCL) statements "{}\+GRANT"{}, "{}\+REVOKE"{}, "{}\+COMMIT"{} and "{}\+ROLLBACK"{}
+\end{DoxyItemize}
+
+It is similar to \doxylink{classSQLite_1_1Database_a0158bf527b79317679c9cf1e6daf1c43}{Database\+::exec()}, but using a precompiled statement, it adds \+:
+\begin{DoxyItemize}
+\item the ability to \doxylink{classSQLite_1_1Statement_a7f5a466f1a3de91de4ddcc259ce8c495}{bind()} arguments to it (best way to insert data),
+\item reusing it allows for better performances (efficient for multiple insertion).
+\end{DoxyItemize}
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()} execute a step of the prepared query to fetch one row of results 
+
+\doxylink{classSQLite_1_1Statement_a82e2e481bf33fc3f644a664f6da061d0}{try\+Execute\+Step()} try to execute a step of the prepared query to fetch one row of results, returning the sqlite result code. 
+
+\doxylink{classSQLite_1_1Database_a0158bf527b79317679c9cf1e6daf1c43}{Database\+::exec()} is a shortcut to execute one or multiple statements without results
+\end{DoxySeeAlso}
+\begin{DoxyReturn}{Returns}
+number of row modified by this SQL statement (INSERT, UPDATE or DELETE)
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error, or if row of results are returned while they are not expected! \\
+\hline
+\end{DoxyExceptions}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a2ca15cd9402b145d41c3d3cd3ff3a95a_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a2ca15cd9402b145d41c3d3cd3ff3a95a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}\label{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6} 
+\index{SQLite::Statement@{SQLite::Statement}!executeStep@{executeStep}}
+\index{executeStep@{executeStep}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{executeStep()}{executeStep()}}
+{\footnotesize\ttfamily bool SQLite\+::\+Statement\+::execute\+Step (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Execute a step of the prepared query to fetch one row of results. 
+
+While true is returned, a row of results is available, and can be accessed through the \doxylink{classSQLite_1_1Statement_addf7a45a8975e32ea7b9eb7f0a39d753}{get\+Column()} method
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSQLite_1_1Statement_a2ca15cd9402b145d41c3d3cd3ff3a95a}{exec()} execute a one-\/step prepared statement with no expected result 
+
+\doxylink{classSQLite_1_1Statement_a82e2e481bf33fc3f644a664f6da061d0}{try\+Execute\+Step()} try to execute a step of the prepared query to fetch one row of results, returning the sqlite result code. 
+
+\doxylink{classSQLite_1_1Database_a0158bf527b79317679c9cf1e6daf1c43}{Database\+::exec()} is a shortcut to execute one or multiple statements without results
+\end{DoxySeeAlso}
+\begin{DoxyReturn}{Returns}
+-\/ true (SQLITE\+\_\+\+ROW) if there is another row ready \+: you can call get\+Column(\+N) to get it then you have to call \doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()} again to fetch more rows until the query is finished
+\begin{DoxyItemize}
+\item false (SQLITE\+\_\+\+DONE) if the query has finished executing \+: there is no (more) row of result (case of a query with no result, or after N rows fetched successfully)
+\end{DoxyItemize}
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a1c097cbfa7781a7dcb216943295c59a9}\label{classSQLite_1_1Statement_a1c097cbfa7781a7dcb216943295c59a9} 
+\index{SQLite::Statement@{SQLite::Statement}!getBindParameterCount@{getBindParameterCount}}
+\index{getBindParameterCount@{getBindParameterCount}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{getBindParameterCount()}{getBindParameterCount()}}
+{\footnotesize\ttfamily int SQLite\+::\+Statement\+::get\+Bind\+Parameter\+Count (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Return the number of bind parameters in the statement. 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a1c097cbfa7781a7dcb216943295c59a9_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=290pt]{classSQLite_1_1Statement_a1c097cbfa7781a7dcb216943295c59a9_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_abbd9bf03e53a1ede1a00affeb39604d4}\label{classSQLite_1_1Statement_abbd9bf03e53a1ede1a00affeb39604d4} 
+\index{SQLite::Statement@{SQLite::Statement}!getChanges@{getChanges}}
+\index{getChanges@{getChanges}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{getChanges()}{getChanges()}}
+{\footnotesize\ttfamily int SQLite\+::\+Statement\+::get\+Changes (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Get number of rows modified by last INSERT, UPDATE or DELETE statement (not DROP table). 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=322pt]{classSQLite_1_1Statement_abbd9bf03e53a1ede1a00affeb39604d4_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a0feed0be41b759a17c2a4829bf225513}\label{classSQLite_1_1Statement_a0feed0be41b759a17c2a4829bf225513} 
+\index{SQLite::Statement@{SQLite::Statement}!getColumn@{getColumn}}
+\index{getColumn@{getColumn}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{getColumn()}{getColumn()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classSQLite_1_1Column}{Column}} SQLite\+::\+Statement\+::get\+Column (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Name }\end{DoxyParamCaption}) const}
+
+
+
+Return a copy of the column data specified by its column name (less efficient than using an index) 
+
+Can be used to access the data of the current row of result when applicable, while the \doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()} method returns true.
+
+Throw an exception if there is no row to return a \doxylink{classSQLite_1_1Column}{Column} from \+:
+\begin{DoxyItemize}
+\item if provided name is not one of the aliased column names
+\item before any \doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()} call
+\item after the last \doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()} returned false
+\item after a \doxylink{classSQLite_1_1Statement_a3709e610956f6bf1648cfaa7927fc4dd}{reset()} call
+
+Throw an exception if the specified name is not an on of the aliased name of the columns in the result.
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ap\+Name} & Aliased name of the column, that is, the named specified in the query (not the original name)\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Uses a map of column names to indexes, build on first call.
+
+This method is not const, reflecting the fact that the returned \doxylink{classSQLite_1_1Column}{Column} object will share the ownership of the underlying sqlite3\+\_\+stmt.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+The resulting \doxylink{classSQLite_1_1Column}{Column} object must not be memorized "{}as-\/is"{}. Is is only a wrapper around the current result row, so it is only valid while the row from the \doxylink{classSQLite_1_1Statement}{Statement} remains valid, that is only until next \doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()} call. Thus, you should instead extract immediately its data (get\+Int(), get\+Text()...) and use or copy this data for any later usage.
+\end{DoxyWarning}
+Throw an exception if the specified name is not one of the aliased name of the columns in the result. Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a0feed0be41b759a17c2a4829bf225513_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_addf7a45a8975e32ea7b9eb7f0a39d753}\label{classSQLite_1_1Statement_addf7a45a8975e32ea7b9eb7f0a39d753} 
+\index{SQLite::Statement@{SQLite::Statement}!getColumn@{getColumn}}
+\index{getColumn@{getColumn}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{getColumn()}{getColumn()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classSQLite_1_1Column}{Column}} SQLite\+::\+Statement\+::get\+Column (\begin{DoxyParamCaption}\item[{const int}]{a\+Index }\end{DoxyParamCaption}) const}
+
+
+
+Return a copy of the column data specified by its index. 
+
+Can be used to access the data of the current row of result when applicable, while the \doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()} method returns true.
+
+Throw an exception if there is no row to return a \doxylink{classSQLite_1_1Column}{Column} from\+:
+\begin{DoxyItemize}
+\item if provided index is out of bound
+\item before any \doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()} call
+\item after the last \doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()} returned false
+\item after a \doxylink{classSQLite_1_1Statement_a3709e610956f6bf1648cfaa7927fc4dd}{reset()} call
+
+Throw an exception if the specified index is out of the \mbox{[}0, \doxylink{classSQLite_1_1Statement_a22128492b4d69ff338af6c04c750e564}{get\+Column\+Count()}) range.
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Index} & \doxylink{structIndex}{Index} of the column, starting at 0\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+This method is not const, reflecting the fact that the returned \doxylink{classSQLite_1_1Column}{Column} object will share the ownership of the underlying sqlite3\+\_\+stmt.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+The resulting \doxylink{classSQLite_1_1Column}{Column} object must not be memorized "{}as-\/is"{}. Is is only a wrapper around the current result row, so it is only valid while the row from the \doxylink{classSQLite_1_1Statement}{Statement} remains valid, that is only until next \doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()} call. Thus, you should instead extract immediately its data (get\+Int(), get\+Text()...) and use or copy this data for any later usage. 
+\end{DoxyWarning}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=338pt]{classSQLite_1_1Statement_addf7a45a8975e32ea7b9eb7f0a39d753_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classSQLite_1_1Statement_addf7a45a8975e32ea7b9eb7f0a39d753_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a22128492b4d69ff338af6c04c750e564}\label{classSQLite_1_1Statement_a22128492b4d69ff338af6c04c750e564} 
+\index{SQLite::Statement@{SQLite::Statement}!getColumnCount@{getColumnCount}}
+\index{getColumnCount@{getColumnCount}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{getColumnCount()}{getColumnCount()}}
+{\footnotesize\ttfamily int SQLite\+::\+Statement\+::get\+Column\+Count (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Return the number of columns in the result set returned by the prepared statement. 
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=268pt]{classSQLite_1_1Statement_a22128492b4d69ff338af6c04c750e564_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_ade58fe932d395744bf08880fee155513}\label{classSQLite_1_1Statement_ade58fe932d395744bf08880fee155513} 
+\index{SQLite::Statement@{SQLite::Statement}!getColumnDeclaredType@{getColumnDeclaredType}}
+\index{getColumnDeclaredType@{getColumnDeclaredType}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{getColumnDeclaredType()}{getColumnDeclaredType()}}
+{\footnotesize\ttfamily const char \texorpdfstring{$\ast$}{*} SQLite\+::\+Statement\+::get\+Column\+Declared\+Type (\begin{DoxyParamCaption}\item[{const int}]{a\+Index }\end{DoxyParamCaption}) const}
+
+
+
+Return the declared type of the specified result column for a SELECT statement. 
+
+This is the type given at creation of the column and not the actual data type. \doxylink{namespaceSQLite}{SQLite} stores data types dynamically for each value and not per column.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Index} & \doxylink{structIndex}{Index} of the column in the range \mbox{[}0, \doxylink{classSQLite_1_1Statement_a22128492b4d69ff338af6c04c750e564}{get\+Column\+Count()}).\\
+\hline
+\end{DoxyParams}
+Throw an exception if the type can\textquotesingle{}t be determined because\+:
+\begin{DoxyItemize}
+\item the specified index is out of the \mbox{[}0, \doxylink{classSQLite_1_1Statement_a22128492b4d69ff338af6c04c750e564}{get\+Column\+Count()}) range
+\item the statement is not a SELECT query
+\item the column at a\+Index is not a table column but an expression or subquery 
+\end{DoxyItemize}Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_ade58fe932d395744bf08880fee155513_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=293pt]{classSQLite_1_1Statement_ade58fe932d395744bf08880fee155513_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_ad76ebca95db3765103c4ba0c4c0025d2}\label{classSQLite_1_1Statement_ad76ebca95db3765103c4ba0c4c0025d2} 
+\index{SQLite::Statement@{SQLite::Statement}!getColumnIndex@{getColumnIndex}}
+\index{getColumnIndex@{getColumnIndex}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{getColumnIndex()}{getColumnIndex()}}
+{\footnotesize\ttfamily int SQLite\+::\+Statement\+::get\+Column\+Index (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Name }\end{DoxyParamCaption}) const}
+
+
+
+Return the index of the specified (potentially aliased) column name. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ap\+Name} & Aliased name of the column, that is, the named specified in the query (not the original name)\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Uses a map of column names to indexes, build on first call.
+\end{DoxyNote}
+Throw an exception if the specified name is not known. Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_ad76ebca95db3765103c4ba0c4c0025d2_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=338pt]{classSQLite_1_1Statement_ad76ebca95db3765103c4ba0c4c0025d2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_aa4f3340a90f09334e16776eec359a07c}\label{classSQLite_1_1Statement_aa4f3340a90f09334e16776eec359a07c} 
+\index{SQLite::Statement@{SQLite::Statement}!getColumnName@{getColumnName}}
+\index{getColumnName@{getColumnName}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{getColumnName()}{getColumnName()}}
+{\footnotesize\ttfamily const char \texorpdfstring{$\ast$}{*} SQLite\+::\+Statement\+::get\+Column\+Name (\begin{DoxyParamCaption}\item[{const int}]{a\+Index }\end{DoxyParamCaption}) const}
+
+
+
+Return a pointer to the named assigned to the specified result column (potentially aliased) 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Index} & \doxylink{structIndex}{Index} of the column in the range \mbox{[}0, \doxylink{classSQLite_1_1Statement_a22128492b4d69ff338af6c04c750e564}{get\+Column\+Count()}).\\
+\hline
+\end{DoxyParams}
+\begin{DoxySeeAlso}{See also}
+get\+Column\+Origin\+Name() to get original column name (not aliased)
+\end{DoxySeeAlso}
+Throw an exception if the specified index is out of the \mbox{[}0, \doxylink{classSQLite_1_1Statement_a22128492b4d69ff338af6c04c750e564}{get\+Column\+Count()}) range. Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_aa4f3340a90f09334e16776eec359a07c_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=268pt]{classSQLite_1_1Statement_aa4f3340a90f09334e16776eec359a07c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a15b86adfdb6cf5c1eeac29c499557858}\label{classSQLite_1_1Statement_a15b86adfdb6cf5c1eeac29c499557858} 
+\index{SQLite::Statement@{SQLite::Statement}!getErrorCode@{getErrorCode}}
+\index{getErrorCode@{getErrorCode}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{getErrorCode()}{getErrorCode()}}
+{\footnotesize\ttfamily int SQLite\+::\+Statement\+::get\+Error\+Code (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Return the numeric result code for the most recent failed API call (if any). 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=319pt]{classSQLite_1_1Statement_a15b86adfdb6cf5c1eeac29c499557858_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=268pt]{classSQLite_1_1Statement_a15b86adfdb6cf5c1eeac29c499557858_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_ab9d9717431b4b37fab0a734734768540}\label{classSQLite_1_1Statement_ab9d9717431b4b37fab0a734734768540} 
+\index{SQLite::Statement@{SQLite::Statement}!getErrorMsg@{getErrorMsg}}
+\index{getErrorMsg@{getErrorMsg}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{getErrorMsg()}{getErrorMsg()}}
+{\footnotesize\ttfamily const char \texorpdfstring{$\ast$}{*} SQLite\+::\+Statement\+::get\+Error\+Msg (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Return UTF-\/8 encoded English language explanation of the most recent failed API call (if any). 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=316pt]{classSQLite_1_1Statement_ab9d9717431b4b37fab0a734734768540_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=268pt]{classSQLite_1_1Statement_ab9d9717431b4b37fab0a734734768540_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a964928c2e11b274ae1daacc30a1df143}\label{classSQLite_1_1Statement_a964928c2e11b274ae1daacc30a1df143} 
+\index{SQLite::Statement@{SQLite::Statement}!getExpandedSQL@{getExpandedSQL}}
+\index{getExpandedSQL@{getExpandedSQL}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{getExpandedSQL()}{getExpandedSQL()}}
+{\footnotesize\ttfamily std\+::string SQLite\+::\+Statement\+::get\+Expanded\+SQL (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a964928c2e11b274ae1daacc30a1df143_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=268pt]{classSQLite_1_1Statement_a964928c2e11b274ae1daacc30a1df143_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_ab2980925e7aad3004bace7b5cc5e380b}\label{classSQLite_1_1Statement_ab2980925e7aad3004bace7b5cc5e380b} 
+\index{SQLite::Statement@{SQLite::Statement}!getExtendedErrorCode@{getExtendedErrorCode}}
+\index{getExtendedErrorCode@{getExtendedErrorCode}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{getExtendedErrorCode()}{getExtendedErrorCode()}}
+{\footnotesize\ttfamily int SQLite\+::\+Statement\+::get\+Extended\+Error\+Code (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Return the extended numeric result code for the most recent failed API call (if any). 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_ab2980925e7aad3004bace7b5cc5e380b_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=283pt]{classSQLite_1_1Statement_ab2980925e7aad3004bace7b5cc5e380b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a1c1b9910a133c9a30cff9703dd1b3ad3}\label{classSQLite_1_1Statement_a1c1b9910a133c9a30cff9703dd1b3ad3} 
+\index{SQLite::Statement@{SQLite::Statement}!getIndex@{getIndex}}
+\index{getIndex@{getIndex}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{getIndex()}{getIndex()}}
+{\footnotesize\ttfamily int SQLite\+::\+Statement\+::get\+Index (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}const}]{ap\+Name }\end{DoxyParamCaption}) const}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a1c1b9910a133c9a30cff9703dd1b3ad3_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a46e52722cbbc56191af59946c1c1f739}\label{classSQLite_1_1Statement_a46e52722cbbc56191af59946c1c1f739} 
+\index{SQLite::Statement@{SQLite::Statement}!getPreparedStatement@{getPreparedStatement}}
+\index{getPreparedStatement@{getPreparedStatement}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{getPreparedStatement()}{getPreparedStatement()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_af2a033da1327cdd77f0a174a09aedd0c}{sqlite3\+\_\+stmt}} \texorpdfstring{$\ast$}{*} SQLite\+::\+Statement\+::get\+Prepared\+Statement (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Return a prepared statement object. 
+
+Throw an exception if the statement object was not prepared. \begin{DoxyReturn}{Returns}
+raw pointer to Prepared \doxylink{classSQLite_1_1Statement}{Statement} Object 
+\end{DoxyReturn}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classSQLite_1_1Statement_a46e52722cbbc56191af59946c1c1f739_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a6d5e5fc9fc9592f9085430237c26b707}\label{classSQLite_1_1Statement_a6d5e5fc9fc9592f9085430237c26b707} 
+\index{SQLite::Statement@{SQLite::Statement}!getQuery@{getQuery}}
+\index{getQuery@{getQuery}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{getQuery()}{getQuery()}}
+{\footnotesize\ttfamily const std\+::string \& SQLite\+::\+Statement\+::get\+Query (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Return the UTF-\/8 SQL Query. 
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=268pt]{classSQLite_1_1Statement_a6d5e5fc9fc9592f9085430237c26b707_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a99d5387b13c94a7fb0a9569f9e6dadf3}\label{classSQLite_1_1Statement_a99d5387b13c94a7fb0a9569f9e6dadf3} 
+\index{SQLite::Statement@{SQLite::Statement}!hasRow@{hasRow}}
+\index{hasRow@{hasRow}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{hasRow()}{hasRow()}}
+{\footnotesize\ttfamily bool SQLite\+::\+Statement\+::has\+Row (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+true when a row has been fetched with \doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()} 
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=268pt]{classSQLite_1_1Statement_a99d5387b13c94a7fb0a9569f9e6dadf3_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_ad20d22bab3e8e32445f5b59b3d7d8692}\label{classSQLite_1_1Statement_ad20d22bab3e8e32445f5b59b3d7d8692} 
+\index{SQLite::Statement@{SQLite::Statement}!isColumnNull@{isColumnNull}}
+\index{isColumnNull@{isColumnNull}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{isColumnNull()}{isColumnNull()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily bool SQLite\+::\+Statement\+::is\+Column\+Null (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Name }\end{DoxyParamCaption}) const}
+
+
+
+Test if the column value is NULL. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ap\+Name} & Aliased name of the column, that is, the named specified in the query (not the original name)\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the column value is NULL
+\end{DoxyReturn}
+Throw an exception if the specified name is not one of the aliased name of the columns in the result. Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_ad20d22bab3e8e32445f5b59b3d7d8692_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a236f9688228539bffcbf186d458dacf5}\label{classSQLite_1_1Statement_a236f9688228539bffcbf186d458dacf5} 
+\index{SQLite::Statement@{SQLite::Statement}!isColumnNull@{isColumnNull}}
+\index{isColumnNull@{isColumnNull}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{isColumnNull()}{isColumnNull()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily bool SQLite\+::\+Statement\+::is\+Column\+Null (\begin{DoxyParamCaption}\item[{const int}]{a\+Index }\end{DoxyParamCaption}) const}
+
+
+
+Test if the column value is NULL. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Index} & \doxylink{structIndex}{Index} of the column, starting at 0\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the column value is NULL
+\end{DoxyReturn}
+Throw an exception if the specified index is out of the \mbox{[}0, \doxylink{classSQLite_1_1Statement_a22128492b4d69ff338af6c04c750e564}{get\+Column\+Count()}) range. Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a236f9688228539bffcbf186d458dacf5_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=268pt]{classSQLite_1_1Statement_a236f9688228539bffcbf186d458dacf5_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a539966beb1d7bf39ffe4948d8348cdc5}\label{classSQLite_1_1Statement_a539966beb1d7bf39ffe4948d8348cdc5} 
+\index{SQLite::Statement@{SQLite::Statement}!isDone@{isDone}}
+\index{isDone@{isDone}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{isDone()}{isDone()}}
+{\footnotesize\ttfamily bool SQLite\+::\+Statement\+::is\+Done (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+true when the last \doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()} had no more row to fetch 
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=268pt]{classSQLite_1_1Statement_a539966beb1d7bf39ffe4948d8348cdc5_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_adf563a886e49a0100c29da4e097baaa6}\label{classSQLite_1_1Statement_adf563a886e49a0100c29da4e097baaa6} 
+\index{SQLite::Statement@{SQLite::Statement}!operator=@{operator=}}
+\index{operator=@{operator=}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classSQLite_1_1Statement}{Statement}} \& SQLite\+::\+Statement\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSQLite_1_1Statement}{Statement}} \&}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classSQLite_1_1Statement_afe1436a3531d1c98d86b5f2b254b0211}\label{classSQLite_1_1Statement_afe1436a3531d1c98d86b5f2b254b0211} 
+\index{SQLite::Statement@{SQLite::Statement}!operator=@{operator=}}
+\index{operator=@{operator=}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classSQLite_1_1Statement}{Statement}} \& SQLite\+::\+Statement\+::operator= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSQLite_1_1Statement}{Statement}} \&\&}]{a\+Statement }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}, {\ttfamily [noexcept]}}
+
+\Hypertarget{classSQLite_1_1Statement_a4a4bf2de49812ae910d04b2cf1b404ce}\label{classSQLite_1_1Statement_a4a4bf2de49812ae910d04b2cf1b404ce} 
+\index{SQLite::Statement@{SQLite::Statement}!prepareStatement@{prepareStatement}}
+\index{prepareStatement@{prepareStatement}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{prepareStatement()}{prepareStatement()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classSQLite_1_1Statement_aad4bd40a1c2cf107ae1587a86d596d6f}{Statement\+::\+TStatement\+Ptr}} SQLite\+::\+Statement\+::prepare\+Statement (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Prepare statement object. 
+
+\begin{DoxyReturn}{Returns}
+Shared pointer to prepared statement object 
+\end{DoxyReturn}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a4a4bf2de49812ae910d04b2cf1b404ce_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a3709e610956f6bf1648cfaa7927fc4dd}\label{classSQLite_1_1Statement_a3709e610956f6bf1648cfaa7927fc4dd} 
+\index{SQLite::Statement@{SQLite::Statement}!reset@{reset}}
+\index{reset@{reset}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}}
+{\footnotesize\ttfamily void SQLite\+::\+Statement\+::reset (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+Reset the statement to make it ready for a new execution by calling sqlite3\+\_\+reset. Throws an exception on error. Call this function before any news calls to \doxylink{classSQLite_1_1Statement_a7f5a466f1a3de91de4ddcc259ce8c495}{bind()} if the statement was already executed before. Calling \doxylink{classSQLite_1_1Statement_a3709e610956f6bf1648cfaa7927fc4dd}{reset()} does not clear the bindings (see \doxylink{classSQLite_1_1Statement_aa3aa3c02ec977aadf492b70ad4f89fc5}{clear\+Bindings()}). Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a3709e610956f6bf1648cfaa7927fc4dd_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_a3709e610956f6bf1648cfaa7927fc4dd_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_a82e2e481bf33fc3f644a664f6da061d0}\label{classSQLite_1_1Statement_a82e2e481bf33fc3f644a664f6da061d0} 
+\index{SQLite::Statement@{SQLite::Statement}!tryExecuteStep@{tryExecuteStep}}
+\index{tryExecuteStep@{tryExecuteStep}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{tryExecuteStep()}{tryExecuteStep()}}
+{\footnotesize\ttfamily int SQLite\+::\+Statement\+::try\+Execute\+Step (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Try to execute a step of the prepared query to fetch one row of results, returning the sqlite result code. 
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSQLite_1_1Statement_a2ca15cd9402b145d41c3d3cd3ff3a95a}{exec()} execute a one-\/step prepared statement with no expected result 
+
+\doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()} execute a step of the prepared query to fetch one row of results 
+
+\doxylink{classSQLite_1_1Database_a0158bf527b79317679c9cf1e6daf1c43}{Database\+::exec()} is a shortcut to execute one or multiple statements without results
+\end{DoxySeeAlso}
+\begin{DoxyReturn}{Returns}
+the sqlite result code. 
+\end{DoxyReturn}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=303pt]{classSQLite_1_1Statement_a82e2e481bf33fc3f644a664f6da061d0_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classSQLite_1_1Statement_a82e2e481bf33fc3f644a664f6da061d0_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Statement_ad5f4ee90ce8855e43eed4433d676e690}\label{classSQLite_1_1Statement_ad5f4ee90ce8855e43eed4433d676e690} 
+\index{SQLite::Statement@{SQLite::Statement}!tryReset@{tryReset}}
+\index{tryReset@{tryReset}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{tryReset()}{tryReset()}}
+{\footnotesize\ttfamily int SQLite\+::\+Statement\+::try\+Reset (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Reset the statement. Returns the sqlite result code instead of throwing an exception on error. 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_ad5f4ee90ce8855e43eed4433d676e690_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Statement_ad5f4ee90ce8855e43eed4433d676e690_icgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classSQLite_1_1Statement_a82f9c3a94d9a3e2ff6a865c541e615aa}\label{classSQLite_1_1Statement_a82f9c3a94d9a3e2ff6a865c541e615aa} 
+\index{SQLite::Statement@{SQLite::Statement}!mbDone@{mbDone}}
+\index{mbDone@{mbDone}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{mbDone}{mbDone}}
+{\footnotesize\ttfamily bool SQLite\+::\+Statement\+::mb\+Done = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+true when the last \doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()} had no more row to fetch 
+
+\Hypertarget{classSQLite_1_1Statement_af615dbb9e1ce7c3108de980d1a18658e}\label{classSQLite_1_1Statement_af615dbb9e1ce7c3108de980d1a18658e} 
+\index{SQLite::Statement@{SQLite::Statement}!mbHasRow@{mbHasRow}}
+\index{mbHasRow@{mbHasRow}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{mbHasRow}{mbHasRow}}
+{\footnotesize\ttfamily bool SQLite\+::\+Statement\+::mb\+Has\+Row = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+true when a row has been fetched with \doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{execute\+Step()} 
+
+\Hypertarget{classSQLite_1_1Statement_a136d1e6a0586f57605095a6f80c92451}\label{classSQLite_1_1Statement_a136d1e6a0586f57605095a6f80c92451} 
+\index{SQLite::Statement@{SQLite::Statement}!mColumnCount@{mColumnCount}}
+\index{mColumnCount@{mColumnCount}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{mColumnCount}{mColumnCount}}
+{\footnotesize\ttfamily int SQLite\+::\+Statement\+::m\+Column\+Count = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Number of columns in the result of the prepared statement. 
+
+\Hypertarget{classSQLite_1_1Statement_a08db6e59419d994b495faa431f2942f6}\label{classSQLite_1_1Statement_a08db6e59419d994b495faa431f2942f6} 
+\index{SQLite::Statement@{SQLite::Statement}!mColumnNames@{mColumnNames}}
+\index{mColumnNames@{mColumnNames}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{mColumnNames}{mColumnNames}}
+{\footnotesize\ttfamily std\+::map$<$std\+::string, int$>$ SQLite\+::\+Statement\+::m\+Column\+Names\hspace{0.3cm}{\ttfamily [mutable]}, {\ttfamily [private]}}
+
+
+
+Map of columns index by name (mutable so get\+Column\+Index can be const) 
+
+\Hypertarget{classSQLite_1_1Statement_af7b9e1eb5ac4024ed95ba433b2ee856b}\label{classSQLite_1_1Statement_af7b9e1eb5ac4024ed95ba433b2ee856b} 
+\index{SQLite::Statement@{SQLite::Statement}!mpPreparedStatement@{mpPreparedStatement}}
+\index{mpPreparedStatement@{mpPreparedStatement}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{mpPreparedStatement}{mpPreparedStatement}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classSQLite_1_1Statement_aad4bd40a1c2cf107ae1587a86d596d6f}{TStatement\+Ptr}} SQLite\+::\+Statement\+::mp\+Prepared\+Statement\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Shared Pointer to the prepared \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Statement}{Statement} Object. 
+
+\Hypertarget{classSQLite_1_1Statement_aa0fe582a3fb27a96417f9a952d142e9b}\label{classSQLite_1_1Statement_aa0fe582a3fb27a96417f9a952d142e9b} 
+\index{SQLite::Statement@{SQLite::Statement}!mpSQLite@{mpSQLite}}
+\index{mpSQLite@{mpSQLite}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{mpSQLite}{mpSQLite}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structsqlite3}{sqlite3}}\texorpdfstring{$\ast$}{*} SQLite\+::\+Statement\+::mp\+SQLite\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Pointer to \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection Handle. 
+
+\Hypertarget{classSQLite_1_1Statement_a55dca3d708ab6da6bfd86dbb7bec3197}\label{classSQLite_1_1Statement_a55dca3d708ab6da6bfd86dbb7bec3197} 
+\index{SQLite::Statement@{SQLite::Statement}!mQuery@{mQuery}}
+\index{mQuery@{mQuery}!SQLite::Statement@{SQLite::Statement}}
+\doxysubsubsection{\texorpdfstring{mQuery}{mQuery}}
+{\footnotesize\ttfamily std\+::string SQLite\+::\+Statement\+::m\+Query\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+UTF-\/8 SQL Query. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/include/\+SQLite\+Cpp/\mbox{\hyperlink{Statement_8h}{Statement.\+h}}\item 
+build/\+\_\+deps/sqlitecpp-\/src/src/\mbox{\hyperlink{Statement_8cpp}{Statement.\+cpp}}\end{DoxyCompactItemize}

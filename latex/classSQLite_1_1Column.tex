@@ -1,0 +1,597 @@
+\doxysection{SQLite\+::Column Class Reference}
+\hypertarget{classSQLite_1_1Column}{}\label{classSQLite_1_1Column}\index{SQLite::Column@{SQLite::Column}}
+
+
+Encapsulation of a \doxylink{classSQLite_1_1Column}{Column} in a row of the result pointed by the prepared \doxylink{classSQLite_1_1Statement}{Statement}.  
+
+
+
+
+{\ttfamily \#include $<$Column.\+h$>$}
+
+
+
+Collaboration diagram for SQLite\+::Column\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=172pt]{classSQLite_1_1Column__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSQLite_1_1Column_adf3269401b1a997d79b8aa807102d362}{Column}} (const \mbox{\hyperlink{classSQLite_1_1Statement_aad4bd40a1c2cf107ae1587a86d596d6f}{Statement\+::\+TStatement\+Ptr}} \&a\+Stmt\+Ptr, int a\+Index)
+\begin{DoxyCompactList}\small\item\em Encapsulation of a \doxylink{classSQLite_1_1Column}{Column} in a Row of the result. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classSQLite_1_1Column_a0cc69bd151a2ceea8cc896d49cf81980}{get\+Name}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return a pointer to the named assigned to this result column (potentially aliased) \end{DoxyCompactList}\item 
+int32\+\_\+t \mbox{\hyperlink{classSQLite_1_1Column_ad5fef4ad95b887f793fb4f98606fa01a}{get\+Int}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return the integer value of the column. \end{DoxyCompactList}\item 
+uint32\+\_\+t \mbox{\hyperlink{classSQLite_1_1Column_a1e18e8c344ad5888050f0ba4a03a95f7}{get\+UInt}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return the 32bits unsigned integer value of the column (note that SQLite3 does not support unsigned 64bits). \end{DoxyCompactList}\item 
+int64\+\_\+t \mbox{\hyperlink{classSQLite_1_1Column_a41f0f17c59f84a354e5ff01341622a2b}{get\+Int64}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return the 64bits integer value of the column (note that SQLite3 does not support unsigned 64bits). \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classSQLite_1_1Column_ad823114a3b3eec2606d01d0c90f05fd8}{get\+Double}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return the double (64bits float) value of the column. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classSQLite_1_1Column_a64634396c7e50f08d4560a58654be588}{get\+Text}} (const char \texorpdfstring{$\ast$}{*}ap\+Default\+Value="{}"{}) const noexcept
+\begin{DoxyCompactList}\small\item\em Return a pointer to the text value (NULL terminated string) of the column. \end{DoxyCompactList}\item 
+const void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classSQLite_1_1Column_ab3f70882b6865840ff6b1ebdfefe1909}{get\+Blob}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return a pointer to the binary blob value of the column. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classSQLite_1_1Column_a9b272040a1b385f35518e909455fb9a4}{get\+String}} () const
+\begin{DoxyCompactList}\small\item\em Return a std\+::string for a TEXT or BLOB column. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Column_a8cf449643df89cecee195fd51867fd4a}{get\+Type}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return the type of the value of the column using \doxylink{sqlite3_8c_a384086b220821bc71e9a3f900773a25d}{sqlite3\+\_\+column\+\_\+type()} \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSQLite_1_1Column_ae8d8be799e80cb32460c046a0fb3bf4f}{is\+Integer}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Test if the column is an integer type value (meaningful only before any conversion) \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSQLite_1_1Column_abc52d6f8bf5fa2d034130a1c418a9b84}{is\+Float}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Test if the column is a floating point type value (meaningful only before any conversion) \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSQLite_1_1Column_af00a2fbc4c314a931b3a15b07b596674}{is\+Text}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Test if the column is a text type value (meaningful only before any conversion) \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSQLite_1_1Column_a43838402a005cb66427976b3f6a1ef09}{is\+Blob}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Test if the column is a binary blob type value (meaningful only before any conversion) \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSQLite_1_1Column_a2785313f88b5c733dc32252d9a102e82}{is\+Null}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Test if the column is NULL (meaningful only before any conversion) \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Column_ac638594b2538706f635034470af61742}{get\+Bytes}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return the number of bytes used by the text (or blob) value of the column. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Column_a4c62a2613e407eeb4f67e4042e1c8212}{size}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Alias returning the number of bytes used by the text (or blob) value of the column. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Column_a318f26ee37bdc1ebfce2c19a46561f8a}{operator char}} () const
+\begin{DoxyCompactList}\small\item\em Inline cast operators to basic types. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Column_af72af8b6a516a065529bd0a09ad724ae}{operator int8\+\_\+t}} () const
+\item 
+\mbox{\hyperlink{classSQLite_1_1Column_af7f4aa5df5feae9d44731dcbd65f21cc}{operator uint8\+\_\+t}} () const
+\item 
+\mbox{\hyperlink{classSQLite_1_1Column_a37e3dc7704bb755c8536db5240b13d2d}{operator int16\+\_\+t}} () const
+\item 
+\mbox{\hyperlink{classSQLite_1_1Column_afb0d2206e8a906644c747dd63d1c9999}{operator uint16\+\_\+t}} () const
+\item 
+\mbox{\hyperlink{classSQLite_1_1Column_a4c61c8f2c58a876cae0169b316d88b64}{operator int32\+\_\+t}} () const
+\item 
+\mbox{\hyperlink{classSQLite_1_1Column_adc12277aa6ebd07faebf88ea3f14dfcc}{operator uint32\+\_\+t}} () const
+\item 
+\mbox{\hyperlink{classSQLite_1_1Column_a42d63bb50e50e11758fa15843c71b62c}{operator int64\+\_\+t}} () const
+\item 
+\mbox{\hyperlink{classSQLite_1_1Column_a332d3522867cf969c72d1b0f77153c85}{operator double}} () const
+\item 
+\mbox{\hyperlink{classSQLite_1_1Column_a1202af2fbdd8731545201a100e494bc5}{operator const char \texorpdfstring{$\ast$}{*}}} () const
+\begin{DoxyCompactList}\small\item\em Inline cast operator to char\texorpdfstring{$\ast$}{*}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Column_a8406367ec7151e7ddcc12e864f91d3e3}{operator const void \texorpdfstring{$\ast$}{*}}} () const
+\begin{DoxyCompactList}\small\item\em Inline cast operator to void\texorpdfstring{$\ast$}{*}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Column_aa536526488873b6f7664de899bfb1374}{operator std\+::string}} () const
+\begin{DoxyCompactList}\small\item\em Inline cast operator to std\+::string. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSQLite_1_1Statement_aad4bd40a1c2cf107ae1587a86d596d6f}{Statement\+::\+TStatement\+Ptr}} \mbox{\hyperlink{classSQLite_1_1Column_a4789f6d726edccd4a11728d91c562e5e}{m\+Stmt\+Ptr}}
+\begin{DoxyCompactList}\small\item\em Shared Pointer to the prepared \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Statement}{Statement} Object. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Column_a9437609473a32a52b9770695605a09ed}{m\+Index}}
+\begin{DoxyCompactList}\small\item\em \doxylink{structIndex}{Index} of the column in the row of result, starting at 0. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Encapsulation of a \doxylink{classSQLite_1_1Column}{Column} in a row of the result pointed by the prepared \doxylink{classSQLite_1_1Statement}{Statement}. 
+
+A \doxylink{classSQLite_1_1Column}{Column} is a particular field of \doxylink{namespaceSQLite}{SQLite} data in the current row of result of the \doxylink{classSQLite_1_1Statement}{Statement} \+: it points to a single cell.
+
+Its value can be expressed as a text, and, when applicable, as a numeric (integer or floating point) or a binary blob.
+
+Thread-\/safety\+: a \doxylink{classSQLite_1_1Column}{Column} object shall not be shared by multiple threads, because \+: 1) in the \doxylink{namespaceSQLite}{SQLite} "{}\+Thread Safe"{} mode, "{}\+SQLite can be safely used by multiple threads    provided that no single database connection is used simultaneously in two or more threads."{} 2) the \doxylink{namespaceSQLite}{SQLite} "{}\+Serialized"{} mode is not supported by SQLite\+C++, because of the way it shares the underling \doxylink{namespaceSQLite}{SQLite} precompiled statement in a custom shared pointer (See the inner class "{}\+Statement\+::\+Ptr"{}). 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classSQLite_1_1Column_adf3269401b1a997d79b8aa807102d362}\label{classSQLite_1_1Column_adf3269401b1a997d79b8aa807102d362} 
+\index{SQLite::Column@{SQLite::Column}!Column@{Column}}
+\index{Column@{Column}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{Column()}{Column()}}
+{\footnotesize\ttfamily Column\+::\+Column (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSQLite_1_1Statement_aad4bd40a1c2cf107ae1587a86d596d6f}{Statement\+::\+TStatement\+Ptr}} \&}]{a\+Stmt\+Ptr,  }\item[{int}]{a\+Index }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Encapsulation of a \doxylink{classSQLite_1_1Column}{Column} in a Row of the result. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Stmt\+Ptr} & Shared pointer to the prepared \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Statement}{Statement} Object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em a\+Index} & \doxylink{structIndex}{Index} of the column in the row of result, starting at 0 \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classSQLite_1_1Column_ab3f70882b6865840ff6b1ebdfefe1909}\label{classSQLite_1_1Column_ab3f70882b6865840ff6b1ebdfefe1909} 
+\index{SQLite::Column@{SQLite::Column}!getBlob@{getBlob}}
+\index{getBlob@{getBlob}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{getBlob()}{getBlob()}}
+{\footnotesize\ttfamily const void \texorpdfstring{$\ast$}{*} Column\+::get\+Blob (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Return a pointer to the binary blob value of the column. 
+
+\begin{DoxyWarning}{Warning}
+The value pointed at is only valid while the statement is valid (ie. not finalized), thus you must copy it before using it beyond its scope (to a std\+::string for instance). 
+\end{DoxyWarning}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Column_ab3f70882b6865840ff6b1ebdfefe1909_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=292pt]{classSQLite_1_1Column_ab3f70882b6865840ff6b1ebdfefe1909_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Column_ac638594b2538706f635034470af61742}\label{classSQLite_1_1Column_ac638594b2538706f635034470af61742} 
+\index{SQLite::Column@{SQLite::Column}!getBytes@{getBytes}}
+\index{getBytes@{getBytes}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{getBytes()}{getBytes()}}
+{\footnotesize\ttfamily int Column\+::get\+Bytes (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Return the number of bytes used by the text (or blob) value of the column. 
+
+Return either \+:
+\begin{DoxyItemize}
+\item size in bytes (not in characters) of the string returned by \doxylink{classSQLite_1_1Column_a64634396c7e50f08d4560a58654be588}{get\+Text()} without the \textquotesingle{}\textbackslash{}0\textquotesingle{} terminator
+\item size in bytes of the string representation of the numerical value (integer or double)
+\item size in bytes of the binary blob returned by \doxylink{classSQLite_1_1Column_ab3f70882b6865840ff6b1ebdfefe1909}{get\+Blob()}
+\item 0 for a NULL value 
+\end{DoxyItemize}Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Column_ac638594b2538706f635034470af61742_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Column_ac638594b2538706f635034470af61742_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Column_ad823114a3b3eec2606d01d0c90f05fd8}\label{classSQLite_1_1Column_ad823114a3b3eec2606d01d0c90f05fd8} 
+\index{SQLite::Column@{SQLite::Column}!getDouble@{getDouble}}
+\index{getDouble@{getDouble}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{getDouble()}{getDouble()}}
+{\footnotesize\ttfamily double Column\+::get\+Double (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Return the double (64bits float) value of the column. 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Column_ad823114a3b3eec2606d01d0c90f05fd8_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Column_ad823114a3b3eec2606d01d0c90f05fd8_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Column_ad5fef4ad95b887f793fb4f98606fa01a}\label{classSQLite_1_1Column_ad5fef4ad95b887f793fb4f98606fa01a} 
+\index{SQLite::Column@{SQLite::Column}!getInt@{getInt}}
+\index{getInt@{getInt}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{getInt()}{getInt()}}
+{\footnotesize\ttfamily int32\+\_\+t Column\+::get\+Int (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Return the integer value of the column. 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Column_ad5fef4ad95b887f793fb4f98606fa01a_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Column_ad5fef4ad95b887f793fb4f98606fa01a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Column_a41f0f17c59f84a354e5ff01341622a2b}\label{classSQLite_1_1Column_a41f0f17c59f84a354e5ff01341622a2b} 
+\index{SQLite::Column@{SQLite::Column}!getInt64@{getInt64}}
+\index{getInt64@{getInt64}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{getInt64()}{getInt64()}}
+{\footnotesize\ttfamily int64\+\_\+t Column\+::get\+Int64 (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Return the 64bits integer value of the column (note that SQLite3 does not support unsigned 64bits). 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Column_a41f0f17c59f84a354e5ff01341622a2b_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Column_a41f0f17c59f84a354e5ff01341622a2b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Column_a0cc69bd151a2ceea8cc896d49cf81980}\label{classSQLite_1_1Column_a0cc69bd151a2ceea8cc896d49cf81980} 
+\index{SQLite::Column@{SQLite::Column}!getName@{getName}}
+\index{getName@{getName}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{getName()}{getName()}}
+{\footnotesize\ttfamily const char \texorpdfstring{$\ast$}{*} Column\+::get\+Name (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Return a pointer to the named assigned to this result column (potentially aliased) 
+
+\begin{DoxySeeAlso}{See also}
+get\+Origin\+Name() to get original column name (not aliased) 
+\end{DoxySeeAlso}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Column_a0cc69bd151a2ceea8cc896d49cf81980_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=300pt]{classSQLite_1_1Column_a0cc69bd151a2ceea8cc896d49cf81980_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Column_a9b272040a1b385f35518e909455fb9a4}\label{classSQLite_1_1Column_a9b272040a1b385f35518e909455fb9a4} 
+\index{SQLite::Column@{SQLite::Column}!getString@{getString}}
+\index{getString@{getString}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{getString()}{getString()}}
+{\footnotesize\ttfamily std\+::string Column\+::get\+String (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Return a std\+::string for a TEXT or BLOB column. 
+
+Note this correctly handles strings that contain null bytes. Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Column_a9b272040a1b385f35518e909455fb9a4_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Column_a9b272040a1b385f35518e909455fb9a4_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Column_a64634396c7e50f08d4560a58654be588}\label{classSQLite_1_1Column_a64634396c7e50f08d4560a58654be588} 
+\index{SQLite::Column@{SQLite::Column}!getText@{getText}}
+\index{getText@{getText}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{getText()}{getText()}}
+{\footnotesize\ttfamily const char \texorpdfstring{$\ast$}{*} Column\+::get\+Text (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Default\+Value = {\ttfamily "{}"{}} }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Return a pointer to the text value (NULL terminated string) of the column. 
+
+\begin{DoxyWarning}{Warning}
+The value pointed at is only valid while the statement is valid (ie. not finalized), thus you must copy it before using it beyond its scope (to a std\+::string for instance). 
+\end{DoxyWarning}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Column_a64634396c7e50f08d4560a58654be588_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Column_a64634396c7e50f08d4560a58654be588_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Column_a8cf449643df89cecee195fd51867fd4a}\label{classSQLite_1_1Column_a8cf449643df89cecee195fd51867fd4a} 
+\index{SQLite::Column@{SQLite::Column}!getType@{getType}}
+\index{getType@{getType}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{getType()}{getType()}}
+{\footnotesize\ttfamily int Column\+::get\+Type (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Return the type of the value of the column using \doxylink{sqlite3_8c_a384086b220821bc71e9a3f900773a25d}{sqlite3\+\_\+column\+\_\+type()} 
+
+Return either \doxylink{namespaceSQLite_a3f5bf9e941bf7ca8575daa4bb310fe70}{SQLite\+::\+INTEGER}, \doxylink{namespaceSQLite_a3dc4753cb92b68b4a971a3a9d04a07d9}{SQLite\+::\+FLOAT}, \doxylink{namespaceSQLite_a80a6477232f9c09e65b4001eff1bee9d}{SQLite\+::\+TEXT}, \doxylink{namespaceSQLite_a35b6358c3ad238859c80cf7aa7291506}{SQLite\+::\+BLOB}, or \doxylink{namespaceSQLite_a0c73dc6e965c64739e0f69c8f9281a49}{SQLite\+::\+Null}. This type may change from one row to the next, since \doxylink{namespaceSQLite}{SQLite} stores data types dynamically for each value and not per column. Use \doxylink{classSQLite_1_1Statement_ade58fe932d395744bf08880fee155513}{Statement\+::get\+Column\+Declared\+Type()} to retrieve the declared column type from a SELECT statement.
+
+\begin{DoxyWarning}{Warning}
+After a type conversion (by a call to a get\+Xxx on a \doxylink{classSQLite_1_1Column}{Column} of a Yyy type), the value returned by \doxylink{sqlite3_8c_a384086b220821bc71e9a3f900773a25d}{sqlite3\+\_\+column\+\_\+type()} is undefined. 
+\end{DoxyWarning}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Column_a8cf449643df89cecee195fd51867fd4a_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Column_a1e18e8c344ad5888050f0ba4a03a95f7}\label{classSQLite_1_1Column_a1e18e8c344ad5888050f0ba4a03a95f7} 
+\index{SQLite::Column@{SQLite::Column}!getUInt@{getUInt}}
+\index{getUInt@{getUInt}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{getUInt()}{getUInt()}}
+{\footnotesize\ttfamily uint32\+\_\+t Column\+::get\+UInt (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Return the 32bits unsigned integer value of the column (note that SQLite3 does not support unsigned 64bits). 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Column_a1e18e8c344ad5888050f0ba4a03a95f7_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=291pt]{classSQLite_1_1Column_a1e18e8c344ad5888050f0ba4a03a95f7_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Column_a43838402a005cb66427976b3f6a1ef09}\label{classSQLite_1_1Column_a43838402a005cb66427976b3f6a1ef09} 
+\index{SQLite::Column@{SQLite::Column}!isBlob@{isBlob}}
+\index{isBlob@{isBlob}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{isBlob()}{isBlob()}}
+{\footnotesize\ttfamily bool SQLite\+::\+Column\+::is\+Blob (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Test if the column is a binary blob type value (meaningful only before any conversion) 
+
+\Hypertarget{classSQLite_1_1Column_abc52d6f8bf5fa2d034130a1c418a9b84}\label{classSQLite_1_1Column_abc52d6f8bf5fa2d034130a1c418a9b84} 
+\index{SQLite::Column@{SQLite::Column}!isFloat@{isFloat}}
+\index{isFloat@{isFloat}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{isFloat()}{isFloat()}}
+{\footnotesize\ttfamily bool SQLite\+::\+Column\+::is\+Float (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Test if the column is a floating point type value (meaningful only before any conversion) 
+
+\Hypertarget{classSQLite_1_1Column_ae8d8be799e80cb32460c046a0fb3bf4f}\label{classSQLite_1_1Column_ae8d8be799e80cb32460c046a0fb3bf4f} 
+\index{SQLite::Column@{SQLite::Column}!isInteger@{isInteger}}
+\index{isInteger@{isInteger}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{isInteger()}{isInteger()}}
+{\footnotesize\ttfamily bool SQLite\+::\+Column\+::is\+Integer (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Test if the column is an integer type value (meaningful only before any conversion) 
+
+\Hypertarget{classSQLite_1_1Column_a2785313f88b5c733dc32252d9a102e82}\label{classSQLite_1_1Column_a2785313f88b5c733dc32252d9a102e82} 
+\index{SQLite::Column@{SQLite::Column}!isNull@{isNull}}
+\index{isNull@{isNull}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{isNull()}{isNull()}}
+{\footnotesize\ttfamily bool SQLite\+::\+Column\+::is\+Null (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Test if the column is NULL (meaningful only before any conversion) 
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Column_a2785313f88b5c733dc32252d9a102e82_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Column_af00a2fbc4c314a931b3a15b07b596674}\label{classSQLite_1_1Column_af00a2fbc4c314a931b3a15b07b596674} 
+\index{SQLite::Column@{SQLite::Column}!isText@{isText}}
+\index{isText@{isText}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{isText()}{isText()}}
+{\footnotesize\ttfamily bool SQLite\+::\+Column\+::is\+Text (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Test if the column is a text type value (meaningful only before any conversion) 
+
+\Hypertarget{classSQLite_1_1Column_a318f26ee37bdc1ebfce2c19a46561f8a}\label{classSQLite_1_1Column_a318f26ee37bdc1ebfce2c19a46561f8a} 
+\index{SQLite::Column@{SQLite::Column}!operator char@{operator char}}
+\index{operator char@{operator char}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{operator char()}{operator char()}}
+{\footnotesize\ttfamily SQLite\+::\+Column\+::operator char (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Inline cast operators to basic types. 
+
+\Hypertarget{classSQLite_1_1Column_a1202af2fbdd8731545201a100e494bc5}\label{classSQLite_1_1Column_a1202af2fbdd8731545201a100e494bc5} 
+\index{SQLite::Column@{SQLite::Column}!operator const char \texorpdfstring{$\ast$}{*}@{operator const char \texorpdfstring{$\ast$}{*}}}
+\index{operator const char \texorpdfstring{$\ast$}{*}@{operator const char \texorpdfstring{$\ast$}{*}}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{operator const char \texorpdfstring{$\ast$}{*}()}{operator const char *()}}
+{\footnotesize\ttfamily SQLite\+::\+Column\+::operator const char \texorpdfstring{$\ast$}{*} (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Inline cast operator to char\texorpdfstring{$\ast$}{*}. 
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSQLite_1_1Column_a64634396c7e50f08d4560a58654be588}{get\+Text} 
+\end{DoxySeeAlso}
+\Hypertarget{classSQLite_1_1Column_a8406367ec7151e7ddcc12e864f91d3e3}\label{classSQLite_1_1Column_a8406367ec7151e7ddcc12e864f91d3e3} 
+\index{SQLite::Column@{SQLite::Column}!operator const void \texorpdfstring{$\ast$}{*}@{operator const void \texorpdfstring{$\ast$}{*}}}
+\index{operator const void \texorpdfstring{$\ast$}{*}@{operator const void \texorpdfstring{$\ast$}{*}}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{operator const void \texorpdfstring{$\ast$}{*}()}{operator const void *()}}
+{\footnotesize\ttfamily SQLite\+::\+Column\+::operator const void \texorpdfstring{$\ast$}{*} (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Inline cast operator to void\texorpdfstring{$\ast$}{*}. 
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSQLite_1_1Column_ab3f70882b6865840ff6b1ebdfefe1909}{get\+Blob} 
+\end{DoxySeeAlso}
+\Hypertarget{classSQLite_1_1Column_a332d3522867cf969c72d1b0f77153c85}\label{classSQLite_1_1Column_a332d3522867cf969c72d1b0f77153c85} 
+\index{SQLite::Column@{SQLite::Column}!operator double@{operator double}}
+\index{operator double@{operator double}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{operator double()}{operator double()}}
+{\footnotesize\ttfamily SQLite\+::\+Column\+::operator double (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classSQLite_1_1Column_a37e3dc7704bb755c8536db5240b13d2d}\label{classSQLite_1_1Column_a37e3dc7704bb755c8536db5240b13d2d} 
+\index{SQLite::Column@{SQLite::Column}!operator int16\_t@{operator int16\_t}}
+\index{operator int16\_t@{operator int16\_t}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{operator int16\_t()}{operator int16\_t()}}
+{\footnotesize\ttfamily SQLite\+::\+Column\+::operator int16\+\_\+t (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classSQLite_1_1Column_a4c61c8f2c58a876cae0169b316d88b64}\label{classSQLite_1_1Column_a4c61c8f2c58a876cae0169b316d88b64} 
+\index{SQLite::Column@{SQLite::Column}!operator int32\_t@{operator int32\_t}}
+\index{operator int32\_t@{operator int32\_t}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{operator int32\_t()}{operator int32\_t()}}
+{\footnotesize\ttfamily SQLite\+::\+Column\+::operator int32\+\_\+t (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classSQLite_1_1Column_a42d63bb50e50e11758fa15843c71b62c}\label{classSQLite_1_1Column_a42d63bb50e50e11758fa15843c71b62c} 
+\index{SQLite::Column@{SQLite::Column}!operator int64\_t@{operator int64\_t}}
+\index{operator int64\_t@{operator int64\_t}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{operator int64\_t()}{operator int64\_t()}}
+{\footnotesize\ttfamily SQLite\+::\+Column\+::operator int64\+\_\+t (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classSQLite_1_1Column_af72af8b6a516a065529bd0a09ad724ae}\label{classSQLite_1_1Column_af72af8b6a516a065529bd0a09ad724ae} 
+\index{SQLite::Column@{SQLite::Column}!operator int8\_t@{operator int8\_t}}
+\index{operator int8\_t@{operator int8\_t}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{operator int8\_t()}{operator int8\_t()}}
+{\footnotesize\ttfamily SQLite\+::\+Column\+::operator int8\+\_\+t (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classSQLite_1_1Column_aa536526488873b6f7664de899bfb1374}\label{classSQLite_1_1Column_aa536526488873b6f7664de899bfb1374} 
+\index{SQLite::Column@{SQLite::Column}!operator std::string@{operator std::string}}
+\index{operator std::string@{operator std::string}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{operator std::string()}{operator std::string()}}
+{\footnotesize\ttfamily SQLite\+::\+Column\+::operator std\+::string (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Inline cast operator to std\+::string. 
+
+Handles BLOB or TEXT, which may contain null bytes within
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSQLite_1_1Column_a9b272040a1b385f35518e909455fb9a4}{get\+String} 
+\end{DoxySeeAlso}
+\Hypertarget{classSQLite_1_1Column_afb0d2206e8a906644c747dd63d1c9999}\label{classSQLite_1_1Column_afb0d2206e8a906644c747dd63d1c9999} 
+\index{SQLite::Column@{SQLite::Column}!operator uint16\_t@{operator uint16\_t}}
+\index{operator uint16\_t@{operator uint16\_t}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{operator uint16\_t()}{operator uint16\_t()}}
+{\footnotesize\ttfamily SQLite\+::\+Column\+::operator uint16\+\_\+t (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classSQLite_1_1Column_adc12277aa6ebd07faebf88ea3f14dfcc}\label{classSQLite_1_1Column_adc12277aa6ebd07faebf88ea3f14dfcc} 
+\index{SQLite::Column@{SQLite::Column}!operator uint32\_t@{operator uint32\_t}}
+\index{operator uint32\_t@{operator uint32\_t}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{operator uint32\_t()}{operator uint32\_t()}}
+{\footnotesize\ttfamily SQLite\+::\+Column\+::operator uint32\+\_\+t (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classSQLite_1_1Column_af7f4aa5df5feae9d44731dcbd65f21cc}\label{classSQLite_1_1Column_af7f4aa5df5feae9d44731dcbd65f21cc} 
+\index{SQLite::Column@{SQLite::Column}!operator uint8\_t@{operator uint8\_t}}
+\index{operator uint8\_t@{operator uint8\_t}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{operator uint8\_t()}{operator uint8\_t()}}
+{\footnotesize\ttfamily SQLite\+::\+Column\+::operator uint8\+\_\+t (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classSQLite_1_1Column_a4c62a2613e407eeb4f67e4042e1c8212}\label{classSQLite_1_1Column_a4c62a2613e407eeb4f67e4042e1c8212} 
+\index{SQLite::Column@{SQLite::Column}!size@{size}}
+\index{size@{size}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{size()}{size()}}
+{\footnotesize\ttfamily int SQLite\+::\+Column\+::size (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Alias returning the number of bytes used by the text (or blob) value of the column. 
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=274pt]{classSQLite_1_1Column_a4c62a2613e407eeb4f67e4042e1c8212_icgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classSQLite_1_1Column_a9437609473a32a52b9770695605a09ed}\label{classSQLite_1_1Column_a9437609473a32a52b9770695605a09ed} 
+\index{SQLite::Column@{SQLite::Column}!mIndex@{mIndex}}
+\index{mIndex@{mIndex}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{mIndex}{mIndex}}
+{\footnotesize\ttfamily int SQLite\+::\+Column\+::m\+Index\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\doxylink{structIndex}{Index} of the column in the row of result, starting at 0. 
+
+\Hypertarget{classSQLite_1_1Column_a4789f6d726edccd4a11728d91c562e5e}\label{classSQLite_1_1Column_a4789f6d726edccd4a11728d91c562e5e} 
+\index{SQLite::Column@{SQLite::Column}!mStmtPtr@{mStmtPtr}}
+\index{mStmtPtr@{mStmtPtr}!SQLite::Column@{SQLite::Column}}
+\doxysubsubsection{\texorpdfstring{mStmtPtr}{mStmtPtr}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classSQLite_1_1Statement_aad4bd40a1c2cf107ae1587a86d596d6f}{Statement\+::\+TStatement\+Ptr}} SQLite\+::\+Column\+::m\+Stmt\+Ptr\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Shared Pointer to the prepared \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Statement}{Statement} Object. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/include/\+SQLite\+Cpp/\mbox{\hyperlink{Column_8h}{Column.\+h}}\item 
+build/\+\_\+deps/sqlitecpp-\/src/src/\mbox{\hyperlink{Column_8cpp}{Column.\+cpp}}\end{DoxyCompactItemize}

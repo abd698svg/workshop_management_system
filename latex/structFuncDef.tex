@@ -1,0 +1,121 @@
+\doxysection{Func\+Def Struct Reference}
+\hypertarget{structFuncDef}{}\label{structFuncDef}\index{FuncDef@{FuncDef}}
+
+
+Collaboration diagram for Func\+Def\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=220pt]{structFuncDef__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{sqlite3_8c_ad11a1324ecade336dc6ce17a20cf6617}{i8}} \mbox{\hyperlink{structFuncDef_a65d2af5dc68a0344efb368b8ce1b9141}{n\+Arg}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} \mbox{\hyperlink{structFuncDef_a7f8a4391d6fbe77526ff5c513e5d1df8}{func\+Flags}}
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFuncDef_a04fdde2f96be198823a483bebcfd3ae3}{p\+User\+Data}}
+\item 
+\mbox{\hyperlink{structFuncDef}{Func\+Def}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFuncDef_a1ebe547d000172d9ae44d12eeb433a48}{p\+Next}}
+\item 
+void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFuncDef_a64986fd7c3b2a3715f5e7a54c0ef385e}{x\+SFunc}} )(\mbox{\hyperlink{structsqlite3__context}{sqlite3\+\_\+context}} \texorpdfstring{$\ast$}{*}, int, \mbox{\hyperlink{structsqlite3__value}{sqlite3\+\_\+value}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*})
+\item 
+void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFuncDef_a2315fa9b1a173dca2ba0c506548b83f9}{x\+Finalize}} )(\mbox{\hyperlink{structsqlite3__context}{sqlite3\+\_\+context}} \texorpdfstring{$\ast$}{*})
+\item 
+void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFuncDef_ac46d38936cac56c5c19d1dc68ce245e8}{x\+Value}} )(\mbox{\hyperlink{structsqlite3__context}{sqlite3\+\_\+context}} \texorpdfstring{$\ast$}{*})
+\item 
+void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFuncDef_adef971bf88f45c30aced6b3df200932b}{x\+Inverse}} )(\mbox{\hyperlink{structsqlite3__context}{sqlite3\+\_\+context}} \texorpdfstring{$\ast$}{*}, int, \mbox{\hyperlink{structsqlite3__value}{sqlite3\+\_\+value}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*})
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFuncDef_ac732c25b31e5c5a5390db76e74724024}{z\+Name}}
+\item 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+union \{\\
+\>\mbox{\hyperlink{structFuncDef}{FuncDef}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFuncDef_a04561444155a6922d6a2d99a29d35281}{pHash}}\\
+\>\mbox{\hyperlink{structFuncDestructor}{FuncDestructor}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFuncDef_a1bd12675375b838b5c00b1c79c1e6301}{pDestructor}}\\
+\} \mbox{\hyperlink{structFuncDef_a262f0f6334547a932b1e32b2a903cb18}{u}}\\
+
+\end{tabbing}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structFuncDef_a7f8a4391d6fbe77526ff5c513e5d1df8}\label{structFuncDef_a7f8a4391d6fbe77526ff5c513e5d1df8} 
+\index{FuncDef@{FuncDef}!funcFlags@{funcFlags}}
+\index{funcFlags@{funcFlags}!FuncDef@{FuncDef}}
+\doxysubsubsection{\texorpdfstring{funcFlags}{funcFlags}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} Func\+Def\+::func\+Flags}
+
+\Hypertarget{structFuncDef_a65d2af5dc68a0344efb368b8ce1b9141}\label{structFuncDef_a65d2af5dc68a0344efb368b8ce1b9141} 
+\index{FuncDef@{FuncDef}!nArg@{nArg}}
+\index{nArg@{nArg}!FuncDef@{FuncDef}}
+\doxysubsubsection{\texorpdfstring{nArg}{nArg}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_ad11a1324ecade336dc6ce17a20cf6617}{i8}} Func\+Def\+::n\+Arg}
+
+\Hypertarget{structFuncDef_a1bd12675375b838b5c00b1c79c1e6301}\label{structFuncDef_a1bd12675375b838b5c00b1c79c1e6301} 
+\index{FuncDef@{FuncDef}!pDestructor@{pDestructor}}
+\index{pDestructor@{pDestructor}!FuncDef@{FuncDef}}
+\doxysubsubsection{\texorpdfstring{pDestructor}{pDestructor}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structFuncDestructor}{Func\+Destructor}}\texorpdfstring{$\ast$}{*} Func\+Def\+::p\+Destructor}
+
+\Hypertarget{structFuncDef_a04561444155a6922d6a2d99a29d35281}\label{structFuncDef_a04561444155a6922d6a2d99a29d35281} 
+\index{FuncDef@{FuncDef}!pHash@{pHash}}
+\index{pHash@{pHash}!FuncDef@{FuncDef}}
+\doxysubsubsection{\texorpdfstring{pHash}{pHash}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structFuncDef}{Func\+Def}}\texorpdfstring{$\ast$}{*} Func\+Def\+::p\+Hash}
+
+\Hypertarget{structFuncDef_a1ebe547d000172d9ae44d12eeb433a48}\label{structFuncDef_a1ebe547d000172d9ae44d12eeb433a48} 
+\index{FuncDef@{FuncDef}!pNext@{pNext}}
+\index{pNext@{pNext}!FuncDef@{FuncDef}}
+\doxysubsubsection{\texorpdfstring{pNext}{pNext}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structFuncDef}{Func\+Def}}\texorpdfstring{$\ast$}{*} Func\+Def\+::p\+Next}
+
+\Hypertarget{structFuncDef_a04fdde2f96be198823a483bebcfd3ae3}\label{structFuncDef_a04fdde2f96be198823a483bebcfd3ae3} 
+\index{FuncDef@{FuncDef}!pUserData@{pUserData}}
+\index{pUserData@{pUserData}!FuncDef@{FuncDef}}
+\doxysubsubsection{\texorpdfstring{pUserData}{pUserData}}
+{\footnotesize\ttfamily void\texorpdfstring{$\ast$}{*} Func\+Def\+::p\+User\+Data}
+
+\Hypertarget{structFuncDef_a262f0f6334547a932b1e32b2a903cb18}\label{structFuncDef_a262f0f6334547a932b1e32b2a903cb18} 
+\index{FuncDef@{FuncDef}!u@{u}}
+\index{u@{u}!FuncDef@{FuncDef}}
+\doxysubsubsection{\texorpdfstring{[union]}{[union]}}
+{\footnotesize\ttfamily union  \{ ... \}  Func\+Def\+::u}
+
+\Hypertarget{structFuncDef_a2315fa9b1a173dca2ba0c506548b83f9}\label{structFuncDef_a2315fa9b1a173dca2ba0c506548b83f9} 
+\index{FuncDef@{FuncDef}!xFinalize@{xFinalize}}
+\index{xFinalize@{xFinalize}!FuncDef@{FuncDef}}
+\doxysubsubsection{\texorpdfstring{xFinalize}{xFinalize}}
+{\footnotesize\ttfamily void(\texorpdfstring{$\ast$}{*} Func\+Def\+::x\+Finalize) (\mbox{\hyperlink{structsqlite3__context}{sqlite3\+\_\+context}} \texorpdfstring{$\ast$}{*})}
+
+\Hypertarget{structFuncDef_adef971bf88f45c30aced6b3df200932b}\label{structFuncDef_adef971bf88f45c30aced6b3df200932b} 
+\index{FuncDef@{FuncDef}!xInverse@{xInverse}}
+\index{xInverse@{xInverse}!FuncDef@{FuncDef}}
+\doxysubsubsection{\texorpdfstring{xInverse}{xInverse}}
+{\footnotesize\ttfamily void(\texorpdfstring{$\ast$}{*} Func\+Def\+::x\+Inverse) (\mbox{\hyperlink{structsqlite3__context}{sqlite3\+\_\+context}} \texorpdfstring{$\ast$}{*}, int, \mbox{\hyperlink{structsqlite3__value}{sqlite3\+\_\+value}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*})}
+
+\Hypertarget{structFuncDef_a64986fd7c3b2a3715f5e7a54c0ef385e}\label{structFuncDef_a64986fd7c3b2a3715f5e7a54c0ef385e} 
+\index{FuncDef@{FuncDef}!xSFunc@{xSFunc}}
+\index{xSFunc@{xSFunc}!FuncDef@{FuncDef}}
+\doxysubsubsection{\texorpdfstring{xSFunc}{xSFunc}}
+{\footnotesize\ttfamily void(\texorpdfstring{$\ast$}{*} Func\+Def\+::x\+SFunc) (\mbox{\hyperlink{structsqlite3__context}{sqlite3\+\_\+context}} \texorpdfstring{$\ast$}{*}, int, \mbox{\hyperlink{structsqlite3__value}{sqlite3\+\_\+value}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*})}
+
+\Hypertarget{structFuncDef_ac46d38936cac56c5c19d1dc68ce245e8}\label{structFuncDef_ac46d38936cac56c5c19d1dc68ce245e8} 
+\index{FuncDef@{FuncDef}!xValue@{xValue}}
+\index{xValue@{xValue}!FuncDef@{FuncDef}}
+\doxysubsubsection{\texorpdfstring{xValue}{xValue}}
+{\footnotesize\ttfamily void(\texorpdfstring{$\ast$}{*} Func\+Def\+::x\+Value) (\mbox{\hyperlink{structsqlite3__context}{sqlite3\+\_\+context}} \texorpdfstring{$\ast$}{*})}
+
+\Hypertarget{structFuncDef_ac732c25b31e5c5a5390db76e74724024}\label{structFuncDef_ac732c25b31e5c5a5390db76e74724024} 
+\index{FuncDef@{FuncDef}!zName@{zName}}
+\index{zName@{zName}!FuncDef@{FuncDef}}
+\doxysubsubsection{\texorpdfstring{zName}{zName}}
+{\footnotesize\ttfamily const char\texorpdfstring{$\ast$}{*} Func\+Def\+::z\+Name}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/sqlite3/\mbox{\hyperlink{sqlite3_8c}{sqlite3.\+c}}\end{DoxyCompactItemize}

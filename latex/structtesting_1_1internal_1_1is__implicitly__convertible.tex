@@ -1,0 +1,97 @@
+\doxysection{testing\+::internal\+::is\+\_\+implicitly\+\_\+convertible\texorpdfstring{$<$}{<} From, To \texorpdfstring{$>$}{>} Struct Template Reference}
+\hypertarget{structtesting_1_1internal_1_1is__implicitly__convertible}{}\label{structtesting_1_1internal_1_1is__implicitly__convertible}\index{testing::internal::is\_implicitly\_convertible$<$ From, To $>$@{testing::internal::is\_implicitly\_convertible$<$ From, To $>$}}
+
+
+{\ttfamily \#include $<$gmock-\/actions.\+h$>$}
+
+
+
+Collaboration diagram for testing\+::internal\+::is\+\_\+implicitly\+\_\+convertible\texorpdfstring{$<$}{<} From, To \texorpdfstring{$>$}{>}\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=220pt]{structtesting_1_1internal_1_1is__implicitly__convertible__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{using}} \mbox{\hyperlink{structtesting_1_1internal_1_1is__implicitly__convertible_a9bfd3ef48354aa5caba0f2b26c584085}{type}} = \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{decltype}}(\mbox{\hyperlink{structtesting_1_1internal_1_1is__implicitly__convertible_a14b89e77540a7bc1bfa438beb21cea31}{Test\+Implicit\+Conversion}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}} $>$(0))
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{constexpr}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}} \mbox{\hyperlink{structtesting_1_1internal_1_1is__implicitly__convertible_acd2b537534fff2e762fe454d1cedc96c}{value}} = type\+::value
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ }\\\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{structtesting_1_1internal_1_1is__implicitly__convertible_af6c146fc924b9098a8dc835606c7a046}{Accept}} (T)
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ }\\\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} T \mbox{\hyperlink{structtesting_1_1internal_1_1is__implicitly__convertible_a65ffda696e5d8c7c03adba3d24fcca84}{Make}} ()
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}}  = decltype(\+Accept$<$\+To$>$(\+Make$<$\+T$>$()))$>$ }\\\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} std\+::true\+\_\+type \mbox{\hyperlink{structtesting_1_1internal_1_1is__implicitly__convertible_a14b89e77540a7bc1bfa438beb21cea31}{Test\+Implicit\+Conversion}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}})
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ }\\\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} std\+::false\+\_\+type \mbox{\hyperlink{structtesting_1_1internal_1_1is__implicitly__convertible_acf68354ef8e1abcce92b1d6169a38818}{Test\+Implicit\+Conversion}} (...)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Typedef Documentation}
+\Hypertarget{structtesting_1_1internal_1_1is__implicitly__convertible_a9bfd3ef48354aa5caba0f2b26c584085}\label{structtesting_1_1internal_1_1is__implicitly__convertible_a9bfd3ef48354aa5caba0f2b26c584085} 
+\index{testing::internal::is\_implicitly\_convertible$<$ From, To $>$@{testing::internal::is\_implicitly\_convertible$<$ From, To $>$}!type@{type}}
+\index{type@{type}!testing::internal::is\_implicitly\_convertible$<$ From, To $>$@{testing::internal::is\_implicitly\_convertible$<$ From, To $>$}}
+\doxysubsubsection{\texorpdfstring{type}{type}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}} , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}} $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{using}} \mbox{\hyperlink{structtesting_1_1internal_1_1is__implicitly__convertible}{testing\+::internal\+::is\+\_\+implicitly\+\_\+convertible}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}}, \mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}} $>$\+::type =  \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{decltype}}(\mbox{\hyperlink{structtesting_1_1internal_1_1is__implicitly__convertible_a14b89e77540a7bc1bfa438beb21cea31}{Test\+Implicit\+Conversion}}$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}}$>$(0))}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structtesting_1_1internal_1_1is__implicitly__convertible_af6c146fc924b9098a8dc835606c7a046}\label{structtesting_1_1internal_1_1is__implicitly__convertible_af6c146fc924b9098a8dc835606c7a046} 
+\index{testing::internal::is\_implicitly\_convertible$<$ From, To $>$@{testing::internal::is\_implicitly\_convertible$<$ From, To $>$}!Accept@{Accept}}
+\index{Accept@{Accept}!testing::internal::is\_implicitly\_convertible$<$ From, To $>$@{testing::internal::is\_implicitly\_convertible$<$ From, To $>$}}
+\doxysubsubsection{\texorpdfstring{Accept()}{Accept()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}} , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}} $>$ \\
+template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{structtesting_1_1internal_1_1is__implicitly__convertible}{testing\+::internal\+::is\+\_\+implicitly\+\_\+convertible}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}}, \mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}} $>$\+::\+Accept (\begin{DoxyParamCaption}\item[{T}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{structtesting_1_1internal_1_1is__implicitly__convertible_a65ffda696e5d8c7c03adba3d24fcca84}\label{structtesting_1_1internal_1_1is__implicitly__convertible_a65ffda696e5d8c7c03adba3d24fcca84} 
+\index{testing::internal::is\_implicitly\_convertible$<$ From, To $>$@{testing::internal::is\_implicitly\_convertible$<$ From, To $>$}!Make@{Make}}
+\index{Make@{Make}!testing::internal::is\_implicitly\_convertible$<$ From, To $>$@{testing::internal::is\_implicitly\_convertible$<$ From, To $>$}}
+\doxysubsubsection{\texorpdfstring{Make()}{Make()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}} , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}} $>$ \\
+template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} T \mbox{\hyperlink{structtesting_1_1internal_1_1is__implicitly__convertible}{testing\+::internal\+::is\+\_\+implicitly\+\_\+convertible}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}}, \mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}} $>$\+::\+Make (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{structtesting_1_1internal_1_1is__implicitly__convertible_acf68354ef8e1abcce92b1d6169a38818}\label{structtesting_1_1internal_1_1is__implicitly__convertible_acf68354ef8e1abcce92b1d6169a38818} 
+\index{testing::internal::is\_implicitly\_convertible$<$ From, To $>$@{testing::internal::is\_implicitly\_convertible$<$ From, To $>$}!TestImplicitConversion@{TestImplicitConversion}}
+\index{TestImplicitConversion@{TestImplicitConversion}!testing::internal::is\_implicitly\_convertible$<$ From, To $>$@{testing::internal::is\_implicitly\_convertible$<$ From, To $>$}}
+\doxysubsubsection{\texorpdfstring{TestImplicitConversion()}{TestImplicitConversion()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}} , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}} $>$ \\
+template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} std\+::false\+\_\+type \mbox{\hyperlink{structtesting_1_1internal_1_1is__implicitly__convertible}{testing\+::internal\+::is\+\_\+implicitly\+\_\+convertible}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}}, \mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}} $>$\+::\+Test\+Implicit\+Conversion (\begin{DoxyParamCaption}\item[{}]{... }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{structtesting_1_1internal_1_1is__implicitly__convertible_a14b89e77540a7bc1bfa438beb21cea31}\label{structtesting_1_1internal_1_1is__implicitly__convertible_a14b89e77540a7bc1bfa438beb21cea31} 
+\index{testing::internal::is\_implicitly\_convertible$<$ From, To $>$@{testing::internal::is\_implicitly\_convertible$<$ From, To $>$}!TestImplicitConversion@{TestImplicitConversion}}
+\index{TestImplicitConversion@{TestImplicitConversion}!testing::internal::is\_implicitly\_convertible$<$ From, To $>$@{testing::internal::is\_implicitly\_convertible$<$ From, To $>$}}
+\doxysubsubsection{\texorpdfstring{TestImplicitConversion()}{TestImplicitConversion()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}} , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}} $>$ \\
+template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}}  = decltype(\+Accept$<$\+To$>$(\+Make$<$\+T$>$()))$>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} std\+::true\+\_\+type \mbox{\hyperlink{structtesting_1_1internal_1_1is__implicitly__convertible}{testing\+::internal\+::is\+\_\+implicitly\+\_\+convertible}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}}, \mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}} $>$\+::\+Test\+Implicit\+Conversion (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}}}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structtesting_1_1internal_1_1is__implicitly__convertible_acd2b537534fff2e762fe454d1cedc96c}\label{structtesting_1_1internal_1_1is__implicitly__convertible_acd2b537534fff2e762fe454d1cedc96c} 
+\index{testing::internal::is\_implicitly\_convertible$<$ From, To $>$@{testing::internal::is\_implicitly\_convertible$<$ From, To $>$}!value@{value}}
+\index{value@{value}!testing::internal::is\_implicitly\_convertible$<$ From, To $>$@{testing::internal::is\_implicitly\_convertible$<$ From, To $>$}}
+\doxysubsubsection{\texorpdfstring{value}{value}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}} , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}} $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{constexpr}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}} \mbox{\hyperlink{structtesting_1_1internal_1_1is__implicitly__convertible}{testing\+::internal\+::is\+\_\+implicitly\+\_\+convertible}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}}, \mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}} $>$\+::value = type\+::value\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/googletest/googlemock/include/gmock/\mbox{\hyperlink{gmock-actions_8h}{gmock-\/actions.\+h}}\end{DoxyCompactItemize}

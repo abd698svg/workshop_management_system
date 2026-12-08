@@ -1,0 +1,19 @@
+<map id="unixShm" name="unixShm">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,113,131"/>
+<area shape="poly" id="edge11_Node000001_Node000001" title=" " alt="" coords="114,48,132,54,140,68,137,77,131,83,128,79,133,74,135,68,129,58,113,53"/>
+<area shape="rect" id="Node000002" href="$structunixShmNode.html" title=" " alt="" coords="48,193,153,419"/>
+<area shape="poly" id="edge10_Node000002_Node000001" title=" " alt="" coords="23,131,19,150,21,169,42,220,37,222,15,170,13,150,17,130"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,194,70,148,76,147,84,193"/>
+<area shape="rect" id="Node000003" href="$structunixInodeInfo.html" title=" " alt="" coords="195,481,313,627"/>
+<area shape="poly" id="edge7_Node000003_Node000002" title=" " alt="" coords="77,418,81,438,88,456,106,480,129,499,181,528,179,533,126,504,102,483,84,459,76,440,72,419"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="198,482,182,459,159,421,164,418,187,456,203,479"/>
+<area shape="poly" id="edge8_Node000003_Node000003" title=" " alt="" coords="314,532,332,539,339,554,337,564,330,570,326,566,332,561,334,554,328,543,312,537"/>
+<area shape="rect" id="Node000004" href="$structunixFileId.html" title=" " alt="" coords="206,263,283,349"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="249,349,253,464,248,465,244,349"/>
+<area shape="rect" id="Node000005" href="$structsqlite3__mutex.html" title=" " alt="" coords="247,35,354,101"/>
+<area shape="poly" id="edge9_Node000002_Node000005" title=" " alt="" coords="271,103,221,156,166,224,162,221,217,153,267,99"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="309,100,318,166,325,256,324,357,318,408,307,458,305,467,300,465,302,457,312,407,318,357,320,256,313,167,304,101"/>
+<area shape="rect" id="Node000006" href="$structUnixUnusedFd.html" title=" " alt="" coords="450,263,559,349"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="484,350,461,386,433,420,382,468,328,509,324,505,378,464,429,417,457,383,480,347"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="561,277,578,285,584,294,586,306,583,319,577,328,572,325,579,317,581,306,579,296,575,289,558,282"/>
+</map>

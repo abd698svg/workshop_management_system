@@ -1,0 +1,95 @@
+\doxysection{Row\+Set Struct Reference}
+\hypertarget{structRowSet}{}\label{structRowSet}\index{RowSet@{RowSet}}
+
+
+Collaboration diagram for Row\+Set\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structRowSet__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structRowSetChunk}{Row\+Set\+Chunk}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structRowSet_af064f9ec7b1ba820a3d53622bde9d42f}{p\+Chunk}}
+\item 
+\mbox{\hyperlink{structsqlite3}{sqlite3}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structRowSet_a7da847a06c2f90025fbd89c57516c6f6}{db}}
+\item 
+struct \mbox{\hyperlink{structRowSetEntry}{Row\+Set\+Entry}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structRowSet_a3eccaf69ad7863abae2541a7c0b94e1d}{p\+Entry}}
+\item 
+struct \mbox{\hyperlink{structRowSetEntry}{Row\+Set\+Entry}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structRowSet_a040c4b798e6f20d20aa99a45e93b2079}{p\+Last}}
+\item 
+struct \mbox{\hyperlink{structRowSetEntry}{Row\+Set\+Entry}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structRowSet_a7c4e95bd08ff77135068bb3987be5ca1}{p\+Fresh}}
+\item 
+struct \mbox{\hyperlink{structRowSetEntry}{Row\+Set\+Entry}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structRowSet_abe7ab16fffbe5992f637d6a17c6342ff}{p\+Forest}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} \mbox{\hyperlink{structRowSet_a0ed2a47d6789a70081f3454ef2604e7f}{n\+Fresh}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} \mbox{\hyperlink{structRowSet_abfbd103e329e88d0a09ca5a7c9bbd225}{rs\+Flags}}
+\item 
+int \mbox{\hyperlink{structRowSet_a90ebc79619b880c1a38b96622ad0ffe0}{i\+Batch}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structRowSet_a7da847a06c2f90025fbd89c57516c6f6}\label{structRowSet_a7da847a06c2f90025fbd89c57516c6f6} 
+\index{RowSet@{RowSet}!db@{db}}
+\index{db@{db}!RowSet@{RowSet}}
+\doxysubsubsection{\texorpdfstring{db}{db}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structsqlite3}{sqlite3}}\texorpdfstring{$\ast$}{*} Row\+Set\+::db}
+
+\Hypertarget{structRowSet_a90ebc79619b880c1a38b96622ad0ffe0}\label{structRowSet_a90ebc79619b880c1a38b96622ad0ffe0} 
+\index{RowSet@{RowSet}!iBatch@{iBatch}}
+\index{iBatch@{iBatch}!RowSet@{RowSet}}
+\doxysubsubsection{\texorpdfstring{iBatch}{iBatch}}
+{\footnotesize\ttfamily int Row\+Set\+::i\+Batch}
+
+\Hypertarget{structRowSet_a0ed2a47d6789a70081f3454ef2604e7f}\label{structRowSet_a0ed2a47d6789a70081f3454ef2604e7f} 
+\index{RowSet@{RowSet}!nFresh@{nFresh}}
+\index{nFresh@{nFresh}!RowSet@{RowSet}}
+\doxysubsubsection{\texorpdfstring{nFresh}{nFresh}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} Row\+Set\+::n\+Fresh}
+
+\Hypertarget{structRowSet_af064f9ec7b1ba820a3d53622bde9d42f}\label{structRowSet_af064f9ec7b1ba820a3d53622bde9d42f} 
+\index{RowSet@{RowSet}!pChunk@{pChunk}}
+\index{pChunk@{pChunk}!RowSet@{RowSet}}
+\doxysubsubsection{\texorpdfstring{pChunk}{pChunk}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structRowSetChunk}{Row\+Set\+Chunk}}\texorpdfstring{$\ast$}{*} Row\+Set\+::p\+Chunk}
+
+\Hypertarget{structRowSet_a3eccaf69ad7863abae2541a7c0b94e1d}\label{structRowSet_a3eccaf69ad7863abae2541a7c0b94e1d} 
+\index{RowSet@{RowSet}!pEntry@{pEntry}}
+\index{pEntry@{pEntry}!RowSet@{RowSet}}
+\doxysubsubsection{\texorpdfstring{pEntry}{pEntry}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structRowSetEntry}{Row\+Set\+Entry}}\texorpdfstring{$\ast$}{*} Row\+Set\+::p\+Entry}
+
+\Hypertarget{structRowSet_abe7ab16fffbe5992f637d6a17c6342ff}\label{structRowSet_abe7ab16fffbe5992f637d6a17c6342ff} 
+\index{RowSet@{RowSet}!pForest@{pForest}}
+\index{pForest@{pForest}!RowSet@{RowSet}}
+\doxysubsubsection{\texorpdfstring{pForest}{pForest}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structRowSetEntry}{Row\+Set\+Entry}}\texorpdfstring{$\ast$}{*} Row\+Set\+::p\+Forest}
+
+\Hypertarget{structRowSet_a7c4e95bd08ff77135068bb3987be5ca1}\label{structRowSet_a7c4e95bd08ff77135068bb3987be5ca1} 
+\index{RowSet@{RowSet}!pFresh@{pFresh}}
+\index{pFresh@{pFresh}!RowSet@{RowSet}}
+\doxysubsubsection{\texorpdfstring{pFresh}{pFresh}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structRowSetEntry}{Row\+Set\+Entry}}\texorpdfstring{$\ast$}{*} Row\+Set\+::p\+Fresh}
+
+\Hypertarget{structRowSet_a040c4b798e6f20d20aa99a45e93b2079}\label{structRowSet_a040c4b798e6f20d20aa99a45e93b2079} 
+\index{RowSet@{RowSet}!pLast@{pLast}}
+\index{pLast@{pLast}!RowSet@{RowSet}}
+\doxysubsubsection{\texorpdfstring{pLast}{pLast}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structRowSetEntry}{Row\+Set\+Entry}}\texorpdfstring{$\ast$}{*} Row\+Set\+::p\+Last}
+
+\Hypertarget{structRowSet_abfbd103e329e88d0a09ca5a7c9bbd225}\label{structRowSet_abfbd103e329e88d0a09ca5a7c9bbd225} 
+\index{RowSet@{RowSet}!rsFlags@{rsFlags}}
+\index{rsFlags@{rsFlags}!RowSet@{RowSet}}
+\doxysubsubsection{\texorpdfstring{rsFlags}{rsFlags}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} Row\+Set\+::rs\+Flags}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/sqlite3/\mbox{\hyperlink{sqlite3_8c}{sqlite3.\+c}}\end{DoxyCompactItemize}

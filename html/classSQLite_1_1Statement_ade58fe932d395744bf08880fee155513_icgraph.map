@@ -1,0 +1,5 @@
+<map id="SQLite::Statement::getColumnDeclaredType" name="SQLite::Statement::getColumnDeclaredType">
+<area shape="rect" id="Node000001" title="Return the declared type of the specified result column for a SELECT statement." alt="" coords="108,5,289,45"/>
+<area shape="rect" id="Node000002" href="$Statement__test_8cpp.html#abf1f4095d893032753f0a498c892a72f" title=" " alt="" coords="5,13,60,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,28,60,28,60,23,94,23"/>
+</map>

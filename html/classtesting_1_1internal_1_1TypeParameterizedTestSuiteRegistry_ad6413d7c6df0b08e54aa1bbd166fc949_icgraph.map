@@ -1,0 +1,8 @@
+<map id="testing::internal::TypeParameterizedTestSuiteRegistry::RegisterInstantiation" name="testing::internal::TypeParameterizedTestSuiteRegistry::RegisterInstantiation">
+<area shape="rect" id="Node000001" title=" " alt="" coords="533,29,752,84"/>
+<area shape="rect" id="Node000002" href="$namespacetesting_1_1internal.html#a80c3c5429435074f7efd7b56b1251f59" title=" " alt="" coords="259,29,485,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="520,59,485,59,485,54,520,54"/>
+<area shape="rect" id="Node000003" href="$classtesting_1_1internal_1_1TypeParameterizedTestSuite.html#aefe563033024f580413cceef1f4088c7" title=" " alt="" coords="5,29,211,84"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="245,59,211,59,211,54,245,54"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="152,18,136,11,108,8,84,10,69,15,62,21,62,29,57,29,57,19,66,10,83,5,108,3,138,6,155,14"/>
+</map>

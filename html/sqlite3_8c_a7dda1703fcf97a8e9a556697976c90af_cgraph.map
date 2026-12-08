@@ -1,0 +1,14 @@
+<map id="sqlite3LocateCollSeq" name="sqlite3LocateCollSeq">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,164,55"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#ac4f91d39f24a6435de12698fdb16bc14" title=" " alt="" coords="399,5,541,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,34,384,21,385,26,165,40"/>
+<area shape="rect" id="Node000003" href="$sqlite3_8c.html#a4ed2e10e20f9616894d068c6c73c3134" title=" " alt="" coords="212,55,351,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="165,50,199,54,198,59,164,55"/>
+<area shape="poly" id="edge6_Node000003_Node000002" title=" " alt="" coords="330,52,407,32,408,37,331,57"/>
+<area shape="rect" id="Node000004" href="$sqlite3_8c.html#aee2798e173651adae0f9c85469f3457d" title=" " alt="" coords="408,55,532,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="351,65,394,65,394,70,351,70"/>
+<area shape="rect" id="Node000005" href="$sqlite3_8c.html#ac70ab821a6607b4a1b909582dc37a069" title=" " alt="" coords="595,29,707,55"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="532,56,581,49,581,54,532,61"/>
+<area shape="rect" id="Node000006" href="$sqlite3_8c.html#a05535d0982ef06fbc2ee8195ebbae689" title=" " alt="" coords="589,79,712,104"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="532,73,576,79,575,84,532,78"/>
+</map>

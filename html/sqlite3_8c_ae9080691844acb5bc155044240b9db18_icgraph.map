@@ -1,0 +1,18 @@
+<map id="sqlite3PcacheRefCount" name="sqlite3PcacheRefCount">
+<area shape="rect" id="Node000001" title=" " alt="" coords="668,81,840,107"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#ab668348d5dcc0382c247c74b6358f16e" title=" " alt="" coords="440,56,620,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="654,85,620,81,620,76,655,80"/>
+<area shape="rect" id="Node000007" href="$sqlite3_8c.html#a58c197b629fb6eaacf96c7add57c70df" title=" " alt="" coords="441,105,619,131"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="654,107,619,111,619,106,654,102"/>
+<area shape="rect" id="Node000003" href="$sqlite3_8c.html#a13dcb44dc34af6ce9d38de9c5aa975f9" title=" " alt="" coords="5,5,140,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="489,53,443,35,391,21,325,12,258,10,140,14,140,9,258,4,326,7,393,15,445,30,491,48"/>
+<area shape="rect" id="Node000004" href="$sqlite3_8c.html#ad9c65e8377c831a80e0ac1f108c43f3e" title=" " alt="" coords="200,80,380,105"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="427,82,381,86,380,81,426,76"/>
+<area shape="rect" id="Node000006" href="$sqlite3_8c.html#a5b4a74e8a1754922c482b7af19b30611" title=" " alt="" coords="222,31,358,56"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="426,60,358,53,358,48,427,55"/>
+<area shape="rect" id="Node000005" href="$sqlite3_8c.html#a111391370f58f8e6a6eca51fd34d62ed" title=" " alt="" coords="15,80,131,105"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="186,95,131,95,131,90,186,90"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="208,36,140,28,141,23,209,31"/>
+<area shape="rect" id="Node000008" href="$sqlite3_8c.html#afb929a0a4553cda84de16180ddbd09f7" title=" " alt="" coords="188,129,392,155"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="428,131,392,134,392,129,428,126"/>
+</map>

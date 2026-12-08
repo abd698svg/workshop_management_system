@@ -1,0 +1,10 @@
+<map id="sqlite3GenerateConstraintChecks" name="sqlite3GenerateConstraintChecks">
+<area shape="rect" id="Node000001" title=" " alt="" coords="389,47,583,87"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#a62d01a898a15996d0a2275c60fbc3a07" title=" " alt="" coords="233,5,336,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="390,47,336,33,337,28,391,41"/>
+<area shape="rect" id="Node000003" href="$sqlite3_8c.html#a19e7cab6eef6a14795938a50413e3ae2" title=" " alt="" coords="228,55,341,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="375,70,341,70,341,65,375,65"/>
+<area shape="rect" id="Node000004" href="$sqlite3_8c.html#a6aa82b01db727dd6d12363de3281bfef" title=" " alt="" coords="5,80,180,105"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="214,79,181,84,180,78,214,74"/>
+<area shape="poly" id="edge4_Node000004_Node000001" title=" " alt="" coords="194,93,266,93,341,89,389,83,389,88,342,94,266,98,194,98"/>
+</map>

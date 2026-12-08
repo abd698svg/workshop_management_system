@@ -1,0 +1,108 @@
+<map id="SQLite::Database::check" name="SQLite::Database::check">
+<area shape="rect" id="Node000001" title="Check if aRet equal SQLITE_OK, else throw a SQLite::Exception with the SQLite error message." alt="" coords="597,1695,777,1720"/>
+<area shape="rect" id="Node000002" href="$classSQLite_1_1Database.html#af0acc6e6cfe2fd052c8a6dad5047d22e" title="Create or redefine a SQL function or aggregate in the sqlite database." alt="" coords="341,535,523,575"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="678,1681,435,576,440,575,683,1680"/>
+<area shape="rect" id="Node000004" href="$classSQLite_1_1Database.html#a0158bf527b79317679c9cf1e6daf1c43" title="Shortcut to execute one or multiple statements without results. Return the number of changes." alt="" coords="346,1161,518,1187"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="672,1683,437,1188,442,1186,676,1681"/>
+<area shape="rect" id="Node000048" href="$classSQLite_1_1Database.html#a0b5d61f83806ca0055c38d8f07ba4851" title="Set the key for the current sqlite database instance." alt="" coords="349,1669,515,1695"/>
+<area shape="poly" id="edge51_Node000001_Node000048" title=" " alt="" coords="584,1700,515,1693,515,1688,584,1694"/>
+<area shape="rect" id="Node000049" href="$classSQLite_1_1Database.html#abb7f057d6c0cfeb9284c3b0ae1bc32b4" title="Load a module into the current sqlite database instance." alt="" coords="315,1719,549,1744"/>
+<area shape="poly" id="edge53_Node000001_Node000049" title=" " alt="" coords="584,1720,550,1723,549,1718,583,1714"/>
+<area shape="rect" id="Node000051" href="$classSQLite_1_1Database.html#a913d14a5d66d0461d87b7db8a1d3b5b3" title="Reset the key for the current sqlite database instance." alt="" coords="343,1768,521,1793"/>
+<area shape="poly" id="edge54_Node000001_Node000051" title=" " alt="" coords="643,1728,550,1759,504,1771,502,1765,549,1754,641,1723"/>
+<area shape="rect" id="Node000052" href="$classSQLite_1_1Database.html#a1696433c36952762cdf3a8c6f86be0c9" title="Set a busy handler that sleeps for a specified amount of time when a table is locked." alt="" coords="335,1818,529,1858"/>
+<area shape="poly" id="edge56_Node000001_Node000052" title=" " alt="" coords="663,1731,613,1770,551,1808,520,1820,518,1815,548,1804,610,1766,660,1727"/>
+<area shape="rect" id="Node000003" href="$Database__test_8cpp.html#aa484f36577fea074d60b4022543d3cc4" title=" " alt="" coords="160,5,215,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="427,521,419,428,410,367,395,300,375,232,347,164,310,101,265,45,241,30,214,23,216,18,243,25,268,41,315,98,352,162,380,230,401,299,415,366,425,427,433,521"/>
+<area shape="poly" id="edge24_Node000004_Node000003" title=" " alt="" coords="422,1149,371,920,340,756,312,588,308,533,308,465,310,306,308,226,301,152,287,90,277,65,265,45,254,36,242,29,214,22,216,17,244,24,257,31,269,42,282,63,292,88,306,151,313,225,315,306,313,465,313,533,317,587,345,755,377,919,427,1148"/>
+<area shape="rect" id="Node000005" href="$classSQLite_1_1Transaction.html#a9b251d84198cdc2c0208ad566fec0287" title="Commit the transaction." alt="" coords="114,170,261,210"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="422,1149,374,919,312,588,306,505,302,399,291,296,280,254,265,224,252,212,256,208,269,220,285,252,296,295,307,399,311,505,317,587,379,918,428,1148"/>
+<area shape="rect" id="Node000006" href="$example1_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,149,60,175"/>
+<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="422,1149,373,919,341,756,312,588,309,544,308,489,309,361,307,297,300,239,286,192,277,174,265,160,242,145,216,135,188,131,160,132,105,141,61,154,59,149,104,135,160,126,189,126,217,130,244,140,268,156,281,171,291,190,305,238,312,297,315,361,314,489,314,544,317,587,346,755,378,918,427,1148"/>
+<area shape="rect" id="Node000007" href="$Transaction__test_8cpp.html#a84c6de437afe3074b2851510d13d7c8f" title=" " alt="" coords="5,241,60,267"/>
+<area shape="poly" id="edge47_Node000004_Node000007" title=" " alt="" coords="423,1148,344,740,296,517,277,442,264,407,247,390,229,378,192,368,152,360,130,351,106,337,68,302,41,269,45,265,72,299,110,333,132,346,153,354,193,363,231,374,250,386,269,405,282,440,301,516,349,738,428,1147"/>
+<area shape="rect" id="Node000008" href="$classWorkshopApp.html#ab200d1879024c2f18052db5b70276080" title=" " alt="" coords="108,299,267,324"/>
+<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="423,1149,312,588,307,549,305,516,306,457,304,430,298,403,286,375,265,345,253,334,239,326,242,322,256,330,269,342,290,373,303,401,310,429,312,457,311,515,312,549,317,587,428,1147"/>
+<area shape="rect" id="Node000009" href="$classSQLite_1_1Savepoint.html#af0c2482fc9dcb39bfd16f20a56d6b8b7" title="Commit and release the savepoint." alt="" coords="115,450,260,490"/>
+<area shape="poly" id="edge9_Node000004_Node000009" title=" " alt="" coords="425,1148,406,1014,372,822,350,722,324,631,296,555,280,526,265,504,251,492,255,488,269,500,285,523,300,553,329,629,355,721,377,821,411,1014,430,1147"/>
+<area shape="rect" id="Node000010" href="$Savepoint__test_8cpp.html#aedd128293abba71038730364cbc56e13" title=" " alt="" coords="5,428,60,453"/>
+<area shape="poly" id="edge32_Node000004_Node000010" title=" " alt="" coords="423,1148,345,754,298,541,278,471,265,440,241,426,215,417,187,413,159,413,104,421,61,433,59,428,103,416,158,408,188,408,216,412,244,421,269,436,283,469,303,540,351,753,428,1147"/>
+<area shape="rect" id="Node000012" href="$classSQLite_1_1Transaction.html#a49a0988ac5a3726c72f005ce4015fadd" title="Rollback the transaction." alt="" coords="114,234,261,274"/>
+<area shape="poly" id="edge11_Node000004_Node000012" title=" " alt="" coords="423,1149,375,919,312,588,307,541,306,499,311,426,310,393,304,360,290,325,265,288,252,276,256,272,269,284,294,323,309,358,315,393,316,427,312,499,312,540,317,587,381,918,428,1148"/>
+<area shape="rect" id="Node000013" href="$classSQLite_1_1Savepoint.html#a34c2c4b1eab147c4258683f7db5f734b" title="Rollback to the savepoint, but don&#39;t release it." alt="" coords="115,514,260,554"/>
+<area shape="poly" id="edge13_Node000004_Node000013" title=" " alt="" coords="429,1147,425,1042,418,969,405,889,385,804,356,720,316,639,292,602,265,568,251,556,254,552,269,564,296,599,321,637,361,717,390,802,411,888,423,969,431,1042,434,1147"/>
+<area shape="rect" id="Node000014" href="$classSQLite_1_1Savepoint.html#a26eabfdedde20fffd1ac47e2d52094ff" title="Begins the SQLite savepoint." alt="" coords="115,578,260,618"/>
+<area shape="poly" id="edge14_Node000004_Node000014" title=" " alt="" coords="428,1147,421,1053,412,988,397,916,377,842,349,767,312,696,265,633,249,620,252,616,269,629,316,694,353,765,382,840,403,915,417,987,426,1052,433,1147"/>
+<area shape="rect" id="Node000015" href="$Backup__test_8cpp.html#a42933950dc7e6f9d5609996b94735975" title=" " alt="" coords="160,643,215,668"/>
+<area shape="poly" id="edge15_Node000004_Node000015" title=" " alt="" coords="427,1148,419,1060,410,1000,395,935,374,867,347,800,310,738,265,683,241,668,214,660,216,655,243,663,268,679,315,735,351,798,380,865,400,934,415,999,424,1059,433,1147"/>
+<area shape="rect" id="Node000016" href="$Backup__test_8cpp.html#af33f7751d2421ae261a746c98dfe60fb" title=" " alt="" coords="160,692,215,717"/>
+<area shape="poly" id="edge16_Node000004_Node000016" title=" " alt="" coords="426,1148,415,1068,389,956,368,896,341,836,307,781,265,732,241,717,214,710,216,705,243,712,268,728,311,778,346,834,373,894,394,955,421,1067,431,1147"/>
+<area shape="rect" id="Node000017" href="$Backup__test_8cpp.html#ad71e6935c7346986d9e2238f15777cea" title=" " alt="" coords="160,741,215,767"/>
+<area shape="poly" id="edge17_Node000004_Node000017" title=" " alt="" coords="425,1148,411,1076,383,977,362,924,336,872,303,824,265,781,241,767,214,759,216,754,243,762,268,777,308,821,340,870,367,922,388,976,416,1075,430,1147"/>
+<area shape="rect" id="Node000018" href="$Backup__test_8cpp.html#a9e5659db7c1fc3dd9a7de9b3f11e493d" title=" " alt="" coords="160,791,215,816"/>
+<area shape="poly" id="edge18_Node000004_Node000018" title=" " alt="" coords="423,1148,407,1084,377,999,356,953,330,909,300,867,265,831,240,816,214,809,216,804,243,812,268,827,304,864,335,906,360,951,382,997,412,1083,428,1147"/>
+<area shape="rect" id="Node000019" href="$Column__test_8cpp.html#a05d2571203755a64b4632ea86deda8e8" title=" " alt="" coords="160,840,215,865"/>
+<area shape="poly" id="edge19_Node000004_Node000019" title=" " alt="" coords="421,1149,402,1093,370,1021,325,945,297,910,265,880,240,866,214,859,216,854,242,861,268,876,301,907,329,942,375,1018,407,1091,426,1147"/>
+<area shape="rect" id="Node000020" href="$Column__test_8cpp.html#a8f3192be06df71f32c8e5034741f1038" title=" " alt="" coords="160,889,215,915"/>
+<area shape="poly" id="edge20_Node000004_Node000020" title=" " alt="" coords="418,1149,396,1102,363,1043,319,982,293,954,265,930,240,916,214,909,216,903,242,911,268,925,297,950,323,979,368,1040,401,1100,423,1147"/>
+<area shape="rect" id="Node000021" href="$Column__test_8cpp.html#aad4b90eb507dd3d300dd54fb506e7d12" title=" " alt="" coords="160,939,215,964"/>
+<area shape="poly" id="edge21_Node000004_Node000021" title=" " alt="" coords="414,1151,390,1113,356,1067,314,1020,265,979,240,966,214,959,216,953,242,961,268,974,318,1016,360,1063,395,1110,419,1148"/>
+<area shape="rect" id="Node000022" href="$Database__test_8cpp.html#aae30bb1a2b08d21982c3164fac3d51b3" title=" " alt="" coords="160,988,215,1013"/>
+<area shape="poly" id="edge22_Node000004_Node000022" title=" " alt="" coords="409,1153,348,1091,308,1057,265,1028,240,1017,214,1009,216,1004,241,1012,268,1024,312,1053,352,1087,413,1149"/>
+<area shape="rect" id="Node000023" href="$Database__test_8cpp.html#a426d8fe2a56b2951eac188dd6629ac51" title=" " alt="" coords="160,1037,215,1063"/>
+<area shape="poly" id="edge23_Node000004_Node000023" title=" " alt="" coords="400,1156,339,1117,266,1078,214,1059,216,1054,268,1073,342,1113,403,1151"/>
+<area shape="rect" id="Node000024" href="$Database__test_8cpp.html#ad2fb5b8d779a0fea86d1c05de8a64a3b" title=" " alt="" coords="160,1087,215,1112"/>
+<area shape="poly" id="edge25_Node000004_Node000024" title=" " alt="" coords="375,1160,214,1110,216,1105,377,1155"/>
+<area shape="rect" id="Node000025" href="$Database__test_8cpp.html#a4a28c6468a7a20e38e163793c0e0c262" title=" " alt="" coords="160,2203,215,2228"/>
+<area shape="poly" id="edge26_Node000004_Node000025" title=" " alt="" coords="426,1200,375,1390,344,1522,317,1658,313,1711,312,1777,314,1933,312,2012,305,2085,292,2146,282,2171,269,2192,257,2202,244,2209,216,2217,214,2211,242,2204,254,2198,265,2188,277,2169,287,2145,300,2084,307,2012,309,1933,307,1777,307,1711,312,1658,338,1521,369,1389,421,1199"/>
+<area shape="rect" id="Node000026" href="$Database__test_8cpp.html#a1afa86af3fd9e9a743c6ad26161728ab" title=" " alt="" coords="160,1136,215,1161"/>
+<area shape="poly" id="edge27_Node000004_Node000026" title=" " alt="" coords="332,1166,215,1154,215,1149,332,1161"/>
+<area shape="rect" id="Node000027" href="$Database__test_8cpp.html#ad533aef9a1ecaa2b633bfac35c4ffa69" title=" " alt="" coords="160,1185,215,1211"/>
+<area shape="poly" id="edge28_Node000004_Node000027" title=" " alt="" coords="332,1186,215,1198,215,1193,332,1181"/>
+<area shape="rect" id="Node000028" href="$Database__test_8cpp.html#a213a3f75fa02d91a965ac6b712766f8a" title=" " alt="" coords="160,1235,215,1260"/>
+<area shape="poly" id="edge29_Node000004_Node000028" title=" " alt="" coords="376,1193,215,1242,214,1237,375,1188"/>
+<area shape="rect" id="Node000029" href="$Database__test_8cpp.html#ac41f9df2260b8a15a638ca411eec42fd" title=" " alt="" coords="160,1284,215,1309"/>
+<area shape="poly" id="edge30_Node000004_Node000029" title=" " alt="" coords="403,1197,342,1236,268,1275,216,1293,214,1288,266,1270,340,1231,400,1192"/>
+<area shape="rect" id="Node000030" href="$Database__test_8cpp.html#a33e30599f111f742cffede36a50b6126" title=" " alt="" coords="160,1333,215,1359"/>
+<area shape="poly" id="edge31_Node000004_Node000030" title=" " alt="" coords="413,1199,352,1261,312,1295,268,1324,241,1336,215,1344,214,1338,240,1331,265,1320,309,1291,349,1257,409,1195"/>
+<area shape="rect" id="Node000031" href="$Statement__test_8cpp.html#a63e2038d8a5a80baadfcbd0dbcc7cdee" title=" " alt="" coords="160,1383,215,1408"/>
+<area shape="poly" id="edge33_Node000004_Node000031" title=" " alt="" coords="419,1200,395,1238,361,1285,318,1333,268,1374,242,1386,216,1394,214,1389,240,1381,265,1369,314,1329,356,1282,390,1235,414,1197"/>
+<area shape="rect" id="Node000032" href="$Statement__test_8cpp.html#a89ad0e97aaba4e5de868b62cb4c3ec9f" title=" " alt="" coords="160,1432,215,1457"/>
+<area shape="poly" id="edge34_Node000004_Node000032" title=" " alt="" coords="423,1200,402,1248,368,1308,324,1370,297,1398,268,1423,242,1436,216,1444,214,1439,240,1431,265,1418,294,1394,320,1366,364,1305,397,1245,418,1198"/>
+<area shape="rect" id="Node000033" href="$Statement__test_8cpp.html#ae18865ceffeef70c2895666d67f73ebe" title=" " alt="" coords="160,1481,215,1507"/>
+<area shape="poly" id="edge35_Node000004_Node000033" title=" " alt="" coords="426,1201,407,1257,375,1330,329,1406,301,1441,268,1472,242,1486,216,1494,214,1488,240,1481,265,1468,297,1438,325,1403,370,1328,402,1255,421,1199"/>
+<area shape="rect" id="Node000034" href="$Statement__test_8cpp.html#a399b679a20de3167dcd730e496e304b9" title=" " alt="" coords="160,1531,215,1556"/>
+<area shape="poly" id="edge36_Node000004_Node000034" title=" " alt="" coords="428,1201,412,1266,382,1352,361,1398,335,1443,304,1485,268,1521,242,1536,215,1543,214,1538,240,1531,265,1517,300,1481,331,1440,356,1395,377,1350,407,1264,423,1200"/>
+<area shape="rect" id="Node000035" href="$Statement__test_8cpp.html#a2a858059b83b7f0616326c82d9e9ab54" title=" " alt="" coords="160,1580,215,1605"/>
+<area shape="poly" id="edge37_Node000004_Node000035" title=" " alt="" coords="430,1201,417,1273,389,1373,367,1426,341,1479,308,1528,268,1571,243,1586,216,1593,214,1588,241,1581,265,1567,304,1524,336,1476,363,1424,383,1371,412,1272,425,1200"/>
+<area shape="rect" id="Node000036" href="$Statement__test_8cpp.html#a462bdc092f7d310e7124c074ff8d4172" title=" " alt="" coords="160,1629,215,1655"/>
+<area shape="poly" id="edge38_Node000004_Node000036" title=" " alt="" coords="431,1201,421,1282,395,1394,374,1455,346,1515,311,1571,268,1620,243,1635,215,1642,214,1637,241,1630,265,1616,307,1568,342,1512,369,1453,390,1393,416,1281,426,1200"/>
+<area shape="rect" id="Node000037" href="$Statement__test_8cpp.html#acac5b8718e04dcee4d14f607305b6713" title=" " alt="" coords="160,1679,215,1704"/>
+<area shape="poly" id="edge39_Node000004_Node000037" title=" " alt="" coords="433,1201,425,1289,415,1349,401,1415,380,1483,352,1551,315,1614,268,1669,243,1685,216,1692,214,1687,241,1680,265,1665,311,1611,347,1548,375,1481,396,1414,410,1348,419,1289,427,1200"/>
+<area shape="rect" id="Node000038" href="$Statement__test_8cpp.html#acb784c677d0473c82e8d559325779aaf" title=" " alt="" coords="160,1728,215,1753"/>
+<area shape="poly" id="edge40_Node000004_Node000038" title=" " alt="" coords="434,1200,428,1297,420,1363,407,1435,386,1511,357,1586,319,1656,295,1689,268,1719,243,1734,215,1741,214,1736,241,1730,265,1715,291,1685,314,1654,353,1584,381,1509,402,1434,415,1362,423,1296,428,1200"/>
+<area shape="rect" id="Node000039" href="$Statement__test_8cpp.html#abf1f4095d893032753f0a498c892a72f" title=" " alt="" coords="160,1777,215,1803"/>
+<area shape="poly" id="edge41_Node000004_Node000039" title=" " alt="" coords="428,1201,355,1509,308,1676,287,1735,269,1768,243,1784,215,1791,214,1786,241,1779,265,1764,282,1733,303,1674,350,1507,422,1200"/>
+<area shape="rect" id="Node000040" href="$Statement__test_8cpp.html#a0b29c7632a6178f1c5427f31792e50c8" title=" " alt="" coords="160,1827,215,1852"/>
+<area shape="poly" id="edge42_Node000004_Node000040" title=" " alt="" coords="427,1201,341,1549,294,1732,269,1817,243,1833,216,1840,214,1835,241,1828,265,1814,289,1730,336,1548,422,1200"/>
+<area shape="rect" id="Node000041" href="$Statement__test_8cpp.html#a95e437077289fd31a05e5a4a67d1f098" title=" " alt="" coords="160,1876,215,1901"/>
+<area shape="poly" id="edge43_Node000004_Node000041" title=" " alt="" coords="427,1201,317,1658,310,1719,309,1770,307,1794,301,1817,289,1841,268,1867,243,1883,216,1890,214,1885,241,1878,265,1863,284,1838,296,1815,302,1793,304,1770,304,1719,312,1658,422,1199"/>
+<area shape="rect" id="Node000042" href="$Statement__test_8cpp.html#a141e4118691aa8dfeb8d38310c3bb01e" title=" " alt="" coords="160,1925,215,1951"/>
+<area shape="poly" id="edge44_Node000004_Node000042" title=" " alt="" coords="427,1201,379,1391,317,1658,311,1698,310,1734,313,1796,312,1825,306,1854,292,1884,268,1916,243,1932,215,1939,214,1934,241,1928,265,1912,288,1881,301,1853,307,1825,308,1796,305,1734,306,1698,312,1658,374,1390,421,1199"/>
+<area shape="rect" id="Node000043" href="$Statement__test_8cpp.html#a6c05331ca205696c2c8ef538eb046b99" title=" " alt="" coords="160,1975,215,2000"/>
+<area shape="poly" id="edge45_Node000004_Node000043" title=" " alt="" coords="426,1201,378,1390,317,1658,311,1727,305,1817,294,1904,284,1939,269,1965,244,1982,216,1989,214,1984,241,1977,265,1962,279,1937,289,1903,300,1816,305,1727,312,1658,372,1389,421,1199"/>
+<area shape="rect" id="Node000044" href="$Statement__test_8cpp.html#a49f3cc056fd72cf6b3274406dc23dc3b" title=" " alt="" coords="160,2024,215,2049"/>
+<area shape="poly" id="edge46_Node000004_Node000044" title=" " alt="" coords="426,1201,377,1390,345,1523,317,1658,311,1738,307,1842,296,1943,285,1984,269,2014,257,2024,243,2031,215,2038,214,2033,241,2026,254,2020,265,2011,280,1982,291,1942,302,1842,306,1738,312,1658,340,1521,371,1389,421,1199"/>
+<area shape="rect" id="Node000045" href="$classSQLite_1_1Transaction.html#a2c18ffe14d32584c88ea83a72243d412" title="Begins the SQLite transaction using the default transaction behavior." alt="" coords="114,2074,261,2114"/>
+<area shape="poly" id="edge48_Node000004_Node000045" title=" " alt="" coords="426,1201,376,1390,345,1522,317,1658,311,1749,308,1866,304,1926,298,1981,286,2029,269,2064,256,2076,252,2072,265,2060,281,2027,292,1981,299,1926,303,1866,305,1748,312,1658,340,1521,371,1389,421,1199"/>
+<area shape="rect" id="Node000046" href="$classSQLite_1_1Transaction.html#a3968d58dc2b7d4dd9560df1f7f1aecf1" title="Begins the SQLite transaction with the specified behavior." alt="" coords="114,2138,261,2178"/>
+<area shape="poly" id="edge49_Node000004_Node000046" title=" " alt="" coords="426,1201,375,1390,344,1522,317,1658,313,1704,311,1763,310,1899,307,1968,301,2032,288,2087,269,2128,256,2140,253,2136,265,2124,283,2085,295,2032,302,1968,305,1899,306,1763,307,1704,312,1658,339,1521,370,1389,421,1199"/>
+<area shape="rect" id="Node000047" href="$classSQLite_1_1Transaction.html#aa8acc4eec795c393e267891d201925f5" title="Safely rollback the transaction if it has not been committed." alt="" coords="114,55,261,95"/>
+<area shape="poly" id="edge50_Node000004_Node000047" title=" " alt="" coords="422,1149,372,920,340,756,312,588,306,482,305,344,302,275,295,210,283,156,265,116,245,97,249,94,269,112,288,154,300,209,307,274,310,344,312,481,317,587,346,755,377,918,427,1148"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="100,177,60,169,61,164,101,172"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="125,218,109,224,61,245,59,240,107,220,123,213"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="101,456,60,448,61,443,102,451"/>
+<area shape="poly" id="edge12_Node000012_Node000007" title=" " alt="" coords="100,257,60,257,60,251,100,251"/>
+<area shape="poly" id="edge52_Node000048_Node000025" title=" " alt="" coords="338,1693,317,1709,305,1726,297,1748,289,1805,288,1873,292,1947,295,2022,295,2091,288,2149,280,2173,269,2192,257,2202,244,2209,216,2217,214,2211,242,2204,254,2198,265,2188,275,2171,283,2148,290,2090,290,2022,286,1947,283,1873,284,1805,292,1747,301,1724,313,1706,335,1689"/>
+<area shape="poly" id="edge55_Node000051_Node000025" title=" " alt="" coords="332,1796,317,1808,298,1831,286,1855,279,1878,276,1901,280,1948,291,1995,302,2043,307,2092,304,2117,298,2142,286,2167,269,2192,257,2202,243,2209,215,2216,214,2211,242,2204,254,2198,265,2188,282,2164,293,2140,299,2116,301,2092,297,2044,286,1997,275,1949,271,1901,274,1877,281,1853,294,1828,313,1804,329,1791"/>
+</map>

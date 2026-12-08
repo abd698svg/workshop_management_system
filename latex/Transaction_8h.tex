@@ -1,0 +1,51 @@
+\doxysection{build/\+\_\+deps/sqlitecpp-\/src/include/\+SQLite\+Cpp/\+Transaction.h File Reference}
+\hypertarget{Transaction_8h}{}\label{Transaction_8h}\index{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/Transaction.h@{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/Transaction.h}}
+
+
+A Transaction is way to group multiple SQL statements into an atomic secured operation.  
+
+
+{\ttfamily \#include $<$SQLite\+Cpp/\+SQLite\+Cpp\+Export.\+h$>$}\newline
+{\ttfamily \#include $<$SQLite\+Cpp/\+Exception.\+h$>$}\newline
+Include dependency graph for Transaction.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Transaction_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{Transaction_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classSQLite_1_1Transaction}{SQLite\+::\+Transaction}}
+\begin{DoxyCompactList}\small\item\em RAII encapsulation of a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Transaction}{Transaction}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespaceSQLite}{SQLite}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{namespaceSQLite_ac727ca038a8b27d44209b6dc6766b82a}{SQLite\+::\+Transaction\+Behavior}} \{ \mbox{\hyperlink{namespaceSQLite_ac727ca038a8b27d44209b6dc6766b82aae3d9a2ed4146353ae729818f8bcc329d}{SQLite\+::\+DEFERRED}}
+, \mbox{\hyperlink{namespaceSQLite_ac727ca038a8b27d44209b6dc6766b82aae35884a2445bc4ae2df52f188763273c}{SQLite\+::\+IMMEDIATE}}
+, \mbox{\hyperlink{namespaceSQLite_ac727ca038a8b27d44209b6dc6766b82aaf45c3a0bb3687ed8e221253b3fd4a2ce}{SQLite\+::\+EXCLUSIVE}}
+ \}
+\begin{DoxyCompactList}\small\item\em Transaction behaviors when opening an \doxylink{namespaceSQLite}{SQLite} transaction. Names correspond directly to the behavior. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A Transaction is way to group multiple SQL statements into an atomic secured operation. 
+
+Copyright (c) 2012-\/2023 Sebastien Rombauts (\href{mailto:sebastien.rombauts@gmail.com}{\texttt{ sebastien.\+rombauts@gmail.\+com}})
+
+Distributed under the MIT License (MIT) (See accompanying file LICENSE.\+txt or copy at \href{http://opensource.org/licenses/MIT}{\texttt{ http\+://opensource.\+org/licenses/\+MIT}}) 

@@ -1,0 +1,21 @@
+<map id="build/_deps/sqlitecpp&#45;src/include/SQLiteCpp/VariadicBind.h" name="build/_deps/sqlitecpp&#45;src/include/SQLiteCpp/VariadicBind.h">
+<area shape="rect" id="Node000001" title="Convenience function for Statement::bind(...)" alt="" coords="353,5,521,60"/>
+<area shape="rect" id="Node000002" href="$Statement_8h.html" title="A prepared SQLite Statement is a compiled SQL query ready to be executed, pointing to a row of result..." alt="" coords="350,108,523,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="439,60,439,94,434,94,434,60"/>
+<area shape="rect" id="Node000003" href="$SQLiteCppExport_8h.html" title="File with macros needed in the generation of Windows DLLs." alt="" coords="5,255,220,280"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="350,126,305,132,257,143,209,159,166,183,140,212,124,243,119,241,136,208,163,179,207,154,255,137,304,127,350,121"/>
+<area shape="rect" id="Node000004" href="$Exception_8h.html" title="Encapsulation of the error message from SQLite3 on a std::runtime_error." alt="" coords="177,181,347,207"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="410,136,304,178,302,174,408,131"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="355,255,414,280"/>
+<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="434,135,414,182,394,242,389,240,409,180,429,133"/>
+<area shape="rect" id="Node000007" href="$Utils_8h.html" title="Definition of the SQLITECPP_PURE_FUNC macro." alt="" coords="423,181,557,207"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="448,132,475,169,471,172,443,135"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="582,181,633,207"/>
+<area shape="poly" id="edge9_Node000002_Node000008" title=" " alt="" coords="465,131,570,174,568,179,463,136"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="657,181,734,207"/>
+<area shape="poly" id="edge10_Node000002_Node000009" title=" " alt="" coords="479,131,644,176,643,181,478,136"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="239,209,151,251,148,246,237,204"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="244,255,331,280"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="269,206,281,241,276,243,264,208"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="283,204,354,245,352,250,280,209"/>
+</map>

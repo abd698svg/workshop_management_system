@@ -1,0 +1,9 @@
+<map id="sqlite3_backup_pagecount" name="sqlite3_backup_pagecount">
+<area shape="rect" id="Node000001" title=" " alt="" coords="335,31,529,56"/>
+<area shape="rect" id="Node000002" href="$classSQLite_1_1Backup.html#aaf3783a2a138d55845b7d8dd0e3abc25" title="Return the total number of pages in the source database as of the most recent call to executeStep()." alt="" coords="108,23,287,63"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="321,46,287,46,287,41,321,41"/>
+<area shape="rect" id="Node000003" href="$Backup__test_8cpp.html#a42933950dc7e6f9d5609996b94735975" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,30,60,25,61,19,95,25"/>
+<area shape="rect" id="Node000004" href="$Backup__test_8cpp.html#ad71e6935c7346986d9e2238f15777cea" title=" " alt="" coords="5,55,60,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="95,61,61,66,60,61,94,56"/>
+</map>

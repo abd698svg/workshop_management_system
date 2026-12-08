@@ -1,0 +1,46 @@
+\doxysection{Variadic\+Bind.\+h}
+\hypertarget{VariadicBind_8h_source}{}\label{VariadicBind_8h_source}\index{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/VariadicBind.h@{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/VariadicBind.h}}
+\mbox{\hyperlink{VariadicBind_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{Statement_8h}{SQLiteCpp/Statement.h}}>}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#if\ (\_\_cplusplus\ >=\ 201402L)\ ||\ (\ defined(\_MSC\_VER)\ \&\&\ (\_MSC\_VER\ >=\ 1900)\ )\ }\textcolor{comment}{//\ c++14:\ Visual\ Studio\ 2015}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <tuple>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ c++14}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ <utility>}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ <initializer\_list>}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceSQLite}{SQLite}}}
+\DoxyCodeLine{00026\ \{}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00047\ \textcolor{keyword}{template}<\textcolor{keyword}{class\ }...Args>}
+\DoxyCodeLine{00048\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(\mbox{\hyperlink{classSQLite_1_1Statement}{SQLite::Statement}}\&\ query,\ \textcolor{keyword}{const}\ Args\&\ ...\ args)}
+\DoxyCodeLine{00049\ \{}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{int}\ pos\ =\ 0;}
+\DoxyCodeLine{00051\ \ \ \ \ (void)std::initializer\_list<int>\{}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ ((void)query.\mbox{\hyperlink{classSQLite_1_1Statement_a7f5a466f1a3de91de4ddcc259ce8c495}{bind}}(++pos,\ std::forward<\textcolor{keyword}{decltype}(args)>(args)),\ 0)...}
+\DoxyCodeLine{00053\ \ \ \ \ \};}
+\DoxyCodeLine{00054\ \}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#if\ (\_\_cplusplus\ >=\ 201402L)\ ||\ (\ defined(\_MSC\_VER)\ \&\&\ (\_MSC\_VER\ >=\ 1900)\ )\ }\textcolor{comment}{//\ c++14:\ Visual\ Studio\ 2015}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00075\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ ...\ \mbox{\hyperlink{namespacetesting_a29eec4c1aba59e52881d8eb38cece83c}{Types}}>}
+\DoxyCodeLine{00076\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(\mbox{\hyperlink{classSQLite_1_1Statement}{SQLite::Statement}}\&\ query,\ \textcolor{keyword}{const}\ std::tuple<Types...>\ \&tuple)}
+\DoxyCodeLine{00077\ \{}
+\DoxyCodeLine{00078\ \ \ \ \ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(query,\ tuple,\ std::index\_sequence\_for<Types...>());}
+\DoxyCodeLine{00079\ \}}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00091\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ ...\ \mbox{\hyperlink{namespacetesting_a29eec4c1aba59e52881d8eb38cece83c}{Types}},\ std::size\_t\ ...\ Indices>}
+\DoxyCodeLine{00092\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(\mbox{\hyperlink{classSQLite_1_1Statement}{SQLite::Statement}}\&\ query,\ \textcolor{keyword}{const}\ std::tuple<Types...>\ \&tuple,\ std::index\_sequence<Indices...>)}
+\DoxyCodeLine{00093\ \{}
+\DoxyCodeLine{00094\ \ \ \ \ \mbox{\hyperlink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind}}(query,\ std::get<Indices>(tuple)...);}
+\DoxyCodeLine{00095\ \}}
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ c++14}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \}\ \textcolor{comment}{//\ namespace\ SQLite}}
+
+\end{DoxyCode}

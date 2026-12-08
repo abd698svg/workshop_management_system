@@ -1,0 +1,19 @@
+<map id="build/_deps/sqlitecpp&#45;src/include/SQLiteCpp/Statement.h" name="build/_deps/sqlitecpp&#45;src/include/SQLiteCpp/Statement.h">
+<area shape="rect" id="Node000001" title="A prepared SQLite Statement is a compiled SQL query ready to be executed, pointing to a row of result..." alt="" coords="353,5,521,60"/>
+<area shape="rect" id="Node000002" href="$SQLiteCppExport_8h.html" title="File with macros needed in the generation of Windows DLLs." alt="" coords="5,181,220,207"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="353,43,307,52,258,65,210,84,166,110,141,138,124,170,119,167,136,135,163,106,208,79,256,60,306,46,352,38"/>
+<area shape="rect" id="Node000003" href="$Exception_8h.html" title="Encapsulation of the error message from SQLite3 on a std::runtime_error." alt="" coords="177,108,347,133"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="384,62,299,104,296,100,382,58"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="355,181,414,207"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="430,61,414,109,395,169,390,167,409,107,425,59"/>
+<area shape="rect" id="Node000006" href="$Utils_8h.html" title="Definition of the SQLITECPP_PURE_FUNC macro." alt="" coords="423,108,557,133"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="455,59,478,95,473,98,451,61"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="582,108,633,133"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="490,58,573,99,571,104,488,62"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="657,108,734,133"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="517,58,649,101,647,106,515,63"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="239,136,151,178,148,173,237,131"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="244,181,331,207"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="269,133,281,168,276,169,264,135"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="283,131,354,172,352,177,280,136"/>
+</map>

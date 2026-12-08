@@ -1,0 +1,5 @@
+<map id="SQLite::Statement::getErrorMsg" name="SQLite::Statement::getErrorMsg">
+<area shape="rect" id="Node000001" title="Return UTF&#45;8 encoded English language explanation of the most recent failed API call (if any)." alt="" coords="5,5,153,45"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#ae0d58565fa198e724fc2bb5381b3299f" title=" " alt="" coords="201,13,320,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,23,187,23,187,28,153,28"/>
+</map>

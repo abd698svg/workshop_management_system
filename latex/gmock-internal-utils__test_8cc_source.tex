@@ -1,0 +1,771 @@
+\doxysection{gmock-\/internal-\/utils\+\_\+test.cc}
+\hypertarget{gmock-internal-utils__test_8cc_source}{}\label{gmock-internal-utils__test_8cc_source}\index{build/\_deps/sqlitecpp-\/src/googletest/googlemock/test/gmock-\/internal-\/utils\_test.cc@{build/\_deps/sqlitecpp-\/src/googletest/googlemock/test/gmock-\/internal-\/utils\_test.cc}}
+\mbox{\hyperlink{gmock-internal-utils__test_8cc}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2007,\ Google\ Inc.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ All\ rights\ reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ \ \ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ copyright\ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ in\ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ distribution.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ \ \ \ \ *\ Neither\ the\ name\ of\ Google\ Inc.\ nor\ the\ names\ of\ its}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived\ from}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ "{}AS\ IS"{}\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ LIMITED\ TO,\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ A\ PARTICULAR\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ OWNER\ OR\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ SPECIAL,\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ LIMITED\ TO,\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,}}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY}}
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT}}
+\DoxyCodeLine{00027\ \textcolor{comment}{//\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE}}
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{comment}{//\ Google\ Mock\ -\/\ a\ framework\ for\ writing\ C++\ mock\ classes.}}
+\DoxyCodeLine{00031\ \textcolor{comment}{//}}
+\DoxyCodeLine{00032\ \textcolor{comment}{//\ This\ file\ tests\ the\ internal\ utilities.}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gmock-internal-utils_8h}{gmock/internal/gmock-\/internal-\/utils.h}}"{}}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#include\ <stdlib.h>}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gmock_8h}{gmock/gmock.h}}"{}}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gmock-port_8h}{gmock/internal/gmock-\/port.h}}"{}}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gtest-spi_8h}{gtest/gtest-\/spi.h}}"{}}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gtest_8h}{gtest/gtest.h}}"{}}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{comment}{//\ Indicates\ that\ this\ translation\ unit\ is\ part\ of\ Google\ Test's}}
+\DoxyCodeLine{00051\ \textcolor{comment}{//\ implementation.\ \ It\ must\ come\ before\ gtest-\/internal-\/inl.h\ is}}
+\DoxyCodeLine{00052\ \textcolor{comment}{//\ included,\ or\ there\ will\ be\ a\ compiler\ error.\ \ This\ trick\ is\ to}}
+\DoxyCodeLine{00053\ \textcolor{comment}{//\ prevent\ a\ user\ from\ accidentally\ including\ gtest-\/internal-\/inl.h\ in}}
+\DoxyCodeLine{00054\ \textcolor{comment}{//\ their\ code.}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#define\ GTEST\_IMPLEMENTATION\_\ 1}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gtest-internal-inl_8h}{src/gtest-\/internal-\/inl.h}}"{}}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#undef\ GTEST\_IMPLEMENTATION\_}}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#if\ GTEST\_OS\_CYGWIN}}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#include\ <sys/types.h>}\ \ \textcolor{comment}{//\ For\ ssize\_t.\ NOLINT}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceproto2}{proto2}}\ \{}
+\DoxyCodeLine{00064\ \textcolor{keyword}{class\ }Message;}
+\DoxyCodeLine{00065\ \}\ \ \textcolor{comment}{//\ namespace\ proto2}}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacetesting}{testing}}\ \{}
+\DoxyCodeLine{00068\ \textcolor{keyword}{namespace\ }internal\ \{}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \textcolor{keyword}{namespace\ }\{}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{JoinAsKeyValueTupleTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{JoinsEmptyTuple}})\ \{}
+\DoxyCodeLine{00073\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_ac75a9353286d1b50c872ea2b195f3b4a}{JoinAsKeyValueTuple}}(\{\},\ \mbox{\hyperlink{namespacetesting_1_1internal_a0bc587b0c4e6a800cdff5c014b0fe90a}{Strings}}()));}
+\DoxyCodeLine{00074\ \}}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{JoinAsKeyValueTupleTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{JoinsOneTuple}})\ \{}
+\DoxyCodeLine{00077\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}(a:\ 1)"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_ac75a9353286d1b50c872ea2b195f3b4a}{JoinAsKeyValueTuple}}(\{\textcolor{stringliteral}{"{}a"{}}\},\ \{\textcolor{stringliteral}{"{}1"{}}\}));}
+\DoxyCodeLine{00078\ \}}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{JoinAsKeyValueTupleTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{JoinsTwoTuple}})\ \{}
+\DoxyCodeLine{00081\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}(a:\ 1,\ b:\ 2)"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_ac75a9353286d1b50c872ea2b195f3b4a}{JoinAsKeyValueTuple}}(\{\textcolor{stringliteral}{"{}a"{}},\ \textcolor{stringliteral}{"{}b"{}}\},\ \{\textcolor{stringliteral}{"{}1"{}},\ \textcolor{stringliteral}{"{}2"{}}\}));}
+\DoxyCodeLine{00082\ \}}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{JoinAsKeyValueTupleTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{JoinsTenTuple}})\ \{}
+\DoxyCodeLine{00085\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}(a:\ 1,\ b:\ 2,\ c:\ 3,\ d:\ 4,\ e:\ 5,\ f:\ 6,\ g:\ 7,\ h:\ 8,\ i:\ 9,\ j:\ 10)"{}},}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_ac75a9353286d1b50c872ea2b195f3b4a}{JoinAsKeyValueTuple}}(\{\textcolor{stringliteral}{"{}a"{}},\ \textcolor{stringliteral}{"{}b"{}},\ \textcolor{stringliteral}{"{}c"{}},\ \textcolor{stringliteral}{"{}d"{}},\ \textcolor{stringliteral}{"{}e"{}},\ \textcolor{stringliteral}{"{}f"{}},\ \textcolor{stringliteral}{"{}g"{}},\ \textcolor{stringliteral}{"{}h"{}},\ \textcolor{stringliteral}{"{}i"{}},\ \textcolor{stringliteral}{"{}j"{}}\},}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}1"{}},\ \textcolor{stringliteral}{"{}2"{}},\ \textcolor{stringliteral}{"{}3"{}},\ \textcolor{stringliteral}{"{}4"{}},\ \textcolor{stringliteral}{"{}5"{}},\ \textcolor{stringliteral}{"{}6"{}},\ \textcolor{stringliteral}{"{}7"{}},\ \textcolor{stringliteral}{"{}8"{}},\ \textcolor{stringliteral}{"{}9"{}},\ \textcolor{stringliteral}{"{}10"{}}\}));}
+\DoxyCodeLine{00089\ \}}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ConvertIdentifierNameToWordsTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WorksWhenNameContainsNoWord}})\ \{}
+\DoxyCodeLine{00092\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{ConvertIdentifierNameToWords}}(\textcolor{stringliteral}{"{}"{}}));}
+\DoxyCodeLine{00093\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{ConvertIdentifierNameToWords}}(\textcolor{stringliteral}{"{}\_"{}}));}
+\DoxyCodeLine{00094\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{ConvertIdentifierNameToWords}}(\textcolor{stringliteral}{"{}\_\_"{}}));}
+\DoxyCodeLine{00095\ \}}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ConvertIdentifierNameToWordsTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WorksWhenNameContainsDigits}})\ \{}
+\DoxyCodeLine{00098\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}1"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{ConvertIdentifierNameToWords}}(\textcolor{stringliteral}{"{}\_1"{}}));}
+\DoxyCodeLine{00099\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}2"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{ConvertIdentifierNameToWords}}(\textcolor{stringliteral}{"{}2\_"{}}));}
+\DoxyCodeLine{00100\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}34"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{ConvertIdentifierNameToWords}}(\textcolor{stringliteral}{"{}\_34\_"{}}));}
+\DoxyCodeLine{00101\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}34\ 56"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{ConvertIdentifierNameToWords}}(\textcolor{stringliteral}{"{}\_34\_56"{}}));}
+\DoxyCodeLine{00102\ \}}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ConvertIdentifierNameToWordsTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WorksWhenNameContainsCamelCaseWords}})\ \{}
+\DoxyCodeLine{00105\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}a\ big\ word"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{ConvertIdentifierNameToWords}}(\textcolor{stringliteral}{"{}ABigWord"{}}));}
+\DoxyCodeLine{00106\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo\ bar"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{ConvertIdentifierNameToWords}}(\textcolor{stringliteral}{"{}FooBar"{}}));}
+\DoxyCodeLine{00107\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{ConvertIdentifierNameToWords}}(\textcolor{stringliteral}{"{}Foo\_"{}}));}
+\DoxyCodeLine{00108\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo\ bar"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{ConvertIdentifierNameToWords}}(\textcolor{stringliteral}{"{}\_Foo\_Bar\_"{}}));}
+\DoxyCodeLine{00109\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo\ and\ bar"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{ConvertIdentifierNameToWords}}(\textcolor{stringliteral}{"{}\_Foo\_\_And\_Bar"{}}));}
+\DoxyCodeLine{00110\ \}}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ConvertIdentifierNameToWordsTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WorksWhenNameContains\_SeparatedWords}})\ \{}
+\DoxyCodeLine{00113\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo\ bar"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{ConvertIdentifierNameToWords}}(\textcolor{stringliteral}{"{}foo\_bar"{}}));}
+\DoxyCodeLine{00114\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{ConvertIdentifierNameToWords}}(\textcolor{stringliteral}{"{}\_foo\_"{}}));}
+\DoxyCodeLine{00115\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo\ bar"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{ConvertIdentifierNameToWords}}(\textcolor{stringliteral}{"{}\_foo\_bar\_"{}}));}
+\DoxyCodeLine{00116\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo\ and\ bar"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{ConvertIdentifierNameToWords}}(\textcolor{stringliteral}{"{}\_foo\_\_and\_bar"{}}));}
+\DoxyCodeLine{00117\ \}}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ConvertIdentifierNameToWordsTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WorksWhenNameIsMixture}})\ \{}
+\DoxyCodeLine{00120\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo\ bar\ 123"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{ConvertIdentifierNameToWords}}(\textcolor{stringliteral}{"{}Foo\_bar123"{}}));}
+\DoxyCodeLine{00121\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}chapter\ 11\ section\ 1"{}},}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{ConvertIdentifierNameToWords}}(\textcolor{stringliteral}{"{}\_Chapter11Section\_1\_"{}}));}
+\DoxyCodeLine{00123\ \}}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GetRawPointerTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WorksForSmartPointers}})\ \{}
+\DoxyCodeLine{00126\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{raw\_p1}}\ =\ \textcolor{keyword}{new}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}}(\textcolor{charliteral}{'a'});\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00127\ \ \ \textcolor{keyword}{const}\ std::unique\_ptr<const\ char>\ p1(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{raw\_p1}});}
+\DoxyCodeLine{00128\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{raw\_p1}},\ \mbox{\hyperlink{namespacetesting_1_1internal_ad5e7c706ea3ebdffa1429cf3677062bd}{GetRawPointer}}(p1));}
+\DoxyCodeLine{00129\ \ \ \textcolor{keywordtype}{double}*\ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{raw\_p2}}\ =\ \textcolor{keyword}{new}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{double}}(2.5);\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00130\ \ \ \textcolor{keyword}{const}\ std::shared\_ptr<double>\ p2(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{raw\_p2}});}
+\DoxyCodeLine{00131\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{raw\_p2}},\ \mbox{\hyperlink{namespacetesting_1_1internal_ad5e7c706ea3ebdffa1429cf3677062bd}{GetRawPointer}}(p2));}
+\DoxyCodeLine{00132\ \}}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GetRawPointerTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WorksForRawPointers}})\ \{}
+\DoxyCodeLine{00135\ \ \ \textcolor{keywordtype}{int}*\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_a6bc6b007533335efe02bafff799ec64c}{p}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00136\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\textcolor{keyword}{nullptr}\ ==\ \mbox{\hyperlink{namespacetesting_1_1internal_ad5e7c706ea3ebdffa1429cf3677062bd}{GetRawPointer}}(\mbox{\hyperlink{gmock-matchers-containers__test_8cc_a6bc6b007533335efe02bafff799ec64c}{p}}));}
+\DoxyCodeLine{00137\ \ \ \textcolor{keywordtype}{int}\ n\ =\ 1;}
+\DoxyCodeLine{00138\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\&n,\ \mbox{\hyperlink{namespacetesting_1_1internal_ad5e7c706ea3ebdffa1429cf3677062bd}{GetRawPointer}}(\&n));}
+\DoxyCodeLine{00139\ \}}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00141\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GetRawPointerTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WorksForStdReferenceWrapper}})\ \{}
+\DoxyCodeLine{00142\ \ \ \textcolor{keywordtype}{int}\ n\ =\ 1;}
+\DoxyCodeLine{00143\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\&n,\ \mbox{\hyperlink{namespacetesting_1_1internal_ad5e7c706ea3ebdffa1429cf3677062bd}{GetRawPointer}}(std::ref(n)));}
+\DoxyCodeLine{00144\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\&n,\ \mbox{\hyperlink{namespacetesting_1_1internal_ad5e7c706ea3ebdffa1429cf3677062bd}{GetRawPointer}}(std::cref(n)));}
+\DoxyCodeLine{00145\ \}}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \textcolor{comment}{//\ Tests\ KindOf<T>.}}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBase}{Base}}\ \{\};}
+\DoxyCodeLine{00150\ \textcolor{keyword}{class\ }Derived\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classBase}{Base}}\ \{\};}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00152\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{KindOfTest}},\ \mbox{\hyperlink{structBool}{Bool}})\ \{}
+\DoxyCodeLine{00153\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a3af2191917fb1796599139b3615302fe}{kBool}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\textcolor{keywordtype}{bool}));\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00154\ \}}
+\DoxyCodeLine{00155\ }
+\DoxyCodeLine{00156\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{KindOfTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Integer}})\ \{}
+\DoxyCodeLine{00157\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\textcolor{keywordtype}{char}));\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00158\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{char}));\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00159\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}));\ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00160\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\textcolor{keywordtype}{short}));\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00161\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}));\ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00162\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\textcolor{keywordtype}{int}));\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00163\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}));\ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00164\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\textcolor{keywordtype}{long}));\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00165\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}));\ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00166\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}));\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00167\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}));\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00168\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\textcolor{keywordtype}{wchar\_t}));\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00169\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\textcolor{keywordtype}{size\_t}));\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00170\ \textcolor{preprocessor}{\#if\ GTEST\_OS\_LINUX\ ||\ GTEST\_OS\_MAC\ ||\ GTEST\_OS\_CYGWIN}}
+\DoxyCodeLine{00171\ \ \ \textcolor{comment}{//\ ssize\_t\ is\ not\ defined\ on\ Windows\ and\ possibly\ some\ other\ OSes.}}
+\DoxyCodeLine{00172\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ssize\_t}}));\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00173\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00174\ \}}
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00176\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{KindOfTest}},\ FloatingPoint)\ \{}
+\DoxyCodeLine{00177\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686acdce59b8c136926ace18aa9c2995878d}{kFloatingPoint}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\textcolor{keywordtype}{float}));\ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00178\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686acdce59b8c136926ace18aa9c2995878d}{kFloatingPoint}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\textcolor{keywordtype}{double}));\ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00179\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686acdce59b8c136926ace18aa9c2995878d}{kFloatingPoint}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}));\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00180\ \}}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00182\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{KindOfTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Other}})\ \{}
+\DoxyCodeLine{00183\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686ad47f29150ab7a9ec8ce2491f44537347}{kOther}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\textcolor{keywordtype}{void}*));\ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00184\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686ad47f29150ab7a9ec8ce2491f44537347}{kOther}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\textcolor{keywordtype}{char}**));\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00185\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686ad47f29150ab7a9ec8ce2491f44537347}{kOther}},\ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\mbox{\hyperlink{classBase}{Base}}));\ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00186\ \}}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \textcolor{comment}{//\ Tests\ LosslessArithmeticConvertible<T,\ U>.}}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00190\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LosslessArithmeticConvertibleTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{BoolToBool}})\ \{}
+\DoxyCodeLine{00191\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((LosslessArithmeticConvertible<bool,\ bool>::value));}
+\DoxyCodeLine{00192\ \}}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00194\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LosslessArithmeticConvertibleTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{BoolToInteger}})\ \{}
+\DoxyCodeLine{00195\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((LosslessArithmeticConvertible<bool,\ char>::value));}
+\DoxyCodeLine{00196\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((LosslessArithmeticConvertible<bool,\ int>::value));}
+\DoxyCodeLine{00197\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ (LosslessArithmeticConvertible<bool,\ unsigned\ long>::value));\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00199\ \}}
+\DoxyCodeLine{00200\ }
+\DoxyCodeLine{00201\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LosslessArithmeticConvertibleTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{BoolToFloatingPoint}})\ \{}
+\DoxyCodeLine{00202\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((LosslessArithmeticConvertible<bool,\ float>::value));}
+\DoxyCodeLine{00203\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((LosslessArithmeticConvertible<bool,\ double>::value));}
+\DoxyCodeLine{00204\ \}}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00206\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LosslessArithmeticConvertibleTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IntegerToBool}})\ \{}
+\DoxyCodeLine{00207\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}((LosslessArithmeticConvertible<unsigned\ char,\ bool>::value));}
+\DoxyCodeLine{00208\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}((LosslessArithmeticConvertible<int,\ bool>::value));}
+\DoxyCodeLine{00209\ \}}
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00211\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LosslessArithmeticConvertibleTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IntegerToInteger}})\ \{}
+\DoxyCodeLine{00212\ \ \ \textcolor{comment}{//\ Unsigned\ =>\ larger\ signed\ is\ fine.}}
+\DoxyCodeLine{00213\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((LosslessArithmeticConvertible<unsigned\ char,\ int>::value));}
+\DoxyCodeLine{00214\ }
+\DoxyCodeLine{00215\ \ \ \textcolor{comment}{//\ Unsigned\ =>\ larger\ unsigned\ is\ fine.}}
+\DoxyCodeLine{00216\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((\mbox{\hyperlink{namespacetesting_1_1internal_aaf1492f6584dbc5074fe93eec2e99704}{LosslessArithmeticConvertible}}<\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short},}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{uint64\_t}}>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00218\ }
+\DoxyCodeLine{00219\ \ \ \textcolor{comment}{//\ Signed\ =>\ unsigned\ is\ not\ fine.}}
+\DoxyCodeLine{00220\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ (LosslessArithmeticConvertible<short,\ uint64\_t>::value));\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00222\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}((\mbox{\hyperlink{namespacetesting_1_1internal_aaf1492f6584dbc5074fe93eec2e99704}{LosslessArithmeticConvertible}}<\textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{char},}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00225\ \ \ \textcolor{comment}{//\ Same\ size\ and\ same\ signedness:\ fine\ too.}}
+\DoxyCodeLine{00226\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ (LosslessArithmeticConvertible<unsigned\ char,\ unsigned\ char>::value));}
+\DoxyCodeLine{00228\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((LosslessArithmeticConvertible<int,\ int>::value));}
+\DoxyCodeLine{00229\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((LosslessArithmeticConvertible<wchar\_t,\ wchar\_t>::value));}
+\DoxyCodeLine{00230\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((\mbox{\hyperlink{namespacetesting_1_1internal_aaf1492f6584dbc5074fe93eec2e99704}{LosslessArithmeticConvertible}}<\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long},}
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00232\ }
+\DoxyCodeLine{00233\ \ \ \textcolor{comment}{//\ Same\ size,\ different\ signedness:\ not\ fine.}}
+\DoxyCodeLine{00234\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ (LosslessArithmeticConvertible<unsigned\ char,\ signed\ char>::value));}
+\DoxyCodeLine{00236\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}((LosslessArithmeticConvertible<int,\ unsigned\ int>::value));}
+\DoxyCodeLine{00237\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}((LosslessArithmeticConvertible<uint64\_t,\ int64\_t>::value));}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00239\ \ \ \textcolor{comment}{//\ Larger\ size\ =>\ smaller\ size\ is\ not\ fine.}}
+\DoxyCodeLine{00240\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}((LosslessArithmeticConvertible<long,\ char>::value));\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00241\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}((LosslessArithmeticConvertible<int,\ signed\ char>::value));}
+\DoxyCodeLine{00242\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}((LosslessArithmeticConvertible<int64\_t,\ unsigned\ int>::value));}
+\DoxyCodeLine{00243\ \}}
+\DoxyCodeLine{00244\ }
+\DoxyCodeLine{00245\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LosslessArithmeticConvertibleTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IntegerToFloatingPoint}})\ \{}
+\DoxyCodeLine{00246\ \ \ \textcolor{comment}{//\ Integers\ cannot\ be\ losslessly\ converted\ to\ floating-\/points,\ as}}
+\DoxyCodeLine{00247\ \ \ \textcolor{comment}{//\ the\ format\ of\ the\ latter\ is\ implementation-\/defined.}}
+\DoxyCodeLine{00248\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}((LosslessArithmeticConvertible<char,\ float>::value));}
+\DoxyCodeLine{00249\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}((LosslessArithmeticConvertible<int,\ double>::value));}
+\DoxyCodeLine{00250\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ (LosslessArithmeticConvertible<short,\ long\ double>::value));\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00252\ \}}
+\DoxyCodeLine{00253\ }
+\DoxyCodeLine{00254\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LosslessArithmeticConvertibleTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FloatingPointToBool}})\ \{}
+\DoxyCodeLine{00255\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}((LosslessArithmeticConvertible<float,\ bool>::value));}
+\DoxyCodeLine{00256\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}((LosslessArithmeticConvertible<double,\ bool>::value));}
+\DoxyCodeLine{00257\ \}}
+\DoxyCodeLine{00258\ }
+\DoxyCodeLine{00259\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LosslessArithmeticConvertibleTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FloatingPointToInteger}})\ \{}
+\DoxyCodeLine{00260\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}((LosslessArithmeticConvertible<float,\ long>::value));\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00261\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}((LosslessArithmeticConvertible<double,\ int64\_t>::value));}
+\DoxyCodeLine{00262\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}((LosslessArithmeticConvertible<long\ double,\ int>::value));}
+\DoxyCodeLine{00263\ \}}
+\DoxyCodeLine{00264\ }
+\DoxyCodeLine{00265\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LosslessArithmeticConvertibleTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FloatingPointToFloatingPoint}})\ \{}
+\DoxyCodeLine{00266\ \ \ \textcolor{comment}{//\ Smaller\ size\ =>\ larger\ size\ is\ fine.}}
+\DoxyCodeLine{00267\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((LosslessArithmeticConvertible<float,\ double>::value));}
+\DoxyCodeLine{00268\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((LosslessArithmeticConvertible<float,\ long\ double>::value));}
+\DoxyCodeLine{00269\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((LosslessArithmeticConvertible<double,\ long\ double>::value));}
+\DoxyCodeLine{00270\ }
+\DoxyCodeLine{00271\ \ \ \textcolor{comment}{//\ Same\ size:\ fine.}}
+\DoxyCodeLine{00272\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((LosslessArithmeticConvertible<float,\ float>::value));}
+\DoxyCodeLine{00273\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((LosslessArithmeticConvertible<double,\ double>::value));}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00275\ \ \ \textcolor{comment}{//\ Larger\ size\ =>\ smaller\ size\ is\ not\ fine.}}
+\DoxyCodeLine{00276\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}((LosslessArithmeticConvertible<double,\ float>::value));}
+\DoxyCodeLine{00277\ \ \ \mbox{\hyperlink{gtest-port_8h_a69b0cadb05bf2a1ef96151243c6b6241}{GTEST\_INTENTIONAL\_CONST\_COND\_PUSH\_}}()}
+\DoxyCodeLine{00278\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{if}}\ (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{sizeof}}(\textcolor{keywordtype}{double})\ ==\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{sizeof}}(\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}))\ \{\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00279\ \ \ \ \ \mbox{\hyperlink{gtest-port_8h_ad115e2c466f7e8a32f1cf23ef2e5f220}{GTEST\_INTENTIONAL\_CONST\_COND\_POP\_}}()}
+\DoxyCodeLine{00280\ \ \ \ \ \textcolor{comment}{//\ In\ some\ implementations\ (e.g.\ MSVC),\ double\ and\ long\ double}}
+\DoxyCodeLine{00281\ \ \ \ \ \textcolor{comment}{//\ have\ the\ same\ size.}}
+\DoxyCodeLine{00282\ \ \ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((\mbox{\hyperlink{namespacetesting_1_1internal_aaf1492f6584dbc5074fe93eec2e99704}{LosslessArithmeticConvertible}}<\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double},\ \textcolor{keywordtype}{double}>::\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{value}}));}
+\DoxyCodeLine{00283\ \ \ \}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{else}}\ \{}
+\DoxyCodeLine{00284\ \ \ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}((LosslessArithmeticConvertible<long\ double,\ double>::value));}
+\DoxyCodeLine{00285\ \ \ \}}
+\DoxyCodeLine{00286\ \}}
+\DoxyCodeLine{00287\ }
+\DoxyCodeLine{00288\ \textcolor{comment}{//\ Tests\ the\ TupleMatches()\ template\ function.}}
+\DoxyCodeLine{00289\ }
+\DoxyCodeLine{00290\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TupleMatchesTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WorksForSize0}})\ \{}
+\DoxyCodeLine{00291\ \ \ std::tuple<>\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{matchers}};}
+\DoxyCodeLine{00292\ \ \ std::tuple<>\ values;}
+\DoxyCodeLine{00293\ }
+\DoxyCodeLine{00294\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TupleMatches}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{matchers}},\ values));}
+\DoxyCodeLine{00295\ \}}
+\DoxyCodeLine{00296\ }
+\DoxyCodeLine{00297\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TupleMatchesTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WorksForSize1}})\ \{}
+\DoxyCodeLine{00298\ \ \ std::tuple<Matcher<int>>\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{matchers}}(Eq(1));}
+\DoxyCodeLine{00299\ \ \ std::tuple<int>\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{values1}}(1),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{values2}}(2);}
+\DoxyCodeLine{00300\ }
+\DoxyCodeLine{00301\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TupleMatches}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{matchers}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{values1}}));}
+\DoxyCodeLine{00302\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TupleMatches}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{matchers}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{values2}}));}
+\DoxyCodeLine{00303\ \}}
+\DoxyCodeLine{00304\ }
+\DoxyCodeLine{00305\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TupleMatchesTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WorksForSize2}})\ \{}
+\DoxyCodeLine{00306\ \ \ std::tuple<Matcher<int>,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Matcher<char>}}>\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{matchers}}(Eq(1),\ Eq(\textcolor{charliteral}{'a'}));}
+\DoxyCodeLine{00307\ \ \ std::tuple<int,\ char>\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{values1}}(1,\ \textcolor{charliteral}{'a'}),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{values2}}(1,\ \textcolor{charliteral}{'b'}),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{values3}}(2,\ \textcolor{charliteral}{'a'}),}
+\DoxyCodeLine{00308\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{values4}}(2,\ \textcolor{charliteral}{'b'});}
+\DoxyCodeLine{00309\ }
+\DoxyCodeLine{00310\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TupleMatches}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{matchers}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{values1}}));}
+\DoxyCodeLine{00311\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TupleMatches}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{matchers}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{values2}}));}
+\DoxyCodeLine{00312\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TupleMatches}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{matchers}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{values3}}));}
+\DoxyCodeLine{00313\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TupleMatches}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{matchers}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{values4}}));}
+\DoxyCodeLine{00314\ \}}
+\DoxyCodeLine{00315\ }
+\DoxyCodeLine{00316\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TupleMatchesTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WorksForSize5}})\ \{}
+\DoxyCodeLine{00317\ \ \ std::tuple<Matcher<int>,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Matcher<char>}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Matcher<bool>}},}
+\DoxyCodeLine{00318\ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Matcher<long>}},\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00319\ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Matcher<std::string>}}>}
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{matchers}}(Eq(1),\ Eq(\textcolor{charliteral}{'a'}),\ Eq(\textcolor{keyword}{true}),\ Eq(2L),\ Eq(\textcolor{stringliteral}{"{}hi"{}}));}
+\DoxyCodeLine{00321\ \ \ std::tuple<int,\ char,\ bool,\ long,\ std::string>\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00322\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{values1}}(1,\ \textcolor{charliteral}{'a'},\ \textcolor{keyword}{true},\ 2L,\ \textcolor{stringliteral}{"{}hi"{}}),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{values2}}(1,\ \textcolor{charliteral}{'a'},\ \textcolor{keyword}{true},\ 2L,\ \textcolor{stringliteral}{"{}hello"{}}),}
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{values3}}(2,\ \textcolor{charliteral}{'a'},\ \textcolor{keyword}{true},\ 2L,\ \textcolor{stringliteral}{"{}hi"{}});}
+\DoxyCodeLine{00324\ }
+\DoxyCodeLine{00325\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TupleMatches}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{matchers}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{values1}}));}
+\DoxyCodeLine{00326\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TupleMatches}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{matchers}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{values2}}));}
+\DoxyCodeLine{00327\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TupleMatches}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{matchers}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{values3}}));}
+\DoxyCodeLine{00328\ \}}
+\DoxyCodeLine{00329\ }
+\DoxyCodeLine{00330\ \textcolor{comment}{//\ Tests\ that\ Assert(true,\ ...)\ succeeds.}}
+\DoxyCodeLine{00331\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{AssertTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{SucceedsOnTrue}})\ \{}
+\DoxyCodeLine{00332\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_aa46ca46a5898b2ac75184c62e0355621}{Assert}}(\textcolor{keyword}{true},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_\_FILE\_\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_\_LINE\_\_}},\ \textcolor{stringliteral}{"{}This\ should\ succeed."{}});}
+\DoxyCodeLine{00333\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_aa46ca46a5898b2ac75184c62e0355621}{Assert}}(\textcolor{keyword}{true},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_\_FILE\_\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_\_LINE\_\_}});\ \ \textcolor{comment}{//\ This\ should\ succeed\ too.}}
+\DoxyCodeLine{00334\ \}}
+\DoxyCodeLine{00335\ }
+\DoxyCodeLine{00336\ \textcolor{comment}{//\ Tests\ that\ Assert(false,\ ...)\ generates\ a\ fatal\ failure.}}
+\DoxyCodeLine{00337\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{AssertTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FailsFatallyOnFalse}})\ \{}
+\DoxyCodeLine{00338\ \ \ \mbox{\hyperlink{gtest-death-test_8h_a8564de0e012dd0898949c513d1571f8b}{EXPECT\_DEATH\_IF\_SUPPORTED}}(}
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \{\ \mbox{\hyperlink{namespacetesting_1_1internal_aa46ca46a5898b2ac75184c62e0355621}{Assert}}(\textcolor{keyword}{false},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_\_FILE\_\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_\_LINE\_\_}},\ \textcolor{stringliteral}{"{}This\ should\ fail."{}});\ \},\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00340\ }
+\DoxyCodeLine{00341\ \ \ \mbox{\hyperlink{gtest-death-test_8h_a8564de0e012dd0898949c513d1571f8b}{EXPECT\_DEATH\_IF\_SUPPORTED}}(\{\ \mbox{\hyperlink{namespacetesting_1_1internal_aa46ca46a5898b2ac75184c62e0355621}{Assert}}(\textcolor{keyword}{false},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_\_FILE\_\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_\_LINE\_\_}});\ \},\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00342\ \}}
+\DoxyCodeLine{00343\ }
+\DoxyCodeLine{00344\ \textcolor{comment}{//\ Tests\ that\ Expect(true,\ ...)\ succeeds.}}
+\DoxyCodeLine{00345\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ExpectTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{SucceedsOnTrue}})\ \{}
+\DoxyCodeLine{00346\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_ad93379317e10862a77b9fb90aa96e083}{Expect}}(\textcolor{keyword}{true},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_\_FILE\_\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_\_LINE\_\_}},\ \textcolor{stringliteral}{"{}This\ should\ succeed."{}});}
+\DoxyCodeLine{00347\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_ad93379317e10862a77b9fb90aa96e083}{Expect}}(\textcolor{keyword}{true},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_\_FILE\_\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_\_LINE\_\_}});\ \ \textcolor{comment}{//\ This\ should\ succeed\ too.}}
+\DoxyCodeLine{00348\ \}}
+\DoxyCodeLine{00349\ }
+\DoxyCodeLine{00350\ \textcolor{comment}{//\ Tests\ that\ Expect(false,\ ...)\ generates\ a\ non-\/fatal\ failure.}}
+\DoxyCodeLine{00351\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ExpectTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FailsNonfatallyOnFalse}})\ \{}
+\DoxyCodeLine{00352\ \ \ \mbox{\hyperlink{gtest-spi_8h_a8376fd6821bd88fd806697355e79e138}{EXPECT\_NONFATAL\_FAILURE}}(}
+\DoxyCodeLine{00353\ \ \ \ \ \ \ \{\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_ad93379317e10862a77b9fb90aa96e083}{Expect}}(\textcolor{keyword}{false},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_\_FILE\_\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_\_LINE\_\_}},\ \textcolor{stringliteral}{"{}This\ should\ fail."{}});}
+\DoxyCodeLine{00355\ \ \ \ \ \ \ \},}
+\DoxyCodeLine{00356\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}This\ should\ fail"{}});}
+\DoxyCodeLine{00357\ }
+\DoxyCodeLine{00358\ \ \ \mbox{\hyperlink{gtest-spi_8h_a8376fd6821bd88fd806697355e79e138}{EXPECT\_NONFATAL\_FAILURE}}(}
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \{\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_ad93379317e10862a77b9fb90aa96e083}{Expect}}(\textcolor{keyword}{false},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_\_FILE\_\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_\_LINE\_\_}});}
+\DoxyCodeLine{00361\ \ \ \ \ \ \ \},}
+\DoxyCodeLine{00362\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Expectation\ failed"{}});}
+\DoxyCodeLine{00363\ \}}
+\DoxyCodeLine{00364\ }
+\DoxyCodeLine{00365\ \textcolor{comment}{//\ Tests\ LogIsVisible().}}
+\DoxyCodeLine{00366\ }
+\DoxyCodeLine{00367\ \textcolor{keyword}{class\ }LogIsVisibleTest\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classtesting_1_1Test}{::testing::Test}}\ \{}
+\DoxyCodeLine{00368\ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00369\ \ \ \textcolor{keywordtype}{void}\ SetUp()\textcolor{keyword}{\ override\ }\{\ \mbox{\hyperlink{gmock-internal-utils__test_8cc_a4e0ed0476ea1655f30a90866e18ad04f}{original\_verbose\_}}\ =\ \mbox{\hyperlink{gmock-port_8h_a94f6c73481a0d2e3c6f911136773af6b}{GMOCK\_FLAG\_GET}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{verbose}});\ \}}
+\DoxyCodeLine{00370\ }
+\DoxyCodeLine{00371\ \ \ \textcolor{keywordtype}{void}\ TearDown()\textcolor{keyword}{\ override\ }\{\ \mbox{\hyperlink{gmock-port_8h_aa7bcb24320393e0bc9c3ba058ab5f5cd}{GMOCK\_FLAG\_SET}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{verbose}},\ original\_verbose\_);\ \}}
+\DoxyCodeLine{00372\ }
+\DoxyCodeLine{00373\ \ \ std::string\ \mbox{\hyperlink{gmock-internal-utils__test_8cc_a4e0ed0476ea1655f30a90866e18ad04f}{original\_verbose\_}};}
+\DoxyCodeLine{00374\ \};}
+\DoxyCodeLine{00375\ }
+\DoxyCodeLine{00376\ \mbox{\hyperlink{gtest_8h_a0ee66d464d1a06c20c1929cae09d8758}{TEST\_F}}(LogIsVisibleTest,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{AlwaysReturnsTrueIfVerbosityIsInfo}})\ \{}
+\DoxyCodeLine{00377\ \ \ \mbox{\hyperlink{gmock-port_8h_aa7bcb24320393e0bc9c3ba058ab5f5cd}{GMOCK\_FLAG\_SET}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{verbose}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a96274a788ffc75a6dffdfa8aa1f34fb9}{kInfoVerbosity}});}
+\DoxyCodeLine{00378\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a69ffdba5ee36743e88d8f89b79e566ff}{LogIsVisible}}(\mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a396aacfaee2849eaab7c1de9773d624d}{kInfo}}));}
+\DoxyCodeLine{00379\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a69ffdba5ee36743e88d8f89b79e566ff}{LogIsVisible}}(\mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a5beeeab1b0a3caabd0afb43356c1a271}{kWarning}}));}
+\DoxyCodeLine{00380\ \}}
+\DoxyCodeLine{00381\ }
+\DoxyCodeLine{00382\ \mbox{\hyperlink{gtest_8h_a0ee66d464d1a06c20c1929cae09d8758}{TEST\_F}}(LogIsVisibleTest,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{AlwaysReturnsFalseIfVerbosityIsError}})\ \{}
+\DoxyCodeLine{00383\ \ \ \mbox{\hyperlink{gmock-port_8h_aa7bcb24320393e0bc9c3ba058ab5f5cd}{GMOCK\_FLAG\_SET}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{verbose}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3d730761274e7b80dd66e5014171fcb5}{kErrorVerbosity}});}
+\DoxyCodeLine{00384\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a69ffdba5ee36743e88d8f89b79e566ff}{LogIsVisible}}(\mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a396aacfaee2849eaab7c1de9773d624d}{kInfo}}));}
+\DoxyCodeLine{00385\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a69ffdba5ee36743e88d8f89b79e566ff}{LogIsVisible}}(\mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a5beeeab1b0a3caabd0afb43356c1a271}{kWarning}}));}
+\DoxyCodeLine{00386\ \}}
+\DoxyCodeLine{00387\ }
+\DoxyCodeLine{00388\ \mbox{\hyperlink{gtest_8h_a0ee66d464d1a06c20c1929cae09d8758}{TEST\_F}}(LogIsVisibleTest,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WorksWhenVerbosityIsWarning}})\ \{}
+\DoxyCodeLine{00389\ \ \ \mbox{\hyperlink{gmock-port_8h_aa7bcb24320393e0bc9c3ba058ab5f5cd}{GMOCK\_FLAG\_SET}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{verbose}},\ \mbox{\hyperlink{namespacetesting_1_1internal_ad9386ccda6b6deac2f7b84784d3088c0}{kWarningVerbosity}});}
+\DoxyCodeLine{00390\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a69ffdba5ee36743e88d8f89b79e566ff}{LogIsVisible}}(\mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a396aacfaee2849eaab7c1de9773d624d}{kInfo}}));}
+\DoxyCodeLine{00391\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a69ffdba5ee36743e88d8f89b79e566ff}{LogIsVisible}}(\mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a5beeeab1b0a3caabd0afb43356c1a271}{kWarning}}));}
+\DoxyCodeLine{00392\ \}}
+\DoxyCodeLine{00393\ }
+\DoxyCodeLine{00394\ \textcolor{preprocessor}{\#if\ GTEST\_HAS\_STREAM\_REDIRECTION}}
+\DoxyCodeLine{00395\ }
+\DoxyCodeLine{00396\ \textcolor{comment}{//\ Tests\ the\ Log()\ function.}}
+\DoxyCodeLine{00397\ }
+\DoxyCodeLine{00398\ \textcolor{comment}{//\ Verifies\ that\ Log()\ behaves\ correctly\ for\ the\ given\ verbosity\ level}}
+\DoxyCodeLine{00399\ \textcolor{comment}{//\ and\ log\ severity.}}
+\DoxyCodeLine{00400\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TestLogWithSeverity}}(\textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{verbosity}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914}{LogSeverity}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{severity}},}
+\DoxyCodeLine{00401\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{should\_print}})\ \{}
+\DoxyCodeLine{00402\ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{old\_flag}}\ =\ \mbox{\hyperlink{gmock-port_8h_a94f6c73481a0d2e3c6f911136773af6b}{GMOCK\_FLAG\_GET}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{verbose}});}
+\DoxyCodeLine{00403\ \ \ \mbox{\hyperlink{gmock-port_8h_aa7bcb24320393e0bc9c3ba058ab5f5cd}{GMOCK\_FLAG\_SET}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{verbose}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{verbosity}});}
+\DoxyCodeLine{00404\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_acba06d4f0343dec407738ba5544af990}{CaptureStdout}}();}
+\DoxyCodeLine{00405\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a8a57ce0412334a3f487bbaa8321febbe}{Log}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{severity}},\ \textcolor{stringliteral}{"{}Test\ log.\(\backslash\)n"{}},\ 0);}
+\DoxyCodeLine{00406\ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{should\_print}})\ \{}
+\DoxyCodeLine{00407\ \ \ \ \ \mbox{\hyperlink{gmock-matchers_8h_ac31e206123aa702e1152bb2735b31409}{EXPECT\_THAT}}(}
+\DoxyCodeLine{00408\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_aed657219a9856a8d249a3230de0c54ce}{GetCapturedStdout}}().\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{c\_str}}(),}
+\DoxyCodeLine{00409\ \ \ \ \ \ \ \ \ ContainsRegex(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{severity}}\ ==\ \mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a5beeeab1b0a3caabd0afb43356c1a271}{kWarning}}}
+\DoxyCodeLine{00410\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ?\ \textcolor{stringliteral}{"{}\string^\(\backslash\)nGMOCK\ WARNING:\(\backslash\)nTest\ log\(\backslash\)\(\backslash\).\(\backslash\)nStack\ trace:\(\backslash\)n"{}}}
+\DoxyCodeLine{00411\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ \textcolor{stringliteral}{"{}\string^\(\backslash\)nTest\ log\(\backslash\)\(\backslash\).\(\backslash\)nStack\ trace:\(\backslash\)n"{}}));}
+\DoxyCodeLine{00412\ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00413\ \ \ \ \ \mbox{\hyperlink{gtest_8h_ad20f7b94ac5081e16f0005b94e95f0c6}{EXPECT\_STREQ}}(\textcolor{stringliteral}{"{}"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_aed657219a9856a8d249a3230de0c54ce}{GetCapturedStdout}}().\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{c\_str}}());}
+\DoxyCodeLine{00414\ \ \ \}}
+\DoxyCodeLine{00415\ \ \ \mbox{\hyperlink{gmock-port_8h_aa7bcb24320393e0bc9c3ba058ab5f5cd}{GMOCK\_FLAG\_SET}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{verbose}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{old\_flag}});}
+\DoxyCodeLine{00416\ \}}
+\DoxyCodeLine{00417\ }
+\DoxyCodeLine{00418\ \textcolor{comment}{//\ Tests\ that\ when\ the\ stack\_frames\_to\_skip\ parameter\ is\ negative,}}
+\DoxyCodeLine{00419\ \textcolor{comment}{//\ Log()\ doesn't\ include\ the\ stack\ trace\ in\ the\ output.}}
+\DoxyCodeLine{00420\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LogTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{NoStackTraceWhenStackFramesToSkipIsNegative}})\ \{}
+\DoxyCodeLine{00421\ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{saved\_flag}}\ =\ \mbox{\hyperlink{gmock-port_8h_a94f6c73481a0d2e3c6f911136773af6b}{GMOCK\_FLAG\_GET}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{verbose}});}
+\DoxyCodeLine{00422\ \ \ \mbox{\hyperlink{gmock-port_8h_aa7bcb24320393e0bc9c3ba058ab5f5cd}{GMOCK\_FLAG\_SET}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{verbose}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a96274a788ffc75a6dffdfa8aa1f34fb9}{kInfoVerbosity}});}
+\DoxyCodeLine{00423\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_acba06d4f0343dec407738ba5544af990}{CaptureStdout}}();}
+\DoxyCodeLine{00424\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a8a57ce0412334a3f487bbaa8321febbe}{Log}}(\mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a396aacfaee2849eaab7c1de9773d624d}{kInfo}},\ \textcolor{stringliteral}{"{}Test\ log.\(\backslash\)n"{}},\ -\/1);}
+\DoxyCodeLine{00425\ \ \ \mbox{\hyperlink{gtest_8h_ad20f7b94ac5081e16f0005b94e95f0c6}{EXPECT\_STREQ}}(\textcolor{stringliteral}{"{}\(\backslash\)nTest\ log.\(\backslash\)n"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_aed657219a9856a8d249a3230de0c54ce}{GetCapturedStdout}}().\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{c\_str}}());}
+\DoxyCodeLine{00426\ \ \ \mbox{\hyperlink{gmock-port_8h_aa7bcb24320393e0bc9c3ba058ab5f5cd}{GMOCK\_FLAG\_SET}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{verbose}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{saved\_flag}});}
+\DoxyCodeLine{00427\ \}}
+\DoxyCodeLine{00428\ }
+\DoxyCodeLine{00429\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{MockStackTraceGetter}}\ :\ \mbox{\hyperlink{classtesting_1_1internal_1_1OsStackTraceGetterInterface}{testing::internal::OsStackTraceGetterInterface}}\ \{}
+\DoxyCodeLine{00430\ \ \ std::string\ CurrentStackTrace(\textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{max\_depth}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{skip\_count}})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00431\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{classtesting_1_1Message}{testing::Message}}()\ <<\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{max\_depth}}\ <<\ \textcolor{stringliteral}{"{}::"{}}\ <<\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{skip\_count}}\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}})}
+\DoxyCodeLine{00432\ \ \ \ \ \ \ \ \ .GetString();}
+\DoxyCodeLine{00433\ \ \ \}}
+\DoxyCodeLine{00434\ \ \ \textcolor{keywordtype}{void}\ UponLeavingGTest()\textcolor{keyword}{\ override\ }\{\}}
+\DoxyCodeLine{00435\ \};}
+\DoxyCodeLine{00436\ }
+\DoxyCodeLine{00437\ \textcolor{comment}{//\ Tests\ that\ in\ opt\ mode,\ a\ positive\ stack\_frames\_to\_skip\ argument\ is}}
+\DoxyCodeLine{00438\ \textcolor{comment}{//\ treated\ as\ 0.}}
+\DoxyCodeLine{00439\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LogTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{NoSkippingStackFrameInOptMode}})\ \{}
+\DoxyCodeLine{00440\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{MockStackTraceGetter}}*\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{mock\_os\_stack\_trace\_getter}}\ =\ \textcolor{keyword}{new}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{MockStackTraceGetter}};}
+\DoxyCodeLine{00441\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a9bd0caf5d16512de38b39599c13ee634}{GetUnitTestImpl}}()-\/>\mbox{\hyperlink{classtesting_1_1internal_1_1UnitTestImpl_a3306f7d2b19bca54b841006e4a2e0260}{set\_os\_stack\_trace\_getter}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{mock\_os\_stack\_trace\_getter}});}
+\DoxyCodeLine{00442\ }
+\DoxyCodeLine{00443\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_acba06d4f0343dec407738ba5544af990}{CaptureStdout}}();}
+\DoxyCodeLine{00444\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a8a57ce0412334a3f487bbaa8321febbe}{Log}}(\mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a5beeeab1b0a3caabd0afb43356c1a271}{kWarning}},\ \textcolor{stringliteral}{"{}Test\ log.\(\backslash\)n"{}},\ 100);}
+\DoxyCodeLine{00445\ \ \ \textcolor{keyword}{const}\ std::string\ log\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_aed657219a9856a8d249a3230de0c54ce}{GetCapturedStdout}}();}
+\DoxyCodeLine{00446\ }
+\DoxyCodeLine{00447\ \ \ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected\_trace}}\ =}
+\DoxyCodeLine{00448\ \ \ \ \ \ \ (\mbox{\hyperlink{classtesting_1_1Message}{testing::Message}}()\ <<\ \mbox{\hyperlink{gtest-port_8h_ae080d884d5f6cf021d407995a0e32db5}{GTEST\_FLAG\_GET}}(stack\_trace\_depth)\ <<\ \textcolor{stringliteral}{"{}::"{}})}
+\DoxyCodeLine{00449\ \ \ \ \ \ \ \ \ \ \ .GetString();}
+\DoxyCodeLine{00450\ \ \ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected\_message}}\ =}
+\DoxyCodeLine{00451\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\(\backslash\)nGMOCK\ WARNING:\(\backslash\)n"{}}}
+\DoxyCodeLine{00452\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Test\ log.\(\backslash\)n"{}}}
+\DoxyCodeLine{00453\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Stack\ trace:\(\backslash\)n"{}}\ +}
+\DoxyCodeLine{00454\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected\_trace}};}
+\DoxyCodeLine{00455\ \ \ \mbox{\hyperlink{gmock-matchers_8h_ac31e206123aa702e1152bb2735b31409}{EXPECT\_THAT}}(log,\ HasSubstr(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected\_message}}));}
+\DoxyCodeLine{00456\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{skip\_count}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{atoi}}(log.substr(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected\_message}}.size()).c\_str());}
+\DoxyCodeLine{00457\ }
+\DoxyCodeLine{00458\ \textcolor{preprocessor}{\#if\ defined(NDEBUG)}}
+\DoxyCodeLine{00459\ \ \ \textcolor{comment}{//\ In\ opt\ mode,\ no\ stack\ frame\ should\ be\ skipped.}}
+\DoxyCodeLine{00460\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected\_skip\_count}}\ =\ 0;}
+\DoxyCodeLine{00461\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00462\ \ \ \textcolor{comment}{//\ In\ dbg\ mode,\ the\ stack\ frames\ should\ be\ skipped.}}
+\DoxyCodeLine{00463\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected\_skip\_count}}\ =\ 100;}
+\DoxyCodeLine{00464\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00465\ }
+\DoxyCodeLine{00466\ \ \ \textcolor{comment}{//\ Note\ that\ each\ inner\ implementation\ layer\ will\ +1\ the\ number\ to\ remove}}
+\DoxyCodeLine{00467\ \ \ \textcolor{comment}{//\ itself\ from\ the\ trace.\ This\ means\ that\ the\ value\ is\ a\ little\ higher\ than}}
+\DoxyCodeLine{00468\ \ \ \textcolor{comment}{//\ expected,\ but\ close\ enough.}}
+\DoxyCodeLine{00469\ \ \ \mbox{\hyperlink{gmock-matchers_8h_ac31e206123aa702e1152bb2735b31409}{EXPECT\_THAT}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{skip\_count}},}
+\DoxyCodeLine{00470\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ AllOf(Ge(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected\_skip\_count}}),\ Le(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected\_skip\_count}}\ +\ 10)));}
+\DoxyCodeLine{00471\ }
+\DoxyCodeLine{00472\ \ \ \textcolor{comment}{//\ Restores\ the\ default\ OS\ stack\ trace\ getter.}}
+\DoxyCodeLine{00473\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a9bd0caf5d16512de38b39599c13ee634}{GetUnitTestImpl}}()-\/>\mbox{\hyperlink{classtesting_1_1internal_1_1UnitTestImpl_a3306f7d2b19bca54b841006e4a2e0260}{set\_os\_stack\_trace\_getter}}(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00474\ \}}
+\DoxyCodeLine{00475\ }
+\DoxyCodeLine{00476\ \textcolor{comment}{//\ Tests\ that\ all\ logs\ are\ printed\ when\ the\ value\ of\ the}}
+\DoxyCodeLine{00477\ \textcolor{comment}{//\ -\/-\/gmock\_verbose\ flag\ is\ "{}info"{}.}}
+\DoxyCodeLine{00478\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LogTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{AllLogsArePrintedWhenVerbosityIsInfo}})\ \{}
+\DoxyCodeLine{00479\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TestLogWithSeverity}}(\mbox{\hyperlink{namespacetesting_1_1internal_a96274a788ffc75a6dffdfa8aa1f34fb9}{kInfoVerbosity}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a396aacfaee2849eaab7c1de9773d624d}{kInfo}},\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00480\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TestLogWithSeverity}}(\mbox{\hyperlink{namespacetesting_1_1internal_a96274a788ffc75a6dffdfa8aa1f34fb9}{kInfoVerbosity}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a5beeeab1b0a3caabd0afb43356c1a271}{kWarning}},\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00481\ \}}
+\DoxyCodeLine{00482\ }
+\DoxyCodeLine{00483\ \textcolor{comment}{//\ Tests\ that\ only\ warnings\ are\ printed\ when\ the\ value\ of\ the}}
+\DoxyCodeLine{00484\ \textcolor{comment}{//\ -\/-\/gmock\_verbose\ flag\ is\ "{}warning"{}.}}
+\DoxyCodeLine{00485\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LogTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{OnlyWarningsArePrintedWhenVerbosityIsWarning}})\ \{}
+\DoxyCodeLine{00486\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TestLogWithSeverity}}(\mbox{\hyperlink{namespacetesting_1_1internal_ad9386ccda6b6deac2f7b84784d3088c0}{kWarningVerbosity}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a396aacfaee2849eaab7c1de9773d624d}{kInfo}},\ \textcolor{keyword}{false});}
+\DoxyCodeLine{00487\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TestLogWithSeverity}}(\mbox{\hyperlink{namespacetesting_1_1internal_ad9386ccda6b6deac2f7b84784d3088c0}{kWarningVerbosity}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a5beeeab1b0a3caabd0afb43356c1a271}{kWarning}},\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00488\ \}}
+\DoxyCodeLine{00489\ }
+\DoxyCodeLine{00490\ \textcolor{comment}{//\ Tests\ that\ no\ logs\ are\ printed\ when\ the\ value\ of\ the}}
+\DoxyCodeLine{00491\ \textcolor{comment}{//\ -\/-\/gmock\_verbose\ flag\ is\ "{}error"{}.}}
+\DoxyCodeLine{00492\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LogTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{NoLogsArePrintedWhenVerbosityIsError}})\ \{}
+\DoxyCodeLine{00493\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TestLogWithSeverity}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3d730761274e7b80dd66e5014171fcb5}{kErrorVerbosity}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a396aacfaee2849eaab7c1de9773d624d}{kInfo}},\ \textcolor{keyword}{false});}
+\DoxyCodeLine{00494\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TestLogWithSeverity}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3d730761274e7b80dd66e5014171fcb5}{kErrorVerbosity}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a5beeeab1b0a3caabd0afb43356c1a271}{kWarning}},\ \textcolor{keyword}{false});}
+\DoxyCodeLine{00495\ \}}
+\DoxyCodeLine{00496\ }
+\DoxyCodeLine{00497\ \textcolor{comment}{//\ Tests\ that\ only\ warnings\ are\ printed\ when\ the\ value\ of\ the}}
+\DoxyCodeLine{00498\ \textcolor{comment}{//\ -\/-\/gmock\_verbose\ flag\ is\ invalid.}}
+\DoxyCodeLine{00499\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LogTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{OnlyWarningsArePrintedWhenVerbosityIsInvalid}})\ \{}
+\DoxyCodeLine{00500\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TestLogWithSeverity}}(\textcolor{stringliteral}{"{}invalid"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a396aacfaee2849eaab7c1de9773d624d}{kInfo}},\ \textcolor{keyword}{false});}
+\DoxyCodeLine{00501\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TestLogWithSeverity}}(\textcolor{stringliteral}{"{}invalid"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a5beeeab1b0a3caabd0afb43356c1a271}{kWarning}},\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00502\ \}}
+\DoxyCodeLine{00503\ }
+\DoxyCodeLine{00504\ \textcolor{comment}{//\ Verifies\ that\ Log()\ behaves\ correctly\ for\ the\ given\ verbosity\ level}}
+\DoxyCodeLine{00505\ \textcolor{comment}{//\ and\ log\ severity.}}
+\DoxyCodeLine{00506\ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GrabOutput}}(\textcolor{keywordtype}{void}\ (*\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{logger}})(),\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{verbosity}})\ \{}
+\DoxyCodeLine{00507\ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{saved\_flag}}\ =\ \mbox{\hyperlink{gmock-port_8h_a94f6c73481a0d2e3c6f911136773af6b}{GMOCK\_FLAG\_GET}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{verbose}});}
+\DoxyCodeLine{00508\ \ \ \mbox{\hyperlink{gmock-port_8h_aa7bcb24320393e0bc9c3ba058ab5f5cd}{GMOCK\_FLAG\_SET}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{verbose}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{verbosity}});}
+\DoxyCodeLine{00509\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_acba06d4f0343dec407738ba5544af990}{CaptureStdout}}();}
+\DoxyCodeLine{00510\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{logger}}();}
+\DoxyCodeLine{00511\ \ \ \mbox{\hyperlink{gmock-port_8h_aa7bcb24320393e0bc9c3ba058ab5f5cd}{GMOCK\_FLAG\_SET}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{verbose}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{saved\_flag}});}
+\DoxyCodeLine{00512\ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacetesting_1_1internal_aed657219a9856a8d249a3230de0c54ce}{GetCapturedStdout}}();}
+\DoxyCodeLine{00513\ \}}
+\DoxyCodeLine{00514\ }
+\DoxyCodeLine{00515\ \textcolor{keyword}{class\ }\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DummyMock}}\ \{}
+\DoxyCodeLine{00516\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00517\ \ \ \mbox{\hyperlink{gmock-function-mocker_8h_a411c69e9d489d590480f728d365ae450}{MOCK\_METHOD0}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TestMethod}},\ \textcolor{keywordtype}{void}());}
+\DoxyCodeLine{00518\ \ \ \mbox{\hyperlink{gmock-function-mocker_8h_ac49d366be035ee87b73264a29059cdc7}{MOCK\_METHOD1}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TestMethodArg}},\ \textcolor{keywordtype}{void}(\textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{dummy}}));}
+\DoxyCodeLine{00519\ \};}
+\DoxyCodeLine{00520\ }
+\DoxyCodeLine{00521\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ExpectCallLogger}}()\ \{}
+\DoxyCodeLine{00522\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DummyMock}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{mock}};}
+\DoxyCodeLine{00523\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{mock}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TestMethod}}());}
+\DoxyCodeLine{00524\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{mock}}.TestMethod();}
+\DoxyCodeLine{00525\ \}}
+\DoxyCodeLine{00526\ }
+\DoxyCodeLine{00527\ \textcolor{comment}{//\ Verifies\ that\ EXPECT\_CALL\ logs\ if\ the\ -\/-\/gmock\_verbose\ flag\ is\ set\ to\ "{}info"{}.}}
+\DoxyCodeLine{00528\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(ExpectCallTest,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LogsWhenVerbosityIsInfo}})\ \{}
+\DoxyCodeLine{00529\ \ \ \mbox{\hyperlink{gmock-matchers_8h_ac31e206123aa702e1152bb2735b31409}{EXPECT\_THAT}}(std::string(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GrabOutput}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ExpectCallLogger}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a96274a788ffc75a6dffdfa8aa1f34fb9}{kInfoVerbosity}})),}
+\DoxyCodeLine{00530\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ HasSubstr(\textcolor{stringliteral}{"{}EXPECT\_CALL(mock,\ TestMethod())"{}}));}
+\DoxyCodeLine{00531\ \}}
+\DoxyCodeLine{00532\ }
+\DoxyCodeLine{00533\ \textcolor{comment}{//\ Verifies\ that\ EXPECT\_CALL\ doesn't\ log}}
+\DoxyCodeLine{00534\ \textcolor{comment}{//\ if\ the\ -\/-\/gmock\_verbose\ flag\ is\ set\ to\ "{}warning"{}.}}
+\DoxyCodeLine{00535\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(ExpectCallTest,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DoesNotLogWhenVerbosityIsWarning}})\ \{}
+\DoxyCodeLine{00536\ \ \ \mbox{\hyperlink{gtest_8h_ad20f7b94ac5081e16f0005b94e95f0c6}{EXPECT\_STREQ}}(\textcolor{stringliteral}{"{}"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GrabOutput}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ExpectCallLogger}},\ \mbox{\hyperlink{namespacetesting_1_1internal_ad9386ccda6b6deac2f7b84784d3088c0}{kWarningVerbosity}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{c\_str}}());}
+\DoxyCodeLine{00537\ \}}
+\DoxyCodeLine{00538\ }
+\DoxyCodeLine{00539\ \textcolor{comment}{//\ Verifies\ that\ EXPECT\_CALL\ doesn't\ log}}
+\DoxyCodeLine{00540\ \textcolor{comment}{//\ if\ the\ -\/-\/gmock\_verbose\ flag\ is\ set\ to\ "{}error"{}.}}
+\DoxyCodeLine{00541\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(ExpectCallTest,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DoesNotLogWhenVerbosityIsError}})\ \{}
+\DoxyCodeLine{00542\ \ \ \mbox{\hyperlink{gtest_8h_ad20f7b94ac5081e16f0005b94e95f0c6}{EXPECT\_STREQ}}(\textcolor{stringliteral}{"{}"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GrabOutput}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ExpectCallLogger}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3d730761274e7b80dd66e5014171fcb5}{kErrorVerbosity}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{c\_str}}());}
+\DoxyCodeLine{00543\ \}}
+\DoxyCodeLine{00544\ }
+\DoxyCodeLine{00545\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{OnCallLogger}}()\ \{}
+\DoxyCodeLine{00546\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DummyMock}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{mock}};}
+\DoxyCodeLine{00547\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{mock}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TestMethod}}());}
+\DoxyCodeLine{00548\ \}}
+\DoxyCodeLine{00549\ }
+\DoxyCodeLine{00550\ \textcolor{comment}{//\ Verifies\ that\ ON\_CALL\ logs\ if\ the\ -\/-\/gmock\_verbose\ flag\ is\ set\ to\ "{}info"{}.}}
+\DoxyCodeLine{00551\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{OnCallTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LogsWhenVerbosityIsInfo}})\ \{}
+\DoxyCodeLine{00552\ \ \ \mbox{\hyperlink{gmock-matchers_8h_ac31e206123aa702e1152bb2735b31409}{EXPECT\_THAT}}(std::string(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GrabOutput}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{OnCallLogger}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a96274a788ffc75a6dffdfa8aa1f34fb9}{kInfoVerbosity}})),}
+\DoxyCodeLine{00553\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ HasSubstr(\textcolor{stringliteral}{"{}ON\_CALL(mock,\ TestMethod())"{}}));}
+\DoxyCodeLine{00554\ \}}
+\DoxyCodeLine{00555\ }
+\DoxyCodeLine{00556\ \textcolor{comment}{//\ Verifies\ that\ ON\_CALL\ doesn't\ log}}
+\DoxyCodeLine{00557\ \textcolor{comment}{//\ if\ the\ -\/-\/gmock\_verbose\ flag\ is\ set\ to\ "{}warning"{}.}}
+\DoxyCodeLine{00558\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{OnCallTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DoesNotLogWhenVerbosityIsWarning}})\ \{}
+\DoxyCodeLine{00559\ \ \ \mbox{\hyperlink{gtest_8h_ad20f7b94ac5081e16f0005b94e95f0c6}{EXPECT\_STREQ}}(\textcolor{stringliteral}{"{}"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GrabOutput}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{OnCallLogger}},\ \mbox{\hyperlink{namespacetesting_1_1internal_ad9386ccda6b6deac2f7b84784d3088c0}{kWarningVerbosity}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{c\_str}}());}
+\DoxyCodeLine{00560\ \}}
+\DoxyCodeLine{00561\ }
+\DoxyCodeLine{00562\ \textcolor{comment}{//\ Verifies\ that\ ON\_CALL\ doesn't\ log\ if}}
+\DoxyCodeLine{00563\ \textcolor{comment}{//\ the\ -\/-\/gmock\_verbose\ flag\ is\ set\ to\ "{}error"{}.}}
+\DoxyCodeLine{00564\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{OnCallTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DoesNotLogWhenVerbosityIsError}})\ \{}
+\DoxyCodeLine{00565\ \ \ \mbox{\hyperlink{gtest_8h_ad20f7b94ac5081e16f0005b94e95f0c6}{EXPECT\_STREQ}}(\textcolor{stringliteral}{"{}"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GrabOutput}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{OnCallLogger}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3d730761274e7b80dd66e5014171fcb5}{kErrorVerbosity}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{c\_str}}());}
+\DoxyCodeLine{00566\ \}}
+\DoxyCodeLine{00567\ }
+\DoxyCodeLine{00568\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{OnCallAnyArgumentLogger}}()\ \{}
+\DoxyCodeLine{00569\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DummyMock}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{mock}};}
+\DoxyCodeLine{00570\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{mock}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TestMethodArg}}(\_));}
+\DoxyCodeLine{00571\ \}}
+\DoxyCodeLine{00572\ }
+\DoxyCodeLine{00573\ \textcolor{comment}{//\ Verifies\ that\ ON\_CALL\ prints\ provided\ \_\ argument.}}
+\DoxyCodeLine{00574\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{OnCallTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LogsAnythingArgument}})\ \{}
+\DoxyCodeLine{00575\ \ \ \mbox{\hyperlink{gmock-matchers_8h_ac31e206123aa702e1152bb2735b31409}{EXPECT\_THAT}}(std::string(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GrabOutput}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{OnCallAnyArgumentLogger}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a96274a788ffc75a6dffdfa8aa1f34fb9}{kInfoVerbosity}})),}
+\DoxyCodeLine{00576\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ HasSubstr(\textcolor{stringliteral}{"{}ON\_CALL(mock,\ TestMethodArg(\_)"{}}));}
+\DoxyCodeLine{00577\ \}}
+\DoxyCodeLine{00578\ }
+\DoxyCodeLine{00579\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ GTEST\_HAS\_STREAM\_REDIRECTION}}
+\DoxyCodeLine{00580\ }
+\DoxyCodeLine{00581\ \textcolor{comment}{//\ Tests\ StlContainerView.}}
+\DoxyCodeLine{00582\ }
+\DoxyCodeLine{00583\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{StlContainerViewTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WorksForStlContainer}})\ \{}
+\DoxyCodeLine{00584\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{StaticAssertTypeEq<std::vector<int>}},}
+\DoxyCodeLine{00585\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{StlContainerView<std::vector<int>}}>::type>();}
+\DoxyCodeLine{00586\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{StaticAssertTypeEq<const\ std::vector<double>}}\&,}
+\DoxyCodeLine{00587\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{StlContainerView<std::vector<double>}}>::const\_reference>();}
+\DoxyCodeLine{00588\ }
+\DoxyCodeLine{00589\ \ \ \textcolor{keyword}{typedef}\ std::vector<char>\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Chars}};}
+\DoxyCodeLine{00590\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Chars}}\ v1;}
+\DoxyCodeLine{00591\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Chars}}\&\ v2(\mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a36eccf53329730f6e55c12002128bf25}{StlContainerView<Chars>::ConstReference}}(v1));}
+\DoxyCodeLine{00592\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\&v1,\ \&v2);}
+\DoxyCodeLine{00593\ }
+\DoxyCodeLine{00594\ \ \ v1.push\_back(\textcolor{charliteral}{'a'});}
+\DoxyCodeLine{00595\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Chars}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{v3}}\ =\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a441123838221f1284873f66ed968f279}{StlContainerView<Chars>::Copy}}(v1);}
+\DoxyCodeLine{00596\ \ \ \mbox{\hyperlink{gmock-matchers_8h_ac31e206123aa702e1152bb2735b31409}{EXPECT\_THAT}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{v3}},\ Eq(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{v3}}));}
+\DoxyCodeLine{00597\ \}}
+\DoxyCodeLine{00598\ }
+\DoxyCodeLine{00599\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{StlContainerViewTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WorksForStaticNativeArray}})\ \{}
+\DoxyCodeLine{00600\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{StaticAssertTypeEq<NativeArray<int>}},\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a2b2c63a6dcdbfe63fb0ee121ebf463ba}{StlContainerView<int[3]>::type}}>();}
+\DoxyCodeLine{00601\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{StaticAssertTypeEq<NativeArray<double>}},}
+\DoxyCodeLine{00602\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a2b2c63a6dcdbfe63fb0ee121ebf463ba}{StlContainerView<const\ double[4]>::type}}>();}
+\DoxyCodeLine{00603\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{StaticAssertTypeEq<NativeArray<char[3]>}},}
+\DoxyCodeLine{00604\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a2b2c63a6dcdbfe63fb0ee121ebf463ba}{StlContainerView<const\ char[2][3]>::type}}>();}
+\DoxyCodeLine{00605\ }
+\DoxyCodeLine{00606\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{StaticAssertTypeEq<const\ NativeArray<int>}},}
+\DoxyCodeLine{00607\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a9cd4f6ed689b3938cdb7b3c4cbf1b36b}{StlContainerView<int[2]>::const\_reference}}>();}
+\DoxyCodeLine{00608\ }
+\DoxyCodeLine{00609\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a1}}[3]\ =\ \{0,\ 1,\ 2\};}
+\DoxyCodeLine{00610\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{NativeArray<int>}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a2}}\ =\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a36eccf53329730f6e55c12002128bf25}{StlContainerView<int[3]>::ConstReference}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a1}});}
+\DoxyCodeLine{00611\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(3U,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a2}}.size());}
+\DoxyCodeLine{00612\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a1}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a2}}.begin());}
+\DoxyCodeLine{00613\ }
+\DoxyCodeLine{00614\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{NativeArray<int>}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a3}}\ =\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a441123838221f1284873f66ed968f279}{StlContainerView<int[3]>::Copy}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a1}});}
+\DoxyCodeLine{00615\ \ \ \mbox{\hyperlink{gtest_8h_a1a6db8b1338ee7040329322b77779086}{ASSERT\_EQ}}(3U,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a3}}.size());}
+\DoxyCodeLine{00616\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(0,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a3}}.begin()[0]);}
+\DoxyCodeLine{00617\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(1,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a3}}.begin()[1]);}
+\DoxyCodeLine{00618\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(2,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a3}}.begin()[2]);}
+\DoxyCodeLine{00619\ }
+\DoxyCodeLine{00620\ \ \ \textcolor{comment}{//\ Makes\ sure\ a1\ and\ a3\ aren't\ aliases.}}
+\DoxyCodeLine{00621\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a1}}[0]\ =\ 3;}
+\DoxyCodeLine{00622\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(0,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a3}}.begin()[0]);}
+\DoxyCodeLine{00623\ \}}
+\DoxyCodeLine{00624\ }
+\DoxyCodeLine{00625\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{StlContainerViewTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WorksForDynamicNativeArray}})\ \{}
+\DoxyCodeLine{00626\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{StaticAssertTypeEq<NativeArray<int>}},}
+\DoxyCodeLine{00627\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{StlContainerView<std::tuple<const\ int*,\ size\_t>}}>::type>();}
+\DoxyCodeLine{00628\ \ \ \mbox{\hyperlink{namespacetesting_a8318a0c014ef26fc3d5b8b3492198ff7}{StaticAssertTypeEq}}<}
+\DoxyCodeLine{00629\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{NativeArray<double>}},}
+\DoxyCodeLine{00630\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{StlContainerView<std::tuple<std::shared\_ptr<double>}},\ \textcolor{keywordtype}{int}>>::type>();}
+\DoxyCodeLine{00631\ }
+\DoxyCodeLine{00632\ \ \ \mbox{\hyperlink{namespacetesting_a8318a0c014ef26fc3d5b8b3492198ff7}{StaticAssertTypeEq}}<}
+\DoxyCodeLine{00633\ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{NativeArray<int>}},}
+\DoxyCodeLine{00634\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{StlContainerView<std::tuple<const\ int*,\ int>}}>::const\_reference>();}
+\DoxyCodeLine{00635\ }
+\DoxyCodeLine{00636\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a1}}[3]\ =\ \{0,\ 1,\ 2\};}
+\DoxyCodeLine{00637\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}*\ \textcolor{keyword}{const}\ p1\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a1}};}
+\DoxyCodeLine{00638\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{NativeArray<int>}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a2}}\ =}
+\DoxyCodeLine{00639\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{StlContainerView<std::tuple<const\ int*,\ int>}}>::ConstReference(}
+\DoxyCodeLine{00640\ \ \ \ \ \ \ \ \ \ \ std::make\_tuple(p1,\ 3));}
+\DoxyCodeLine{00641\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(3U,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a2}}.size());}
+\DoxyCodeLine{00642\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a1}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a2}}.begin());}
+\DoxyCodeLine{00643\ }
+\DoxyCodeLine{00644\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{NativeArray<int>}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a3}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{StlContainerView<std::tuple<int*,\ size\_t>}}>::Copy(}
+\DoxyCodeLine{00645\ \ \ \ \ \ \ std::make\_tuple(\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}*\textcolor{keyword}{>}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a1}}),\ 3));}
+\DoxyCodeLine{00646\ \ \ \mbox{\hyperlink{gtest_8h_a1a6db8b1338ee7040329322b77779086}{ASSERT\_EQ}}(3U,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a3}}.size());}
+\DoxyCodeLine{00647\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(0,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a3}}.begin()[0]);}
+\DoxyCodeLine{00648\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(1,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a3}}.begin()[1]);}
+\DoxyCodeLine{00649\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(2,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a3}}.begin()[2]);}
+\DoxyCodeLine{00650\ }
+\DoxyCodeLine{00651\ \ \ \textcolor{comment}{//\ Makes\ sure\ a1\ and\ a3\ aren't\ aliases.}}
+\DoxyCodeLine{00652\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a1}}[0]\ =\ 3;}
+\DoxyCodeLine{00653\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(0,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a3}}.begin()[0]);}
+\DoxyCodeLine{00654\ \}}
+\DoxyCodeLine{00655\ }
+\DoxyCodeLine{00656\ \textcolor{comment}{//\ Tests\ the\ Function\ template\ struct.}}
+\DoxyCodeLine{00657\ }
+\DoxyCodeLine{00658\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FunctionTest}},\ Nullary)\ \{}
+\DoxyCodeLine{00659\ \ \ \textcolor{keyword}{typedef}\ Function<\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}}()>\ F;\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00660\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(0u,\ F::ArgumentCount);}
+\DoxyCodeLine{00661\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<int,\ F::Result>::value));}
+\DoxyCodeLine{00662\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<std::tuple<>,\ F::ArgumentTuple>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00663\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<std::tuple<>,\ F::ArgumentMatcherTuple>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00664\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<\textcolor{keywordtype}{void}(),\ F::MakeResultVoid>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00665\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<IgnoredValue(),\ F::MakeResultIgnoredValue>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00666\ \}}
+\DoxyCodeLine{00667\ }
+\DoxyCodeLine{00668\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FunctionTest}},\ Unary)\ \{}
+\DoxyCodeLine{00669\ \ \ \textcolor{keyword}{typedef}\ Function<\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}}(\textcolor{keywordtype}{bool})>\ F;\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00670\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(1u,\ F::ArgumentCount);}
+\DoxyCodeLine{00671\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<int,\ F::Result>::value));}
+\DoxyCodeLine{00672\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<\textcolor{keywordtype}{bool},\ F::Arg<0>::type>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00673\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<std::tuple<bool>,\ F::ArgumentTuple>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00674\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((}
+\DoxyCodeLine{00675\ \ \ \ \ \ \ std::is\_same<std::tuple<\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Matcher<bool>}}>,\ F::ArgumentMatcherTuple>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00676\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<\textcolor{keywordtype}{void}(\textcolor{keywordtype}{bool}),\ F::MakeResultVoid>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00677\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<IgnoredValue(\textcolor{keywordtype}{bool}),\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00678\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ F::MakeResultIgnoredValue>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00679\ \}}
+\DoxyCodeLine{00680\ }
+\DoxyCodeLine{00681\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FunctionTest}},\ Binary)\ \{}
+\DoxyCodeLine{00682\ \ \ \textcolor{keyword}{typedef}\ Function<\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}}(\textcolor{keywordtype}{bool},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{long}\&)>\ F;\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00683\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(2u,\ F::ArgumentCount);}
+\DoxyCodeLine{00684\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<int,\ F::Result>::value));}
+\DoxyCodeLine{00685\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<\textcolor{keywordtype}{bool},\ F::Arg<0>::type>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00686\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<\textcolor{keyword}{const}\ \textcolor{keywordtype}{long}\&,\ F::Arg<1>::type>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00687\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<std::tuple<bool,\ const\ long\&>,\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00688\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ F::ArgumentTuple>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00689\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(}
+\DoxyCodeLine{00690\ \ \ \ \ \ \ (std::is\_same<std::tuple<\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Matcher<bool>}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Matcher<const\ long\&>}}>,\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00691\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ F::ArgumentMatcherTuple>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00692\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<\textcolor{keywordtype}{void}(\textcolor{keywordtype}{bool},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{long}\&),\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00693\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ F::MakeResultVoid>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00694\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<IgnoredValue(\textcolor{keywordtype}{bool},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{long}\&),\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00695\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ F::MakeResultIgnoredValue>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00696\ \}}
+\DoxyCodeLine{00697\ }
+\DoxyCodeLine{00698\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FunctionTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LongArgumentList}})\ \{}
+\DoxyCodeLine{00699\ \ \ \textcolor{keyword}{typedef}\ Function<\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}}(\textcolor{keywordtype}{bool},\ \textcolor{keywordtype}{int},\ \textcolor{keywordtype}{char}*,\ \textcolor{keywordtype}{int}\&,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{long}\&)>\ F;\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00700\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(5u,\ F::ArgumentCount);}
+\DoxyCodeLine{00701\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<char,\ F::Result>::value));}
+\DoxyCodeLine{00702\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<\textcolor{keywordtype}{bool},\ F::Arg<0>::type>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00703\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<\textcolor{keywordtype}{int},\ F::Arg<1>::type>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00704\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<\textcolor{keywordtype}{char}*,\ F::Arg<2>::type>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00705\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<\textcolor{keywordtype}{int}\&,\ F::Arg<3>::type>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00706\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((std::is\_same<\textcolor{keyword}{const}\ \textcolor{keywordtype}{long}\&,\ F::Arg<4>::type>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00707\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(}
+\DoxyCodeLine{00708\ \ \ \ \ \ \ (std::is\_same<std::tuple<bool,\ int,\ char*,\ int\&,\ const\ long\&>,\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00709\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ F::ArgumentTuple>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00710\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(}
+\DoxyCodeLine{00711\ \ \ \ \ \ \ (std::is\_same<}
+\DoxyCodeLine{00712\ \ \ \ \ \ \ \ \ \ \ std::tuple<\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Matcher<bool>}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Matcher<int>}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Matcher<char*>}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Matcher<int\&>}},}
+\DoxyCodeLine{00713\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Matcher<const\ long\&>}}>,\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00714\ \ \ \ \ \ \ \ \ \ \ F::ArgumentMatcherTuple>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00715\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(}
+\DoxyCodeLine{00716\ \ \ \ \ \ \ (std::is\_same<\textcolor{keywordtype}{void}(\textcolor{keywordtype}{bool},\ \textcolor{keywordtype}{int},\ \textcolor{keywordtype}{char}*,\ \textcolor{keywordtype}{int}\&,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{long}\&),\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00717\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ F::MakeResultVoid>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00718\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}((}
+\DoxyCodeLine{00719\ \ \ \ \ \ \ std::is\_same<IgnoredValue(\textcolor{keywordtype}{bool},\ \textcolor{keywordtype}{int},\ \textcolor{keywordtype}{char}*,\ \textcolor{keywordtype}{int}\&,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{long}\&),\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00720\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ F::MakeResultIgnoredValue>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}));}
+\DoxyCodeLine{00721\ \}}
+\DoxyCodeLine{00722\ }
+\DoxyCodeLine{00723\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a7ebfee596839f25b8aec40192af1dcdc}{Base64Unescape}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{InvalidString}})\ \{}
+\DoxyCodeLine{00724\ \ \ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unescaped}};}
+\DoxyCodeLine{00725\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a7ebfee596839f25b8aec40192af1dcdc}{Base64Unescape}}(\textcolor{stringliteral}{"{}(invalid)"{}},\ \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unescaped}}));}
+\DoxyCodeLine{00726\ \}}
+\DoxyCodeLine{00727\ }
+\DoxyCodeLine{00728\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a7ebfee596839f25b8aec40192af1dcdc}{Base64Unescape}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ShortString}})\ \{}
+\DoxyCodeLine{00729\ \ \ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unescaped}};}
+\DoxyCodeLine{00730\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a7ebfee596839f25b8aec40192af1dcdc}{Base64Unescape}}(\textcolor{stringliteral}{"{}SGVsbG8gd29ybGQh"{}},\ \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unescaped}}));}
+\DoxyCodeLine{00731\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}Hello\ world!"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unescaped}});}
+\DoxyCodeLine{00732\ \}}
+\DoxyCodeLine{00733\ }
+\DoxyCodeLine{00734\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a7ebfee596839f25b8aec40192af1dcdc}{Base64Unescape}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ShortStringWithPadding}})\ \{}
+\DoxyCodeLine{00735\ \ \ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unescaped}};}
+\DoxyCodeLine{00736\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a7ebfee596839f25b8aec40192af1dcdc}{Base64Unescape}}(\textcolor{stringliteral}{"{}SGVsbG8gd29ybGQ="{}},\ \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unescaped}}));}
+\DoxyCodeLine{00737\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}Hello\ world"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unescaped}});}
+\DoxyCodeLine{00738\ \}}
+\DoxyCodeLine{00739\ }
+\DoxyCodeLine{00740\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a7ebfee596839f25b8aec40192af1dcdc}{Base64Unescape}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ShortStringWithoutPadding}})\ \{}
+\DoxyCodeLine{00741\ \ \ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unescaped}};}
+\DoxyCodeLine{00742\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a7ebfee596839f25b8aec40192af1dcdc}{Base64Unescape}}(\textcolor{stringliteral}{"{}SGVsbG8gd29ybGQ"{}},\ \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unescaped}}));}
+\DoxyCodeLine{00743\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}Hello\ world"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unescaped}});}
+\DoxyCodeLine{00744\ \}}
+\DoxyCodeLine{00745\ }
+\DoxyCodeLine{00746\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a7ebfee596839f25b8aec40192af1dcdc}{Base64Unescape}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LongStringWithWhiteSpaces}})\ \{}
+\DoxyCodeLine{00747\ \ \ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{escaped}}\ =}
+\DoxyCodeLine{00748\ \ \ \ \ \ \ R\textcolor{stringliteral}{"{}(TWFuIGlzIGRpc3Rpbmd1aXNoZWQsIG5vdCBvbmx5IGJ5IGhpcyByZWFzb24sIGJ1dCBieSB0aGlz}}
+\DoxyCodeLine{00749\ \textcolor{stringliteral}{\ \ IHNpbmd1bGFyIHBhc3Npb24gZnJvbSBvdGhlciBhbmltYWxzLCB3aGljaCBpcyBhIGx1c3Qgb2Yg}}
+\DoxyCodeLine{00750\ \textcolor{stringliteral}{\ \ dGhlIG1pbmQsIHRoYXQgYnkgYSBwZXJzZXZlcmFuY2Ugb2YgZGVsaWdodCBpbiB0aGUgY29udGlu}}
+\DoxyCodeLine{00751\ \textcolor{stringliteral}{\ \ dWVkIGFuZCBpbmRlZmF0aWdhYmxlIGdlbmVyYXRpb24gb2Yga25vd2xlZGdlLCBleGNlZWRzIHRo}}
+\DoxyCodeLine{00752\ \textcolor{stringliteral}{\ \ ZSBzaG9ydCB2ZWhlbWVuY2Ugb2YgYW55IGNhcm5hbCBwbGVhc3VyZS4=)"{};}}
+\DoxyCodeLine{00753\ \textcolor{stringliteral}{\ \ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected}}\ =}}
+\DoxyCodeLine{00754\ \textcolor{stringliteral}{\ \ \ \ \ \ }\textcolor{stringliteral}{"{}Man\ is\ distinguished,\ not\ only\ by\ his\ reason,\ but\ by\ this\ singular\ "{}}}
+\DoxyCodeLine{00755\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}passion\ from\ other\ animals,\ which\ is\ a\ lust\ of\ the\ mind,\ that\ by\ a\ "{}}}
+\DoxyCodeLine{00756\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}perseverance\ of\ delight\ in\ the\ continued\ and\ indefatigable\ generation\ "{}}}
+\DoxyCodeLine{00757\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}of\ knowledge,\ exceeds\ the\ short\ vehemence\ of\ any\ carnal\ pleasure."{}};}
+\DoxyCodeLine{00758\ \ \ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unescaped}};}
+\DoxyCodeLine{00759\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a7ebfee596839f25b8aec40192af1dcdc}{Base64Unescape}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{escaped}},\ \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unescaped}}));}
+\DoxyCodeLine{00760\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{expected}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unescaped}});}
+\DoxyCodeLine{00761\ \}}
+\DoxyCodeLine{00762\ }
+\DoxyCodeLine{00763\ \}\ \ \textcolor{comment}{//\ namespace}}
+\DoxyCodeLine{00764\ \}\ \ \textcolor{comment}{//\ namespace\ internal}}
+\DoxyCodeLine{00765\ \}\ \ \textcolor{comment}{//\ namespace\ testing}}
+
+\end{DoxyCode}

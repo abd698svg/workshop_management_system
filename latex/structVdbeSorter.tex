@@ -1,0 +1,167 @@
+\doxysection{Vdbe\+Sorter Struct Reference}
+\hypertarget{structVdbeSorter}{}\label{structVdbeSorter}\index{VdbeSorter@{VdbeSorter}}
+
+
+Collaboration diagram for Vdbe\+Sorter\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structVdbeSorter__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{structVdbeSorter_a6d201d0f496260f7f2c7f450cae5898b}{mn\+Pma\+Size}}
+\item 
+int \mbox{\hyperlink{structVdbeSorter_ab23b8039f7b58052b6c6dfc32aa895ed}{mx\+Pma\+Size}}
+\item 
+int \mbox{\hyperlink{structVdbeSorter_a378f212fc0dc1eb53662fe9651c83e92}{mx\+Keysize}}
+\item 
+int \mbox{\hyperlink{structVdbeSorter_adf515e49daec945d414c95c5793d8b92}{pgsz}}
+\item 
+\mbox{\hyperlink{structPmaReader}{Pma\+Reader}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structVdbeSorter_ae5e5be145520adddd62d221dcdc1aa8e}{p\+Reader}}
+\item 
+\mbox{\hyperlink{structMergeEngine}{Merge\+Engine}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structVdbeSorter_a8771886d3d97de93fd786b4ec9f2c185}{p\+Merger}}
+\item 
+\mbox{\hyperlink{structsqlite3}{sqlite3}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structVdbeSorter_a8289109b89d3798362e4edc596c3c887}{db}}
+\item 
+\mbox{\hyperlink{structKeyInfo}{Key\+Info}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structVdbeSorter_a97c1a2aefd6dd093e82eddbf1bc9ffde}{p\+Key\+Info}}
+\item 
+\mbox{\hyperlink{structUnpackedRecord}{Unpacked\+Record}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structVdbeSorter_a0d85cdf1cf25c75cf90394d1bcfd27b9}{p\+Unpacked}}
+\item 
+\mbox{\hyperlink{structSorterList}{Sorter\+List}} \mbox{\hyperlink{structVdbeSorter_a5e4a486d8aba4b45e3b7000d0a3b2b5b}{list}}
+\item 
+int \mbox{\hyperlink{structVdbeSorter_a32ec545e32e7b79fe8f72e15f4656786}{i\+Memory}}
+\item 
+int \mbox{\hyperlink{structVdbeSorter_a53740d50989018beadaff7fe814407f5}{n\+Memory}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structVdbeSorter_ae373cf1d1f102b34e005f0326f690bd7}{b\+Use\+PMA}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structVdbeSorter_aaf62cb4ac61aa2bcbf4ee00a2e12fe90}{b\+Use\+Threads}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structVdbeSorter_aa7cc8519f1b6d621de13fc383fb5478a}{i\+Prev}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structVdbeSorter_a5a6475ca0a9de4321653a4afb4fcbef0}{n\+Task}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structVdbeSorter_a75a7b43b4fe86ee6348dd576b4fb1c1f}{type\+Mask}}
+\item 
+\mbox{\hyperlink{structSortSubtask}{Sort\+Subtask}} \mbox{\hyperlink{structVdbeSorter_abf5c3d717a20bf0ce713862f0c7b2653}{a\+Task}} \mbox{[}1\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structVdbeSorter_abf5c3d717a20bf0ce713862f0c7b2653}\label{structVdbeSorter_abf5c3d717a20bf0ce713862f0c7b2653} 
+\index{VdbeSorter@{VdbeSorter}!aTask@{aTask}}
+\index{aTask@{aTask}!VdbeSorter@{VdbeSorter}}
+\doxysubsubsection{\texorpdfstring{aTask}{aTask}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSortSubtask}{Sort\+Subtask}} Vdbe\+Sorter\+::a\+Task\mbox{[}1\mbox{]}}
+
+\Hypertarget{structVdbeSorter_ae373cf1d1f102b34e005f0326f690bd7}\label{structVdbeSorter_ae373cf1d1f102b34e005f0326f690bd7} 
+\index{VdbeSorter@{VdbeSorter}!bUsePMA@{bUsePMA}}
+\index{bUsePMA@{bUsePMA}!VdbeSorter@{VdbeSorter}}
+\doxysubsubsection{\texorpdfstring{bUsePMA}{bUsePMA}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Vdbe\+Sorter\+::b\+Use\+PMA}
+
+\Hypertarget{structVdbeSorter_aaf62cb4ac61aa2bcbf4ee00a2e12fe90}\label{structVdbeSorter_aaf62cb4ac61aa2bcbf4ee00a2e12fe90} 
+\index{VdbeSorter@{VdbeSorter}!bUseThreads@{bUseThreads}}
+\index{bUseThreads@{bUseThreads}!VdbeSorter@{VdbeSorter}}
+\doxysubsubsection{\texorpdfstring{bUseThreads}{bUseThreads}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Vdbe\+Sorter\+::b\+Use\+Threads}
+
+\Hypertarget{structVdbeSorter_a8289109b89d3798362e4edc596c3c887}\label{structVdbeSorter_a8289109b89d3798362e4edc596c3c887} 
+\index{VdbeSorter@{VdbeSorter}!db@{db}}
+\index{db@{db}!VdbeSorter@{VdbeSorter}}
+\doxysubsubsection{\texorpdfstring{db}{db}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structsqlite3}{sqlite3}}\texorpdfstring{$\ast$}{*} Vdbe\+Sorter\+::db}
+
+\Hypertarget{structVdbeSorter_a32ec545e32e7b79fe8f72e15f4656786}\label{structVdbeSorter_a32ec545e32e7b79fe8f72e15f4656786} 
+\index{VdbeSorter@{VdbeSorter}!iMemory@{iMemory}}
+\index{iMemory@{iMemory}!VdbeSorter@{VdbeSorter}}
+\doxysubsubsection{\texorpdfstring{iMemory}{iMemory}}
+{\footnotesize\ttfamily int Vdbe\+Sorter\+::i\+Memory}
+
+\Hypertarget{structVdbeSorter_aa7cc8519f1b6d621de13fc383fb5478a}\label{structVdbeSorter_aa7cc8519f1b6d621de13fc383fb5478a} 
+\index{VdbeSorter@{VdbeSorter}!iPrev@{iPrev}}
+\index{iPrev@{iPrev}!VdbeSorter@{VdbeSorter}}
+\doxysubsubsection{\texorpdfstring{iPrev}{iPrev}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Vdbe\+Sorter\+::i\+Prev}
+
+\Hypertarget{structVdbeSorter_a5e4a486d8aba4b45e3b7000d0a3b2b5b}\label{structVdbeSorter_a5e4a486d8aba4b45e3b7000d0a3b2b5b} 
+\index{VdbeSorter@{VdbeSorter}!list@{list}}
+\index{list@{list}!VdbeSorter@{VdbeSorter}}
+\doxysubsubsection{\texorpdfstring{list}{list}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSorterList}{Sorter\+List}} Vdbe\+Sorter\+::list}
+
+\Hypertarget{structVdbeSorter_a6d201d0f496260f7f2c7f450cae5898b}\label{structVdbeSorter_a6d201d0f496260f7f2c7f450cae5898b} 
+\index{VdbeSorter@{VdbeSorter}!mnPmaSize@{mnPmaSize}}
+\index{mnPmaSize@{mnPmaSize}!VdbeSorter@{VdbeSorter}}
+\doxysubsubsection{\texorpdfstring{mnPmaSize}{mnPmaSize}}
+{\footnotesize\ttfamily int Vdbe\+Sorter\+::mn\+Pma\+Size}
+
+\Hypertarget{structVdbeSorter_a378f212fc0dc1eb53662fe9651c83e92}\label{structVdbeSorter_a378f212fc0dc1eb53662fe9651c83e92} 
+\index{VdbeSorter@{VdbeSorter}!mxKeysize@{mxKeysize}}
+\index{mxKeysize@{mxKeysize}!VdbeSorter@{VdbeSorter}}
+\doxysubsubsection{\texorpdfstring{mxKeysize}{mxKeysize}}
+{\footnotesize\ttfamily int Vdbe\+Sorter\+::mx\+Keysize}
+
+\Hypertarget{structVdbeSorter_ab23b8039f7b58052b6c6dfc32aa895ed}\label{structVdbeSorter_ab23b8039f7b58052b6c6dfc32aa895ed} 
+\index{VdbeSorter@{VdbeSorter}!mxPmaSize@{mxPmaSize}}
+\index{mxPmaSize@{mxPmaSize}!VdbeSorter@{VdbeSorter}}
+\doxysubsubsection{\texorpdfstring{mxPmaSize}{mxPmaSize}}
+{\footnotesize\ttfamily int Vdbe\+Sorter\+::mx\+Pma\+Size}
+
+\Hypertarget{structVdbeSorter_a53740d50989018beadaff7fe814407f5}\label{structVdbeSorter_a53740d50989018beadaff7fe814407f5} 
+\index{VdbeSorter@{VdbeSorter}!nMemory@{nMemory}}
+\index{nMemory@{nMemory}!VdbeSorter@{VdbeSorter}}
+\doxysubsubsection{\texorpdfstring{nMemory}{nMemory}}
+{\footnotesize\ttfamily int Vdbe\+Sorter\+::n\+Memory}
+
+\Hypertarget{structVdbeSorter_a5a6475ca0a9de4321653a4afb4fcbef0}\label{structVdbeSorter_a5a6475ca0a9de4321653a4afb4fcbef0} 
+\index{VdbeSorter@{VdbeSorter}!nTask@{nTask}}
+\index{nTask@{nTask}!VdbeSorter@{VdbeSorter}}
+\doxysubsubsection{\texorpdfstring{nTask}{nTask}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Vdbe\+Sorter\+::n\+Task}
+
+\Hypertarget{structVdbeSorter_adf515e49daec945d414c95c5793d8b92}\label{structVdbeSorter_adf515e49daec945d414c95c5793d8b92} 
+\index{VdbeSorter@{VdbeSorter}!pgsz@{pgsz}}
+\index{pgsz@{pgsz}!VdbeSorter@{VdbeSorter}}
+\doxysubsubsection{\texorpdfstring{pgsz}{pgsz}}
+{\footnotesize\ttfamily int Vdbe\+Sorter\+::pgsz}
+
+\Hypertarget{structVdbeSorter_a97c1a2aefd6dd093e82eddbf1bc9ffde}\label{structVdbeSorter_a97c1a2aefd6dd093e82eddbf1bc9ffde} 
+\index{VdbeSorter@{VdbeSorter}!pKeyInfo@{pKeyInfo}}
+\index{pKeyInfo@{pKeyInfo}!VdbeSorter@{VdbeSorter}}
+\doxysubsubsection{\texorpdfstring{pKeyInfo}{pKeyInfo}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structKeyInfo}{Key\+Info}}\texorpdfstring{$\ast$}{*} Vdbe\+Sorter\+::p\+Key\+Info}
+
+\Hypertarget{structVdbeSorter_a8771886d3d97de93fd786b4ec9f2c185}\label{structVdbeSorter_a8771886d3d97de93fd786b4ec9f2c185} 
+\index{VdbeSorter@{VdbeSorter}!pMerger@{pMerger}}
+\index{pMerger@{pMerger}!VdbeSorter@{VdbeSorter}}
+\doxysubsubsection{\texorpdfstring{pMerger}{pMerger}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structMergeEngine}{Merge\+Engine}}\texorpdfstring{$\ast$}{*} Vdbe\+Sorter\+::p\+Merger}
+
+\Hypertarget{structVdbeSorter_ae5e5be145520adddd62d221dcdc1aa8e}\label{structVdbeSorter_ae5e5be145520adddd62d221dcdc1aa8e} 
+\index{VdbeSorter@{VdbeSorter}!pReader@{pReader}}
+\index{pReader@{pReader}!VdbeSorter@{VdbeSorter}}
+\doxysubsubsection{\texorpdfstring{pReader}{pReader}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPmaReader}{Pma\+Reader}}\texorpdfstring{$\ast$}{*} Vdbe\+Sorter\+::p\+Reader}
+
+\Hypertarget{structVdbeSorter_a0d85cdf1cf25c75cf90394d1bcfd27b9}\label{structVdbeSorter_a0d85cdf1cf25c75cf90394d1bcfd27b9} 
+\index{VdbeSorter@{VdbeSorter}!pUnpacked@{pUnpacked}}
+\index{pUnpacked@{pUnpacked}!VdbeSorter@{VdbeSorter}}
+\doxysubsubsection{\texorpdfstring{pUnpacked}{pUnpacked}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structUnpackedRecord}{Unpacked\+Record}}\texorpdfstring{$\ast$}{*} Vdbe\+Sorter\+::p\+Unpacked}
+
+\Hypertarget{structVdbeSorter_a75a7b43b4fe86ee6348dd576b4fb1c1f}\label{structVdbeSorter_a75a7b43b4fe86ee6348dd576b4fb1c1f} 
+\index{VdbeSorter@{VdbeSorter}!typeMask@{typeMask}}
+\index{typeMask@{typeMask}!VdbeSorter@{VdbeSorter}}
+\doxysubsubsection{\texorpdfstring{typeMask}{typeMask}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Vdbe\+Sorter\+::type\+Mask}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/sqlite3/\mbox{\hyperlink{sqlite3_8c}{sqlite3.\+c}}\end{DoxyCompactItemize}

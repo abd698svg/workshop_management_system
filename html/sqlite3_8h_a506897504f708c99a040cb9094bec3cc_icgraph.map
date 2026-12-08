@@ -1,0 +1,21 @@
+<map id="sqlite3_errstr" name="sqlite3_errstr">
+<area shape="rect" id="Node000001" title=" " alt="" coords="599,153,707,179"/>
+<area shape="rect" id="Node000002" href="$classSQLite_1_1Backup.html#a445404c3efe7a35b8c602b4c2a62c5a3" title="Execute a step of backup with a given number of source pages to be copied." alt="" coords="344,104,551,129"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="585,153,500,132,502,127,587,148"/>
+<area shape="rect" id="Node000008" href="$classSQLite_1_1Exception.html#a7fe9a8f06d948ec66629f160fef7a074" title="Return a string, solely based on the error code." alt="" coords="375,195,519,235"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="586,185,520,201,519,196,585,179"/>
+<area shape="rect" id="Node000003" href="$classSQLite_1_1Database.html#a45a39fbe65e287fc643eb98ba9a98569" title="Load or save the database content." alt="" coords="108,5,296,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="410,100,357,73,295,46,256,33,258,28,297,41,359,68,413,95"/>
+<area shape="rect" id="Node000005" href="$Backup__test_8cpp.html#a42933950dc7e6f9d5609996b94735975" title=" " alt="" coords="175,55,229,80"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="370,104,229,75,230,70,371,99"/>
+<area shape="rect" id="Node000006" href="$Backup__test_8cpp.html#af33f7751d2421ae261a746c98dfe60fb" title=" " alt="" coords="175,104,229,129"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="330,119,230,119,230,114,330,114"/>
+<area shape="rect" id="Node000007" href="$Backup__test_8cpp.html#ad71e6935c7346986d9e2238f15777cea" title=" " alt="" coords="175,153,229,179"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="371,135,230,163,229,158,370,129"/>
+<area shape="rect" id="Node000004" href="$Database__test_8cpp.html#aae30bb1a2b08d21982c3164fac3d51b3" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+<area shape="rect" id="Node000009" href="$Exception__test_8cpp.html#a09fb9b3ae2ffdb4e12ccd0e0a11b589f" title=" " alt="" coords="175,203,229,228"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="362,218,229,218,229,213,362,213"/>
+<area shape="rect" id="Node000010" href="$Exception__test_8cpp.html#af94b96929bce45fa97263d09a0e52c27" title=" " alt="" coords="175,252,229,277"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="362,235,230,262,229,257,361,230"/>
+</map>

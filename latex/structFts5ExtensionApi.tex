@@ -1,0 +1,188 @@
+\doxysection{Fts5\+Extension\+Api Struct Reference}
+\hypertarget{structFts5ExtensionApi}{}\label{structFts5ExtensionApi}\index{Fts5ExtensionApi@{Fts5ExtensionApi}}
+
+
+{\ttfamily \#include $<$sqlite3.\+h$>$}
+
+
+
+Collaboration diagram for Fts5\+Extension\+Api\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=189pt]{structFts5ExtensionApi__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{structFts5ExtensionApi_af9c8f09c2e6f1373e6bce57ec9861682}{i\+Version}}
+\item 
+void \texorpdfstring{$\ast$}{*}(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFts5ExtensionApi_a1f71f2622761df6f157e7201879bf5df}{x\+User\+Data}} )(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*})
+\item 
+int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFts5ExtensionApi_a33c1e050aa9e9b746205c192935f4a1d}{x\+Column\+Count}} )(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*})
+\item 
+int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFts5ExtensionApi_a7f82e336e97540cb7efb66bd27042e4f}{x\+Row\+Count}} )(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{sqlite3_8h_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\+\_\+int64}} \texorpdfstring{$\ast$}{*}pn\+Row)
+\item 
+int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFts5ExtensionApi_acfc4e9d9879578a4b9347d7876d28963}{x\+Column\+Total\+Size}} )(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int i\+Col, \mbox{\hyperlink{sqlite3_8h_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\+\_\+int64}} \texorpdfstring{$\ast$}{*}pn\+Token)
+\item 
+int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFts5ExtensionApi_ae10d6563d3adc047eaba8db50eea1762}{x\+Tokenize}} )(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}p\+Text, int n\+Text, void \texorpdfstring{$\ast$}{*}p\+Ctx, int(\texorpdfstring{$\ast$}{*}x\+Token)(void \texorpdfstring{$\ast$}{*}, int, const char \texorpdfstring{$\ast$}{*}, int, int, int))
+\item 
+int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFts5ExtensionApi_a79916567d32f1933bb98d5939b8e0885}{x\+Phrase\+Count}} )(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*})
+\item 
+int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFts5ExtensionApi_a35442bdd54fd59f3a0d0eab74df50571}{x\+Phrase\+Size}} )(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int i\+Phrase)
+\item 
+int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFts5ExtensionApi_a4095d1d4a90ee27fe3586b4dcca16151}{x\+Inst\+Count}} )(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int \texorpdfstring{$\ast$}{*}pn\+Inst)
+\item 
+int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFts5ExtensionApi_af2f1796923ab2d48be770e860e7494cb}{x\+Inst}} )(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int i\+Idx, int \texorpdfstring{$\ast$}{*}pi\+Phrase, int \texorpdfstring{$\ast$}{*}pi\+Col, int \texorpdfstring{$\ast$}{*}pi\+Off)
+\item 
+\mbox{\hyperlink{sqlite3_8h_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\+\_\+int64}}(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFts5ExtensionApi_aab4c236653ae8b3d1f306fc7af5c7ed1}{x\+Rowid}} )(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*})
+\item 
+int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFts5ExtensionApi_af1aedeaa82104e3e0495ed22610ad4bc}{x\+Column\+Text}} )(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int i\+Col, const char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}pz, int \texorpdfstring{$\ast$}{*}pn)
+\item 
+int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFts5ExtensionApi_ad1e249d1ce89ac0b05b77ea32a4da0cd}{x\+Column\+Size}} )(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int i\+Col, int \texorpdfstring{$\ast$}{*}pn\+Token)
+\item 
+int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFts5ExtensionApi_a66af7d07783c18b2c59025f982b2bd92}{x\+Query\+Phrase}} )(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int i\+Phrase, void \texorpdfstring{$\ast$}{*}p\+User\+Data, int(\texorpdfstring{$\ast$}{*})(const \mbox{\hyperlink{structFts5ExtensionApi}{Fts5\+Extension\+Api}} \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, void \texorpdfstring{$\ast$}{*}))
+\item 
+int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFts5ExtensionApi_a466af4264428f467ee94408b64f408cb}{x\+Set\+Auxdata}} )(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, void \texorpdfstring{$\ast$}{*}p\+Aux, void(\texorpdfstring{$\ast$}{*}x\+Delete)(void \texorpdfstring{$\ast$}{*}))
+\item 
+void \texorpdfstring{$\ast$}{*}(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFts5ExtensionApi_ab18b1cb62e84590f50c0e007366165fb}{x\+Get\+Auxdata}} )(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int b\+Clear)
+\item 
+int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFts5ExtensionApi_a0e7fb192d7ca28a5cc4f9ef025586761}{x\+Phrase\+First}} )(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int i\+Phrase, \mbox{\hyperlink{structFts5PhraseIter}{Fts5\+Phrase\+Iter}} \texorpdfstring{$\ast$}{*}, int \texorpdfstring{$\ast$}{*}, int \texorpdfstring{$\ast$}{*})
+\item 
+void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFts5ExtensionApi_a049c7163a39f20c675cf261fa181a9a1}{x\+Phrase\+Next}} )(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{structFts5PhraseIter}{Fts5\+Phrase\+Iter}} \texorpdfstring{$\ast$}{*}, int \texorpdfstring{$\ast$}{*}pi\+Col, int \texorpdfstring{$\ast$}{*}pi\+Off)
+\item 
+int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFts5ExtensionApi_ac1936193fd724dd4cac4772add9a724b}{x\+Phrase\+First\+Column}} )(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int i\+Phrase, \mbox{\hyperlink{structFts5PhraseIter}{Fts5\+Phrase\+Iter}} \texorpdfstring{$\ast$}{*}, int \texorpdfstring{$\ast$}{*})
+\item 
+void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structFts5ExtensionApi_aab6694c0e06fc2a5ecca0041a492f2b1}{x\+Phrase\+Next\+Column}} )(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{structFts5PhraseIter}{Fts5\+Phrase\+Iter}} \texorpdfstring{$\ast$}{*}, int \texorpdfstring{$\ast$}{*}pi\+Col)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structFts5ExtensionApi_af9c8f09c2e6f1373e6bce57ec9861682}\label{structFts5ExtensionApi_af9c8f09c2e6f1373e6bce57ec9861682} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!iVersion@{iVersion}}
+\index{iVersion@{iVersion}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{iVersion}{iVersion}}
+{\footnotesize\ttfamily int Fts5\+Extension\+Api\+::i\+Version}
+
+\Hypertarget{structFts5ExtensionApi_a33c1e050aa9e9b746205c192935f4a1d}\label{structFts5ExtensionApi_a33c1e050aa9e9b746205c192935f4a1d} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!xColumnCount@{xColumnCount}}
+\index{xColumnCount@{xColumnCount}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{xColumnCount}{xColumnCount}}
+{\footnotesize\ttfamily int(\texorpdfstring{$\ast$}{*} Fts5\+Extension\+Api\+::x\+Column\+Count)(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*})}
+
+\Hypertarget{structFts5ExtensionApi_ad1e249d1ce89ac0b05b77ea32a4da0cd}\label{structFts5ExtensionApi_ad1e249d1ce89ac0b05b77ea32a4da0cd} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!xColumnSize@{xColumnSize}}
+\index{xColumnSize@{xColumnSize}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{xColumnSize}{xColumnSize}}
+{\footnotesize\ttfamily int(\texorpdfstring{$\ast$}{*} Fts5\+Extension\+Api\+::x\+Column\+Size)(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int i\+Col, int \texorpdfstring{$\ast$}{*}pn\+Token)}
+
+\Hypertarget{structFts5ExtensionApi_af1aedeaa82104e3e0495ed22610ad4bc}\label{structFts5ExtensionApi_af1aedeaa82104e3e0495ed22610ad4bc} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!xColumnText@{xColumnText}}
+\index{xColumnText@{xColumnText}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{xColumnText}{xColumnText}}
+{\footnotesize\ttfamily int(\texorpdfstring{$\ast$}{*} Fts5\+Extension\+Api\+::x\+Column\+Text)(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int i\+Col, const char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}pz, int \texorpdfstring{$\ast$}{*}pn)}
+
+\Hypertarget{structFts5ExtensionApi_acfc4e9d9879578a4b9347d7876d28963}\label{structFts5ExtensionApi_acfc4e9d9879578a4b9347d7876d28963} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!xColumnTotalSize@{xColumnTotalSize}}
+\index{xColumnTotalSize@{xColumnTotalSize}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{xColumnTotalSize}{xColumnTotalSize}}
+{\footnotesize\ttfamily int(\texorpdfstring{$\ast$}{*} Fts5\+Extension\+Api\+::x\+Column\+Total\+Size)(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int i\+Col, \mbox{\hyperlink{sqlite3_8h_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\+\_\+int64}} \texorpdfstring{$\ast$}{*}pn\+Token)}
+
+\Hypertarget{structFts5ExtensionApi_ab18b1cb62e84590f50c0e007366165fb}\label{structFts5ExtensionApi_ab18b1cb62e84590f50c0e007366165fb} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!xGetAuxdata@{xGetAuxdata}}
+\index{xGetAuxdata@{xGetAuxdata}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{xGetAuxdata}{xGetAuxdata}}
+{\footnotesize\ttfamily void \texorpdfstring{$\ast$}{*}(\texorpdfstring{$\ast$}{*} Fts5\+Extension\+Api\+::x\+Get\+Auxdata)(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int b\+Clear)}
+
+\Hypertarget{structFts5ExtensionApi_af2f1796923ab2d48be770e860e7494cb}\label{structFts5ExtensionApi_af2f1796923ab2d48be770e860e7494cb} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!xInst@{xInst}}
+\index{xInst@{xInst}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{xInst}{xInst}}
+{\footnotesize\ttfamily int(\texorpdfstring{$\ast$}{*} Fts5\+Extension\+Api\+::x\+Inst)(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int i\+Idx, int \texorpdfstring{$\ast$}{*}pi\+Phrase, int \texorpdfstring{$\ast$}{*}pi\+Col, int \texorpdfstring{$\ast$}{*}pi\+Off)}
+
+\Hypertarget{structFts5ExtensionApi_a4095d1d4a90ee27fe3586b4dcca16151}\label{structFts5ExtensionApi_a4095d1d4a90ee27fe3586b4dcca16151} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!xInstCount@{xInstCount}}
+\index{xInstCount@{xInstCount}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{xInstCount}{xInstCount}}
+{\footnotesize\ttfamily int(\texorpdfstring{$\ast$}{*} Fts5\+Extension\+Api\+::x\+Inst\+Count)(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int \texorpdfstring{$\ast$}{*}pn\+Inst)}
+
+\Hypertarget{structFts5ExtensionApi_a79916567d32f1933bb98d5939b8e0885}\label{structFts5ExtensionApi_a79916567d32f1933bb98d5939b8e0885} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!xPhraseCount@{xPhraseCount}}
+\index{xPhraseCount@{xPhraseCount}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{xPhraseCount}{xPhraseCount}}
+{\footnotesize\ttfamily int(\texorpdfstring{$\ast$}{*} Fts5\+Extension\+Api\+::x\+Phrase\+Count)(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*})}
+
+\Hypertarget{structFts5ExtensionApi_a0e7fb192d7ca28a5cc4f9ef025586761}\label{structFts5ExtensionApi_a0e7fb192d7ca28a5cc4f9ef025586761} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!xPhraseFirst@{xPhraseFirst}}
+\index{xPhraseFirst@{xPhraseFirst}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{xPhraseFirst}{xPhraseFirst}}
+{\footnotesize\ttfamily int(\texorpdfstring{$\ast$}{*} Fts5\+Extension\+Api\+::x\+Phrase\+First)(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int i\+Phrase, \mbox{\hyperlink{structFts5PhraseIter}{Fts5\+Phrase\+Iter}} \texorpdfstring{$\ast$}{*}, int \texorpdfstring{$\ast$}{*}, int \texorpdfstring{$\ast$}{*})}
+
+\Hypertarget{structFts5ExtensionApi_ac1936193fd724dd4cac4772add9a724b}\label{structFts5ExtensionApi_ac1936193fd724dd4cac4772add9a724b} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!xPhraseFirstColumn@{xPhraseFirstColumn}}
+\index{xPhraseFirstColumn@{xPhraseFirstColumn}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{xPhraseFirstColumn}{xPhraseFirstColumn}}
+{\footnotesize\ttfamily int(\texorpdfstring{$\ast$}{*} Fts5\+Extension\+Api\+::x\+Phrase\+First\+Column)(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int i\+Phrase, \mbox{\hyperlink{structFts5PhraseIter}{Fts5\+Phrase\+Iter}} \texorpdfstring{$\ast$}{*}, int \texorpdfstring{$\ast$}{*})}
+
+\Hypertarget{structFts5ExtensionApi_a049c7163a39f20c675cf261fa181a9a1}\label{structFts5ExtensionApi_a049c7163a39f20c675cf261fa181a9a1} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!xPhraseNext@{xPhraseNext}}
+\index{xPhraseNext@{xPhraseNext}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{xPhraseNext}{xPhraseNext}}
+{\footnotesize\ttfamily void(\texorpdfstring{$\ast$}{*} Fts5\+Extension\+Api\+::x\+Phrase\+Next)(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{structFts5PhraseIter}{Fts5\+Phrase\+Iter}} \texorpdfstring{$\ast$}{*}, int \texorpdfstring{$\ast$}{*}pi\+Col, int \texorpdfstring{$\ast$}{*}pi\+Off)}
+
+\Hypertarget{structFts5ExtensionApi_aab6694c0e06fc2a5ecca0041a492f2b1}\label{structFts5ExtensionApi_aab6694c0e06fc2a5ecca0041a492f2b1} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!xPhraseNextColumn@{xPhraseNextColumn}}
+\index{xPhraseNextColumn@{xPhraseNextColumn}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{xPhraseNextColumn}{xPhraseNextColumn}}
+{\footnotesize\ttfamily void(\texorpdfstring{$\ast$}{*} Fts5\+Extension\+Api\+::x\+Phrase\+Next\+Column)(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{structFts5PhraseIter}{Fts5\+Phrase\+Iter}} \texorpdfstring{$\ast$}{*}, int \texorpdfstring{$\ast$}{*}pi\+Col)}
+
+\Hypertarget{structFts5ExtensionApi_a35442bdd54fd59f3a0d0eab74df50571}\label{structFts5ExtensionApi_a35442bdd54fd59f3a0d0eab74df50571} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!xPhraseSize@{xPhraseSize}}
+\index{xPhraseSize@{xPhraseSize}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{xPhraseSize}{xPhraseSize}}
+{\footnotesize\ttfamily int(\texorpdfstring{$\ast$}{*} Fts5\+Extension\+Api\+::x\+Phrase\+Size)(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int i\+Phrase)}
+
+\Hypertarget{structFts5ExtensionApi_a66af7d07783c18b2c59025f982b2bd92}\label{structFts5ExtensionApi_a66af7d07783c18b2c59025f982b2bd92} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!xQueryPhrase@{xQueryPhrase}}
+\index{xQueryPhrase@{xQueryPhrase}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{xQueryPhrase}{xQueryPhrase}}
+{\footnotesize\ttfamily int(\texorpdfstring{$\ast$}{*} Fts5\+Extension\+Api\+::x\+Query\+Phrase)(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, int i\+Phrase, void \texorpdfstring{$\ast$}{*}p\+User\+Data, int(\texorpdfstring{$\ast$}{*})(const \mbox{\hyperlink{structFts5ExtensionApi}{Fts5\+Extension\+Api}} \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, void \texorpdfstring{$\ast$}{*}))}
+
+\Hypertarget{structFts5ExtensionApi_a7f82e336e97540cb7efb66bd27042e4f}\label{structFts5ExtensionApi_a7f82e336e97540cb7efb66bd27042e4f} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!xRowCount@{xRowCount}}
+\index{xRowCount@{xRowCount}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{xRowCount}{xRowCount}}
+{\footnotesize\ttfamily int(\texorpdfstring{$\ast$}{*} Fts5\+Extension\+Api\+::x\+Row\+Count)(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{sqlite3_8h_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\+\_\+int64}} \texorpdfstring{$\ast$}{*}pn\+Row)}
+
+\Hypertarget{structFts5ExtensionApi_aab4c236653ae8b3d1f306fc7af5c7ed1}\label{structFts5ExtensionApi_aab4c236653ae8b3d1f306fc7af5c7ed1} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!xRowid@{xRowid}}
+\index{xRowid@{xRowid}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{xRowid}{xRowid}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8h_a0a4d3e6c1ad46f90e746b920ab6ca0d2}{sqlite3\+\_\+int64}}(\texorpdfstring{$\ast$}{*} Fts5\+Extension\+Api\+::x\+Rowid)(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*})}
+
+\Hypertarget{structFts5ExtensionApi_a466af4264428f467ee94408b64f408cb}\label{structFts5ExtensionApi_a466af4264428f467ee94408b64f408cb} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!xSetAuxdata@{xSetAuxdata}}
+\index{xSetAuxdata@{xSetAuxdata}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{xSetAuxdata}{xSetAuxdata}}
+{\footnotesize\ttfamily int(\texorpdfstring{$\ast$}{*} Fts5\+Extension\+Api\+::x\+Set\+Auxdata)(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, void \texorpdfstring{$\ast$}{*}p\+Aux, void(\texorpdfstring{$\ast$}{*}x\+Delete)(void \texorpdfstring{$\ast$}{*}))}
+
+\Hypertarget{structFts5ExtensionApi_ae10d6563d3adc047eaba8db50eea1762}\label{structFts5ExtensionApi_ae10d6563d3adc047eaba8db50eea1762} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!xTokenize@{xTokenize}}
+\index{xTokenize@{xTokenize}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{xTokenize}{xTokenize}}
+{\footnotesize\ttfamily int(\texorpdfstring{$\ast$}{*} Fts5\+Extension\+Api\+::x\+Tokenize)(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*}p\+Text, int n\+Text, void \texorpdfstring{$\ast$}{*}p\+Ctx, int(\texorpdfstring{$\ast$}{*}x\+Token)(void \texorpdfstring{$\ast$}{*}, int, const char \texorpdfstring{$\ast$}{*}, int, int, int))}
+
+\Hypertarget{structFts5ExtensionApi_a1f71f2622761df6f157e7201879bf5df}\label{structFts5ExtensionApi_a1f71f2622761df6f157e7201879bf5df} 
+\index{Fts5ExtensionApi@{Fts5ExtensionApi}!xUserData@{xUserData}}
+\index{xUserData@{xUserData}!Fts5ExtensionApi@{Fts5ExtensionApi}}
+\doxysubsubsection{\texorpdfstring{xUserData}{xUserData}}
+{\footnotesize\ttfamily void \texorpdfstring{$\ast$}{*}(\texorpdfstring{$\ast$}{*} Fts5\+Extension\+Api\+::x\+User\+Data)(\mbox{\hyperlink{sqlite3_8h_a97821b95ebebd43db901977ffd5b26bc}{Fts5\+Context}} \texorpdfstring{$\ast$}{*})}
+
+
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/sqlite3/\mbox{\hyperlink{sqlite3_8c}{sqlite3.\+c}}\item 
+build/\+\_\+deps/sqlitecpp-\/src/sqlite3/\mbox{\hyperlink{sqlite3_8h}{sqlite3.\+h}}\end{DoxyCompactItemize}

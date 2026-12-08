@@ -1,0 +1,197 @@
+\doxysection{build/\+\_\+deps/sqlitecpp-\/src/googletest/googlemock/include/gmock/internal/gmock-\/internal-\/utils.h File Reference}
+\hypertarget{gmock-internal-utils_8h}{}\label{gmock-internal-utils_8h}\index{build/\_deps/sqlitecpp-\/src/googletest/googlemock/include/gmock/internal/gmock-\/internal-\/utils.h@{build/\_deps/sqlitecpp-\/src/googletest/googlemock/include/gmock/internal/gmock-\/internal-\/utils.h}}
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$ostream$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$type\+\_\+traits$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include "{}gmock/internal/gmock-\/port.\+h"{}}\newline
+{\ttfamily \#include "{}gtest/gtest.\+h"{}}\newline
+Include dependency graph for gmock-\/internal-\/utils.h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{gmock-internal-utils_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{gmock-internal-utils_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structtesting_1_1internal_1_1KindOf}{testing\+::internal\+::\+Kind\+Of$<$ T $>$}}
+\item 
+class \mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface}{testing\+::internal\+::\+Failure\+Reporter\+Interface}}
+\item 
+class \mbox{\hyperlink{classtesting_1_1internal_1_1WithoutMatchers}{testing\+::internal\+::\+Without\+Matchers}}
+\item 
+class \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView}{testing\+::internal\+::\+Stl\+Container\+View$<$ Raw\+Container $>$}}
+\item 
+class \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_3_01Element_0fN_0e_4}{testing\+::internal\+::\+Stl\+Container\+View$<$ Element\mbox{[}\+N\mbox{]}$>$}}
+\item 
+class \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_3_01_1_1std_1_1tuple_3_01ElementPointer_00_01Size_01_4_01_4}{testing\+::internal\+::\+Stl\+Container\+View$<$ \+::std\+::tuple$<$ Element\+Pointer, Size $>$ $>$}}
+\item 
+struct \mbox{\hyperlink{structtesting_1_1internal_1_1RemoveConstFromKey}{testing\+::internal\+::\+Remove\+Const\+From\+Key$<$ T $>$}}
+\item 
+struct \mbox{\hyperlink{structtesting_1_1internal_1_1RemoveConstFromKey_3_01std_1_1pair_3_01const_01K_00_01V_01_4_01_4}{testing\+::internal\+::\+Remove\+Const\+From\+Key$<$ std\+::pair$<$ const K, V $>$ $>$}}
+\item 
+struct \mbox{\hyperlink{structtesting_1_1internal_1_1Function_3_01R_07Args_8_8_8_08_4}{testing\+::internal\+::\+Function$<$ R(\+Args...)$>$}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacetesting}{testing}}
+\item 
+namespace \mbox{\hyperlink{namespacetesting_1_1internal}{testing\+::internal}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{gmock-internal-utils_8h_a0725bd2b3326d282677e5197e53cc5e9}{GMOCK\+\_\+\+WCHAR\+\_\+\+T\+\_\+\+IS\+\_\+\+NATIVE\+\_\+}}~1
+\item 
+\#define \mbox{\hyperlink{gmock-internal-utils_8h_a7d8a1871d7a30543a4e1882a8b2bbcd8}{GMOCK\+\_\+\+DECLARE\+\_\+\+KIND\+\_\+}}(type,  kind)
+\item 
+\#define \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\+\_\+\+KIND\+\_\+\+OF\+\_\+}}(type)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686}{Type\+Kind}} k\+From\+Kind, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}} , \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686}{Type\+Kind}} k\+To\+Kind, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}} $>$ }\\\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{using}} \mbox{\hyperlink{namespacetesting_1_1internal_ac66e9687984566b86192b20eb1eabfda}{testing\+::internal\+::\+Lossless\+Arithmetic\+Convertible\+Impl}} = std\+::integral\+\_\+constant$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}},(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{k\+From\+Kind}}==\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a3af2191917fb1796599139b3615302fe}{k\+Bool}}) ? \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{true}} \+:(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{k\+From\+Kind}} !=\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{k\+To\+Kind}}) ? \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{false}} \+:(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{k\+From\+Kind}}==\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{k\+Integer}} \&\&(((\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{sizeof}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}})$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{sizeof}}(\mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}})) \&\&!(std\+::is\+\_\+signed$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}} $>$\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{\+::value}} \&\&!std\+::is\+\_\+signed$<$ \mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}} $>$\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{\+::value}}))\texorpdfstring{$\vert$}{|}\texorpdfstring{$\vert$}{|}((\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{sizeof}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}})==\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{sizeof}}(\mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}})) \&\&(std\+::is\+\_\+signed$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}} $>$\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{\+::value}}==std\+::is\+\_\+signed$<$ \mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}} $>$\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{\+::value}})))) ? \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{true}} \+:(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{k\+From\+Kind}}==\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686acdce59b8c136926ace18aa9c2995878d}{k\+Floating\+Point}} \&\&(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{sizeof}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}})$<$=\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{sizeof}}(\mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}}))) ? \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{true}} \+:\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{false}} $>$
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}} , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}} $>$ }\\\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{using}} \mbox{\hyperlink{namespacetesting_1_1internal_aaf1492f6584dbc5074fe93eec2e99704}{testing\+::internal\+::\+Lossless\+Arithmetic\+Convertible}} = \mbox{\hyperlink{namespacetesting_1_1internal_ac66e9687984566b86192b20eb1eabfda}{Lossless\+Arithmetic\+Convertible\+Impl}}$<$ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\+\_\+\+KIND\+\_\+\+OF\+\_\+}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}}), \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}}, \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\+\_\+\+KIND\+\_\+\+OF\+\_\+}}(\mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}}), \mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}} $>$
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686}{testing\+::internal\+::\+Type\+Kind}} \{ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a3af2191917fb1796599139b3615302fe}{testing\+::internal\+::k\+Bool}}
+, \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{testing\+::internal\+::k\+Integer}}
+, \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686acdce59b8c136926ace18aa9c2995878d}{testing\+::internal\+::k\+Floating\+Point}}
+, \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686ad47f29150ab7a9ec8ce2491f44537347}{testing\+::internal\+::k\+Other}}
+ \}
+\item 
+enum \mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914}{testing\+::internal\+::\+Log\+Severity}} \{ \mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a396aacfaee2849eaab7c1de9773d624d}{testing\+::internal\+::k\+Info}} = 0
+, \mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a5beeeab1b0a3caabd0afb43356c1a271}{testing\+::internal\+::k\+Warning}} = 1
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{gtest-port_8h_aa73be6f0ba4a7456180a94904ce17790}{GTEST\+\_\+\+API\+\_\+}} std\+::string \mbox{\hyperlink{namespacetesting_1_1internal_ac75a9353286d1b50c872ea2b195f3b4a}{testing\+::internal\+::\+Join\+As\+Key\+Value\+Tuple}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::vector$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*} $>$ \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{names}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a0bc587b0c4e6a800cdff5c014b0fe90a}{Strings}} \&values)
+\item 
+\mbox{\hyperlink{gtest-port_8h_aa73be6f0ba4a7456180a94904ce17790}{GTEST\+\_\+\+API\+\_\+}} std\+::string \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{testing\+::internal\+::\+Convert\+Identifier\+Name\+To\+Words}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{id\+\_\+name}})
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Pointer}} $>$ }\\\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} Pointer\+::element\+\_\+type \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{namespacetesting_1_1internal_ad5e7c706ea3ebdffa1429cf3677062bd}{testing\+::internal\+::\+Get\+Raw\+Pointer}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Pointer}} \&\mbox{\hyperlink{gmock-matchers-containers__test_8cc_a6bc6b007533335efe02bafff799ec64c}{p}})
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Element}} $>$ }\\\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Element}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{namespacetesting_1_1internal_afdd3870510b38df6dff33f67b6ee0ced}{testing\+::internal\+::\+Get\+Raw\+Pointer}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::reference\+\_\+wrapper$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Element}} $>$ \&r)
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Element}} $>$ }\\\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Element}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{namespacetesting_1_1internal_ae9f6499f55e30ff23f9ed914fb8ad597}{testing\+::internal\+::\+Get\+Raw\+Pointer}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Element}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{gmock-matchers-containers__test_8cc_a6bc6b007533335efe02bafff799ec64c}{p}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a20f5584732e44a368e7acf295b639319}{testing\+::internal\+::\+GMOCK\+\_\+\+DECLARE\+\_\+\+KIND\+\_\+}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}}, \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a3af2191917fb1796599139b3615302fe}{k\+Bool}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_ac8f3722ca21d8b14f86e5c949e843508}{testing\+::internal\+::\+GMOCK\+\_\+\+DECLARE\+\_\+\+KIND\+\_\+}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}}, \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{k\+Integer}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_ae5b8e77d245fd0838ab22e439e92e9af}{testing\+::internal\+::\+GMOCK\+\_\+\+DECLARE\+\_\+\+KIND\+\_\+}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{signed}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}}, \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{k\+Integer}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_ab13e89be2f0f22b1da9e22cd53bce5ce}{testing\+::internal\+::\+GMOCK\+\_\+\+DECLARE\+\_\+\+KIND\+\_\+}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unsigned}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}}, \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{k\+Integer}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_af191a2be9cff1d5900426ef5aa59851e}{testing\+::internal\+::\+GMOCK\+\_\+\+DECLARE\+\_\+\+KIND\+\_\+}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{short}}, \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{k\+Integer}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a6138ee5ce9f509d39e874e4eedb89ae1}{testing\+::internal\+::\+GMOCK\+\_\+\+DECLARE\+\_\+\+KIND\+\_\+}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unsigned}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{short}}, \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{k\+Integer}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a59fb8e3bb6f1fec656ed8bdab0048f9f}{testing\+::internal\+::\+GMOCK\+\_\+\+DECLARE\+\_\+\+KIND\+\_\+}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}}, \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{k\+Integer}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_abdce95ddf8b975d2a17e76a4c5a6c37f}{testing\+::internal\+::\+GMOCK\+\_\+\+DECLARE\+\_\+\+KIND\+\_\+}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unsigned}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}}, \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{k\+Integer}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a40597f856b3d94dc82e9fbbf9b027819}{testing\+::internal\+::\+GMOCK\+\_\+\+DECLARE\+\_\+\+KIND\+\_\+}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{long}}, \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{k\+Integer}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a8224329431c90b3d943cc43ac92e6e42}{testing\+::internal\+::\+GMOCK\+\_\+\+DECLARE\+\_\+\+KIND\+\_\+}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unsigned}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{long}}, \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{k\+Integer}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a6f7d45c2ecfaa024f658b3657eb8cf69}{testing\+::internal\+::\+GMOCK\+\_\+\+DECLARE\+\_\+\+KIND\+\_\+}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{long}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{long}}, \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{k\+Integer}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_adf250c65b8eeda029c911bbfe8e1ff77}{testing\+::internal\+::\+GMOCK\+\_\+\+DECLARE\+\_\+\+KIND\+\_\+}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unsigned}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{long}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{long}}, \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{k\+Integer}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_af00aa2679c10ed170064e5ec5dd80e29}{testing\+::internal\+::\+GMOCK\+\_\+\+DECLARE\+\_\+\+KIND\+\_\+}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{wchar\+\_\+t}}, \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{k\+Integer}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_ad4ebf1b53b79ac38fbd18ccf4d63ceca}{testing\+::internal\+::\+GMOCK\+\_\+\+DECLARE\+\_\+\+KIND\+\_\+}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{float}}, \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686acdce59b8c136926ace18aa9c2995878d}{k\+Floating\+Point}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a45748f4c08b868cb4939081769cdc7b1}{testing\+::internal\+::\+GMOCK\+\_\+\+DECLARE\+\_\+\+KIND\+\_\+}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{double}}, \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686acdce59b8c136926ace18aa9c2995878d}{k\+Floating\+Point}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_af46fdd94d8aea0da729b554de443315f}{testing\+::internal\+::\+GMOCK\+\_\+\+DECLARE\+\_\+\+KIND\+\_\+}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{long}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{double}}, \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686acdce59b8c136926ace18aa9c2995878d}{k\+Floating\+Point}})
+\item 
+\mbox{\hyperlink{gtest-port_8h_aa73be6f0ba4a7456180a94904ce17790}{GTEST\+\_\+\+API\+\_\+}} \mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface}{Failure\+Reporter\+Interface}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{namespacetesting_1_1internal_a93a00bf550dcc6b1de870d24c624869c}{testing\+::internal\+::\+Get\+Failure\+Reporter}} ()
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{namespacetesting_1_1internal_aa46ca46a5898b2ac75184c62e0355621}{testing\+::internal\+::\+Assert}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{condition}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}file, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}} line, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{msg}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{namespacetesting_1_1internal_a23e71d198ce26b51f84a0b024dc3e054}{testing\+::internal\+::\+Assert}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{condition}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}file, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}} line)
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{namespacetesting_1_1internal_ad93379317e10862a77b9fb90aa96e083}{testing\+::internal\+::\+Expect}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{condition}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}file, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}} line, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{msg}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{namespacetesting_1_1internal_a0dfe8a755bd02aa5ea162764b61a9d97}{testing\+::internal\+::\+Expect}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{condition}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}file, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}} line)
+\item 
+\mbox{\hyperlink{gtest-port_8h_aa73be6f0ba4a7456180a94904ce17790}{GTEST\+\_\+\+API\+\_\+}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}} \mbox{\hyperlink{namespacetesting_1_1internal_a69ffdba5ee36743e88d8f89b79e566ff}{testing\+::internal\+::\+Log\+Is\+Visible}} (\mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914}{Log\+Severity}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{severity}})
+\item 
+\mbox{\hyperlink{gtest-port_8h_aa73be6f0ba4a7456180a94904ce17790}{GTEST\+\_\+\+API\+\_\+}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{namespacetesting_1_1internal_a8a57ce0412334a3f487bbaa8321febbe}{testing\+::internal\+::\+Log}} (\mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914}{Log\+Severity}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{severity}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&message, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{stack\+\_\+frames\+\_\+to\+\_\+skip}})
+\item 
+\mbox{\hyperlink{gtest-port_8h_aa73be6f0ba4a7456180a94904ce17790}{GTEST\+\_\+\+API\+\_\+}} \mbox{\hyperlink{classtesting_1_1internal_1_1WithoutMatchers}{Without\+Matchers}} \mbox{\hyperlink{namespacetesting_1_1internal_ad4e02ea077a717f95a10a03c10272f1c}{testing\+::internal\+::\+Get\+Without\+Matchers}} ()
+\item 
+{\footnotesize template$<$typename T $>$ }\\T \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{testing\+::internal\+::\+Invalid}} ()
+\item 
+\mbox{\hyperlink{gtest-port_8h_aa73be6f0ba4a7456180a94904ce17790}{GTEST\+\_\+\+API\+\_\+}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{namespacetesting_1_1internal_aa67e1e9d28122eedffbb7b6636824f2d}{testing\+::internal\+::\+Illegal\+Do\+Default}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}file, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}} line)
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} F , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Tuple}} , size\+\_\+t... Idx$>$ }\\\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{auto}} \mbox{\hyperlink{namespacetesting_1_1internal_a6d3a67138bf4d8de81606b37127509df}{testing\+::internal\+::\+Apply\+Impl}} (F \&\&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{f}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Tuple}} \&\&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{args}}, \mbox{\hyperlink{structtesting_1_1internal_1_1IndexSequence}{Index\+Sequence}}$<$ Idx... $>$) -\/$>$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{decltype}}(std\+::forward$<$ F $>$(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{f}})(std\+::get$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Idx}} $>$(std\+::forward$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Tuple}} $>$(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{args}}))...))
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} F , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Tuple}} $>$ }\\\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{auto}} \mbox{\hyperlink{namespacetesting_1_1internal_a4aeac7ea6170d7347ff9212026e115e8}{testing\+::internal\+::\+Apply}} (F \&\&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{f}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Tuple}} \&\&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{args}}) -\/$>$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{decltype}}(\mbox{\hyperlink{namespacetesting_1_1internal_a6d3a67138bf4d8de81606b37127509df}{Apply\+Impl}}(std\+::forward$<$ F $>$(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{f}}), std\+::forward$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Tuple}} $>$(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{args}}), \mbox{\hyperlink{namespacetesting_1_1internal_ac4603a2df7edcb3e2302ac9e2aa0c11d}{Make\+Index\+Sequence}}$<$ std\+::tuple\+\_\+size$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} std\+::remove\+\_\+reference$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Tuple}} $>$\+::type $>$\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{\+::value}} $>$()))
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}} \mbox{\hyperlink{namespacetesting_1_1internal_a7ebfee596839f25b8aec40192af1dcdc}{testing\+::internal\+::\+Base64\+Unescape}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{encoded}}, std\+::string \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{decoded}})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \mbox{\hyperlink{namespacetesting_1_1internal_a96274a788ffc75a6dffdfa8aa1f34fb9}{testing\+::internal\+::k\+Info\+Verbosity}} \mbox{[}$\,$\mbox{]} = "{}info"{}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \mbox{\hyperlink{namespacetesting_1_1internal_ad9386ccda6b6deac2f7b84784d3088c0}{testing\+::internal\+::k\+Warning\+Verbosity}} \mbox{[}$\,$\mbox{]} = "{}warning"{}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \mbox{\hyperlink{namespacetesting_1_1internal_a3d730761274e7b80dd66e5014171fcb5}{testing\+::internal\+::k\+Error\+Verbosity}} \mbox{[}$\,$\mbox{]} = "{}error"{}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{gmock-internal-utils_8h_a7d8a1871d7a30543a4e1882a8b2bbcd8}\label{gmock-internal-utils_8h_a7d8a1871d7a30543a4e1882a8b2bbcd8} 
+\index{gmock-\/internal-\/utils.h@{gmock-\/internal-\/utils.h}!GMOCK\_DECLARE\_KIND\_@{GMOCK\_DECLARE\_KIND\_}}
+\index{GMOCK\_DECLARE\_KIND\_@{GMOCK\_DECLARE\_KIND\_}!gmock-\/internal-\/utils.h@{gmock-\/internal-\/utils.h}}
+\doxysubsubsection{\texorpdfstring{GMOCK\_DECLARE\_KIND\_}{GMOCK\_DECLARE\_KIND\_}}
+{\footnotesize\ttfamily \#define GMOCK\+\_\+\+DECLARE\+\_\+\+KIND\+\_\+(\begin{DoxyParamCaption}\item[{}]{type,  }\item[{}]{kind }\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \textcolor{keyword}{template}\ <>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \textcolor{keyword}{struct\ }KindOf<type>\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{enum}\ \{\ \mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{value}}\ =\ kind\ \};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}\label{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4} 
+\index{gmock-\/internal-\/utils.h@{gmock-\/internal-\/utils.h}!GMOCK\_KIND\_OF\_@{GMOCK\_KIND\_OF\_}}
+\index{GMOCK\_KIND\_OF\_@{GMOCK\_KIND\_OF\_}!gmock-\/internal-\/utils.h@{gmock-\/internal-\/utils.h}}
+\doxysubsubsection{\texorpdfstring{GMOCK\_KIND\_OF\_}{GMOCK\_KIND\_OF\_}}
+{\footnotesize\ttfamily \#define GMOCK\+\_\+\+KIND\+\_\+\+OF\+\_\+(\begin{DoxyParamCaption}\item[{}]{type }\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \textcolor{keyword}{static\_cast<}\ ::\mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686}{testing::internal::TypeKind}}\textcolor{keyword}{>}(\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1KindOf}{::testing::internal::KindOf<type>::value}})}
+
+\end{DoxyCode}
+\Hypertarget{gmock-internal-utils_8h_a0725bd2b3326d282677e5197e53cc5e9}\label{gmock-internal-utils_8h_a0725bd2b3326d282677e5197e53cc5e9} 
+\index{gmock-\/internal-\/utils.h@{gmock-\/internal-\/utils.h}!GMOCK\_WCHAR\_T\_IS\_NATIVE\_@{GMOCK\_WCHAR\_T\_IS\_NATIVE\_}}
+\index{GMOCK\_WCHAR\_T\_IS\_NATIVE\_@{GMOCK\_WCHAR\_T\_IS\_NATIVE\_}!gmock-\/internal-\/utils.h@{gmock-\/internal-\/utils.h}}
+\doxysubsubsection{\texorpdfstring{GMOCK\_WCHAR\_T\_IS\_NATIVE\_}{GMOCK\_WCHAR\_T\_IS\_NATIVE\_}}
+{\footnotesize\ttfamily \#define GMOCK\+\_\+\+WCHAR\+\_\+\+T\+\_\+\+IS\+\_\+\+NATIVE\+\_\+~1}
+

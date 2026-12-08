@@ -1,0 +1,9 @@
+<map id="testing::internal::SuiteApiResolver::GetTearDownCaseOrSuite" name="testing::internal::SuiteApiResolver::GetTearDownCaseOrSuite">
+<area shape="rect" id="Node000001" title=" " alt="" coords="479,29,707,84"/>
+<area shape="rect" id="Node000002" href="$classtesting_1_1internal_1_1TypeParameterizedTest.html#af8e2c28505fec218580f962498f21691" title=" " alt="" coords="259,29,431,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="465,59,431,59,431,54,465,54"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="384,18,370,11,345,8,324,10,310,15,304,21,304,29,299,29,299,19,307,10,323,5,345,3,371,6,386,14"/>
+<area shape="rect" id="Node000003" href="$classtesting_1_1internal_1_1TypeParameterizedTestSuite.html#aefe563033024f580413cceef1f4088c7" title=" " alt="" coords="5,29,211,84"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="245,59,211,59,211,54,245,54"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="147,18,133,11,108,8,87,10,74,15,67,21,68,29,62,29,62,19,71,10,86,5,108,3,135,6,150,14"/>
+</map>

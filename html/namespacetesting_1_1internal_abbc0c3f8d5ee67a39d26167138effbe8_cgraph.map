@@ -1,0 +1,25 @@
+<map id="testing::internal::ReportInvalidTestSuiteType" name="testing::internal::ReportInvalidTestSuiteType">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,93,204,133"/>
+<area shape="rect" id="Node000002" href="$namespacetesting_1_1internal.html#a31b7c3abed4a7c395f42c61e993989f4" title=" " alt="" coords="280,33,427,73"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,91,266,72,267,77,189,96"/>
+<area shape="rect" id="Node000004" href="$classtesting_1_1Message.html#a2cdc4df62bdcc9df37651a1cf527704e" title=" " alt="" coords="252,101,455,126"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="204,111,239,111,239,116,204,116"/>
+<area shape="rect" id="Node000006" href="$namespacetesting_1_1internal.html#a3316c24e8a79f5def3e85d763ae50854" title=" " alt="" coords="709,123,843,163"/>
+<area shape="poly" id="edge14_Node000001_Node000006" title=" " alt="" coords="205,130,252,136,373,144,494,147,695,144,695,149,494,153,373,150,252,141,204,135"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="311,34,308,24,315,14,330,9,353,7,380,10,394,17,392,22,378,15,353,12,332,14,318,19,314,25,316,32"/>
+<area shape="rect" id="Node000003" href="$namespacetesting_1_1internal.html#aad4beed95d0846e6ffc5da0978ef3bb9" title=" " alt="" coords="507,29,657,69"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="427,49,494,48,494,54,427,55"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="546,30,544,20,549,11,562,5,582,3,605,6,617,13,614,17,603,11,582,8,564,10,553,15,549,21,551,28"/>
+<area shape="rect" id="Node000005" href="$namespacetesting_1_1internal.html#ac0a2b7f69fc829d80a39e925b6417e39" title=" " alt="" coords="503,93,661,133"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="455,111,489,111,489,116,455,116"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="662,123,696,128,695,133,661,128"/>
+<area shape="poly" id="edge13_Node000006_Node000006" title=" " alt="" coords="742,123,740,113,745,104,757,98,776,96,797,99,809,106,806,111,796,104,776,101,759,103,749,108,745,114,747,122"/>
+<area shape="rect" id="Node000007" href="$namespacetesting_1_1internal.html#aa46ca46a5898b2ac75184c62e0355621" title=" " alt="" coords="891,123,1024,163"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="843,149,877,149,877,154,843,154"/>
+<area shape="poly" id="edge11_Node000007_Node000006" title=" " alt="" coords="890,137,857,136,857,131,891,131"/>
+<area shape="rect" id="Node000008" href="$namespacetesting_1_1internal.html#a93a00bf550dcc6b1de870d24c624869c" title=" " alt="" coords="1089,65,1233,105"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="1023,121,1076,107,1077,112,1025,127"/>
+<area shape="rect" id="Node000009" href="$classtesting_1_1internal_1_1FailureReporterInterface.html#a0c43ec1946cb4ab51279c96ce1ad941d" title=" " alt="" coords="1072,130,1251,185"/>
+<area shape="poly" id="edge12_Node000007_Node000009" title=" " alt="" coords="1024,145,1058,147,1058,153,1024,150"/>
+<area shape="poly" id="edge10_Node000008_Node000006" title=" " alt="" coords="1089,91,995,99,891,113,855,122,853,116,890,108,994,93,1089,86"/>
+</map>

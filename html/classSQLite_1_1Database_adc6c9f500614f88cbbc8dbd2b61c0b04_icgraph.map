@@ -1,0 +1,11 @@
+<map id="SQLite::Database::getExtendedErrorCode" name="SQLite::Database::getExtendedErrorCode">
+<area shape="rect" id="Node000001" title="Return the extended numeric result code for the most recent failed API call (if any)." alt="" coords="108,73,332,113"/>
+<area shape="rect" id="Node000002" href="$Database__test_8cpp.html#a213a3f75fa02d91a965ac6b712766f8a" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,70,59,31,61,26,157,65"/>
+<area shape="rect" id="Node000003" href="$Database__test_8cpp.html#aaeaaafed93d63c630ce6d9f4f7202b7d" title=" " alt="" coords="5,55,60,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="94,78,60,74,60,68,94,73"/>
+<area shape="rect" id="Node000004" href="$Statement__test_8cpp.html#acb784c677d0473c82e8d559325779aaf" title=" " alt="" coords="5,104,60,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="94,112,60,116,60,111,94,106"/>
+<area shape="rect" id="Node000005" href="$Statement__test_8cpp.html#a95e437077289fd31a05e5a4a67d1f098" title=" " alt="" coords="5,153,60,179"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="157,120,61,158,59,153,155,115"/>
+</map>

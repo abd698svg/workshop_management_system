@@ -1,0 +1,126 @@
+\doxysection{testing\+::internal\+::Action\+Impl\texorpdfstring{$<$}{<} R(Args...), Impl \texorpdfstring{$>$}{>} Struct Template Reference}
+\hypertarget{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4}{}\label{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4}\index{testing::internal::ActionImpl$<$ R(Args...), Impl $>$@{testing::internal::ActionImpl$<$ R(Args...), Impl $>$}}
+
+
+{\ttfamily \#include $<$gmock-\/actions.\+h$>$}
+
+
+
+Inheritance diagram for testing\+::internal\+::Action\+Impl\texorpdfstring{$<$}{<} R(Args...), Impl \texorpdfstring{$>$}{>}\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=208pt]{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for testing\+::internal\+::Action\+Impl\texorpdfstring{$<$}{<} R(Args...), Impl \texorpdfstring{$>$}{>}\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=208pt]{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{using}} \mbox{\hyperlink{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_a4dededa4ec14ef85f71ca3978e83057e}{Base}} = \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{structtesting_1_1internal_1_1ImplBase}{Impl\+Base}}$<$ Impl $>$\+::type
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{using}} \mbox{\hyperlink{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_adcf7b7f64c8f966f5cc101176b6a35f9}{function\+\_\+type}} = \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}}(Args...)
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{using}} \mbox{\hyperlink{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_a056940cbe95b0ef5c0a10e2a4c654b69}{args\+\_\+type}} = std\+::tuple$<$ Args... $>$
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_ad0fed32bba64bb87cde837d5f5b59dd6}{Action\+Impl}} ()=\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{default}}
+\item 
+\mbox{\hyperlink{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_afc5fe33da4094b1be005bc182d1d2d31}{Action\+Impl}} (std\+::shared\+\_\+ptr$<$ Impl $>$ impl)
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}} \mbox{\hyperlink{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_a97a9ef032b3804ba69ca675a0edb2843}{operator()}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Args}} \&\&... \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{arg}}) \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}}
+\item 
+{\footnotesize template$<$std\+::size\+\_\+t... arg\+\_\+id, std\+::size\+\_\+t... excess\+\_\+id$>$ }\\\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}} \mbox{\hyperlink{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_add15fbdb69e763e8e2902e090fb77110}{Apply}} (\mbox{\hyperlink{structtesting_1_1internal_1_1IndexSequence}{Index\+Sequence}}$<$ arg\+\_\+id... $>$, \mbox{\hyperlink{structtesting_1_1internal_1_1IndexSequence}{Index\+Sequence}}$<$ excess\+\_\+id... $>$, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_a056940cbe95b0ef5c0a10e2a4c654b69}{args\+\_\+type}} \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{args}}) \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Typedef Documentation}
+\Hypertarget{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_a056940cbe95b0ef5c0a10e2a4c654b69}\label{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_a056940cbe95b0ef5c0a10e2a4c654b69} 
+\index{testing::internal::ActionImpl$<$ R(Args...), Impl $>$@{testing::internal::ActionImpl$<$ R(Args...), Impl $>$}!args\_type@{args\_type}}
+\index{args\_type@{args\_type}!testing::internal::ActionImpl$<$ R(Args...), Impl $>$@{testing::internal::ActionImpl$<$ R(Args...), Impl $>$}}
+\doxysubsubsection{\texorpdfstring{args\_type}{args\_type}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}} , typename... Args, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} Impl $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{using}} \mbox{\hyperlink{structtesting_1_1internal_1_1ActionImpl}{testing\+::internal\+::\+Action\+Impl}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}}(Args...), Impl $>$\+::args\+\_\+type =  std\+::tuple$<$Args...$>$}
+
+\Hypertarget{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_a4dededa4ec14ef85f71ca3978e83057e}\label{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_a4dededa4ec14ef85f71ca3978e83057e} 
+\index{testing::internal::ActionImpl$<$ R(Args...), Impl $>$@{testing::internal::ActionImpl$<$ R(Args...), Impl $>$}!Base@{Base}}
+\index{Base@{Base}!testing::internal::ActionImpl$<$ R(Args...), Impl $>$@{testing::internal::ActionImpl$<$ R(Args...), Impl $>$}}
+\doxysubsubsection{\texorpdfstring{Base}{Base}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}} , typename... Args, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} Impl $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{using}} \mbox{\hyperlink{structtesting_1_1internal_1_1ActionImpl}{testing\+::internal\+::\+Action\+Impl}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}}(Args...), Impl $>$\mbox{\hyperlink{classBase}{\+::\+Base}} =  \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{structtesting_1_1internal_1_1ImplBase}{Impl\+Base}}$<$Impl$>$\+::type}
+
+\Hypertarget{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_adcf7b7f64c8f966f5cc101176b6a35f9}\label{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_adcf7b7f64c8f966f5cc101176b6a35f9} 
+\index{testing::internal::ActionImpl$<$ R(Args...), Impl $>$@{testing::internal::ActionImpl$<$ R(Args...), Impl $>$}!function\_type@{function\_type}}
+\index{function\_type@{function\_type}!testing::internal::ActionImpl$<$ R(Args...), Impl $>$@{testing::internal::ActionImpl$<$ R(Args...), Impl $>$}}
+\doxysubsubsection{\texorpdfstring{function\_type}{function\_type}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}} , typename... Args, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} Impl $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{using}} \mbox{\hyperlink{structtesting_1_1internal_1_1ActionImpl}{testing\+::internal\+::\+Action\+Impl}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}}(Args...), Impl $>$\+::function\+\_\+type =  \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}}(Args...)}
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_ad0fed32bba64bb87cde837d5f5b59dd6}\label{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_ad0fed32bba64bb87cde837d5f5b59dd6} 
+\index{testing::internal::ActionImpl$<$ R(Args...), Impl $>$@{testing::internal::ActionImpl$<$ R(Args...), Impl $>$}!ActionImpl@{ActionImpl}}
+\index{ActionImpl@{ActionImpl}!testing::internal::ActionImpl$<$ R(Args...), Impl $>$@{testing::internal::ActionImpl$<$ R(Args...), Impl $>$}}
+\doxysubsubsection{\texorpdfstring{ActionImpl()}{ActionImpl()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}} , typename... Args, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} Impl $>$ \\
+\mbox{\hyperlink{structtesting_1_1internal_1_1ActionImpl}{testing\+::internal\+::\+Action\+Impl}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}}(Args...), Impl $>$\+::\+Action\+Impl (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+\Hypertarget{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_afc5fe33da4094b1be005bc182d1d2d31}\label{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_afc5fe33da4094b1be005bc182d1d2d31} 
+\index{testing::internal::ActionImpl$<$ R(Args...), Impl $>$@{testing::internal::ActionImpl$<$ R(Args...), Impl $>$}!ActionImpl@{ActionImpl}}
+\index{ActionImpl@{ActionImpl}!testing::internal::ActionImpl$<$ R(Args...), Impl $>$@{testing::internal::ActionImpl$<$ R(Args...), Impl $>$}}
+\doxysubsubsection{\texorpdfstring{ActionImpl()}{ActionImpl()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}} , typename... Args, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} Impl $>$ \\
+\mbox{\hyperlink{structtesting_1_1internal_1_1ActionImpl}{testing\+::internal\+::\+Action\+Impl}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}}(Args...), Impl $>$\+::\+Action\+Impl (\begin{DoxyParamCaption}\item[{std\+::shared\+\_\+ptr$<$ Impl $>$}]{impl }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_add15fbdb69e763e8e2902e090fb77110}\label{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_add15fbdb69e763e8e2902e090fb77110} 
+\index{testing::internal::ActionImpl$<$ R(Args...), Impl $>$@{testing::internal::ActionImpl$<$ R(Args...), Impl $>$}!Apply@{Apply}}
+\index{Apply@{Apply}!testing::internal::ActionImpl$<$ R(Args...), Impl $>$@{testing::internal::ActionImpl$<$ R(Args...), Impl $>$}}
+\doxysubsubsection{\texorpdfstring{Apply()}{Apply()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}} , typename... Args, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} Impl $>$ \\
+template$<$std\+::size\+\_\+t... arg\+\_\+id, std\+::size\+\_\+t... excess\+\_\+id$>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}} \mbox{\hyperlink{structtesting_1_1internal_1_1ActionImpl}{testing\+::internal\+::\+Action\+Impl}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}}(Args...), Impl $>$\+::\+Apply (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structtesting_1_1internal_1_1IndexSequence}{Index\+Sequence}}$<$ arg\+\_\+id... $>$}]{,  }\item[{\mbox{\hyperlink{structtesting_1_1internal_1_1IndexSequence}{Index\+Sequence}}$<$ excess\+\_\+id... $>$}]{,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_a056940cbe95b0ef5c0a10e2a4c654b69}{args\+\_\+type}} \&}]{args }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_add15fbdb69e763e8e2902e090fb77110_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_a97a9ef032b3804ba69ca675a0edb2843}\label{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_a97a9ef032b3804ba69ca675a0edb2843} 
+\index{testing::internal::ActionImpl$<$ R(Args...), Impl $>$@{testing::internal::ActionImpl$<$ R(Args...), Impl $>$}!operator()@{operator()}}
+\index{operator()@{operator()}!testing::internal::ActionImpl$<$ R(Args...), Impl $>$@{testing::internal::ActionImpl$<$ R(Args...), Impl $>$}}
+\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}} , typename... Args, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} Impl $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}} \mbox{\hyperlink{structtesting_1_1internal_1_1ActionImpl}{testing\+::internal\+::\+Action\+Impl}}$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}}(Args...), Impl $>$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\+::operator}}() (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Args}} \&\&...}]{arg }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structtesting_1_1internal_1_1ActionImpl_3_01R_07Args_8_8_8_08_00_01Impl_01_4_a97a9ef032b3804ba69ca675a0edb2843_cgraph}
+\end{center}
+\end{figure}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/googletest/googlemock/include/gmock/\mbox{\hyperlink{gmock-actions_8h}{gmock-\/actions.\+h}}\end{DoxyCompactItemize}

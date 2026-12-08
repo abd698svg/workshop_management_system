@@ -1,0 +1,11 @@
+<map id="testing::TestSuite::successful_test_count" name="testing::TestSuite::successful_test_count">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,69,179,109"/>
+<area shape="rect" id="Node000002" href="$classtesting_1_1TestSuite.html#a30cb6d26a98feda5c2af89a15abd3264" title=" " alt="" coords="227,69,361,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,87,213,87,213,92,179,92"/>
+<area shape="rect" id="Node000003" href="$classtesting_1_1TestResult.html#acf7e6e72f05a0545c48ea48e7f8851df" title=" " alt="" coords="409,5,552,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="352,67,408,47,410,52,354,72"/>
+<area shape="rect" id="Node000004" href="$classtesting_1_1TestInfo.html#ab61dc18935aa702b13efee58a6369161" title=" " alt="" coords="413,69,548,109"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="362,87,400,87,400,92,362,92"/>
+<area shape="rect" id="Node000005" href="$classtesting_1_1TestInfo.html#a866e33b5bc5ab2a6e5375fc7d3af0f96" title=" " alt="" coords="413,133,548,173"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="354,107,410,126,408,131,352,112"/>
+</map>

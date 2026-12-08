@@ -1,0 +1,28 @@
+<map id="unixFile" name="unixFile">
+<area shape="rect" id="Node000001" title=" " alt="" coords="395,977,565,1203"/>
+<area shape="rect" id="Node000002" href="$structsqlite3__io__methods.html" title=" " alt="" coords="5,649,173,915"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,901,187,913,233,950,283,985,382,1041,379,1045,281,989,230,955,184,917,172,905"/>
+<area shape="rect" id="Node000003" href="$structsqlite3__vfs.html" title=" " alt="" coords="197,649,323,915"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="325,869,392,962,388,965,321,872"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="324,750,342,760,347,770,349,782,347,796,339,806,335,803,342,794,344,782,342,771,338,764,321,755"/>
+<area shape="rect" id="Node000004" href="$structunixInodeInfo.html" title=" " alt="" coords="504,153,621,299"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="600,298,608,322,630,451,646,620,649,707,647,788,640,859,627,916,605,959,578,998,573,995,601,956,621,914,635,858,642,788,643,707,640,620,625,452,603,323,595,299"/>
+<area shape="poly" id="edge15_Node000004_Node000004" title=" " alt="" coords="622,204,640,211,648,226,645,236,639,242,635,238,641,233,643,226,637,215,620,209"/>
+<area shape="rect" id="Node000008" href="$structunixShmNode.html" title=" " alt="" coords="393,361,498,587"/>
+<area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="550,300,536,338,509,388,504,386,531,336,545,298"/>
+<area shape="rect" id="Node000005" href="$structunixFileId.html" title=" " alt="" coords="524,5,601,91"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="565,91,565,137,560,137,560,91"/>
+<area shape="rect" id="Node000006" href="$structsqlite3__mutex.html" title=" " alt="" coords="357,15,464,81"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="431,79,465,128,494,158,490,161,461,131,427,82"/>
+<area shape="poly" id="edge11_Node000008_Node000006" title=" " alt="" coords="409,81,401,154,397,226,401,298,410,345,405,346,396,299,391,226,396,153,403,81"/>
+<area shape="rect" id="Node000007" href="$structUnixUnusedFd.html" title=" " alt="" coords="653,5,763,91"/>
+<area shape="poly" id="edge16_Node000001_Node000007" title=" " alt="" coords="722,90,734,153,740,225,740,783,736,822,725,858,708,893,687,925,635,982,580,1029,576,1025,632,979,683,922,704,890,720,856,731,821,735,783,735,225,729,154,716,91"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="669,93,647,116,626,142,622,139,643,113,665,89"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="763,32,781,36,789,48,787,55,780,60,777,56,782,52,784,48,778,41,762,37"/>
+<area shape="poly" id="edge9_Node000004_Node000008" title=" " alt="" coords="431,360,444,321,453,311,463,306,484,296,489,292,493,296,487,301,465,311,456,315,449,324,436,362"/>
+<area shape="rect" id="Node000009" href="$structunixShm.html" title=" " alt="" coords="426,719,534,845"/>
+<area shape="poly" id="edge13_Node000009_Node000008" title=" " alt="" coords="474,587,477,610,483,703,478,703,472,611,469,587"/>
+<area shape="poly" id="edge17_Node000001_Node000009" title=" " alt="" coords="483,845,483,961,477,961,477,845"/>
+<area shape="poly" id="edge12_Node000008_Node000009" title=" " alt="" coords="449,720,432,674,420,626,418,604,423,603,425,625,437,673,454,718"/>
+<area shape="poly" id="edge14_Node000009_Node000009" title=" " alt="" coords="536,750,553,759,559,769,561,782,558,797,551,807,547,804,553,795,555,782,554,771,549,763,533,754"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="SQLite::Database::getChanges" name="SQLite::Database::getChanges">
+<area shape="rect" id="Node000001" title="Get number of rows modified by last INSERT, UPDATE or DELETE statement (not DROP table)." alt="" coords="108,55,327,80"/>
+<area shape="rect" id="Node000002" href="$Column__test_8cpp.html#aad4b90eb507dd3d300dd54fb506e7d12" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,54,60,28,61,23,157,49"/>
+<area shape="rect" id="Node000003" href="$Database__test_8cpp.html#a1afa86af3fd9e9a743c6ad26161728ab" title=" " alt="" coords="5,55,60,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="94,70,60,70,60,65,94,65"/>
+<area shape="rect" id="Node000004" href="$Database__test_8cpp.html#ad2abbfd81e7d2681fd0edac0fcce0249" title=" " alt="" coords="5,104,60,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="157,86,61,112,60,107,155,81"/>
+</map>

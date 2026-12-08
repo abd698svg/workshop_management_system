@@ -1,0 +1,5 @@
+<map id="SQLite::Column::getBlob" name="SQLite::Column::getBlob">
+<area shape="rect" id="Node000001" title="Return a pointer to the binary blob value of the column." alt="" coords="5,5,185,31"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#acf65ddc2853f9ee7bbbd17b1ac812e54" title=" " alt="" coords="233,5,389,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,15,220,15,220,21,186,21"/>
+</map>

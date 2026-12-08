@@ -1,0 +1,13 @@
+<map id="sqlite3IsRowid" name="sqlite3IsRowid">
+<area shape="rect" id="Node000001" title=" " alt="" coords="781,5,899,31"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#a62d01a898a15996d0a2275c60fbc3a07" title=" " alt="" coords="5,9,108,35"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="768,20,499,18,156,21,108,22,108,17,156,15,499,13,768,14"/>
+<area shape="rect" id="Node000003" href="$sqlite3_8c.html#a19e7cab6eef6a14795938a50413e3ae2" title=" " alt="" coords="620,31,733,56"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="768,32,734,37,733,32,767,27"/>
+<area shape="rect" id="Node000004" href="$sqlite3_8c.html#a6aa82b01db727dd6d12363de3281bfef" title=" " alt="" coords="397,31,572,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="606,46,572,46,572,41,606,41"/>
+<area shape="rect" id="Node000005" href="$sqlite3_8c.html#a44b069a0e8b2bbb67471e88992f7b471" title=" " alt="" coords="156,30,349,70"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="384,49,349,50,349,45,384,44"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="142,37,108,32,109,27,143,32"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="363,63,465,70,519,70,572,66,633,53,634,59,572,71,519,75,464,76,363,69"/>
+</map>

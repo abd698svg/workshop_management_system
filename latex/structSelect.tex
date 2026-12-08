@@ -1,0 +1,175 @@
+\doxysection{Select Struct Reference}
+\hypertarget{structSelect}{}\label{structSelect}\index{Select@{Select}}
+
+
+Collaboration diagram for Select\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structSelect__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structSelect_a84506d61248313b5e10f7891cb7482be}{op}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_aa0f9b3b63ad120ac15b96785b05ce733}{Log\+Est}} \mbox{\hyperlink{structSelect_af9e46e47a41ceb9815690851f7e88219}{n\+Select\+Row}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} \mbox{\hyperlink{structSelect_a8114a0684cb5f38d5f6ef3855114c928}{sel\+Flags}}
+\item 
+int \mbox{\hyperlink{structSelect_abf68908bf029af42a32c60a2558a8b1e}{i\+Limit}}
+\item 
+int \mbox{\hyperlink{structSelect_ac12bebd00ed988df3ad1efb8e6c63fe4}{i\+Offset}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} \mbox{\hyperlink{structSelect_ad61ba11e4ee07895d067354f6ea02d39}{sel\+Id}}
+\item 
+int \mbox{\hyperlink{structSelect_a7b55849c381b5452e42313aa7aa183ec}{addr\+Open\+Ephm}} \mbox{[}2\mbox{]}
+\item 
+\mbox{\hyperlink{structExprList}{Expr\+List}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSelect_acf92c5d6b0e0e6a3263a77696baaadc8}{p\+EList}}
+\item 
+\mbox{\hyperlink{structSrcList}{Src\+List}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSelect_a4e3b9b176a8e1b4af988405ff1f090db}{p\+Src}}
+\item 
+\mbox{\hyperlink{structExpr}{Expr}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSelect_a0562c1e19acde263a04af015611d8ce8}{p\+Where}}
+\item 
+\mbox{\hyperlink{structExprList}{Expr\+List}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSelect_a5b625c7495468ae56ca2f214a76231a0}{p\+Group\+By}}
+\item 
+\mbox{\hyperlink{structExpr}{Expr}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSelect_ad09e0b115e6e1599e3075b87dfa6e66e}{p\+Having}}
+\item 
+\mbox{\hyperlink{structExprList}{Expr\+List}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSelect_a73c474cd4a9a9b9aa4e3187d8bf2d886}{p\+Order\+By}}
+\item 
+\mbox{\hyperlink{structSelect}{Select}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSelect_a51d1a253b0aba5a54b11b3bf3896d056}{p\+Prior}}
+\item 
+\mbox{\hyperlink{structSelect}{Select}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSelect_a96aa0caf60390b8f5e88589639205c40}{p\+Next}}
+\item 
+\mbox{\hyperlink{structExpr}{Expr}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSelect_a11d3b48d04d58be818cdefb10aa061a0}{p\+Limit}}
+\item 
+\mbox{\hyperlink{structWith}{With}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSelect_a3ab5597bdc6b219ea03a6aca93260e9f}{p\+With}}
+\item 
+\mbox{\hyperlink{structWindow}{Window}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSelect_a889318acfd86178c99d077b3732ee862}{p\+Win}}
+\item 
+\mbox{\hyperlink{structWindow}{Window}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSelect_ac71ebf119d0f86761a5f77ed5c447ff7}{p\+Win\+Defn}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structSelect_a7b55849c381b5452e42313aa7aa183ec}\label{structSelect_a7b55849c381b5452e42313aa7aa183ec} 
+\index{Select@{Select}!addrOpenEphm@{addrOpenEphm}}
+\index{addrOpenEphm@{addrOpenEphm}!Select@{Select}}
+\doxysubsubsection{\texorpdfstring{addrOpenEphm}{addrOpenEphm}}
+{\footnotesize\ttfamily int Select\+::addr\+Open\+Ephm\mbox{[}2\mbox{]}}
+
+\Hypertarget{structSelect_abf68908bf029af42a32c60a2558a8b1e}\label{structSelect_abf68908bf029af42a32c60a2558a8b1e} 
+\index{Select@{Select}!iLimit@{iLimit}}
+\index{iLimit@{iLimit}!Select@{Select}}
+\doxysubsubsection{\texorpdfstring{iLimit}{iLimit}}
+{\footnotesize\ttfamily int Select\+::i\+Limit}
+
+\Hypertarget{structSelect_ac12bebd00ed988df3ad1efb8e6c63fe4}\label{structSelect_ac12bebd00ed988df3ad1efb8e6c63fe4} 
+\index{Select@{Select}!iOffset@{iOffset}}
+\index{iOffset@{iOffset}!Select@{Select}}
+\doxysubsubsection{\texorpdfstring{iOffset}{iOffset}}
+{\footnotesize\ttfamily int Select\+::i\+Offset}
+
+\Hypertarget{structSelect_af9e46e47a41ceb9815690851f7e88219}\label{structSelect_af9e46e47a41ceb9815690851f7e88219} 
+\index{Select@{Select}!nSelectRow@{nSelectRow}}
+\index{nSelectRow@{nSelectRow}!Select@{Select}}
+\doxysubsubsection{\texorpdfstring{nSelectRow}{nSelectRow}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_aa0f9b3b63ad120ac15b96785b05ce733}{Log\+Est}} Select\+::n\+Select\+Row}
+
+\Hypertarget{structSelect_a84506d61248313b5e10f7891cb7482be}\label{structSelect_a84506d61248313b5e10f7891cb7482be} 
+\index{Select@{Select}!op@{op}}
+\index{op@{op}!Select@{Select}}
+\doxysubsubsection{\texorpdfstring{op}{op}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Select\+::op}
+
+\Hypertarget{structSelect_acf92c5d6b0e0e6a3263a77696baaadc8}\label{structSelect_acf92c5d6b0e0e6a3263a77696baaadc8} 
+\index{Select@{Select}!pEList@{pEList}}
+\index{pEList@{pEList}!Select@{Select}}
+\doxysubsubsection{\texorpdfstring{pEList}{pEList}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExprList}{Expr\+List}}\texorpdfstring{$\ast$}{*} Select\+::p\+EList}
+
+\Hypertarget{structSelect_a5b625c7495468ae56ca2f214a76231a0}\label{structSelect_a5b625c7495468ae56ca2f214a76231a0} 
+\index{Select@{Select}!pGroupBy@{pGroupBy}}
+\index{pGroupBy@{pGroupBy}!Select@{Select}}
+\doxysubsubsection{\texorpdfstring{pGroupBy}{pGroupBy}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExprList}{Expr\+List}}\texorpdfstring{$\ast$}{*} Select\+::p\+Group\+By}
+
+\Hypertarget{structSelect_ad09e0b115e6e1599e3075b87dfa6e66e}\label{structSelect_ad09e0b115e6e1599e3075b87dfa6e66e} 
+\index{Select@{Select}!pHaving@{pHaving}}
+\index{pHaving@{pHaving}!Select@{Select}}
+\doxysubsubsection{\texorpdfstring{pHaving}{pHaving}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExpr}{Expr}}\texorpdfstring{$\ast$}{*} Select\+::p\+Having}
+
+\Hypertarget{structSelect_a11d3b48d04d58be818cdefb10aa061a0}\label{structSelect_a11d3b48d04d58be818cdefb10aa061a0} 
+\index{Select@{Select}!pLimit@{pLimit}}
+\index{pLimit@{pLimit}!Select@{Select}}
+\doxysubsubsection{\texorpdfstring{pLimit}{pLimit}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExpr}{Expr}}\texorpdfstring{$\ast$}{*} Select\+::p\+Limit}
+
+\Hypertarget{structSelect_a96aa0caf60390b8f5e88589639205c40}\label{structSelect_a96aa0caf60390b8f5e88589639205c40} 
+\index{Select@{Select}!pNext@{pNext}}
+\index{pNext@{pNext}!Select@{Select}}
+\doxysubsubsection{\texorpdfstring{pNext}{pNext}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSelect}{Select}}\texorpdfstring{$\ast$}{*} Select\+::p\+Next}
+
+\Hypertarget{structSelect_a73c474cd4a9a9b9aa4e3187d8bf2d886}\label{structSelect_a73c474cd4a9a9b9aa4e3187d8bf2d886} 
+\index{Select@{Select}!pOrderBy@{pOrderBy}}
+\index{pOrderBy@{pOrderBy}!Select@{Select}}
+\doxysubsubsection{\texorpdfstring{pOrderBy}{pOrderBy}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExprList}{Expr\+List}}\texorpdfstring{$\ast$}{*} Select\+::p\+Order\+By}
+
+\Hypertarget{structSelect_a51d1a253b0aba5a54b11b3bf3896d056}\label{structSelect_a51d1a253b0aba5a54b11b3bf3896d056} 
+\index{Select@{Select}!pPrior@{pPrior}}
+\index{pPrior@{pPrior}!Select@{Select}}
+\doxysubsubsection{\texorpdfstring{pPrior}{pPrior}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSelect}{Select}}\texorpdfstring{$\ast$}{*} Select\+::p\+Prior}
+
+\Hypertarget{structSelect_a4e3b9b176a8e1b4af988405ff1f090db}\label{structSelect_a4e3b9b176a8e1b4af988405ff1f090db} 
+\index{Select@{Select}!pSrc@{pSrc}}
+\index{pSrc@{pSrc}!Select@{Select}}
+\doxysubsubsection{\texorpdfstring{pSrc}{pSrc}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSrcList}{Src\+List}}\texorpdfstring{$\ast$}{*} Select\+::p\+Src}
+
+\Hypertarget{structSelect_a0562c1e19acde263a04af015611d8ce8}\label{structSelect_a0562c1e19acde263a04af015611d8ce8} 
+\index{Select@{Select}!pWhere@{pWhere}}
+\index{pWhere@{pWhere}!Select@{Select}}
+\doxysubsubsection{\texorpdfstring{pWhere}{pWhere}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExpr}{Expr}}\texorpdfstring{$\ast$}{*} Select\+::p\+Where}
+
+\Hypertarget{structSelect_a889318acfd86178c99d077b3732ee862}\label{structSelect_a889318acfd86178c99d077b3732ee862} 
+\index{Select@{Select}!pWin@{pWin}}
+\index{pWin@{pWin}!Select@{Select}}
+\doxysubsubsection{\texorpdfstring{pWin}{pWin}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structWindow}{Window}}\texorpdfstring{$\ast$}{*} Select\+::p\+Win}
+
+\Hypertarget{structSelect_ac71ebf119d0f86761a5f77ed5c447ff7}\label{structSelect_ac71ebf119d0f86761a5f77ed5c447ff7} 
+\index{Select@{Select}!pWinDefn@{pWinDefn}}
+\index{pWinDefn@{pWinDefn}!Select@{Select}}
+\doxysubsubsection{\texorpdfstring{pWinDefn}{pWinDefn}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structWindow}{Window}}\texorpdfstring{$\ast$}{*} Select\+::p\+Win\+Defn}
+
+\Hypertarget{structSelect_a3ab5597bdc6b219ea03a6aca93260e9f}\label{structSelect_a3ab5597bdc6b219ea03a6aca93260e9f} 
+\index{Select@{Select}!pWith@{pWith}}
+\index{pWith@{pWith}!Select@{Select}}
+\doxysubsubsection{\texorpdfstring{pWith}{pWith}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structWith}{With}}\texorpdfstring{$\ast$}{*} Select\+::p\+With}
+
+\Hypertarget{structSelect_a8114a0684cb5f38d5f6ef3855114c928}\label{structSelect_a8114a0684cb5f38d5f6ef3855114c928} 
+\index{Select@{Select}!selFlags@{selFlags}}
+\index{selFlags@{selFlags}!Select@{Select}}
+\doxysubsubsection{\texorpdfstring{selFlags}{selFlags}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} Select\+::sel\+Flags}
+
+\Hypertarget{structSelect_ad61ba11e4ee07895d067354f6ea02d39}\label{structSelect_ad61ba11e4ee07895d067354f6ea02d39} 
+\index{Select@{Select}!selId@{selId}}
+\index{selId@{selId}!Select@{Select}}
+\doxysubsubsection{\texorpdfstring{selId}{selId}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} Select\+::sel\+Id}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/sqlite3/\mbox{\hyperlink{sqlite3_8c}{sqlite3.\+c}}\end{DoxyCompactItemize}

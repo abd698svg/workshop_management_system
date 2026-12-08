@@ -1,0 +1,7 @@
+<map id="Base" name="Base">
+<area shape="rect" id="Node000001" title=" " alt="" coords="188,5,259,91"/>
+<area shape="rect" id="Node000002" href="$classnamespace1_1_1MyTypeInNameSpace1.html" title=" " alt="" coords="5,139,212,219"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,101,146,140,142,136,177,97"/>
+<area shape="rect" id="Node000003" href="$classnamespace2_1_1MyTypeInNameSpace2.html" title=" " alt="" coords="236,139,443,219"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="270,97,306,137,302,140,266,100"/>
+</map>

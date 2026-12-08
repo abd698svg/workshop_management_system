@@ -1,0 +1,15 @@
+<map id="SQLite::Database::getTotalChanges" name="SQLite::Database::getTotalChanges">
+<area shape="rect" id="Node000001" title="Get total number of rows modified by all INSERT, UPDATE or DELETE statement since connection (not DRO..." alt="" coords="108,122,303,162"/>
+<area shape="rect" id="Node000002" href="$example1_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,116,50,33,53,29,167,112"/>
+<area shape="rect" id="Node000003" href="$Column__test_8cpp.html#aad4b90eb507dd3d300dd54fb506e7d12" title=" " alt="" coords="5,55,60,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="145,119,59,81,61,76,147,114"/>
+<area shape="rect" id="Node000004" href="$Database__test_8cpp.html#a1afa86af3fd9e9a743c6ad26161728ab" title=" " alt="" coords="5,104,60,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="94,128,60,123,60,118,95,123"/>
+<area shape="rect" id="Node000005" href="$Database__test_8cpp.html#ad2abbfd81e7d2681fd0edac0fcce0249" title=" " alt="" coords="5,153,60,179"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="95,160,60,165,60,160,94,155"/>
+<area shape="rect" id="Node000006" href="$Statement__test_8cpp.html#acb784c677d0473c82e8d559325779aaf" title=" " alt="" coords="5,203,60,228"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="146,170,61,206,59,202,144,165"/>
+<area shape="rect" id="Node000007" href="$Statement__test_8cpp.html#a95e437077289fd31a05e5a4a67d1f098" title=" " alt="" coords="5,252,60,277"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="167,172,53,254,50,250,163,168"/>
+</map>

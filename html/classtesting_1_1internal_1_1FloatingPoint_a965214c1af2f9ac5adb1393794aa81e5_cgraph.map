@@ -1,0 +1,25 @@
+<map id="testing::internal::FloatingPoint::AlmostEquals" name="testing::internal::FloatingPoint::AlmostEquals">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,131,211,171"/>
+<area shape="rect" id="Node000002" href="$classtesting_1_1internal_1_1FloatingPoint.html#afe00f9f26ad2929a061f7e07b8a5071a" title=" " alt="" coords="259,87,489,142"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,134,245,129,245,135,211,139"/>
+<area shape="rect" id="Node000008" href="$classtesting_1_1internal_1_1FloatingPoint.html#a1fc654fd206efa98e480aa1e034f30d5" title=" " alt="" coords="295,167,453,207"/>
+<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="211,162,281,171,280,177,210,167"/>
+<area shape="rect" id="Node000003" href="$namespacetesting_1_1internal.html#a3316c24e8a79f5def3e85d763ae50854" title=" " alt="" coords="824,63,957,103"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="469,85,537,72,604,66,656,66,776,72,810,74,810,79,776,77,656,71,604,71,538,77,470,90"/>
+<area shape="rect" id="Node000007" href="$classtesting_1_1internal_1_1FloatingPoint.html#a2cf0e39c6ebf026bc0353100d031ca85" title=" " alt="" coords="537,87,776,142"/>
+<area shape="poly" id="edge9_Node000002_Node000007" title=" " alt="" coords="490,112,524,112,524,117,490,117"/>
+<area shape="poly" id="edge8_Node000003_Node000003" title=" " alt="" coords="856,63,854,53,860,44,872,38,891,36,912,39,924,46,921,51,910,44,891,41,873,43,863,48,859,54,861,62"/>
+<area shape="rect" id="Node000004" href="$namespacetesting_1_1internal.html#aa46ca46a5898b2ac75184c62e0355621" title=" " alt="" coords="1005,63,1139,103"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="958,89,991,89,991,94,957,94"/>
+<area shape="poly" id="edge6_Node000004_Node000003" title=" " alt="" coords="1005,77,971,76,971,71,1005,71"/>
+<area shape="rect" id="Node000005" href="$namespacetesting_1_1internal.html#a93a00bf550dcc6b1de870d24c624869c" title=" " alt="" coords="1204,5,1348,45"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1138,61,1190,47,1192,52,1139,67"/>
+<area shape="rect" id="Node000006" href="$classtesting_1_1internal_1_1FailureReporterInterface.html#a0c43ec1946cb4ab51279c96ce1ad941d" title=" " alt="" coords="1187,70,1365,125"/>
+<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="1139,85,1173,87,1173,93,1139,90"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="1204,31,1109,39,1006,53,969,62,968,56,1005,48,1109,33,1204,26"/>
+<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="776,96,810,91,811,96,776,101"/>
+<area shape="rect" id="Node000009" href="$classtesting_1_1internal_1_1FloatingPoint.html#af6bf8fab8df572ecb137a3516ff390ae" title=" " alt="" coords="553,167,761,207"/>
+<area shape="poly" id="edge12_Node000008_Node000009" title=" " alt="" coords="454,184,539,184,539,189,454,189"/>
+<area shape="rect" id="Node000010" href="$classtesting_1_1internal_1_1FloatingPoint.html#aa17337e50a2ac855719bc0676529558f" title=" " alt="" coords="558,231,755,271"/>
+<area shape="poly" id="edge13_Node000008_Node000010" title=" " alt="" coords="454,202,555,225,554,230,453,207"/>
+</map>

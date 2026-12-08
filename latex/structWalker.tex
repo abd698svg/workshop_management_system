@@ -1,0 +1,209 @@
+\doxysection{Walker Struct Reference}
+\hypertarget{structWalker}{}\label{structWalker}\index{Walker@{Walker}}
+
+
+Collaboration diagram for Walker\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structWalker__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structParse}{Parse}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_ac6e8e756b5da8f187b9cf6b94560f352}{p\+Parse}}
+\item 
+int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_a46cbdf0ccdcf736096a2f168218d28fe}{x\+Expr\+Callback}} )(\mbox{\hyperlink{structWalker}{Walker}} \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{structExpr}{Expr}} \texorpdfstring{$\ast$}{*})
+\item 
+int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_a76a2f8850bf1db17955fe85d65831cb0}{x\+Select\+Callback}} )(\mbox{\hyperlink{structWalker}{Walker}} \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{structSelect}{Select}} \texorpdfstring{$\ast$}{*})
+\item 
+void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_ad35c57031847321ab3db9b7c0946b5e7}{x\+Select\+Callback2}} )(\mbox{\hyperlink{structWalker}{Walker}} \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{structSelect}{Select}} \texorpdfstring{$\ast$}{*})
+\item 
+int \mbox{\hyperlink{structWalker_a1183df46d2b0ecac73e76336067cf207}{walker\+Depth}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} \mbox{\hyperlink{structWalker_a9b3b4c4db76d5c5a9c4eca60e347f5ee}{e\+Code}}
+\item 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+union \{\\
+\>\mbox{\hyperlink{structNameContext}{NameContext}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_adbf5872a6c5a9311adbfe01c0e444388}{pNC}}\\
+\>int \mbox{\hyperlink{structWalker_af204341fce4aff29cd9158450226b05d}{n}}\\
+\>int \mbox{\hyperlink{structWalker_afb8e209cee52c2f25e89b89bdbeb25f5}{iCur}}\\
+\>\mbox{\hyperlink{structSrcList}{SrcList}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_aa09fe5df040b732226cdae1bff741e0d}{pSrcList}}\\
+\>struct CCurHint \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_a70279073fa129d7495c7a88af55cf4b4}{pCCurHint}}\\
+\>struct \mbox{\hyperlink{structRefSrcList}{RefSrcList}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_a350ad0613b79213230940bfd0f527488}{pRefSrcList}}\\
+\>int \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_abf7a6262dd1656e813b150a46c4b170e}{aiCol}}\\
+\>struct \mbox{\hyperlink{structIdxCover}{IdxCover}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_af183095ecc6ae7ee8bd00babd915901c}{pIdxCover}}\\
+\>\mbox{\hyperlink{structExprList}{ExprList}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_afa30acf714235acde42049207dbad838}{pGroupBy}}\\
+\>\mbox{\hyperlink{structSelect}{Select}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_a660213ef8927c88c231102952fe66565}{pSelect}}\\
+\>struct \mbox{\hyperlink{structWindowRewrite}{WindowRewrite}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_ad85088e268eee2a9357e00a85d0e11bf}{pRewrite}}\\
+\>struct \mbox{\hyperlink{structWhereConst}{WhereConst}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_a14cd651397b91711f18507959398cca1}{pConst}}\\
+\>struct \mbox{\hyperlink{structRenameCtx}{RenameCtx}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_a48077f45d72681843d23b44a04488b4d}{pRename}}\\
+\>struct \mbox{\hyperlink{structTable}{Table}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_acaf1e26f90b76a4a37e5e9bec2fb8315}{pTab}}\\
+\>struct \mbox{\hyperlink{structCoveringIndexCheck}{CoveringIndexCheck}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_a25c6f0b5217b83c51d53d4096fac3e71}{pCovIdxCk}}\\
+\>\mbox{\hyperlink{structSrcItem}{SrcItem}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_a5999f6e53c8c4f56334f69d89e41c6cc}{pSrcItem}}\\
+\>\mbox{\hyperlink{structDbFixer}{DbFixer}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_a5635518d415fb804e87a5043dc896d61}{pFix}}\\
+\>\mbox{\hyperlink{sqlite3_8c_a6a58ea0b22f29d55f73a700dca50eb2d}{Mem}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWalker_a81937ce6c68c14c05a592af4ce55d3c2}{aMem}}\\
+\} \mbox{\hyperlink{structWalker_a054d6ed500633b1f50666286e975cd01}{u}}\\
+
+\end{tabbing}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structWalker_abf7a6262dd1656e813b150a46c4b170e}\label{structWalker_abf7a6262dd1656e813b150a46c4b170e} 
+\index{Walker@{Walker}!aiCol@{aiCol}}
+\index{aiCol@{aiCol}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{aiCol}{aiCol}}
+{\footnotesize\ttfamily int\texorpdfstring{$\ast$}{*} Walker\+::ai\+Col}
+
+\Hypertarget{structWalker_a81937ce6c68c14c05a592af4ce55d3c2}\label{structWalker_a81937ce6c68c14c05a592af4ce55d3c2} 
+\index{Walker@{Walker}!aMem@{aMem}}
+\index{aMem@{aMem}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{aMem}{aMem}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a6a58ea0b22f29d55f73a700dca50eb2d}{Mem}}\texorpdfstring{$\ast$}{*} Walker\+::a\+Mem}
+
+\Hypertarget{structWalker_a9b3b4c4db76d5c5a9c4eca60e347f5ee}\label{structWalker_a9b3b4c4db76d5c5a9c4eca60e347f5ee} 
+\index{Walker@{Walker}!eCode@{eCode}}
+\index{eCode@{eCode}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{eCode}{eCode}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a20f2299e322dcbde37cb07b16910b843}{u16}} Walker\+::e\+Code}
+
+\Hypertarget{structWalker_afb8e209cee52c2f25e89b89bdbeb25f5}\label{structWalker_afb8e209cee52c2f25e89b89bdbeb25f5} 
+\index{Walker@{Walker}!iCur@{iCur}}
+\index{iCur@{iCur}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{iCur}{iCur}}
+{\footnotesize\ttfamily int Walker\+::i\+Cur}
+
+\Hypertarget{structWalker_af204341fce4aff29cd9158450226b05d}\label{structWalker_af204341fce4aff29cd9158450226b05d} 
+\index{Walker@{Walker}!n@{n}}
+\index{n@{n}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{n}{n}}
+{\footnotesize\ttfamily int Walker\+::n}
+
+\Hypertarget{structWalker_a70279073fa129d7495c7a88af55cf4b4}\label{structWalker_a70279073fa129d7495c7a88af55cf4b4} 
+\index{Walker@{Walker}!pCCurHint@{pCCurHint}}
+\index{pCCurHint@{pCCurHint}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{pCCurHint}{pCCurHint}}
+{\footnotesize\ttfamily struct CCur\+Hint\texorpdfstring{$\ast$}{*} Walker\+::p\+CCur\+Hint}
+
+\Hypertarget{structWalker_a14cd651397b91711f18507959398cca1}\label{structWalker_a14cd651397b91711f18507959398cca1} 
+\index{Walker@{Walker}!pConst@{pConst}}
+\index{pConst@{pConst}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{pConst}{pConst}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structWhereConst}{Where\+Const}}\texorpdfstring{$\ast$}{*} Walker\+::p\+Const}
+
+\Hypertarget{structWalker_a25c6f0b5217b83c51d53d4096fac3e71}\label{structWalker_a25c6f0b5217b83c51d53d4096fac3e71} 
+\index{Walker@{Walker}!pCovIdxCk@{pCovIdxCk}}
+\index{pCovIdxCk@{pCovIdxCk}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{pCovIdxCk}{pCovIdxCk}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structCoveringIndexCheck}{Covering\+Index\+Check}}\texorpdfstring{$\ast$}{*} Walker\+::p\+Cov\+Idx\+Ck}
+
+\Hypertarget{structWalker_a5635518d415fb804e87a5043dc896d61}\label{structWalker_a5635518d415fb804e87a5043dc896d61} 
+\index{Walker@{Walker}!pFix@{pFix}}
+\index{pFix@{pFix}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{pFix}{pFix}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structDbFixer}{Db\+Fixer}}\texorpdfstring{$\ast$}{*} Walker\+::p\+Fix}
+
+\Hypertarget{structWalker_afa30acf714235acde42049207dbad838}\label{structWalker_afa30acf714235acde42049207dbad838} 
+\index{Walker@{Walker}!pGroupBy@{pGroupBy}}
+\index{pGroupBy@{pGroupBy}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{pGroupBy}{pGroupBy}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExprList}{Expr\+List}}\texorpdfstring{$\ast$}{*} Walker\+::p\+Group\+By}
+
+\Hypertarget{structWalker_af183095ecc6ae7ee8bd00babd915901c}\label{structWalker_af183095ecc6ae7ee8bd00babd915901c} 
+\index{Walker@{Walker}!pIdxCover@{pIdxCover}}
+\index{pIdxCover@{pIdxCover}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{pIdxCover}{pIdxCover}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structIdxCover}{Idx\+Cover}}\texorpdfstring{$\ast$}{*} Walker\+::p\+Idx\+Cover}
+
+\Hypertarget{structWalker_adbf5872a6c5a9311adbfe01c0e444388}\label{structWalker_adbf5872a6c5a9311adbfe01c0e444388} 
+\index{Walker@{Walker}!pNC@{pNC}}
+\index{pNC@{pNC}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{pNC}{pNC}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structNameContext}{Name\+Context}}\texorpdfstring{$\ast$}{*} Walker\+::p\+NC}
+
+\Hypertarget{structWalker_ac6e8e756b5da8f187b9cf6b94560f352}\label{structWalker_ac6e8e756b5da8f187b9cf6b94560f352} 
+\index{Walker@{Walker}!pParse@{pParse}}
+\index{pParse@{pParse}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{pParse}{pParse}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structParse}{Parse}}\texorpdfstring{$\ast$}{*} Walker\+::p\+Parse}
+
+\Hypertarget{structWalker_a350ad0613b79213230940bfd0f527488}\label{structWalker_a350ad0613b79213230940bfd0f527488} 
+\index{Walker@{Walker}!pRefSrcList@{pRefSrcList}}
+\index{pRefSrcList@{pRefSrcList}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{pRefSrcList}{pRefSrcList}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structRefSrcList}{Ref\+Src\+List}}\texorpdfstring{$\ast$}{*} Walker\+::p\+Ref\+Src\+List}
+
+\Hypertarget{structWalker_a48077f45d72681843d23b44a04488b4d}\label{structWalker_a48077f45d72681843d23b44a04488b4d} 
+\index{Walker@{Walker}!pRename@{pRename}}
+\index{pRename@{pRename}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{pRename}{pRename}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structRenameCtx}{Rename\+Ctx}}\texorpdfstring{$\ast$}{*} Walker\+::p\+Rename}
+
+\Hypertarget{structWalker_ad85088e268eee2a9357e00a85d0e11bf}\label{structWalker_ad85088e268eee2a9357e00a85d0e11bf} 
+\index{Walker@{Walker}!pRewrite@{pRewrite}}
+\index{pRewrite@{pRewrite}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{pRewrite}{pRewrite}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structWindowRewrite}{Window\+Rewrite}}\texorpdfstring{$\ast$}{*} Walker\+::p\+Rewrite}
+
+\Hypertarget{structWalker_a660213ef8927c88c231102952fe66565}\label{structWalker_a660213ef8927c88c231102952fe66565} 
+\index{Walker@{Walker}!pSelect@{pSelect}}
+\index{pSelect@{pSelect}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{pSelect}{pSelect}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSelect}{Select}}\texorpdfstring{$\ast$}{*} Walker\+::p\+Select}
+
+\Hypertarget{structWalker_a5999f6e53c8c4f56334f69d89e41c6cc}\label{structWalker_a5999f6e53c8c4f56334f69d89e41c6cc} 
+\index{Walker@{Walker}!pSrcItem@{pSrcItem}}
+\index{pSrcItem@{pSrcItem}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{pSrcItem}{pSrcItem}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSrcItem}{Src\+Item}}\texorpdfstring{$\ast$}{*} Walker\+::p\+Src\+Item}
+
+\Hypertarget{structWalker_aa09fe5df040b732226cdae1bff741e0d}\label{structWalker_aa09fe5df040b732226cdae1bff741e0d} 
+\index{Walker@{Walker}!pSrcList@{pSrcList}}
+\index{pSrcList@{pSrcList}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{pSrcList}{pSrcList}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSrcList}{Src\+List}}\texorpdfstring{$\ast$}{*} Walker\+::p\+Src\+List}
+
+\Hypertarget{structWalker_acaf1e26f90b76a4a37e5e9bec2fb8315}\label{structWalker_acaf1e26f90b76a4a37e5e9bec2fb8315} 
+\index{Walker@{Walker}!pTab@{pTab}}
+\index{pTab@{pTab}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{pTab}{pTab}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structTable}{Table}}\texorpdfstring{$\ast$}{*} Walker\+::p\+Tab}
+
+\Hypertarget{structWalker_a054d6ed500633b1f50666286e975cd01}\label{structWalker_a054d6ed500633b1f50666286e975cd01} 
+\index{Walker@{Walker}!u@{u}}
+\index{u@{u}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{[union]}{[union]}}
+{\footnotesize\ttfamily union  \{ ... \}  Walker\+::u}
+
+\Hypertarget{structWalker_a1183df46d2b0ecac73e76336067cf207}\label{structWalker_a1183df46d2b0ecac73e76336067cf207} 
+\index{Walker@{Walker}!walkerDepth@{walkerDepth}}
+\index{walkerDepth@{walkerDepth}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{walkerDepth}{walkerDepth}}
+{\footnotesize\ttfamily int Walker\+::walker\+Depth}
+
+\Hypertarget{structWalker_a46cbdf0ccdcf736096a2f168218d28fe}\label{structWalker_a46cbdf0ccdcf736096a2f168218d28fe} 
+\index{Walker@{Walker}!xExprCallback@{xExprCallback}}
+\index{xExprCallback@{xExprCallback}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{xExprCallback}{xExprCallback}}
+{\footnotesize\ttfamily int(\texorpdfstring{$\ast$}{*} Walker\+::x\+Expr\+Callback) (\mbox{\hyperlink{structWalker}{Walker}} \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{structExpr}{Expr}} \texorpdfstring{$\ast$}{*})}
+
+\Hypertarget{structWalker_a76a2f8850bf1db17955fe85d65831cb0}\label{structWalker_a76a2f8850bf1db17955fe85d65831cb0} 
+\index{Walker@{Walker}!xSelectCallback@{xSelectCallback}}
+\index{xSelectCallback@{xSelectCallback}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{xSelectCallback}{xSelectCallback}}
+{\footnotesize\ttfamily int(\texorpdfstring{$\ast$}{*} Walker\+::x\+Select\+Callback) (\mbox{\hyperlink{structWalker}{Walker}} \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{structSelect}{Select}} \texorpdfstring{$\ast$}{*})}
+
+\Hypertarget{structWalker_ad35c57031847321ab3db9b7c0946b5e7}\label{structWalker_ad35c57031847321ab3db9b7c0946b5e7} 
+\index{Walker@{Walker}!xSelectCallback2@{xSelectCallback2}}
+\index{xSelectCallback2@{xSelectCallback2}!Walker@{Walker}}
+\doxysubsubsection{\texorpdfstring{xSelectCallback2}{xSelectCallback2}}
+{\footnotesize\ttfamily void(\texorpdfstring{$\ast$}{*} Walker\+::x\+Select\+Callback2) (\mbox{\hyperlink{structWalker}{Walker}} \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{structSelect}{Select}} \texorpdfstring{$\ast$}{*})}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/sqlite3/\mbox{\hyperlink{sqlite3_8c}{sqlite3.\+c}}\end{DoxyCompactItemize}

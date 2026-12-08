@@ -1,0 +1,11 @@
+<map id="sqlite3BtreeCommitPhaseTwo" name="sqlite3BtreeCommitPhaseTwo">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,55,223,80"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#afa05d700ca373993fe6b0525b867feff" title=" " alt="" coords="313,5,447,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,52,299,30,300,36,184,57"/>
+<area shape="rect" id="Node000004" href="$sqlite3_8c.html#a460e4f89d1aeef4b4d334cfe8165da89" title=" " alt="" coords="310,55,450,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="223,65,297,65,297,70,223,70"/>
+<area shape="rect" id="Node000005" href="$sqlite3_8c.html#a18af1df44bbc3ae598f0559f6fc5861e" title=" " alt="" coords="271,104,489,129"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="184,77,298,99,297,104,183,83"/>
+<area shape="rect" id="Node000003" href="$sqlite3_8c.html#acf77da68932b6bc163c5e68547ecc3e7" title=" " alt="" coords="537,5,688,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="448,15,524,15,524,21,448,21"/>
+</map>

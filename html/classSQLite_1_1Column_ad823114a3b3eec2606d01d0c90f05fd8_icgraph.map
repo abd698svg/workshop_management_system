@@ -1,0 +1,25 @@
+<map id="SQLite::Column::getDouble" name="SQLite::Column::getDouble">
+<area shape="rect" id="Node000001" title="Return the double (64bits float) value of the column." alt="" coords="525,179,723,204"/>
+<area shape="rect" id="Node000002" href="$classMainFrame.html#a02ac6227d2ffd5e77ccfce52e284d393" title=" " alt="" coords="244,5,463,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="605,169,552,105,517,72,476,44,449,33,451,28,479,40,520,68,556,102,609,166"/>
+<area shape="rect" id="Node000004" href="$classMainFrame.html#ac1e932f8d9a922800186e5d76442ea22" title=" " alt="" coords="249,55,457,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="597,172,544,132,511,111,476,94,442,83,444,78,478,89,513,106,547,127,600,168"/>
+<area shape="rect" id="Node000005" href="$classMainFrame.html#a7b66043474634dd6734ca0ced81adaa9" title=" " alt="" coords="229,104,477,129"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="577,176,477,143,428,132,430,127,478,138,578,171"/>
+<area shape="rect" id="Node000006" href="$classMainFrame.html#a348aff5d3516b6dde38e09fb3cc64b08" title=" " alt="" coords="233,153,473,179"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="511,183,473,180,474,175,512,178"/>
+<area shape="rect" id="Node000007" href="$classMainFrame.html#a15f75f30e2c24d59f8650591d0231463" title=" " alt="" coords="239,203,467,228"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="512,204,468,208,467,203,512,199"/>
+<area shape="rect" id="Node000008" href="$Statement__test_8cpp.html#a63e2038d8a5a80baadfcbd0dbcc7cdee" title=" " alt="" coords="326,252,381,277"/>
+<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="576,211,478,242,381,263,380,258,477,237,574,206"/>
+<area shape="rect" id="Node000009" href="$Statement__test_8cpp.html#a89ad0e97aaba4e5de868b62cb4c3ec9f" title=" " alt="" coords="326,301,381,327"/>
+<area shape="poly" id="edge12_Node000001_Node000009" title=" " alt="" coords="599,215,546,254,478,291,427,307,381,314,380,309,426,301,476,286,543,250,596,211"/>
+<area shape="rect" id="Node000010" href="$Statement__test_8cpp.html#ae18865ceffeef70c2895666d67f73ebe" title=" " alt="" coords="326,351,381,376"/>
+<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="608,217,556,280,519,313,479,340,454,351,428,358,381,365,381,360,427,353,452,346,476,336,516,309,552,276,604,214"/>
+<area shape="rect" id="Node000003" href="$classMainFrame.html#a00c85521dad6b24000967206bcc53688" title=" " alt="" coords="5,104,181,129"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="255,37,230,44,166,75,115,106,112,102,163,70,228,40,254,32"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="273,85,162,107,161,101,272,80"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="215,119,182,119,182,114,215,114"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="272,153,161,132,162,127,273,148"/>
+<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="259,202,228,192,164,162,113,132,115,127,166,158,230,188,261,197"/>
+</map>

@@ -1,0 +1,235 @@
+\doxysection{SQLite\+::Exception Class Reference}
+\hypertarget{classSQLite_1_1Exception}{}\label{classSQLite_1_1Exception}\index{SQLite::Exception@{SQLite::Exception}}
+
+
+Encapsulation of the error message from SQLite3, based on std\+::runtime\+\_\+error.  
+
+
+
+
+{\ttfamily \#include $<$Exception.\+h$>$}
+
+
+
+Inheritance diagram for SQLite\+::Exception\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=219pt]{classSQLite_1_1Exception__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for SQLite\+::Exception\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=219pt]{classSQLite_1_1Exception__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSQLite_1_1Exception_abc5062a6dee7f03a3fc5f7a4611d09fc}{Exception}} (const char \texorpdfstring{$\ast$}{*}a\+Error\+Message, int ret)
+\begin{DoxyCompactList}\small\item\em Encapsulation of the error message from SQLite3, based on std\+::runtime\+\_\+error. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Exception_a38f8ddd045a8401d97b588997b9ae212}{Exception}} (const std\+::string \&a\+Error\+Message, int ret)
+\item 
+\mbox{\hyperlink{classSQLite_1_1Exception_a159bb8d81091115f06e9b2dfa8048918}{Exception}} (const char \texorpdfstring{$\ast$}{*}a\+Error\+Message)
+\begin{DoxyCompactList}\small\item\em Encapsulation of the error message from SQLite3, based on std\+::runtime\+\_\+error. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Exception_aaae5744156a01a752ca62309b3f416c3}{Exception}} (const std\+::string \&a\+Error\+Message)
+\item 
+\mbox{\hyperlink{classSQLite_1_1Exception_a3be52a38eb3d9f6842428501cccccfab}{Exception}} (\mbox{\hyperlink{structsqlite3}{sqlite3}} \texorpdfstring{$\ast$}{*}ap\+SQLite)
+\begin{DoxyCompactList}\small\item\em Encapsulation of the error message from SQLite3, based on std\+::runtime\+\_\+error. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Exception_a3d4ed82b77ecd8b212907dd7d26b253c}{Exception}} (\mbox{\hyperlink{structsqlite3}{sqlite3}} \texorpdfstring{$\ast$}{*}ap\+SQLite, int ret)
+\begin{DoxyCompactList}\small\item\em Encapsulation of the error message from SQLite3, based on std\+::runtime\+\_\+error. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Exception_ab559c67055dc9f66ffcadb3d17a13a7a}{get\+Error\+Code}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return the result code (if any, otherwise -\/1). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Exception_a4d23f3e1096e782e1019f7bae8f3a93a}{get\+Extended\+Error\+Code}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return the extended numeric result code (if any, otherwise -\/1). \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classSQLite_1_1Exception_a7fe9a8f06d948ec66629f160fef7a074}{get\+Error\+Str}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return a string, solely based on the error code. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classSQLite_1_1Exception_a1abd16f2d61b35b9a9f71f77e8c5fdd1}{m\+Errcode}}
+\begin{DoxyCompactList}\small\item\em Error code value. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Exception_a4c10b53b05b87508fe7fdf95fb73c43c}{m\+Extended\+Errcode}}
+\begin{DoxyCompactList}\small\item\em Detailed error code if any. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Encapsulation of the error message from SQLite3, based on std\+::runtime\+\_\+error. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classSQLite_1_1Exception_abc5062a6dee7f03a3fc5f7a4611d09fc}\label{classSQLite_1_1Exception_abc5062a6dee7f03a3fc5f7a4611d09fc} 
+\index{SQLite::Exception@{SQLite::Exception}!Exception@{Exception}}
+\index{Exception@{Exception}!SQLite::Exception@{SQLite::Exception}}
+\doxysubsubsection{\texorpdfstring{Exception()}{Exception()}\hspace{0.1cm}{\footnotesize\ttfamily [1/6]}}
+{\footnotesize\ttfamily Exception\+::\+Exception (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{a\+Error\+Message,  }\item[{int}]{ret }\end{DoxyParamCaption})}
+
+
+
+Encapsulation of the error message from SQLite3, based on std\+::runtime\+\_\+error. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Error\+Message} & The string message describing the \doxylink{namespaceSQLite}{SQLite} error \\
+\hline
+\mbox{\texttt{ in}}  & {\em ret} & Return value from function call that failed. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classSQLite_1_1Exception_a38f8ddd045a8401d97b588997b9ae212}\label{classSQLite_1_1Exception_a38f8ddd045a8401d97b588997b9ae212} 
+\index{SQLite::Exception@{SQLite::Exception}!Exception@{Exception}}
+\index{Exception@{Exception}!SQLite::Exception@{SQLite::Exception}}
+\doxysubsubsection{\texorpdfstring{Exception()}{Exception()}\hspace{0.1cm}{\footnotesize\ttfamily [2/6]}}
+{\footnotesize\ttfamily SQLite\+::\+Exception\+::\+Exception (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Error\+Message,  }\item[{int}]{ret }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classSQLite_1_1Exception_a159bb8d81091115f06e9b2dfa8048918}\label{classSQLite_1_1Exception_a159bb8d81091115f06e9b2dfa8048918} 
+\index{SQLite::Exception@{SQLite::Exception}!Exception@{Exception}}
+\index{Exception@{Exception}!SQLite::Exception@{SQLite::Exception}}
+\doxysubsubsection{\texorpdfstring{Exception()}{Exception()}\hspace{0.1cm}{\footnotesize\ttfamily [3/6]}}
+{\footnotesize\ttfamily SQLite\+::\+Exception\+::\+Exception (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{a\+Error\+Message }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Encapsulation of the error message from SQLite3, based on std\+::runtime\+\_\+error. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Error\+Message} & The string message describing the \doxylink{namespaceSQLite}{SQLite} error \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classSQLite_1_1Exception_aaae5744156a01a752ca62309b3f416c3}\label{classSQLite_1_1Exception_aaae5744156a01a752ca62309b3f416c3} 
+\index{SQLite::Exception@{SQLite::Exception}!Exception@{Exception}}
+\index{Exception@{Exception}!SQLite::Exception@{SQLite::Exception}}
+\doxysubsubsection{\texorpdfstring{Exception()}{Exception()}\hspace{0.1cm}{\footnotesize\ttfamily [4/6]}}
+{\footnotesize\ttfamily SQLite\+::\+Exception\+::\+Exception (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Error\+Message }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+\Hypertarget{classSQLite_1_1Exception_a3be52a38eb3d9f6842428501cccccfab}\label{classSQLite_1_1Exception_a3be52a38eb3d9f6842428501cccccfab} 
+\index{SQLite::Exception@{SQLite::Exception}!Exception@{Exception}}
+\index{Exception@{Exception}!SQLite::Exception@{SQLite::Exception}}
+\doxysubsubsection{\texorpdfstring{Exception()}{Exception()}\hspace{0.1cm}{\footnotesize\ttfamily [5/6]}}
+{\footnotesize\ttfamily Exception\+::\+Exception (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsqlite3}{sqlite3}} \texorpdfstring{$\ast$}{*}}]{ap\+SQLite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Encapsulation of the error message from SQLite3, based on std\+::runtime\+\_\+error. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ap\+SQLite} & The \doxylink{namespaceSQLite}{SQLite} object, to obtain detailed error messages from. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classSQLite_1_1Exception_a3d4ed82b77ecd8b212907dd7d26b253c}\label{classSQLite_1_1Exception_a3d4ed82b77ecd8b212907dd7d26b253c} 
+\index{SQLite::Exception@{SQLite::Exception}!Exception@{Exception}}
+\index{Exception@{Exception}!SQLite::Exception@{SQLite::Exception}}
+\doxysubsubsection{\texorpdfstring{Exception()}{Exception()}\hspace{0.1cm}{\footnotesize\ttfamily [6/6]}}
+{\footnotesize\ttfamily Exception\+::\+Exception (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsqlite3}{sqlite3}} \texorpdfstring{$\ast$}{*}}]{ap\+SQLite,  }\item[{int}]{ret }\end{DoxyParamCaption})}
+
+
+
+Encapsulation of the error message from SQLite3, based on std\+::runtime\+\_\+error. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ap\+SQLite} & The \doxylink{namespaceSQLite}{SQLite} object, to obtain detailed error messages from. \\
+\hline
+\mbox{\texttt{ in}}  & {\em ret} & Return value from function call that failed. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classSQLite_1_1Exception_ab559c67055dc9f66ffcadb3d17a13a7a}\label{classSQLite_1_1Exception_ab559c67055dc9f66ffcadb3d17a13a7a} 
+\index{SQLite::Exception@{SQLite::Exception}!getErrorCode@{getErrorCode}}
+\index{getErrorCode@{getErrorCode}!SQLite::Exception@{SQLite::Exception}}
+\doxysubsubsection{\texorpdfstring{getErrorCode()}{getErrorCode()}}
+{\footnotesize\ttfamily int SQLite\+::\+Exception\+::get\+Error\+Code (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Return the result code (if any, otherwise -\/1). 
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=265pt]{classSQLite_1_1Exception_ab559c67055dc9f66ffcadb3d17a13a7a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Exception_a7fe9a8f06d948ec66629f160fef7a074}\label{classSQLite_1_1Exception_a7fe9a8f06d948ec66629f160fef7a074} 
+\index{SQLite::Exception@{SQLite::Exception}!getErrorStr@{getErrorStr}}
+\index{getErrorStr@{getErrorStr}!SQLite::Exception@{SQLite::Exception}}
+\doxysubsubsection{\texorpdfstring{getErrorStr()}{getErrorStr()}}
+{\footnotesize\ttfamily const char \texorpdfstring{$\ast$}{*} Exception\+::get\+Error\+Str (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Return a string, solely based on the error code. 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=305pt]{classSQLite_1_1Exception_a7fe9a8f06d948ec66629f160fef7a074_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=265pt]{classSQLite_1_1Exception_a7fe9a8f06d948ec66629f160fef7a074_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Exception_a4d23f3e1096e782e1019f7bae8f3a93a}\label{classSQLite_1_1Exception_a4d23f3e1096e782e1019f7bae8f3a93a} 
+\index{SQLite::Exception@{SQLite::Exception}!getExtendedErrorCode@{getExtendedErrorCode}}
+\index{getExtendedErrorCode@{getExtendedErrorCode}!SQLite::Exception@{SQLite::Exception}}
+\doxysubsubsection{\texorpdfstring{getExtendedErrorCode()}{getExtendedErrorCode()}}
+{\footnotesize\ttfamily int SQLite\+::\+Exception\+::get\+Extended\+Error\+Code (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Return the extended numeric result code (if any, otherwise -\/1). 
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=283pt]{classSQLite_1_1Exception_a4d23f3e1096e782e1019f7bae8f3a93a_icgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classSQLite_1_1Exception_a1abd16f2d61b35b9a9f71f77e8c5fdd1}\label{classSQLite_1_1Exception_a1abd16f2d61b35b9a9f71f77e8c5fdd1} 
+\index{SQLite::Exception@{SQLite::Exception}!mErrcode@{mErrcode}}
+\index{mErrcode@{mErrcode}!SQLite::Exception@{SQLite::Exception}}
+\doxysubsubsection{\texorpdfstring{mErrcode}{mErrcode}}
+{\footnotesize\ttfamily int SQLite\+::\+Exception\+::m\+Errcode\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Error code value. 
+
+\Hypertarget{classSQLite_1_1Exception_a4c10b53b05b87508fe7fdf95fb73c43c}\label{classSQLite_1_1Exception_a4c10b53b05b87508fe7fdf95fb73c43c} 
+\index{SQLite::Exception@{SQLite::Exception}!mExtendedErrcode@{mExtendedErrcode}}
+\index{mExtendedErrcode@{mExtendedErrcode}!SQLite::Exception@{SQLite::Exception}}
+\doxysubsubsection{\texorpdfstring{mExtendedErrcode}{mExtendedErrcode}}
+{\footnotesize\ttfamily int SQLite\+::\+Exception\+::m\+Extended\+Errcode\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Detailed error code if any. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/include/\+SQLite\+Cpp/\mbox{\hyperlink{Exception_8h}{Exception.\+h}}\item 
+build/\+\_\+deps/sqlitecpp-\/src/src/\mbox{\hyperlink{Exception_8cpp}{Exception.\+cpp}}\end{DoxyCompactItemize}

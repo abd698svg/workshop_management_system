@@ -1,0 +1,541 @@
+\doxysection{testing\+::internal\+::Xml\+Unit\+Test\+Result\+Printer Class Reference}
+\hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter}{}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter}\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+
+
+Inheritance diagram for testing\+::internal\+::Xml\+Unit\+Test\+Result\+Printer\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for testing\+::internal\+::Xml\+Unit\+Test\+Result\+Printer\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_afdaf88e6764c18ce0dcc3733d7a06e31}{Xml\+Unit\+Test\+Result\+Printer}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{output\+\_\+file}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_abf972ca903d66d5ea52d9b1bc0a27f21}{On\+Test\+Iteration\+End}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unit\+\_\+test}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{iteration}}) \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{override}}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a5bbda9739d45a9e01190b2663dcbc5ac}{List\+Tests\+Matching\+Filter}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::vector$<$ \mbox{\hyperlink{classtesting_1_1TestSuite}{Test\+Suite}} \texorpdfstring{$\ast$}{*} $>$ \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\+\_\+suites}})
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener}{testing\+::\+Empty\+Test\+Event\+Listener}}}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_ac3f5033fcd82080edb45f546ce9854fe}{On\+Test\+Program\+Start}} (const \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_a31edf103561e8b4d747656bc2d927661}{On\+Test\+Iteration\+Start}} (const \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&, int) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_a6e498ae763ac8c1a46bd861e0b7ff3f5}{On\+Environments\+Set\+Up\+Start}} (const \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_a9b4e781c0b38065a55c2fd163724ba69}{On\+Environments\+Set\+Up\+End}} (const \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_a1e32e4bd4857822b6b50e6900aa5c651}{On\+Test\+Suite\+Start}} (const \mbox{\hyperlink{classtesting_1_1TestSuite}{Test\+Suite}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_a7f9a84967fde01000b7a56e9e84b6052}{On\+Test\+Case\+Start}} (const \mbox{\hyperlink{namespacetesting_a54bf2d7c5c42950cbed8ac510ad43832}{Test\+Case}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_a1d8c7f3f1f92826f668edae1bc5aadf4}{On\+Test\+Start}} (const \mbox{\hyperlink{classtesting_1_1TestInfo}{Test\+Info}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_a200fee280ddf30644aa5b1056edc2563}{On\+Test\+Disabled}} (const \mbox{\hyperlink{classtesting_1_1TestInfo}{Test\+Info}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_ab95992f0a0b3741d59a24c3a7115fa60}{On\+Test\+Part\+Result}} (const Test\+Part\+Result \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_a709d7077c086c877d214231bc520ef90}{On\+Test\+End}} (const \mbox{\hyperlink{classtesting_1_1TestInfo}{Test\+Info}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_aefdb73682d290791461e186d864db718}{On\+Test\+Suite\+End}} (const \mbox{\hyperlink{classtesting_1_1TestSuite}{Test\+Suite}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_abe05cc74c1081ed51e2c84b73013299e}{On\+Test\+Case\+End}} (const \mbox{\hyperlink{namespacetesting_a54bf2d7c5c42950cbed8ac510ad43832}{Test\+Case}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_a320780451eac9178434b7c77d948ecbd}{On\+Environments\+Tear\+Down\+Start}} (const \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_ad9984052e82c3ae26395a2d9480326d2}{On\+Environments\+Tear\+Down\+End}} (const \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&) override
+\item 
+void \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_aaa9d683e8e0c850af67a0b92d785ddb9}{On\+Test\+Program\+End}} (const \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&) override
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classtesting_1_1TestEventListener}{testing\+::\+Test\+Event\+Listener}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual \mbox{\hyperlink{classtesting_1_1TestEventListener_a4512d19e7a108ec4926239ec1ea85d63}{\texorpdfstring{$\sim$}{\string~}\+Test\+Event\+Listener}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a35fba2665c5fb6fa56b8eb5c41fa275e}{Print\+Xml\+Tests\+List}} (std\+::ostream \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{stream}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::vector$<$ \mbox{\hyperlink{classtesting_1_1TestSuite}{Test\+Suite}} \texorpdfstring{$\ast$}{*} $>$ \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\+\_\+suites}})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a5ba1a62ba715787ca5c3d9558fc374ae}{Xml\+Unit\+Test\+Result\+Printer}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter}{Xml\+Unit\+Test\+Result\+Printer}} \&)=\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{delete}}
+\item 
+\mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter}{Xml\+Unit\+Test\+Result\+Printer}} \& \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa2a0de22c0601a2f7f48f6d13e99d808}{operator=}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter}{Xml\+Unit\+Test\+Result\+Printer}} \&)=\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{delete}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}} \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_ae5fa1fde006d20689df69e101b6f46d0}{Is\+Normalizable\+Whitespace}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unsigned}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{c}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}} \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a76e99db600dd8e8c616a33d3f6e26481}{Is\+Valid\+Xml\+Character}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unsigned}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{c}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} std\+::string \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_adadf42cf46ade9b26743466ce4b52f36}{Escape\+Xml}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&str, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{is\+\_\+attribute}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} std\+::string \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa14cb72f42a346841482cbafa65e3155}{Remove\+Invalid\+Xml\+Characters}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&str)
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} std\+::string \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aad574d7bb0c24578d5acc57817b9d367}{Escape\+Xml\+Attribute}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&str)
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} std\+::string \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a934486bda28e7013f2d07520d5098a31}{Escape\+Xml\+Text}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}str)
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa8ca7066de948d26d171597430c75839}{Output\+Xml\+Attribute}} (std\+::ostream \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{stream}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{element\+\_\+name}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&name, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{value}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a41bccd75f54932c5b3b8cce1f94dbd54}{Output\+Xml\+CData\+Section}} (\+::std\+::ostream \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{stream}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}data)
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_ab03e67deda32e03afee75f84ce96da75}{Output\+Xml\+Test\+Suite\+For\+Test\+Result}} (\+::std\+::ostream \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{stream}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestResult}{Test\+Result}} \&result)
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a08dbb0c177c79dba420bbe24ef9aa668}{Output\+Xml\+Test\+Result}} (\+::std\+::ostream \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{stream}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestResult}{Test\+Result}} \&result)
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa7f900fe553777693d87bbdb9c76841b}{Output\+Xml\+Test\+Info}} (\+::std\+::ostream \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{stream}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}test\+\_\+suite\+\_\+name, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestInfo}{Test\+Info}} \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\+\_\+info}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a7ce916531bfe6778f8a9e83139e15563}{Print\+Xml\+Test\+Suite}} (\+::std\+::ostream \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{stream}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestSuite}{Test\+Suite}} \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\+\_\+suite}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a3be1c8766241d0f34cdf59b45a52f73b}{Print\+Xml\+Unit\+Test}} (\+::std\+::ostream \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{stream}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unit\+\_\+test}})
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} std\+::string \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aaac4f1352a2cc46f6a69994d45999f0b}{Test\+Properties\+As\+Xml\+Attributes}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestResult}{Test\+Result}} \&result)
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a69b5b7ac1b8236760790768be5ebb218}{Output\+Xml\+Test\+Properties}} (std\+::ostream \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{stream}}, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestResult}{Test\+Result}} \&result)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa81cc4540d16279f5eb5f7ec9f366ea7}{output\+\_\+file\+\_\+}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_afdaf88e6764c18ce0dcc3733d7a06e31}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_afdaf88e6764c18ce0dcc3733d7a06e31} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!XmlUnitTestResultPrinter@{XmlUnitTestResultPrinter}}
+\index{XmlUnitTestResultPrinter@{XmlUnitTestResultPrinter}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{XmlUnitTestResultPrinter()}{XmlUnitTestResultPrinter()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+Xml\+Unit\+Test\+Result\+Printer (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}}]{output\+\_\+file }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_afdaf88e6764c18ce0dcc3733d7a06e31_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a5ba1a62ba715787ca5c3d9558fc374ae}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a5ba1a62ba715787ca5c3d9558fc374ae} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!XmlUnitTestResultPrinter@{XmlUnitTestResultPrinter}}
+\index{XmlUnitTestResultPrinter@{XmlUnitTestResultPrinter}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{XmlUnitTestResultPrinter()}{XmlUnitTestResultPrinter()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+Xml\+Unit\+Test\+Result\+Printer (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter}{Xml\+Unit\+Test\+Result\+Printer}} \&}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [delete]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_adadf42cf46ade9b26743466ce4b52f36}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_adadf42cf46ade9b26743466ce4b52f36} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!EscapeXml@{EscapeXml}}
+\index{EscapeXml@{EscapeXml}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{EscapeXml()}{EscapeXml()}}
+{\footnotesize\ttfamily std\+::string testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+Escape\+Xml (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&}]{str,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}}}]{is\+\_\+attribute }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_adadf42cf46ade9b26743466ce4b52f36_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_adadf42cf46ade9b26743466ce4b52f36_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aad574d7bb0c24578d5acc57817b9d367}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aad574d7bb0c24578d5acc57817b9d367} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!EscapeXmlAttribute@{EscapeXmlAttribute}}
+\index{EscapeXmlAttribute@{EscapeXmlAttribute}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{EscapeXmlAttribute()}{EscapeXmlAttribute()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} std\+::string testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+Escape\+Xml\+Attribute (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&}]{str }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aad574d7bb0c24578d5acc57817b9d367_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aad574d7bb0c24578d5acc57817b9d367_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a934486bda28e7013f2d07520d5098a31}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a934486bda28e7013f2d07520d5098a31} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!EscapeXmlText@{EscapeXmlText}}
+\index{EscapeXmlText@{EscapeXmlText}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{EscapeXmlText()}{EscapeXmlText()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} std\+::string testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+Escape\+Xml\+Text (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}}]{str }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a934486bda28e7013f2d07520d5098a31_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_ae5fa1fde006d20689df69e101b6f46d0}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_ae5fa1fde006d20689df69e101b6f46d0} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!IsNormalizableWhitespace@{IsNormalizableWhitespace}}
+\index{IsNormalizableWhitespace@{IsNormalizableWhitespace}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{IsNormalizableWhitespace()}{IsNormalizableWhitespace()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}} testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+Is\+Normalizable\+Whitespace (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unsigned}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}}}]{c }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_ae5fa1fde006d20689df69e101b6f46d0_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_ae5fa1fde006d20689df69e101b6f46d0_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a76e99db600dd8e8c616a33d3f6e26481}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a76e99db600dd8e8c616a33d3f6e26481} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!IsValidXmlCharacter@{IsValidXmlCharacter}}
+\index{IsValidXmlCharacter@{IsValidXmlCharacter}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{IsValidXmlCharacter()}{IsValidXmlCharacter()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}} testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+Is\+Valid\+Xml\+Character (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{unsigned}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}}}]{c }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a76e99db600dd8e8c616a33d3f6e26481_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a76e99db600dd8e8c616a33d3f6e26481_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a5bbda9739d45a9e01190b2663dcbc5ac}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a5bbda9739d45a9e01190b2663dcbc5ac} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!ListTestsMatchingFilter@{ListTestsMatchingFilter}}
+\index{ListTestsMatchingFilter@{ListTestsMatchingFilter}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{ListTestsMatchingFilter()}{ListTestsMatchingFilter()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+List\+Tests\+Matching\+Filter (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::vector$<$ \mbox{\hyperlink{classtesting_1_1TestSuite}{Test\+Suite}} \texorpdfstring{$\ast$}{*} $>$ \&}]{test\+\_\+suites }\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a5bbda9739d45a9e01190b2663dcbc5ac_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_abf972ca903d66d5ea52d9b1bc0a27f21}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_abf972ca903d66d5ea52d9b1bc0a27f21} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!OnTestIterationEnd@{OnTestIterationEnd}}
+\index{OnTestIterationEnd@{OnTestIterationEnd}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{OnTestIterationEnd()}{OnTestIterationEnd()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+On\+Test\+Iteration\+End (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&}]{unit\+\_\+test,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}}}]{iteration }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{classtesting_1_1EmptyTestEventListener_aae9c5c61e476f0c421402fb1dde434d2}{testing\+::\+Empty\+Test\+Event\+Listener}}.
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_abf972ca903d66d5ea52d9b1bc0a27f21_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa2a0de22c0601a2f7f48f6d13e99d808}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa2a0de22c0601a2f7f48f6d13e99d808} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!operator=@{operator=}}
+\index{operator=@{operator=}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter}{Xml\+Unit\+Test\+Result\+Printer}} \& testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::operator= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1internal_1_1XmlUnitTestResultPrinter}{Xml\+Unit\+Test\+Result\+Printer}} \&}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [delete]}}
+
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa8ca7066de948d26d171597430c75839}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa8ca7066de948d26d171597430c75839} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!OutputXmlAttribute@{OutputXmlAttribute}}
+\index{OutputXmlAttribute@{OutputXmlAttribute}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{OutputXmlAttribute()}{OutputXmlAttribute()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+Output\+Xml\+Attribute (\begin{DoxyParamCaption}\item[{std\+::ostream \texorpdfstring{$\ast$}{*}}]{stream,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&}]{element\+\_\+name,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&}]{name,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&}]{value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa8ca7066de948d26d171597430c75839_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa8ca7066de948d26d171597430c75839_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a41bccd75f54932c5b3b8cce1f94dbd54}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a41bccd75f54932c5b3b8cce1f94dbd54} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!OutputXmlCDataSection@{OutputXmlCDataSection}}
+\index{OutputXmlCDataSection@{OutputXmlCDataSection}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{OutputXmlCDataSection()}{OutputXmlCDataSection()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+Output\+Xml\+CData\+Section (\begin{DoxyParamCaption}\item[{\+::std\+::ostream \texorpdfstring{$\ast$}{*}}]{stream,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}}]{data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a41bccd75f54932c5b3b8cce1f94dbd54_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a41bccd75f54932c5b3b8cce1f94dbd54_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa7f900fe553777693d87bbdb9c76841b}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa7f900fe553777693d87bbdb9c76841b} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!OutputXmlTestInfo@{OutputXmlTestInfo}}
+\index{OutputXmlTestInfo@{OutputXmlTestInfo}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{OutputXmlTestInfo()}{OutputXmlTestInfo()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+Output\+Xml\+Test\+Info (\begin{DoxyParamCaption}\item[{\+::std\+::ostream \texorpdfstring{$\ast$}{*}}]{stream,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}}]{test\+\_\+suite\+\_\+name,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestInfo}{Test\+Info}} \&}]{test\+\_\+info }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa7f900fe553777693d87bbdb9c76841b_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa7f900fe553777693d87bbdb9c76841b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a69b5b7ac1b8236760790768be5ebb218}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a69b5b7ac1b8236760790768be5ebb218} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!OutputXmlTestProperties@{OutputXmlTestProperties}}
+\index{OutputXmlTestProperties@{OutputXmlTestProperties}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{OutputXmlTestProperties()}{OutputXmlTestProperties()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+Output\+Xml\+Test\+Properties (\begin{DoxyParamCaption}\item[{std\+::ostream \texorpdfstring{$\ast$}{*}}]{stream,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestResult}{Test\+Result}} \&}]{result }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a69b5b7ac1b8236760790768be5ebb218_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a69b5b7ac1b8236760790768be5ebb218_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a08dbb0c177c79dba420bbe24ef9aa668}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a08dbb0c177c79dba420bbe24ef9aa668} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!OutputXmlTestResult@{OutputXmlTestResult}}
+\index{OutputXmlTestResult@{OutputXmlTestResult}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{OutputXmlTestResult()}{OutputXmlTestResult()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+Output\+Xml\+Test\+Result (\begin{DoxyParamCaption}\item[{\+::std\+::ostream \texorpdfstring{$\ast$}{*}}]{stream,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestResult}{Test\+Result}} \&}]{result }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a08dbb0c177c79dba420bbe24ef9aa668_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a08dbb0c177c79dba420bbe24ef9aa668_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_ab03e67deda32e03afee75f84ce96da75}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_ab03e67deda32e03afee75f84ce96da75} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!OutputXmlTestSuiteForTestResult@{OutputXmlTestSuiteForTestResult}}
+\index{OutputXmlTestSuiteForTestResult@{OutputXmlTestSuiteForTestResult}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{OutputXmlTestSuiteForTestResult()}{OutputXmlTestSuiteForTestResult()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+Output\+Xml\+Test\+Suite\+For\+Test\+Result (\begin{DoxyParamCaption}\item[{\+::std\+::ostream \texorpdfstring{$\ast$}{*}}]{stream,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestResult}{Test\+Result}} \&}]{result }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_ab03e67deda32e03afee75f84ce96da75_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_ab03e67deda32e03afee75f84ce96da75_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a35fba2665c5fb6fa56b8eb5c41fa275e}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a35fba2665c5fb6fa56b8eb5c41fa275e} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!PrintXmlTestsList@{PrintXmlTestsList}}
+\index{PrintXmlTestsList@{PrintXmlTestsList}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{PrintXmlTestsList()}{PrintXmlTestsList()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+Print\+Xml\+Tests\+List (\begin{DoxyParamCaption}\item[{std\+::ostream \texorpdfstring{$\ast$}{*}}]{stream,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::vector$<$ \mbox{\hyperlink{classtesting_1_1TestSuite}{Test\+Suite}} \texorpdfstring{$\ast$}{*} $>$ \&}]{test\+\_\+suites }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a35fba2665c5fb6fa56b8eb5c41fa275e_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a35fba2665c5fb6fa56b8eb5c41fa275e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a7ce916531bfe6778f8a9e83139e15563}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a7ce916531bfe6778f8a9e83139e15563} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!PrintXmlTestSuite@{PrintXmlTestSuite}}
+\index{PrintXmlTestSuite@{PrintXmlTestSuite}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{PrintXmlTestSuite()}{PrintXmlTestSuite()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+Print\+Xml\+Test\+Suite (\begin{DoxyParamCaption}\item[{\+::std\+::ostream \texorpdfstring{$\ast$}{*}}]{stream,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestSuite}{Test\+Suite}} \&}]{test\+\_\+suite }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a7ce916531bfe6778f8a9e83139e15563_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a7ce916531bfe6778f8a9e83139e15563_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a3be1c8766241d0f34cdf59b45a52f73b}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a3be1c8766241d0f34cdf59b45a52f73b} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!PrintXmlUnitTest@{PrintXmlUnitTest}}
+\index{PrintXmlUnitTest@{PrintXmlUnitTest}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{PrintXmlUnitTest()}{PrintXmlUnitTest()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+Print\+Xml\+Unit\+Test (\begin{DoxyParamCaption}\item[{\+::std\+::ostream \texorpdfstring{$\ast$}{*}}]{stream,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1UnitTest}{Unit\+Test}} \&}]{unit\+\_\+test }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a3be1c8766241d0f34cdf59b45a52f73b_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_a3be1c8766241d0f34cdf59b45a52f73b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa14cb72f42a346841482cbafa65e3155}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa14cb72f42a346841482cbafa65e3155} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!RemoveInvalidXmlCharacters@{RemoveInvalidXmlCharacters}}
+\index{RemoveInvalidXmlCharacters@{RemoveInvalidXmlCharacters}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{RemoveInvalidXmlCharacters()}{RemoveInvalidXmlCharacters()}}
+{\footnotesize\ttfamily std\+::string testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+Remove\+Invalid\+Xml\+Characters (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&}]{str }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa14cb72f42a346841482cbafa65e3155_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa14cb72f42a346841482cbafa65e3155_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aaac4f1352a2cc46f6a69994d45999f0b}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aaac4f1352a2cc46f6a69994d45999f0b} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!TestPropertiesAsXmlAttributes@{TestPropertiesAsXmlAttributes}}
+\index{TestPropertiesAsXmlAttributes@{TestPropertiesAsXmlAttributes}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{TestPropertiesAsXmlAttributes()}{TestPropertiesAsXmlAttributes()}}
+{\footnotesize\ttfamily std\+::string testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::\+Test\+Properties\+As\+Xml\+Attributes (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1TestResult}{Test\+Result}} \&}]{result }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aaac4f1352a2cc46f6a69994d45999f0b_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aaac4f1352a2cc46f6a69994d45999f0b_icgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa81cc4540d16279f5eb5f7ec9f366ea7}\label{classtesting_1_1internal_1_1XmlUnitTestResultPrinter_aa81cc4540d16279f5eb5f7ec9f366ea7} 
+\index{testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}!output\_file\_@{output\_file\_}}
+\index{output\_file\_@{output\_file\_}!testing::internal::XmlUnitTestResultPrinter@{testing::internal::XmlUnitTestResultPrinter}}
+\doxysubsubsection{\texorpdfstring{output\_file\_}{output\_file\_}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string testing\+::internal\+::\+Xml\+Unit\+Test\+Result\+Printer\+::output\+\_\+file\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/googletest/googletest/src/\mbox{\hyperlink{gtest_8cc}{gtest.\+cc}}\end{DoxyCompactItemize}

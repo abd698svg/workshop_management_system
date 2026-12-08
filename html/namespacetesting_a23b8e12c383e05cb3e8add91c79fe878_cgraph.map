@@ -1,0 +1,17 @@
+<map id="testing::ReturnRef" name="testing::ReturnRef">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,70,145,95"/>
+<area shape="rect" id="Node000002" href="$namespacetesting.html#ac17089d5ca6377944d3792fbdc5c5d9b" title=" " alt="" coords="193,70,333,95"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,80,179,80,179,85,146,85"/>
+<area shape="poly" id="edge9_Node000002_Node000002" title=" " alt="" coords="233,71,226,62,230,52,242,46,263,43,289,47,299,56,296,60,287,52,263,49,244,51,234,55,232,61,237,68"/>
+<area shape="rect" id="Node000003" href="$namespacetesting_1_1internal.html#a3316c24e8a79f5def3e85d763ae50854" title=" " alt="" coords="381,63,515,103"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="333,80,367,80,367,85,333,85"/>
+<area shape="poly" id="edge8_Node000003_Node000003" title=" " alt="" coords="414,63,412,53,417,44,429,38,448,36,469,39,481,46,478,51,468,44,448,41,431,43,421,48,417,54,419,62"/>
+<area shape="rect" id="Node000004" href="$namespacetesting_1_1internal.html#aa46ca46a5898b2ac75184c62e0355621" title=" " alt="" coords="563,63,696,103"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="515,89,549,89,549,94,515,94"/>
+<area shape="poly" id="edge6_Node000004_Node000003" title=" " alt="" coords="562,77,529,76,529,71,563,71"/>
+<area shape="rect" id="Node000005" href="$namespacetesting_1_1internal.html#a93a00bf550dcc6b1de870d24c624869c" title=" " alt="" coords="761,5,905,45"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="695,61,748,47,749,52,697,67"/>
+<area shape="rect" id="Node000006" href="$classtesting_1_1internal_1_1FailureReporterInterface.html#a0c43ec1946cb4ab51279c96ce1ad941d" title=" " alt="" coords="744,70,923,125"/>
+<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="696,85,730,87,730,93,696,90"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="761,31,667,39,563,53,527,62,525,56,562,48,666,33,761,26"/>
+</map>

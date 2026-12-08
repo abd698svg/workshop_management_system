@@ -1,0 +1,9 @@
+<map id="SQLite::Exception::getErrorCode" name="SQLite::Exception::getErrorCode">
+<area shape="rect" id="Node000001" title="Return the result code (if any, otherwise &#45;1)." alt="" coords="108,47,252,87"/>
+<area shape="rect" id="Node000002" href="$Exception__test_8cpp.html#a09fb9b3ae2ffdb4e12ccd0e0a11b589f" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,45,60,30,61,24,108,40"/>
+<area shape="rect" id="Node000003" href="$Exception__test_8cpp.html#af94b96929bce45fa97263d09a0e52c27" title=" " alt="" coords="5,55,60,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="94,70,60,70,60,65,94,65"/>
+<area shape="rect" id="Node000004" href="$Exception__test_8cpp.html#a3bfd31b5e41db691c8a0ac01b066752d" title=" " alt="" coords="5,104,60,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="108,94,61,110,60,105,106,89"/>
+</map>

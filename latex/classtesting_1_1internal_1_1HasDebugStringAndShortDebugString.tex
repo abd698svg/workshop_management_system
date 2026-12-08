@@ -1,0 +1,112 @@
+\doxysection{testing\+::internal\+::Has\+Debug\+String\+And\+Short\+Debug\+String\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString}{}\label{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString}\index{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$@{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$}}
+
+
+{\ttfamily \#include $<$gtest-\/internal.\+h$>$}
+
+
+
+Collaboration diagram for testing\+::internal\+::Has\+Debug\+String\+And\+Short\+Debug\+String\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=245pt]{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{constexpr}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}} \mbox{\hyperlink{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_abb97a0cc14c348c235173472b4d111ad}{value}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{using}} \mbox{\hyperlink{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_ac7733e0b4342fc094c965b4a6983c5b4}{Has\+Debug\+String\+Type}} = \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{decltype}}(\mbox{\hyperlink{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_ab9c2a7a94b05be3a68eb98eb25690778}{Check\+Debug\+String}}$<$ T $>$(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{nullptr}}))
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{using}} \mbox{\hyperlink{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_ac527ccdd86abdf767f3f5b61cb25163a}{Has\+Short\+Debug\+String\+Type}} = \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{decltype}}(\mbox{\hyperlink{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_a1767b5a677e77c36cb7316f4166851d2}{Check\+Short\+Debug\+String}}$<$ T $>$(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{nullptr}}))
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{C}} $>$ }\\\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{auto}} \mbox{\hyperlink{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_ab9c2a7a94b05be3a68eb98eb25690778}{Check\+Debug\+String}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{C}} \texorpdfstring{$\ast$}{*}) -\/$>$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} std\+::is\+\_\+same$<$ std\+::string, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{decltype}}(std\+::declval$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{C}} $>$().Debug\+String())$>$\+::type
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} $>$ }\\\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} std\+::false\+\_\+type \mbox{\hyperlink{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_a42737cf0a60991ef106fd869a3a98ca1}{Check\+Debug\+String}} (...)
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{C}} $>$ }\\\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{auto}} \mbox{\hyperlink{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_a1767b5a677e77c36cb7316f4166851d2}{Check\+Short\+Debug\+String}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{C}} \texorpdfstring{$\ast$}{*}) -\/$>$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} std\+::is\+\_\+same$<$ std\+::string, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{decltype}}(std\+::declval$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{C}} $>$().Short\+Debug\+String())$>$\+::type
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} $>$ }\\\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} std\+::false\+\_\+type \mbox{\hyperlink{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_a1f027d2c292e1af1f51c915d7b1c51f2}{Check\+Short\+Debug\+String}} (...)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Typedef Documentation}
+\Hypertarget{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_ac7733e0b4342fc094c965b4a6983c5b4}\label{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_ac7733e0b4342fc094c965b4a6983c5b4} 
+\index{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$@{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$}!HasDebugStringType@{HasDebugStringType}}
+\index{HasDebugStringType@{HasDebugStringType}!testing::internal::HasDebugStringAndShortDebugString$<$ T $>$@{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{HasDebugStringType}{HasDebugStringType}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{using}} \mbox{\hyperlink{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString}{testing\+::internal\+::\+Has\+Debug\+String\+And\+Short\+Debug\+String}}$<$ T $>$\+::\+Has\+Debug\+String\+Type =  \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{decltype}}(\mbox{\hyperlink{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_ab9c2a7a94b05be3a68eb98eb25690778}{Check\+Debug\+String}}$<$T$>$(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{nullptr}}))\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_ac527ccdd86abdf767f3f5b61cb25163a}\label{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_ac527ccdd86abdf767f3f5b61cb25163a} 
+\index{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$@{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$}!HasShortDebugStringType@{HasShortDebugStringType}}
+\index{HasShortDebugStringType@{HasShortDebugStringType}!testing::internal::HasDebugStringAndShortDebugString$<$ T $>$@{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{HasShortDebugStringType}{HasShortDebugStringType}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{using}} \mbox{\hyperlink{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString}{testing\+::internal\+::\+Has\+Debug\+String\+And\+Short\+Debug\+String}}$<$ T $>$\+::\+Has\+Short\+Debug\+String\+Type =  \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{decltype}}(\mbox{\hyperlink{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_a1767b5a677e77c36cb7316f4166851d2}{Check\+Short\+Debug\+String}}$<$T$>$(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{nullptr}}))\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_a42737cf0a60991ef106fd869a3a98ca1}\label{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_a42737cf0a60991ef106fd869a3a98ca1} 
+\index{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$@{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$}!CheckDebugString@{CheckDebugString}}
+\index{CheckDebugString@{CheckDebugString}!testing::internal::HasDebugStringAndShortDebugString$<$ T $>$@{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{CheckDebugString()}{CheckDebugString()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ \\
+template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} std\+::false\+\_\+type \mbox{\hyperlink{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString}{testing\+::internal\+::\+Has\+Debug\+String\+And\+Short\+Debug\+String}}$<$ T $>$\+::\+Check\+Debug\+String (\begin{DoxyParamCaption}\item[{}]{... }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_ab9c2a7a94b05be3a68eb98eb25690778}\label{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_ab9c2a7a94b05be3a68eb98eb25690778} 
+\index{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$@{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$}!CheckDebugString@{CheckDebugString}}
+\index{CheckDebugString@{CheckDebugString}!testing::internal::HasDebugStringAndShortDebugString$<$ T $>$@{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{CheckDebugString()}{CheckDebugString()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ \\
+template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{C}} $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{auto}} \mbox{\hyperlink{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString}{testing\+::internal\+::\+Has\+Debug\+String\+And\+Short\+Debug\+String}}$<$ T $>$\+::\+Check\+Debug\+String (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{C}} \texorpdfstring{$\ast$}{*}}]{ }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} std\+::is\+\_\+same$<$ std\+::string, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{decltype}}(std\+::declval$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{C}} $>$().Debug\+String())$>$\+::type\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_a1f027d2c292e1af1f51c915d7b1c51f2}\label{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_a1f027d2c292e1af1f51c915d7b1c51f2} 
+\index{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$@{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$}!CheckShortDebugString@{CheckShortDebugString}}
+\index{CheckShortDebugString@{CheckShortDebugString}!testing::internal::HasDebugStringAndShortDebugString$<$ T $>$@{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{CheckShortDebugString()}{CheckShortDebugString()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ \\
+template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} std\+::false\+\_\+type \mbox{\hyperlink{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString}{testing\+::internal\+::\+Has\+Debug\+String\+And\+Short\+Debug\+String}}$<$ T $>$\+::\+Check\+Short\+Debug\+String (\begin{DoxyParamCaption}\item[{}]{... }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_a1767b5a677e77c36cb7316f4166851d2}\label{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_a1767b5a677e77c36cb7316f4166851d2} 
+\index{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$@{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$}!CheckShortDebugString@{CheckShortDebugString}}
+\index{CheckShortDebugString@{CheckShortDebugString}!testing::internal::HasDebugStringAndShortDebugString$<$ T $>$@{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{CheckShortDebugString()}{CheckShortDebugString()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ \\
+template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{C}} $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{auto}} \mbox{\hyperlink{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString}{testing\+::internal\+::\+Has\+Debug\+String\+And\+Short\+Debug\+String}}$<$ T $>$\+::\+Check\+Short\+Debug\+String (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{C}} \texorpdfstring{$\ast$}{*}}]{ }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} std\+::is\+\_\+same$<$ std\+::string, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{decltype}}(std\+::declval$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{C}} $>$().Short\+Debug\+String())$>$\+::type\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_abb97a0cc14c348c235173472b4d111ad}\label{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString_abb97a0cc14c348c235173472b4d111ad} 
+\index{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$@{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$}!value@{value}}
+\index{value@{value}!testing::internal::HasDebugStringAndShortDebugString$<$ T $>$@{testing::internal::HasDebugStringAndShortDebugString$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{value}{value}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{constexpr}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}} \mbox{\hyperlink{classtesting_1_1internal_1_1HasDebugStringAndShortDebugString}{testing\+::internal\+::\+Has\+Debug\+String\+And\+Short\+Debug\+String}}$<$ T $>$\+::value\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=}
+\DoxyCodeLine{\ \ \ \ \ \ HasDebugStringType::value\ \&\&\ HasShortDebugStringType::value}
+
+\end{DoxyCode}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/googletest/googletest/include/gtest/internal/\mbox{\hyperlink{gtest-internal_8h}{gtest-\/internal.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,7 @@
+<map id="SQLite::Database::key" name="SQLite::Database::key">
+<area shape="rect" id="Node000001" title="Set the key for the current sqlite database instance." alt="" coords="5,31,171,56"/>
+<area shape="rect" id="Node000002" href="$classSQLite_1_1Database.html#a7fb6877d69907634c6c5b7251ffe9c37" title="Check if aRet equal SQLITE_OK, else throw a SQLite::Exception with the SQLite error message." alt="" coords="233,5,413,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,32,219,27,220,32,171,37"/>
+<area shape="rect" id="Node000003" href="$classSQLite_1_1Database.html#a4e3f0fc4409c10c9f458821bf207ac1b" title="Return raw pointer to SQLite Database Connection Handle." alt="" coords="219,55,428,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="171,49,205,53,205,58,170,54"/>
+</map>

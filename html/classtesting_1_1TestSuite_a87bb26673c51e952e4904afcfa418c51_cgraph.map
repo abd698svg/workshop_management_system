@@ -1,0 +1,8 @@
+<map id="testing::TestSuite::ClearResult" name="testing::TestSuite::ClearResult">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,140,45"/>
+<area shape="rect" id="Node000002" href="$classtesting_1_1TestResult.html#a5371bc2e69435b4cb1fdad9ca81759a6" title=" " alt="" coords="371,5,513,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,20,188,19,323,19,357,19,357,25,323,24,188,24,140,25"/>
+<area shape="rect" id="Node000003" href="$classtesting_1_1TestInfo.html#ac6d80865a3e68478aaf167058e6ca5c2" title=" " alt="" coords="188,33,323,73"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="140,33,175,38,174,44,140,38"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="323,41,357,35,358,41,323,46"/>
+</map>

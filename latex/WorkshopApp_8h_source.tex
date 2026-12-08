@@ -1,0 +1,77 @@
+\doxysection{Workshop\+App.\+h}
+\hypertarget{WorkshopApp_8h_source}{}\label{WorkshopApp_8h_source}\mbox{\hyperlink{WorkshopApp_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ WORKSHOP\_APP\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ WORKSHOP\_APP\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <wx/wx.h>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <wx/notebook.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <wx/dataview.h>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <wx/grid.h>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <wx/splitter.h>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{SQLiteCpp_8h}{SQLiteCpp/SQLiteCpp.h}}>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classWorkshopApp}{WorkshopApp}}\ :\ \textcolor{keyword}{public}\ wxApp\ \{}
+\DoxyCodeLine{00013\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classWorkshopApp_ab200d1879024c2f18052db5b70276080}{OnInit}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00015\ \};}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classMainFrame}{MainFrame}}\ :\ \textcolor{keyword}{public}\ wxFrame\ \{}
+\DoxyCodeLine{00018\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00019\ \ \ \ \ \mbox{\hyperlink{classMainFrame}{MainFrame}}(\textcolor{keyword}{const}\ wxString\&\ title);}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00022\ \ \ \ \ wxNotebook*\ \mbox{\hyperlink{classMainFrame_ab07326fe88deb0a5629862fc25fdb221}{m\_notebook}};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{comment}{//\ The\ 6\ Main\ Screen\ Views}}
+\DoxyCodeLine{00025\ \ \ \ \ wxPanel*\ \mbox{\hyperlink{classMainFrame_a7b66043474634dd6734ca0ced81adaa9}{CreateDashboardView}}(wxWindow*\ parent);}
+\DoxyCodeLine{00026\ \ \ \ \ wxPanel*\ \mbox{\hyperlink{classMainFrame_a348aff5d3516b6dde38e09fb3cc64b08}{CreateInventoryView}}(wxWindow*\ parent);}
+\DoxyCodeLine{00027\ \ \ \ \ wxPanel*\ \mbox{\hyperlink{classMainFrame_ac1e932f8d9a922800186e5d76442ea22}{CreateCRMView}}(wxWindow*\ parent);}
+\DoxyCodeLine{00028\ \ \ \ \ wxPanel*\ \mbox{\hyperlink{classMainFrame_a3798a210cda36ae3cd4d6c5c5a65380b}{CreateOrdersView}}(wxWindow*\ parent);}
+\DoxyCodeLine{00029\ \ \ \ \ wxPanel*\ \mbox{\hyperlink{classMainFrame_a02ac6227d2ffd5e77ccfce52e284d393}{CreateBillingView}}(wxWindow*\ parent);}
+\DoxyCodeLine{00030\ \ \ \ \ wxPanel*\ \mbox{\hyperlink{classMainFrame_a15f75f30e2c24d59f8650591d0231463}{CreateReportsView}}(wxWindow*\ parent);}
+\DoxyCodeLine{00031\ \};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{comment}{//\ Dialogs}}
+\DoxyCodeLine{00034\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classAddOrderDialog}{AddOrderDialog}}\ :\ \textcolor{keyword}{public}\ wxDialog\ \{}
+\DoxyCodeLine{00035\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00036\ \ \ \ \ \mbox{\hyperlink{classAddOrderDialog}{AddOrderDialog}}(wxWindow*\ parent);}
+\DoxyCodeLine{00037\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classAddOrderDialog_ab50303d8d47da018fc3be3cddaeacfce}{OnOK}}(wxCommandEvent\&\ event);}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classAddOrderDialog_a47f8ab23a9456b4cdc48779b9de1e062}{LoadCustomersIntoChoice}}();}
+\DoxyCodeLine{00040\ \ \ \ \ wxChoice*\ \mbox{\hyperlink{classAddOrderDialog_a218c576883e9c3eb4dc3ed4ebaa342d5}{m\_custChoice}};}
+\DoxyCodeLine{00041\ \ \ \ \ wxTextCtrl*\ \mbox{\hyperlink{classAddOrderDialog_a350638c46a2928ff136aae424ad3181f}{m\_itemCtrl}};}
+\DoxyCodeLine{00042\ \ \ \ \ wxChoice*\ \mbox{\hyperlink{classAddOrderDialog_adea6d65996a0f6057fdfbc1f061750b7}{m\_stageChoice}};}
+\DoxyCodeLine{00043\ \ \ \ \ wxTextCtrl*\ \mbox{\hyperlink{classAddOrderDialog_ae859a1872807a6dcbbac113f6c1205e3}{m\_deliveryCtrl}};}
+\DoxyCodeLine{00044\ \ \ \ \ wxTextCtrl*\ \mbox{\hyperlink{classAddOrderDialog_a5627dedaa29ec22a9e9ee574fead810e}{m\_depositCtrl}};}
+\DoxyCodeLine{00045\ \ \ \ \ wxChoice*\ \mbox{\hyperlink{classAddOrderDialog_a93fba8bfe02bfb8e677efa11bf8e64cd}{m\_finChoice}};}
+\DoxyCodeLine{00046\ \ \ \ \ std::vector<int>\ \mbox{\hyperlink{classAddOrderDialog_a8b646d37c11f36007355bbf6faa44086}{m\_customerIds}};}
+\DoxyCodeLine{00047\ \};}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classAddCustomerDialog}{AddCustomerDialog}}\ :\ \textcolor{keyword}{public}\ wxDialog\ \{}
+\DoxyCodeLine{00050\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00051\ \ \ \ \ \mbox{\hyperlink{classAddCustomerDialog}{AddCustomerDialog}}(wxWindow*\ parent);}
+\DoxyCodeLine{00052\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classAddCustomerDialog_a470d06cacb3f399215d7d021049a6c41}{OnOK}}(wxCommandEvent\&\ event);}
+\DoxyCodeLine{00054\ \ \ \ \ wxTextCtrl*\ \mbox{\hyperlink{classAddCustomerDialog_ae6fa41623ed2fe04d12364c778051b36}{m\_nameCtrl}};}
+\DoxyCodeLine{00055\ \ \ \ \ wxTextCtrl*\ \mbox{\hyperlink{classAddCustomerDialog_a3b22cedd717ab4534562f4f8ba14ea91}{m\_phoneCtrl}};}
+\DoxyCodeLine{00056\ \ \ \ \ wxTextCtrl*\ \mbox{\hyperlink{classAddCustomerDialog_a43e61fe1fb8041da4b45e0650fda6909}{m\_notesCtrl}};}
+\DoxyCodeLine{00057\ \};}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classAddInventoryDialog}{AddInventoryDialog}}\ :\ \textcolor{keyword}{public}\ wxDialog\ \{}
+\DoxyCodeLine{00060\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00061\ \ \ \ \ \mbox{\hyperlink{classAddInventoryDialog}{AddInventoryDialog}}(wxWindow*\ parent);}
+\DoxyCodeLine{00062\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classAddInventoryDialog_a4a6c2d3fd79e2a0b13cd424f327ed895}{OnOK}}(wxCommandEvent\&\ event);}
+\DoxyCodeLine{00064\ \ \ \ \ wxTextCtrl*\ \mbox{\hyperlink{classAddInventoryDialog_a5bb52a8933babe6008da3b8cb9f303c8}{m\_skuCtrl}};}
+\DoxyCodeLine{00065\ \ \ \ \ wxTextCtrl*\ \mbox{\hyperlink{classAddInventoryDialog_a32af4da9c509ddec4eb09e177bb5c233}{m\_nameCtrl}};}
+\DoxyCodeLine{00066\ \ \ \ \ wxChoice*\ \mbox{\hyperlink{classAddInventoryDialog_abc7c10866132b44b9f36b5a6bfc874ea}{m\_categoryChoice}};}
+\DoxyCodeLine{00067\ \ \ \ \ wxTextCtrl*\ \mbox{\hyperlink{classAddInventoryDialog_ab49e813431ee6603f14b22ab6317ad8a}{m\_stockCtrl}};}
+\DoxyCodeLine{00068\ \ \ \ \ wxTextCtrl*\ \mbox{\hyperlink{classAddInventoryDialog_a4d9c12634a71aa2130dc9398d24bf76c}{m\_unitCtrl}};}
+\DoxyCodeLine{00069\ \ \ \ \ wxTextCtrl*\ \mbox{\hyperlink{classAddInventoryDialog_a959536bc8d685d4eca6d3b58e363f212}{m\_alertCtrl}};}
+\DoxyCodeLine{00070\ \};}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WORKSHOP\_APP\_H}}
+
+\end{DoxyCode}

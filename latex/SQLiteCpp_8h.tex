@@ -1,0 +1,69 @@
+\doxysection{build/\+\_\+deps/sqlitecpp-\/src/include/\+SQLite\+Cpp/\+SQLite\+Cpp.h File Reference}
+\hypertarget{SQLiteCpp_8h}{}\label{SQLiteCpp_8h}\index{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/SQLiteCpp.h@{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/SQLiteCpp.h}}
+
+
+SQLite\+C++ is a smart and simple C++ SQLite3 wrapper. This file is only "{}easy include"{} for other files.  
+
+
+{\ttfamily \#include $<$SQLite\+Cpp/\+SQLite\+Cpp\+Export.\+h$>$}\newline
+{\ttfamily \#include $<$SQLite\+Cpp/\+Assertion.\+h$>$}\newline
+{\ttfamily \#include $<$SQLite\+Cpp/\+Exception.\+h$>$}\newline
+{\ttfamily \#include $<$SQLite\+Cpp/\+Database.\+h$>$}\newline
+{\ttfamily \#include $<$SQLite\+Cpp/\+Statement.\+h$>$}\newline
+{\ttfamily \#include $<$SQLite\+Cpp/\+Column.\+h$>$}\newline
+{\ttfamily \#include $<$SQLite\+Cpp/\+Transaction.\+h$>$}\newline
+Include dependency graph for SQLite\+Cpp.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{SQLiteCpp_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{SQLiteCpp_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{SQLiteCpp_8h_a5631750a903dcd694d9ccfba19734614}{SQLITECPP\+\_\+\+VERSION}}~"{}3.\+03.\+00"{}
+\begin{DoxyCompactList}\small\item\em Version numbers for SQLite\+C++ are provided in the same way as \doxylink{sqlite3_8h}{sqlite3.\+h}. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{SQLiteCpp_8h_aa1209bad86c92e0c973aef07a5e38100}{SQLITECPP\+\_\+\+VERSION\+\_\+\+NUMBER}}~3003000
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+SQLite\+C++ is a smart and simple C++ SQLite3 wrapper. This file is only "{}easy include"{} for other files. 
+
+Include this main header file in your project to gain access to all functionality provided by the wrapper.
+
+Copyright (c) 2012-\/2023 Sebastien Rombauts (\href{mailto:sebastien.rombauts@gmail.com}{\texttt{ sebastien.\+rombauts@gmail.\+com}})
+
+Distributed under the MIT License (MIT) (See accompanying file LICENSE.\+txt or copy at \href{http://opensource.org/licenses/MIT}{\texttt{ http\+://opensource.\+org/licenses/\+MIT}}) 
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{SQLiteCpp_8h_a5631750a903dcd694d9ccfba19734614}\label{SQLiteCpp_8h_a5631750a903dcd694d9ccfba19734614} 
+\index{SQLiteCpp.h@{SQLiteCpp.h}!SQLITECPP\_VERSION@{SQLITECPP\_VERSION}}
+\index{SQLITECPP\_VERSION@{SQLITECPP\_VERSION}!SQLiteCpp.h@{SQLiteCpp.h}}
+\doxysubsubsection{\texorpdfstring{SQLITECPP\_VERSION}{SQLITECPP\_VERSION}}
+{\footnotesize\ttfamily \#define SQLITECPP\+\_\+\+VERSION~"{}3.\+03.\+00"{}}
+
+
+
+Version numbers for SQLite\+C++ are provided in the same way as \doxylink{sqlite3_8h}{sqlite3.\+h}. 
+
+The \mbox{[}SQLITECPP\+\_\+\+VERSION\mbox{]} C preprocessor macro in the SQLite\+C++.h header evaluates to a string literal that is the \doxylink{namespaceSQLite}{SQLite} version in the format "{}\+X.\+Y.\+Z"{} where X is the major version number and Y is the minor version number and Z is the release number.
+
+The \mbox{[}SQLITECPP\+\_\+\+VERSION\+\_\+\+NUMBER\mbox{]} C preprocessor macro resolves to an integer with the value (X\texorpdfstring{$\ast$}{*}1000000 + Y\texorpdfstring{$\ast$}{*}1000 + Z) where X, Y, and Z are the same numbers used in \mbox{[}SQLITECPP\+\_\+\+VERSION\mbox{]}.
+
+WARNING\+: shall always be updated in sync with PROJECT\+\_\+\+VERSION in CMake\+Lists.\+txt \Hypertarget{SQLiteCpp_8h_aa1209bad86c92e0c973aef07a5e38100}\label{SQLiteCpp_8h_aa1209bad86c92e0c973aef07a5e38100} 
+\index{SQLiteCpp.h@{SQLiteCpp.h}!SQLITECPP\_VERSION\_NUMBER@{SQLITECPP\_VERSION\_NUMBER}}
+\index{SQLITECPP\_VERSION\_NUMBER@{SQLITECPP\_VERSION\_NUMBER}!SQLiteCpp.h@{SQLiteCpp.h}}
+\doxysubsubsection{\texorpdfstring{SQLITECPP\_VERSION\_NUMBER}{SQLITECPP\_VERSION\_NUMBER}}
+{\footnotesize\ttfamily \#define SQLITECPP\+\_\+\+VERSION\+\_\+\+NUMBER~3003000}
+

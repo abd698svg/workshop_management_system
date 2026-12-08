@@ -1,0 +1,695 @@
+\doxysection{gmock\+\_\+link\+\_\+test.\+h}
+\hypertarget{gmock__link__test_8h_source}{}\label{gmock__link__test_8h_source}\index{build/\_deps/sqlitecpp-\/src/googletest/googlemock/test/gmock\_link\_test.h@{build/\_deps/sqlitecpp-\/src/googletest/googlemock/test/gmock\_link\_test.h}}
+\mbox{\hyperlink{gmock__link__test_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2009,\ Google\ Inc.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ All\ rights\ reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ \ \ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ copyright\ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ in\ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ distribution.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ \ \ \ \ *\ Neither\ the\ name\ of\ Google\ Inc.\ nor\ the\ names\ of\ its}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived\ from}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ "{}AS\ IS"{}\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ LIMITED\ TO,\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ A\ PARTICULAR\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ OWNER\ OR\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ SPECIAL,\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ LIMITED\ TO,\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,}}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY}}
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT}}
+\DoxyCodeLine{00027\ \textcolor{comment}{//\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE}}
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{comment}{//\ Google\ Mock\ -\/\ a\ framework\ for\ writing\ C++\ mock\ classes.}}
+\DoxyCodeLine{00031\ \textcolor{comment}{//}}
+\DoxyCodeLine{00032\ \textcolor{comment}{//\ This\ file\ tests\ that:}}
+\DoxyCodeLine{00033\ \textcolor{comment}{//\ a.\ A\ header\ file\ defining\ a\ mock\ class\ can\ be\ included\ in\ multiple}}
+\DoxyCodeLine{00034\ \textcolor{comment}{//\ \ \ \ translation\ units\ without\ causing\ a\ link\ error.}}
+\DoxyCodeLine{00035\ \textcolor{comment}{//\ b.\ Actions\ and\ matchers\ can\ be\ instantiated\ with\ identical\ template}}
+\DoxyCodeLine{00036\ \textcolor{comment}{//\ \ \ \ arguments\ in\ different\ translation\ units\ without\ causing\ link}}
+\DoxyCodeLine{00037\ \textcolor{comment}{//\ \ \ \ errors.}}
+\DoxyCodeLine{00038\ \textcolor{comment}{//\ \ \ \ The\ following\ constructs\ are\ currently\ tested:}}
+\DoxyCodeLine{00039\ \textcolor{comment}{//\ \ \ \ Actions:}}
+\DoxyCodeLine{00040\ \textcolor{comment}{//\ \ \ \ \ \ Return()}}
+\DoxyCodeLine{00041\ \textcolor{comment}{//\ \ \ \ \ \ Return(value)}}
+\DoxyCodeLine{00042\ \textcolor{comment}{//\ \ \ \ \ \ ReturnNull}}
+\DoxyCodeLine{00043\ \textcolor{comment}{//\ \ \ \ \ \ ReturnRef}}
+\DoxyCodeLine{00044\ \textcolor{comment}{//\ \ \ \ \ \ Assign}}
+\DoxyCodeLine{00045\ \textcolor{comment}{//\ \ \ \ \ \ SetArgPointee}}
+\DoxyCodeLine{00046\ \textcolor{comment}{//\ \ \ \ \ \ SetArrayArgument}}
+\DoxyCodeLine{00047\ \textcolor{comment}{//\ \ \ \ \ \ SetErrnoAndReturn}}
+\DoxyCodeLine{00048\ \textcolor{comment}{//\ \ \ \ \ \ Invoke(function)}}
+\DoxyCodeLine{00049\ \textcolor{comment}{//\ \ \ \ \ \ Invoke(object,\ method)}}
+\DoxyCodeLine{00050\ \textcolor{comment}{//\ \ \ \ \ \ InvokeWithoutArgs(function)}}
+\DoxyCodeLine{00051\ \textcolor{comment}{//\ \ \ \ \ \ InvokeWithoutArgs(object,\ method)}}
+\DoxyCodeLine{00052\ \textcolor{comment}{//\ \ \ \ \ \ InvokeArgument}}
+\DoxyCodeLine{00053\ \textcolor{comment}{//\ \ \ \ \ \ WithArg}}
+\DoxyCodeLine{00054\ \textcolor{comment}{//\ \ \ \ \ \ WithArgs}}
+\DoxyCodeLine{00055\ \textcolor{comment}{//\ \ \ \ \ \ WithoutArgs}}
+\DoxyCodeLine{00056\ \textcolor{comment}{//\ \ \ \ \ \ DoAll}}
+\DoxyCodeLine{00057\ \textcolor{comment}{//\ \ \ \ \ \ DoDefault}}
+\DoxyCodeLine{00058\ \textcolor{comment}{//\ \ \ \ \ \ IgnoreResult}}
+\DoxyCodeLine{00059\ \textcolor{comment}{//\ \ \ \ \ \ Throw}}
+\DoxyCodeLine{00060\ \textcolor{comment}{//\ \ \ \ \ \ ACTION()-\/generated}}
+\DoxyCodeLine{00061\ \textcolor{comment}{//\ \ \ \ \ \ ACTION\_P()-\/generated}}
+\DoxyCodeLine{00062\ \textcolor{comment}{//\ \ \ \ \ \ ACTION\_P2()-\/generated}}
+\DoxyCodeLine{00063\ \textcolor{comment}{//\ \ \ \ Matchers:}}
+\DoxyCodeLine{00064\ \textcolor{comment}{//\ \ \ \ \ \ \_}}
+\DoxyCodeLine{00065\ \textcolor{comment}{//\ \ \ \ \ \ A}}
+\DoxyCodeLine{00066\ \textcolor{comment}{//\ \ \ \ \ \ An}}
+\DoxyCodeLine{00067\ \textcolor{comment}{//\ \ \ \ \ \ Eq}}
+\DoxyCodeLine{00068\ \textcolor{comment}{//\ \ \ \ \ \ Gt,\ Lt,\ Ge,\ Le,\ Ne}}
+\DoxyCodeLine{00069\ \textcolor{comment}{//\ \ \ \ \ \ NotNull}}
+\DoxyCodeLine{00070\ \textcolor{comment}{//\ \ \ \ \ \ Ref}}
+\DoxyCodeLine{00071\ \textcolor{comment}{//\ \ \ \ \ \ TypedEq}}
+\DoxyCodeLine{00072\ \textcolor{comment}{//\ \ \ \ \ \ DoubleEq}}
+\DoxyCodeLine{00073\ \textcolor{comment}{//\ \ \ \ \ \ FloatEq}}
+\DoxyCodeLine{00074\ \textcolor{comment}{//\ \ \ \ \ \ NanSensitiveDoubleEq}}
+\DoxyCodeLine{00075\ \textcolor{comment}{//\ \ \ \ \ \ NanSensitiveFloatEq}}
+\DoxyCodeLine{00076\ \textcolor{comment}{//\ \ \ \ \ \ ContainsRegex}}
+\DoxyCodeLine{00077\ \textcolor{comment}{//\ \ \ \ \ \ MatchesRegex}}
+\DoxyCodeLine{00078\ \textcolor{comment}{//\ \ \ \ \ \ EndsWith}}
+\DoxyCodeLine{00079\ \textcolor{comment}{//\ \ \ \ \ \ HasSubstr}}
+\DoxyCodeLine{00080\ \textcolor{comment}{//\ \ \ \ \ \ StartsWith}}
+\DoxyCodeLine{00081\ \textcolor{comment}{//\ \ \ \ \ \ StrCaseEq}}
+\DoxyCodeLine{00082\ \textcolor{comment}{//\ \ \ \ \ \ StrCaseNe}}
+\DoxyCodeLine{00083\ \textcolor{comment}{//\ \ \ \ \ \ StrEq}}
+\DoxyCodeLine{00084\ \textcolor{comment}{//\ \ \ \ \ \ StrNe}}
+\DoxyCodeLine{00085\ \textcolor{comment}{//\ \ \ \ \ \ ElementsAre}}
+\DoxyCodeLine{00086\ \textcolor{comment}{//\ \ \ \ \ \ ElementsAreArray}}
+\DoxyCodeLine{00087\ \textcolor{comment}{//\ \ \ \ \ \ ContainerEq}}
+\DoxyCodeLine{00088\ \textcolor{comment}{//\ \ \ \ \ \ Field}}
+\DoxyCodeLine{00089\ \textcolor{comment}{//\ \ \ \ \ \ Property}}
+\DoxyCodeLine{00090\ \textcolor{comment}{//\ \ \ \ \ \ ResultOf(function)}}
+\DoxyCodeLine{00091\ \textcolor{comment}{//\ \ \ \ \ \ ResultOf(callback)}}
+\DoxyCodeLine{00092\ \textcolor{comment}{//\ \ \ \ \ \ Pointee}}
+\DoxyCodeLine{00093\ \textcolor{comment}{//\ \ \ \ \ \ Truly(predicate)}}
+\DoxyCodeLine{00094\ \textcolor{comment}{//\ \ \ \ \ \ AddressSatisfies}}
+\DoxyCodeLine{00095\ \textcolor{comment}{//\ \ \ \ \ \ AllOf}}
+\DoxyCodeLine{00096\ \textcolor{comment}{//\ \ \ \ \ \ AnyOf}}
+\DoxyCodeLine{00097\ \textcolor{comment}{//\ \ \ \ \ \ Not}}
+\DoxyCodeLine{00098\ \textcolor{comment}{//\ \ \ \ \ \ MatcherCast<T>}}
+\DoxyCodeLine{00099\ \textcolor{comment}{//}}
+\DoxyCodeLine{00100\ \textcolor{comment}{//\ \ Please\ note:\ this\ test\ does\ not\ verify\ the\ functioning\ of\ these}}
+\DoxyCodeLine{00101\ \textcolor{comment}{//\ \ constructs,\ only\ that\ the\ programs\ using\ them\ will\ link\ successfully.}}
+\DoxyCodeLine{00102\ \textcolor{comment}{//}}
+\DoxyCodeLine{00103\ \textcolor{comment}{//\ Implementation\ note:}}
+\DoxyCodeLine{00104\ \textcolor{comment}{//\ This\ test\ requires\ identical\ definitions\ of\ Interface\ and\ Mock\ to\ be}}
+\DoxyCodeLine{00105\ \textcolor{comment}{//\ included\ in\ different\ translation\ units.\ \ We\ achieve\ this\ by\ writing}}
+\DoxyCodeLine{00106\ \textcolor{comment}{//\ them\ in\ this\ header\ and\ \#including\ it\ in\ gmock\_link\_test.cc\ and}}
+\DoxyCodeLine{00107\ \textcolor{comment}{//\ gmock\_link2\_test.cc.\ \ Because\ the\ symbols\ generated\ by\ the\ compiler\ for}}
+\DoxyCodeLine{00108\ \textcolor{comment}{//\ those\ constructs\ must\ be\ identical\ in\ both\ translation\ units,}}
+\DoxyCodeLine{00109\ \textcolor{comment}{//\ definitions\ of\ Interface\ and\ Mock\ tests\ MUST\ be\ kept\ in\ the\ SAME}}
+\DoxyCodeLine{00110\ \textcolor{comment}{//\ NON-\/ANONYMOUS\ namespace\ in\ this\ file.\ \ The\ test\ fixture\ class\ LinkTest}}
+\DoxyCodeLine{00111\ \textcolor{comment}{//\ is\ defined\ as\ LinkTest1\ in\ gmock\_link\_test.cc\ and\ as\ LinkTest2\ in}}
+\DoxyCodeLine{00112\ \textcolor{comment}{//\ gmock\_link2\_test.cc\ to\ avoid\ producing\ linker\ errors.}}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#ifndef\ GOOGLEMOCK\_TEST\_GMOCK\_LINK\_TEST\_H\_}}
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#define\ GOOGLEMOCK\_TEST\_GMOCK\_LINK\_TEST\_H\_}}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gmock_8h}{gmock/gmock.h}}"{}}}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#if\ !GTEST\_OS\_WINDOWS\_MOBILE}}
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#include\ <errno.h>}}
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gtest_8h}{gtest/gtest.h}}"{}}}
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gtest-port_8h}{gtest/internal/gtest-\/port.h}}"{}}}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \textcolor{keyword}{using\ }testing::\_;}
+\DoxyCodeLine{00130\ \textcolor{keyword}{using\ }testing::A;}
+\DoxyCodeLine{00131\ \textcolor{keyword}{using\ }\mbox{\hyperlink{classtesting_1_1Action}{testing::Action}};}
+\DoxyCodeLine{00132\ \textcolor{keyword}{using\ }testing::AllOf;}
+\DoxyCodeLine{00133\ \textcolor{keyword}{using\ }testing::AnyOf;}
+\DoxyCodeLine{00134\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_a630f14770743960d9d1b7c71cfd9034c}{testing::Assign}};}
+\DoxyCodeLine{00135\ \textcolor{keyword}{using\ }testing::ContainerEq;}
+\DoxyCodeLine{00136\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_a3824c79dc6e9e05c337a675e82da2045}{testing::DoAll}};}
+\DoxyCodeLine{00137\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_ae041df61ff61ccb9753ba15b4309e1a6}{testing::DoDefault}};}
+\DoxyCodeLine{00138\ \textcolor{keyword}{using\ }testing::DoubleEq;}
+\DoxyCodeLine{00139\ \textcolor{keyword}{using\ }testing::ElementsAre;}
+\DoxyCodeLine{00140\ \textcolor{keyword}{using\ }testing::ElementsAreArray;}
+\DoxyCodeLine{00141\ \textcolor{keyword}{using\ }testing::EndsWith;}
+\DoxyCodeLine{00142\ \textcolor{keyword}{using\ }testing::Eq;}
+\DoxyCodeLine{00143\ \textcolor{keyword}{using\ }testing::Field;}
+\DoxyCodeLine{00144\ \textcolor{keyword}{using\ }testing::FloatEq;}
+\DoxyCodeLine{00145\ \textcolor{keyword}{using\ }testing::Ge;}
+\DoxyCodeLine{00146\ \textcolor{keyword}{using\ }testing::Gt;}
+\DoxyCodeLine{00147\ \textcolor{keyword}{using\ }testing::HasSubstr;}
+\DoxyCodeLine{00148\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_a257c9395b54e9267a0348a6310128889}{testing::IgnoreResult}};}
+\DoxyCodeLine{00149\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_af5cacf4475557b5a3e37af3836564235}{testing::Invoke}};}
+\DoxyCodeLine{00150\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_afd6e0e86c81a4b75d229a88db4370f24}{testing::InvokeArgument}};}
+\DoxyCodeLine{00151\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_aabc08d610483908c8346f2e3318ad449}{testing::InvokeWithoutArgs}};}
+\DoxyCodeLine{00152\ \textcolor{keyword}{using\ }testing::IsNull;}
+\DoxyCodeLine{00153\ \textcolor{keyword}{using\ }testing::IsSubsetOf;}
+\DoxyCodeLine{00154\ \textcolor{keyword}{using\ }testing::IsSupersetOf;}
+\DoxyCodeLine{00155\ \textcolor{keyword}{using\ }testing::Le;}
+\DoxyCodeLine{00156\ \textcolor{keyword}{using\ }testing::Lt;}
+\DoxyCodeLine{00157\ \textcolor{keyword}{using\ }\mbox{\hyperlink{classtesting_1_1Matcher}{testing::Matcher}};}
+\DoxyCodeLine{00158\ \textcolor{keyword}{using\ }testing::MatcherCast;}
+\DoxyCodeLine{00159\ \textcolor{keyword}{using\ }testing::NanSensitiveDoubleEq;}
+\DoxyCodeLine{00160\ \textcolor{keyword}{using\ }testing::NanSensitiveFloatEq;}
+\DoxyCodeLine{00161\ \textcolor{keyword}{using\ }testing::Ne;}
+\DoxyCodeLine{00162\ \textcolor{keyword}{using\ }testing::Not;}
+\DoxyCodeLine{00163\ \textcolor{keyword}{using\ }testing::NotNull;}
+\DoxyCodeLine{00164\ \textcolor{keyword}{using\ }testing::Pointee;}
+\DoxyCodeLine{00165\ \textcolor{keyword}{using\ }testing::Property;}
+\DoxyCodeLine{00166\ \textcolor{keyword}{using\ }testing::Ref;}
+\DoxyCodeLine{00167\ \textcolor{keyword}{using\ }testing::ResultOf;}
+\DoxyCodeLine{00168\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_a492ba67db1dfe5dc8257b6e3d38b8183}{testing::Return}};}
+\DoxyCodeLine{00169\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_af05e07c0484961f2a30ba44d1d1816fe}{testing::ReturnNull}};}
+\DoxyCodeLine{00170\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_ac17089d5ca6377944d3792fbdc5c5d9b}{testing::ReturnRef}};}
+\DoxyCodeLine{00171\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_a6e0d2e2c84a1fc7477fcb84be09d5560}{testing::SetArgPointee}};}
+\DoxyCodeLine{00172\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_a2a7c63dd6a2f46c354608d99ba35e761}{testing::SetArrayArgument}};}
+\DoxyCodeLine{00173\ \textcolor{keyword}{using\ }testing::StartsWith;}
+\DoxyCodeLine{00174\ \textcolor{keyword}{using\ }testing::StrCaseEq;}
+\DoxyCodeLine{00175\ \textcolor{keyword}{using\ }testing::StrCaseNe;}
+\DoxyCodeLine{00176\ \textcolor{keyword}{using\ }testing::StrEq;}
+\DoxyCodeLine{00177\ \textcolor{keyword}{using\ }testing::StrNe;}
+\DoxyCodeLine{00178\ \textcolor{keyword}{using\ }testing::Truly;}
+\DoxyCodeLine{00179\ \textcolor{keyword}{using\ }testing::TypedEq;}
+\DoxyCodeLine{00180\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_ab27beef02a13e44e0448b9c50e763e0b}{testing::WithArg}};}
+\DoxyCodeLine{00181\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_a4b8dc8233e7b92226ffe51e0d0040604}{testing::WithArgs}};}
+\DoxyCodeLine{00182\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_a0e5b756e6cf3ebf3abfdc1c913eb6376}{testing::WithoutArgs}};}
+\DoxyCodeLine{00183\ }
+\DoxyCodeLine{00184\ \textcolor{preprocessor}{\#if\ !GTEST\_OS\_WINDOWS\_MOBILE}}
+\DoxyCodeLine{00185\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_a6f466024040fa05349773514ce1c6647}{testing::SetErrnoAndReturn}};}
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \textcolor{preprocessor}{\#if\ GTEST\_HAS\_EXCEPTIONS}}
+\DoxyCodeLine{00189\ \textcolor{keyword}{using\ }testing::Throw;}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00192\ \textcolor{keyword}{using\ }testing::ContainsRegex;}
+\DoxyCodeLine{00193\ \textcolor{keyword}{using\ }testing::MatchesRegex;}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00195\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classInterface}{Interface}}\ \{}
+\DoxyCodeLine{00196\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00197\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classInterface_a67eca71a4ef8d28dc959dd495e2b2b59}{\string~Interface}}()\ \{\}}
+\DoxyCodeLine{00198\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classInterface_a65d6ae604e7e9a513aec72c9c94e0b97}{VoidFromString}}(\textcolor{keywordtype}{char}*\ str)\ =\ 0;}
+\DoxyCodeLine{00199\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{classInterface_ab26cc619f7b08203bcd3840449b23f8d}{StringFromString}}(\textcolor{keywordtype}{char}*\ str)\ =\ 0;}
+\DoxyCodeLine{00200\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classInterface_ab34c8a5fd2236a6b009f86a4e5851b61}{IntFromString}}(\textcolor{keywordtype}{char}*\ str)\ =\ 0;}
+\DoxyCodeLine{00201\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{int}\&\ \mbox{\hyperlink{classInterface_a7ec1c3391dfd90b36f25a7eddabcf383}{IntRefFromString}}(\textcolor{keywordtype}{char}*\ str)\ =\ 0;}
+\DoxyCodeLine{00202\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classInterface_a7dab3c82b857a9a5f52b3ce6f7df547f}{VoidFromFunc}}(\textcolor{keywordtype}{void}\ (*func)(\textcolor{keywordtype}{char}*\ str))\ =\ 0;}
+\DoxyCodeLine{00203\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classInterface_aa43fb56650a57b6b3e7743e54e50cb86}{VoidFromIntRef}}(\textcolor{keywordtype}{int}\&\ n)\ =\ 0;\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00204\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classInterface_ae2b3e9411c893a45642d3af632752c66}{VoidFromFloat}}(\textcolor{keywordtype}{float}\ n)\ =\ 0;}
+\DoxyCodeLine{00205\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classInterface_aa56524017aabdbe46510648c711ab8a8}{VoidFromDouble}}(\textcolor{keywordtype}{double}\ n)\ =\ 0;}
+\DoxyCodeLine{00206\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classInterface_ae84fe7e53f881db2f823ad35d004927a}{VoidFromVector}}(\textcolor{keyword}{const}\ std::vector<int>\&\ v)\ =\ 0;}
+\DoxyCodeLine{00207\ \};}
+\DoxyCodeLine{00208\ }
+\DoxyCodeLine{00209\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classMock}{Mock}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classInterface}{Interface}}\ \{}
+\DoxyCodeLine{00210\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00211\ \ \ \mbox{\hyperlink{classMock_a2b9528f2e7fcf9738201a5ea667c1998}{Mock}}()\ \{\}}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00213\ \ \ \mbox{\hyperlink{classMock_ada59eea6991953353f332e3ea1e74444}{MOCK\_METHOD1}}(\mbox{\hyperlink{classInterface_a65d6ae604e7e9a513aec72c9c94e0b97}{VoidFromString}},\ \textcolor{keywordtype}{void}(\textcolor{keywordtype}{char}*\ str));}
+\DoxyCodeLine{00214\ \ \ \mbox{\hyperlink{classMock_a2db4d82b6f92b4e462929f651ac4c3b1}{MOCK\_METHOD1}}(\mbox{\hyperlink{classInterface_ab26cc619f7b08203bcd3840449b23f8d}{StringFromString}},\ \textcolor{keywordtype}{char}*(\textcolor{keywordtype}{char}*\ str));}
+\DoxyCodeLine{00215\ \ \ \mbox{\hyperlink{classMock_ae73b4ee90bf6d84205d2b1c17f0b8433}{MOCK\_METHOD1}}(\mbox{\hyperlink{classInterface_ab34c8a5fd2236a6b009f86a4e5851b61}{IntFromString}},\ \textcolor{keywordtype}{int}(\textcolor{keywordtype}{char}*\ str));}
+\DoxyCodeLine{00216\ \ \ \mbox{\hyperlink{classMock_a2cece30a3ea92b34f612f8032fe3a0f9}{MOCK\_METHOD1}}(\mbox{\hyperlink{classInterface_a7ec1c3391dfd90b36f25a7eddabcf383}{IntRefFromString}},\ \textcolor{keywordtype}{int}\&(\textcolor{keywordtype}{char}*\ str));}
+\DoxyCodeLine{00217\ \ \ \mbox{\hyperlink{classMock_ac70c052254fa9816bd759c006062dc47}{MOCK\_METHOD1}}(\mbox{\hyperlink{classInterface_a7dab3c82b857a9a5f52b3ce6f7df547f}{VoidFromFunc}},\ \textcolor{keywordtype}{void}(\textcolor{keywordtype}{void}\ (*func)(\textcolor{keywordtype}{char}*\ str)));}
+\DoxyCodeLine{00218\ \ \ \mbox{\hyperlink{classMock_ae2379efbc030f1adf8b032be3bdf081d}{MOCK\_METHOD1}}(\mbox{\hyperlink{classInterface_aa43fb56650a57b6b3e7743e54e50cb86}{VoidFromIntRef}},\ \textcolor{keywordtype}{void}(\textcolor{keywordtype}{int}\&\ n));\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00219\ \ \ \mbox{\hyperlink{classMock_a3fd62026610c5d3d3aeaaf2ade3e18aa}{MOCK\_METHOD1}}(\mbox{\hyperlink{classInterface_ae2b3e9411c893a45642d3af632752c66}{VoidFromFloat}},\ \textcolor{keywordtype}{void}(\textcolor{keywordtype}{float}\ n));}
+\DoxyCodeLine{00220\ \ \ \mbox{\hyperlink{classMock_a890668928abcd28d4d39df164e7b6dd8}{MOCK\_METHOD1}}(\mbox{\hyperlink{classInterface_aa56524017aabdbe46510648c711ab8a8}{VoidFromDouble}},\ \textcolor{keywordtype}{void}(\textcolor{keywordtype}{double}\ n));}
+\DoxyCodeLine{00221\ \ \ \mbox{\hyperlink{classMock_a50e2bda4375a59bb89fd5652bd33eb0f}{MOCK\_METHOD1}}(\mbox{\hyperlink{classInterface_ae84fe7e53f881db2f823ad35d004927a}{VoidFromVector}},\ \textcolor{keywordtype}{void}(\textcolor{keyword}{const}\ std::vector<int>\&\ v));}
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00223\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00224\ \ \ \mbox{\hyperlink{classMock_a59027812dcb632daceca8044894ee212}{Mock}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classMock}{Mock}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00225\ \ \ \mbox{\hyperlink{classMock}{Mock}}\&\ \mbox{\hyperlink{classMock_ad4d6ff9997bccc42d1e5fa3d5cc9e802}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classMock}{Mock}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00226\ \};}
+\DoxyCodeLine{00227\ }
+\DoxyCodeLine{00228\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classInvokeHelper}{InvokeHelper}}\ \{}
+\DoxyCodeLine{00229\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00230\ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classInvokeHelper_ae96b5bd7c4fa328d0a87bc986f135fe8}{StaticVoidFromVoid}}()\ \{\}}
+\DoxyCodeLine{00231\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classInvokeHelper_a6371bcb64a8f01093f6fdef60776a031}{VoidFromVoid}}()\ \{\}}
+\DoxyCodeLine{00232\ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classInvokeHelper_a5e95ce4214e89b180da9953d94396536}{StaticVoidFromString}}(\textcolor{keywordtype}{char}*\ \textcolor{comment}{/*\ str\ */})\ \{\}}
+\DoxyCodeLine{00233\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classInvokeHelper_a89f02dc384e6b5a7d935b7ea0a81cc9e}{VoidFromString}}(\textcolor{keywordtype}{char}*\ \textcolor{comment}{/*\ str\ */})\ \{\}}
+\DoxyCodeLine{00234\ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classInvokeHelper_a5cfb11cca70ec5a9f59e8b7a4d4c2f85}{StaticIntFromString}}(\textcolor{keywordtype}{char}*\ \textcolor{comment}{/*\ str\ */})\ \{\ \textcolor{keywordflow}{return}\ 1;\ \}}
+\DoxyCodeLine{00235\ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classInvokeHelper_aef16e38107cd8ddc0a52d7d0ab153211}{StaticBoolFromString}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \textcolor{comment}{/*\ str\ */})\ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};\ \}}
+\DoxyCodeLine{00236\ \};}
+\DoxyCodeLine{00237\ }
+\DoxyCodeLine{00238\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classFieldHelper}{FieldHelper}}\ \{}
+\DoxyCodeLine{00239\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00240\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classFieldHelper_a06729cbd5da2993e8007cb62f1d00b3a}{FieldHelper}}(\textcolor{keywordtype}{int}\ a\_field)\ :\ \mbox{\hyperlink{classFieldHelper_a50a7ec9efc60377363d5ce8bea1708ac}{field\_}}(a\_field)\ \{\}}
+\DoxyCodeLine{00241\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classFieldHelper_af2959e142813205aeeb4d2ad27430ad3}{field}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classFieldHelper_a50a7ec9efc60377363d5ce8bea1708ac}{field\_}};\ \}}
+\DoxyCodeLine{00242\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classFieldHelper_a50a7ec9efc60377363d5ce8bea1708ac}{field\_}};\ \ \textcolor{comment}{//\ NOLINT\ -\/-\/\ need\ external\ access\ to\ field\_\ to\ test}}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ the\ Field\ matcher.}}
+\DoxyCodeLine{00244\ \};}
+\DoxyCodeLine{00245\ }
+\DoxyCodeLine{00246\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ ReturnVoid\ action.}}
+\DoxyCodeLine{00247\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestReturnVoid)\ \{}
+\DoxyCodeLine{00248\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00249\ }
+\DoxyCodeLine{00250\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ VoidFromString(\_)).WillOnce(Return());}
+\DoxyCodeLine{00251\ \ \ mock.\mbox{\hyperlink{classInterface_a65d6ae604e7e9a513aec72c9c94e0b97}{VoidFromString}}(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00252\ \}}
+\DoxyCodeLine{00253\ }
+\DoxyCodeLine{00254\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ Return\ action.}}
+\DoxyCodeLine{00255\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestReturn)\ \{}
+\DoxyCodeLine{00256\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00257\ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_af53f92900705f7de3c139a05b2f9ef16}{ch}}\ =\ \textcolor{charliteral}{'x'};}
+\DoxyCodeLine{00258\ }
+\DoxyCodeLine{00259\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ StringFromString(\_)).WillOnce(Return(\&\mbox{\hyperlink{gmock-matchers-containers__test_8cc_af53f92900705f7de3c139a05b2f9ef16}{ch}}));}
+\DoxyCodeLine{00260\ \ \ mock.\mbox{\hyperlink{classInterface_ab26cc619f7b08203bcd3840449b23f8d}{StringFromString}}(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00261\ \}}
+\DoxyCodeLine{00262\ }
+\DoxyCodeLine{00263\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ ReturnNull\ action.}}
+\DoxyCodeLine{00264\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestReturnNull)\ \{}
+\DoxyCodeLine{00265\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00266\ }
+\DoxyCodeLine{00267\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ VoidFromString(\_)).WillOnce(Return());}
+\DoxyCodeLine{00268\ \ \ mock.\mbox{\hyperlink{classInterface_a65d6ae604e7e9a513aec72c9c94e0b97}{VoidFromString}}(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00269\ \}}
+\DoxyCodeLine{00270\ }
+\DoxyCodeLine{00271\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ ReturnRef\ action.}}
+\DoxyCodeLine{00272\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestReturnRef)\ \{}
+\DoxyCodeLine{00273\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00274\ \ \ \textcolor{keywordtype}{int}\ n\ =\ 42;}
+\DoxyCodeLine{00275\ }
+\DoxyCodeLine{00276\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ IntRefFromString(\_)).WillOnce(ReturnRef(n));}
+\DoxyCodeLine{00277\ \ \ mock.\mbox{\hyperlink{classInterface_a7ec1c3391dfd90b36f25a7eddabcf383}{IntRefFromString}}(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00278\ \}}
+\DoxyCodeLine{00279\ }
+\DoxyCodeLine{00280\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ Assign\ action.}}
+\DoxyCodeLine{00281\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestAssign)\ \{}
+\DoxyCodeLine{00282\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00283\ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_af53f92900705f7de3c139a05b2f9ef16}{ch}}\ =\ \textcolor{charliteral}{'x'};}
+\DoxyCodeLine{00284\ }
+\DoxyCodeLine{00285\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ VoidFromString(\_)).WillOnce(Assign(\&\mbox{\hyperlink{gmock-matchers-containers__test_8cc_af53f92900705f7de3c139a05b2f9ef16}{ch}},\ \textcolor{charliteral}{'y'}));}
+\DoxyCodeLine{00286\ \ \ mock.\mbox{\hyperlink{classInterface_a65d6ae604e7e9a513aec72c9c94e0b97}{VoidFromString}}(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00287\ \}}
+\DoxyCodeLine{00288\ }
+\DoxyCodeLine{00289\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ SetArgPointee\ action.}}
+\DoxyCodeLine{00290\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestSetArgPointee)\ \{}
+\DoxyCodeLine{00291\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00292\ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_af53f92900705f7de3c139a05b2f9ef16}{ch}}\ =\ \textcolor{charliteral}{'x'};}
+\DoxyCodeLine{00293\ }
+\DoxyCodeLine{00294\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ VoidFromString(\_)).WillOnce(SetArgPointee<0>(\textcolor{charliteral}{'y'}));}
+\DoxyCodeLine{00295\ \ \ mock.\mbox{\hyperlink{classInterface_a65d6ae604e7e9a513aec72c9c94e0b97}{VoidFromString}}(\&\mbox{\hyperlink{gmock-matchers-containers__test_8cc_af53f92900705f7de3c139a05b2f9ef16}{ch}});}
+\DoxyCodeLine{00296\ \}}
+\DoxyCodeLine{00297\ }
+\DoxyCodeLine{00298\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ SetArrayArgument\ action.}}
+\DoxyCodeLine{00299\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestSetArrayArgument)\ \{}
+\DoxyCodeLine{00300\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00301\ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_af53f92900705f7de3c139a05b2f9ef16}{ch}}\ =\ \textcolor{charliteral}{'x'};}
+\DoxyCodeLine{00302\ \ \ \textcolor{keywordtype}{char}\ ch2\ =\ \textcolor{charliteral}{'y'};}
+\DoxyCodeLine{00303\ }
+\DoxyCodeLine{00304\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ VoidFromString(\_))}
+\DoxyCodeLine{00305\ \ \ \ \ \ \ .WillOnce(SetArrayArgument<0>(\&ch2,\ \&ch2\ +\ 1));}
+\DoxyCodeLine{00306\ \ \ mock.\mbox{\hyperlink{classInterface_a65d6ae604e7e9a513aec72c9c94e0b97}{VoidFromString}}(\&\mbox{\hyperlink{gmock-matchers-containers__test_8cc_af53f92900705f7de3c139a05b2f9ef16}{ch}});}
+\DoxyCodeLine{00307\ \}}
+\DoxyCodeLine{00308\ }
+\DoxyCodeLine{00309\ \textcolor{preprocessor}{\#if\ !GTEST\_OS\_WINDOWS\_MOBILE}}
+\DoxyCodeLine{00310\ }
+\DoxyCodeLine{00311\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ SetErrnoAndReturn\ action.}}
+\DoxyCodeLine{00312\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestSetErrnoAndReturn)\ \{}
+\DoxyCodeLine{00313\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00314\ }
+\DoxyCodeLine{00315\ \ \ \textcolor{keywordtype}{int}\ saved\_errno\ =\ errno;}
+\DoxyCodeLine{00316\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ IntFromString(\_)).WillOnce(SetErrnoAndReturn(1,\ -\/1));}
+\DoxyCodeLine{00317\ \ \ mock.\mbox{\hyperlink{classInterface_ab34c8a5fd2236a6b009f86a4e5851b61}{IntFromString}}(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00318\ \ \ errno\ =\ saved\_errno;}
+\DoxyCodeLine{00319\ \}}
+\DoxyCodeLine{00320\ }
+\DoxyCodeLine{00321\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ !GTEST\_OS\_WINDOWS\_MOBILE}}
+\DoxyCodeLine{00322\ }
+\DoxyCodeLine{00323\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ Invoke(function)\ and\ Invoke(object,\ method)\ actions.}}
+\DoxyCodeLine{00324\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestInvoke)\ \{}
+\DoxyCodeLine{00325\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00326\ \ \ \mbox{\hyperlink{classInvokeHelper}{InvokeHelper}}\ test\_invoke\_helper;}
+\DoxyCodeLine{00327\ }
+\DoxyCodeLine{00328\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ VoidFromString(\_))}
+\DoxyCodeLine{00329\ \ \ \ \ \ \ .WillOnce(Invoke(\&\mbox{\hyperlink{classInvokeHelper_a5e95ce4214e89b180da9953d94396536}{InvokeHelper::StaticVoidFromString}}))}
+\DoxyCodeLine{00330\ \ \ \ \ \ \ .WillOnce(Invoke(\&test\_invoke\_helper,\ \&\mbox{\hyperlink{classInvokeHelper_a89f02dc384e6b5a7d935b7ea0a81cc9e}{InvokeHelper::VoidFromString}}));}
+\DoxyCodeLine{00331\ \ \ mock.\mbox{\hyperlink{classInterface_a65d6ae604e7e9a513aec72c9c94e0b97}{VoidFromString}}(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00332\ \ \ mock.\mbox{\hyperlink{classInterface_a65d6ae604e7e9a513aec72c9c94e0b97}{VoidFromString}}(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00333\ \}}
+\DoxyCodeLine{00334\ }
+\DoxyCodeLine{00335\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ InvokeWithoutArgs\ action.}}
+\DoxyCodeLine{00336\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestInvokeWithoutArgs)\ \{}
+\DoxyCodeLine{00337\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00338\ \ \ \mbox{\hyperlink{classInvokeHelper}{InvokeHelper}}\ test\_invoke\_helper;}
+\DoxyCodeLine{00339\ }
+\DoxyCodeLine{00340\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ VoidFromString(\_))}
+\DoxyCodeLine{00341\ \ \ \ \ \ \ .WillOnce(InvokeWithoutArgs(\&\mbox{\hyperlink{classInvokeHelper_ae96b5bd7c4fa328d0a87bc986f135fe8}{InvokeHelper::StaticVoidFromVoid}}))}
+\DoxyCodeLine{00342\ \ \ \ \ \ \ .WillOnce(}
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \ \ InvokeWithoutArgs(\&test\_invoke\_helper,\ \&\mbox{\hyperlink{classInvokeHelper_a6371bcb64a8f01093f6fdef60776a031}{InvokeHelper::VoidFromVoid}}));}
+\DoxyCodeLine{00344\ \ \ mock.\mbox{\hyperlink{classInterface_a65d6ae604e7e9a513aec72c9c94e0b97}{VoidFromString}}(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00345\ \ \ mock.\mbox{\hyperlink{classInterface_a65d6ae604e7e9a513aec72c9c94e0b97}{VoidFromString}}(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00346\ \}}
+\DoxyCodeLine{00347\ }
+\DoxyCodeLine{00348\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ InvokeArgument\ action.}}
+\DoxyCodeLine{00349\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestInvokeArgument)\ \{}
+\DoxyCodeLine{00350\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00351\ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_af53f92900705f7de3c139a05b2f9ef16}{ch}}\ =\ \textcolor{charliteral}{'x'};}
+\DoxyCodeLine{00352\ }
+\DoxyCodeLine{00353\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ VoidFromFunc(\_)).WillOnce(InvokeArgument<0>(\&\mbox{\hyperlink{gmock-matchers-containers__test_8cc_af53f92900705f7de3c139a05b2f9ef16}{ch}}));}
+\DoxyCodeLine{00354\ \ \ mock.\mbox{\hyperlink{classInterface_a7dab3c82b857a9a5f52b3ce6f7df547f}{VoidFromFunc}}(\mbox{\hyperlink{classInvokeHelper_a5e95ce4214e89b180da9953d94396536}{InvokeHelper::StaticVoidFromString}});}
+\DoxyCodeLine{00355\ \}}
+\DoxyCodeLine{00356\ }
+\DoxyCodeLine{00357\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ WithArg\ action.}}
+\DoxyCodeLine{00358\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestWithArg)\ \{}
+\DoxyCodeLine{00359\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00360\ }
+\DoxyCodeLine{00361\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ VoidFromString(\_))}
+\DoxyCodeLine{00362\ \ \ \ \ \ \ .WillOnce(WithArg<0>(Invoke(\&\mbox{\hyperlink{classInvokeHelper_a5e95ce4214e89b180da9953d94396536}{InvokeHelper::StaticVoidFromString}})));}
+\DoxyCodeLine{00363\ \ \ mock.\mbox{\hyperlink{classInterface_a65d6ae604e7e9a513aec72c9c94e0b97}{VoidFromString}}(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00364\ \}}
+\DoxyCodeLine{00365\ }
+\DoxyCodeLine{00366\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ WithArgs\ action.}}
+\DoxyCodeLine{00367\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestWithArgs)\ \{}
+\DoxyCodeLine{00368\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00369\ }
+\DoxyCodeLine{00370\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ VoidFromString(\_))}
+\DoxyCodeLine{00371\ \ \ \ \ \ \ .WillOnce(WithArgs<0>(Invoke(\&\mbox{\hyperlink{classInvokeHelper_a5e95ce4214e89b180da9953d94396536}{InvokeHelper::StaticVoidFromString}})));}
+\DoxyCodeLine{00372\ \ \ mock.\mbox{\hyperlink{classInterface_a65d6ae604e7e9a513aec72c9c94e0b97}{VoidFromString}}(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00373\ \}}
+\DoxyCodeLine{00374\ }
+\DoxyCodeLine{00375\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ WithoutArgs\ action.}}
+\DoxyCodeLine{00376\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestWithoutArgs)\ \{}
+\DoxyCodeLine{00377\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00378\ }
+\DoxyCodeLine{00379\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ VoidFromString(\_)).WillOnce(WithoutArgs(Return()));}
+\DoxyCodeLine{00380\ \ \ mock.\mbox{\hyperlink{classInterface_a65d6ae604e7e9a513aec72c9c94e0b97}{VoidFromString}}(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00381\ \}}
+\DoxyCodeLine{00382\ }
+\DoxyCodeLine{00383\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ DoAll\ action.}}
+\DoxyCodeLine{00384\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestDoAll)\ \{}
+\DoxyCodeLine{00385\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00386\ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_af53f92900705f7de3c139a05b2f9ef16}{ch}}\ =\ \textcolor{charliteral}{'x'};}
+\DoxyCodeLine{00387\ }
+\DoxyCodeLine{00388\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ VoidFromString(\_))}
+\DoxyCodeLine{00389\ \ \ \ \ \ \ .WillOnce(DoAll(SetArgPointee<0>(\textcolor{charliteral}{'y'}),\ Return()));}
+\DoxyCodeLine{00390\ \ \ mock.\mbox{\hyperlink{classInterface_a65d6ae604e7e9a513aec72c9c94e0b97}{VoidFromString}}(\&\mbox{\hyperlink{gmock-matchers-containers__test_8cc_af53f92900705f7de3c139a05b2f9ef16}{ch}});}
+\DoxyCodeLine{00391\ \}}
+\DoxyCodeLine{00392\ }
+\DoxyCodeLine{00393\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ DoDefault\ action.}}
+\DoxyCodeLine{00394\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestDoDefault)\ \{}
+\DoxyCodeLine{00395\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00396\ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_af53f92900705f7de3c139a05b2f9ef16}{ch}}\ =\ \textcolor{charliteral}{'x'};}
+\DoxyCodeLine{00397\ }
+\DoxyCodeLine{00398\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromString(\_)).WillByDefault(Return());}
+\DoxyCodeLine{00399\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ VoidFromString(\_)).WillOnce(DoDefault());}
+\DoxyCodeLine{00400\ \ \ mock.\mbox{\hyperlink{classInterface_a65d6ae604e7e9a513aec72c9c94e0b97}{VoidFromString}}(\&\mbox{\hyperlink{gmock-matchers-containers__test_8cc_af53f92900705f7de3c139a05b2f9ef16}{ch}});}
+\DoxyCodeLine{00401\ \}}
+\DoxyCodeLine{00402\ }
+\DoxyCodeLine{00403\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ IgnoreResult\ action.}}
+\DoxyCodeLine{00404\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestIgnoreResult)\ \{}
+\DoxyCodeLine{00405\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00406\ }
+\DoxyCodeLine{00407\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ VoidFromString(\_)).WillOnce(IgnoreResult(Return(42)));}
+\DoxyCodeLine{00408\ \ \ mock.\mbox{\hyperlink{classInterface_a65d6ae604e7e9a513aec72c9c94e0b97}{VoidFromString}}(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00409\ \}}
+\DoxyCodeLine{00410\ }
+\DoxyCodeLine{00411\ \textcolor{preprocessor}{\#if\ GTEST\_HAS\_EXCEPTIONS}}
+\DoxyCodeLine{00412\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ Throw\ action.}}
+\DoxyCodeLine{00413\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestThrow)\ \{}
+\DoxyCodeLine{00414\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00415\ }
+\DoxyCodeLine{00416\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ VoidFromString(\_)).WillOnce(Throw(42));}
+\DoxyCodeLine{00417\ \ \ \mbox{\hyperlink{gtest_8h_a789842b4475eed948e6fd18390d5a859}{EXPECT\_THROW}}(mock.\mbox{\hyperlink{classInterface_a65d6ae604e7e9a513aec72c9c94e0b97}{VoidFromString}}(\textcolor{keyword}{nullptr}),\ \textcolor{keywordtype}{int});}
+\DoxyCodeLine{00418\ \}}
+\DoxyCodeLine{00419\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ GTEST\_HAS\_EXCEPTIONS}}
+\DoxyCodeLine{00420\ }
+\DoxyCodeLine{00421\ \textcolor{comment}{//\ The\ ACTION*()\ macros\ trigger\ warning\ C4100\ (unreferenced\ formal}}
+\DoxyCodeLine{00422\ \textcolor{comment}{//\ parameter)\ in\ MSVC\ with\ -\/W4.\ \ Unfortunately\ they\ cannot\ be\ fixed\ in}}
+\DoxyCodeLine{00423\ \textcolor{comment}{//\ the\ macro\ definition,\ as\ the\ warnings\ are\ generated\ when\ the\ macro}}
+\DoxyCodeLine{00424\ \textcolor{comment}{//\ is\ expanded\ and\ macro\ expansion\ cannot\ contain\ \#pragma.\ \ Therefore}}
+\DoxyCodeLine{00425\ \textcolor{comment}{//\ we\ suppress\ them\ here.}}
+\DoxyCodeLine{00426\ \textcolor{preprocessor}{\#ifdef\ \_MSC\_VER}}
+\DoxyCodeLine{00427\ \textcolor{preprocessor}{\#pragma\ warning(push)}}
+\DoxyCodeLine{00428\ \textcolor{preprocessor}{\#pragma\ warning(disable\ :\ 4100)}}
+\DoxyCodeLine{00429\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00430\ }
+\DoxyCodeLine{00431\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ actions\ created\ using\ ACTION\ macro.}}
+\DoxyCodeLine{00432\ \textcolor{keyword}{namespace\ }\{}
+\DoxyCodeLine{00433\ \mbox{\hyperlink{gmock-actions_8h_a7af7137aa4871df4235881af377205fe}{ACTION}}(Return1)\ \{\ \textcolor{keywordflow}{return}\ 1;\ \}}
+\DoxyCodeLine{00434\ \}\ \ \textcolor{comment}{//\ namespace}}
+\DoxyCodeLine{00435\ }
+\DoxyCodeLine{00436\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestActionMacro)\ \{}
+\DoxyCodeLine{00437\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00438\ }
+\DoxyCodeLine{00439\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ IntFromString(\_)).WillOnce(Return1());}
+\DoxyCodeLine{00440\ \ \ mock.\mbox{\hyperlink{classInterface_ab34c8a5fd2236a6b009f86a4e5851b61}{IntFromString}}(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00441\ \}}
+\DoxyCodeLine{00442\ }
+\DoxyCodeLine{00443\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ actions\ created\ using\ ACTION\_P\ macro.}}
+\DoxyCodeLine{00444\ \textcolor{keyword}{namespace\ }\{}
+\DoxyCodeLine{00445\ \mbox{\hyperlink{gmock-actions_8h_af5f47e069acb517db9f743f029471aa7}{ACTION\_P}}(ReturnArgument,\ ret\_value)\ \{\ \textcolor{keywordflow}{return}\ ret\_value;\ \}}
+\DoxyCodeLine{00446\ \}\ \ \textcolor{comment}{//\ namespace}}
+\DoxyCodeLine{00447\ }
+\DoxyCodeLine{00448\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestActionPMacro)\ \{}
+\DoxyCodeLine{00449\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00450\ }
+\DoxyCodeLine{00451\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ IntFromString(\_)).WillOnce(ReturnArgument(42));}
+\DoxyCodeLine{00452\ \ \ mock.\mbox{\hyperlink{classInterface_ab34c8a5fd2236a6b009f86a4e5851b61}{IntFromString}}(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00453\ \}}
+\DoxyCodeLine{00454\ }
+\DoxyCodeLine{00455\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ actions\ created\ using\ ACTION\_P2\ macro.}}
+\DoxyCodeLine{00456\ \textcolor{keyword}{namespace\ }\{}
+\DoxyCodeLine{00457\ \mbox{\hyperlink{gmock-actions_8h_ade0284b965683ea4d6449322becf3ba6}{ACTION\_P2}}(ReturnEqualsEitherOf,\ first,\ second)\ \{}
+\DoxyCodeLine{00458\ \ \ \textcolor{keywordflow}{return}\ arg0\ ==\ first\ ||\ arg0\ ==\ second;}
+\DoxyCodeLine{00459\ \}}
+\DoxyCodeLine{00460\ \}\ \ \textcolor{comment}{//\ namespace}}
+\DoxyCodeLine{00461\ }
+\DoxyCodeLine{00462\ \textcolor{preprocessor}{\#ifdef\ \_MSC\_VER}}
+\DoxyCodeLine{00463\ \textcolor{preprocessor}{\#pragma\ warning(pop)}}
+\DoxyCodeLine{00464\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00465\ }
+\DoxyCodeLine{00466\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestActionP2Macro)\ \{}
+\DoxyCodeLine{00467\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00468\ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_af53f92900705f7de3c139a05b2f9ef16}{ch}}\ =\ \textcolor{charliteral}{'x'};}
+\DoxyCodeLine{00469\ }
+\DoxyCodeLine{00470\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a535a6156de72c1a2e25a127e38ee5232}{EXPECT\_CALL}}(mock,\ IntFromString(\_))}
+\DoxyCodeLine{00471\ \ \ \ \ \ \ .WillOnce(ReturnEqualsEitherOf(\textcolor{stringliteral}{"{}one"{}},\ \textcolor{stringliteral}{"{}two"{}}));}
+\DoxyCodeLine{00472\ \ \ mock.\mbox{\hyperlink{classInterface_ab34c8a5fd2236a6b009f86a4e5851b61}{IntFromString}}(\&\mbox{\hyperlink{gmock-matchers-containers__test_8cc_af53f92900705f7de3c139a05b2f9ef16}{ch}});}
+\DoxyCodeLine{00473\ \}}
+\DoxyCodeLine{00474\ }
+\DoxyCodeLine{00475\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ "{}\_"{}\ matcher.}}
+\DoxyCodeLine{00476\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherAnything)\ \{}
+\DoxyCodeLine{00477\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00478\ }
+\DoxyCodeLine{00479\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromString(\_)).WillByDefault(Return());}
+\DoxyCodeLine{00480\ \}}
+\DoxyCodeLine{00481\ }
+\DoxyCodeLine{00482\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ A\ matcher.}}
+\DoxyCodeLine{00483\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherA)\ \{}
+\DoxyCodeLine{00484\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00485\ }
+\DoxyCodeLine{00486\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromString(A<char*>())).WillByDefault(Return());}
+\DoxyCodeLine{00487\ \}}
+\DoxyCodeLine{00488\ }
+\DoxyCodeLine{00489\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ Eq\ and\ the\ "{}bare\ value"{}\ matcher.}}
+\DoxyCodeLine{00490\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatchersEq)\ \{}
+\DoxyCodeLine{00491\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00492\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_a6bc6b007533335efe02bafff799ec64c}{p}}\ =\ \textcolor{stringliteral}{"{}x"{}};}
+\DoxyCodeLine{00493\ }
+\DoxyCodeLine{00494\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromString(Eq(\mbox{\hyperlink{gmock-matchers-containers__test_8cc_a6bc6b007533335efe02bafff799ec64c}{p}}))).WillByDefault(Return());}
+\DoxyCodeLine{00495\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromString(\textcolor{keyword}{const\_cast<}\textcolor{keywordtype}{char}*\textcolor{keyword}{>}(\textcolor{stringliteral}{"{}y"{}}))).WillByDefault(Return());}
+\DoxyCodeLine{00496\ \}}
+\DoxyCodeLine{00497\ }
+\DoxyCodeLine{00498\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ Lt,\ Gt,\ Le,\ Ge,\ and\ Ne\ matchers.}}
+\DoxyCodeLine{00499\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatchersRelations)\ \{}
+\DoxyCodeLine{00500\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00501\ }
+\DoxyCodeLine{00502\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromFloat(Lt(1.0f))).WillByDefault(Return());}
+\DoxyCodeLine{00503\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromFloat(Gt(1.0f))).WillByDefault(Return());}
+\DoxyCodeLine{00504\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromFloat(Le(1.0f))).WillByDefault(Return());}
+\DoxyCodeLine{00505\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromFloat(Ge(1.0f))).WillByDefault(Return());}
+\DoxyCodeLine{00506\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromFloat(Ne(1.0f))).WillByDefault(Return());}
+\DoxyCodeLine{00507\ \}}
+\DoxyCodeLine{00508\ }
+\DoxyCodeLine{00509\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ NotNull\ matcher.}}
+\DoxyCodeLine{00510\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherNotNull)\ \{}
+\DoxyCodeLine{00511\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00512\ }
+\DoxyCodeLine{00513\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromString(NotNull())).WillByDefault(Return());}
+\DoxyCodeLine{00514\ \}}
+\DoxyCodeLine{00515\ }
+\DoxyCodeLine{00516\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ IsNull\ matcher.}}
+\DoxyCodeLine{00517\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherIsNull)\ \{}
+\DoxyCodeLine{00518\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00519\ }
+\DoxyCodeLine{00520\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromString(IsNull())).WillByDefault(Return());}
+\DoxyCodeLine{00521\ \}}
+\DoxyCodeLine{00522\ }
+\DoxyCodeLine{00523\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ Ref\ matcher.}}
+\DoxyCodeLine{00524\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherRef)\ \{}
+\DoxyCodeLine{00525\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00526\ \ \ \textcolor{keywordtype}{int}\ a\ =\ 0;}
+\DoxyCodeLine{00527\ }
+\DoxyCodeLine{00528\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromIntRef(Ref(a))).WillByDefault(Return());}
+\DoxyCodeLine{00529\ \}}
+\DoxyCodeLine{00530\ }
+\DoxyCodeLine{00531\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ TypedEq\ matcher.}}
+\DoxyCodeLine{00532\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherTypedEq)\ \{}
+\DoxyCodeLine{00533\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00534\ \ \ \textcolor{keywordtype}{long}\ a\ =\ 0;}
+\DoxyCodeLine{00535\ }
+\DoxyCodeLine{00536\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromIntRef(TypedEq<int\&>(a))).WillByDefault(Return());}
+\DoxyCodeLine{00537\ \}}
+\DoxyCodeLine{00538\ }
+\DoxyCodeLine{00539\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ FloatEq,\ DoubleEq,\ NanSensitiveFloatEq\ and}}
+\DoxyCodeLine{00540\ \textcolor{comment}{//\ NanSensitiveDoubleEq\ matchers.}}
+\DoxyCodeLine{00541\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatchersFloatingPoint)\ \{}
+\DoxyCodeLine{00542\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00543\ \ \ \textcolor{keywordtype}{float}\ a\ =\ 0;}
+\DoxyCodeLine{00544\ }
+\DoxyCodeLine{00545\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromFloat(FloatEq(a))).WillByDefault(Return());}
+\DoxyCodeLine{00546\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromDouble(DoubleEq(a))).WillByDefault(Return());}
+\DoxyCodeLine{00547\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromFloat(NanSensitiveFloatEq(a))).WillByDefault(Return());}
+\DoxyCodeLine{00548\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromDouble(NanSensitiveDoubleEq(a)))}
+\DoxyCodeLine{00549\ \ \ \ \ \ \ .WillByDefault(Return());}
+\DoxyCodeLine{00550\ \}}
+\DoxyCodeLine{00551\ }
+\DoxyCodeLine{00552\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ ContainsRegex\ matcher.}}
+\DoxyCodeLine{00553\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherContainsRegex)\ \{}
+\DoxyCodeLine{00554\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00555\ }
+\DoxyCodeLine{00556\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromString(ContainsRegex(\textcolor{stringliteral}{"{}.*"{}}))).WillByDefault(Return());}
+\DoxyCodeLine{00557\ \}}
+\DoxyCodeLine{00558\ }
+\DoxyCodeLine{00559\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ MatchesRegex\ matcher.}}
+\DoxyCodeLine{00560\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherMatchesRegex)\ \{}
+\DoxyCodeLine{00561\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00562\ }
+\DoxyCodeLine{00563\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromString(MatchesRegex(\textcolor{stringliteral}{"{}.*"{}}))).WillByDefault(Return());}
+\DoxyCodeLine{00564\ \}}
+\DoxyCodeLine{00565\ }
+\DoxyCodeLine{00566\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ StartsWith,\ EndsWith,\ and\ HasSubstr\ matchers.}}
+\DoxyCodeLine{00567\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatchersSubstrings)\ \{}
+\DoxyCodeLine{00568\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00569\ }
+\DoxyCodeLine{00570\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromString(StartsWith(\textcolor{stringliteral}{"{}a"{}}))).WillByDefault(Return());}
+\DoxyCodeLine{00571\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromString(EndsWith(\textcolor{stringliteral}{"{}c"{}}))).WillByDefault(Return());}
+\DoxyCodeLine{00572\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromString(HasSubstr(\textcolor{stringliteral}{"{}b"{}}))).WillByDefault(Return());}
+\DoxyCodeLine{00573\ \}}
+\DoxyCodeLine{00574\ }
+\DoxyCodeLine{00575\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ StrEq,\ StrNe,\ StrCaseEq,\ and\ StrCaseNe\ matchers.}}
+\DoxyCodeLine{00576\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatchersStringEquality)\ \{}
+\DoxyCodeLine{00577\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00578\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromString(StrEq(\textcolor{stringliteral}{"{}a"{}}))).WillByDefault(Return());}
+\DoxyCodeLine{00579\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromString(StrNe(\textcolor{stringliteral}{"{}a"{}}))).WillByDefault(Return());}
+\DoxyCodeLine{00580\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromString(StrCaseEq(\textcolor{stringliteral}{"{}a"{}}))).WillByDefault(Return());}
+\DoxyCodeLine{00581\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromString(StrCaseNe(\textcolor{stringliteral}{"{}a"{}}))).WillByDefault(Return());}
+\DoxyCodeLine{00582\ \}}
+\DoxyCodeLine{00583\ }
+\DoxyCodeLine{00584\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ ElementsAre\ matcher.}}
+\DoxyCodeLine{00585\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherElementsAre)\ \{}
+\DoxyCodeLine{00586\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00587\ }
+\DoxyCodeLine{00588\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromVector(ElementsAre(\textcolor{charliteral}{'a'},\ \_))).WillByDefault(Return());}
+\DoxyCodeLine{00589\ \}}
+\DoxyCodeLine{00590\ }
+\DoxyCodeLine{00591\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ ElementsAreArray\ matcher.}}
+\DoxyCodeLine{00592\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherElementsAreArray)\ \{}
+\DoxyCodeLine{00593\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00594\ \ \ \textcolor{keywordtype}{char}\ arr[]\ =\ \{\textcolor{charliteral}{'a'},\ \textcolor{charliteral}{'b'}\};}
+\DoxyCodeLine{00595\ }
+\DoxyCodeLine{00596\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromVector(ElementsAreArray(arr))).WillByDefault(Return());}
+\DoxyCodeLine{00597\ \}}
+\DoxyCodeLine{00598\ }
+\DoxyCodeLine{00599\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ IsSubsetOf\ matcher.}}
+\DoxyCodeLine{00600\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherIsSubsetOf)\ \{}
+\DoxyCodeLine{00601\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00602\ \ \ \textcolor{keywordtype}{char}\ arr[]\ =\ \{\textcolor{charliteral}{'a'},\ \textcolor{charliteral}{'b'}\};}
+\DoxyCodeLine{00603\ }
+\DoxyCodeLine{00604\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromVector(IsSubsetOf(arr))).WillByDefault(Return());}
+\DoxyCodeLine{00605\ \}}
+\DoxyCodeLine{00606\ }
+\DoxyCodeLine{00607\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ IsSupersetOf\ matcher.}}
+\DoxyCodeLine{00608\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherIsSupersetOf)\ \{}
+\DoxyCodeLine{00609\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00610\ \ \ \textcolor{keywordtype}{char}\ arr[]\ =\ \{\textcolor{charliteral}{'a'},\ \textcolor{charliteral}{'b'}\};}
+\DoxyCodeLine{00611\ }
+\DoxyCodeLine{00612\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromVector(IsSupersetOf(arr))).WillByDefault(Return());}
+\DoxyCodeLine{00613\ \}}
+\DoxyCodeLine{00614\ }
+\DoxyCodeLine{00615\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ ContainerEq\ matcher.}}
+\DoxyCodeLine{00616\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherContainerEq)\ \{}
+\DoxyCodeLine{00617\ \ \ \mbox{\hyperlink{classMock}{Mock}}\ mock;}
+\DoxyCodeLine{00618\ \ \ std::vector<int>\ v;}
+\DoxyCodeLine{00619\ }
+\DoxyCodeLine{00620\ \ \ \mbox{\hyperlink{gmock-spec-builders_8h_a5b12ae6cf84f0a544ca811b380c37334}{ON\_CALL}}(mock,\ VoidFromVector(ContainerEq(v))).WillByDefault(Return());}
+\DoxyCodeLine{00621\ \}}
+\DoxyCodeLine{00622\ }
+\DoxyCodeLine{00623\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ Field\ matcher.}}
+\DoxyCodeLine{00624\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherField)\ \{}
+\DoxyCodeLine{00625\ \ \ \mbox{\hyperlink{classFieldHelper}{FieldHelper}}\ helper(0);}
+\DoxyCodeLine{00626\ }
+\DoxyCodeLine{00627\ \ \ \mbox{\hyperlink{classtesting_1_1Matcher}{Matcher<const\ FieldHelper\&>}}\ m\ =\ Field(\&\mbox{\hyperlink{classFieldHelper_a50a7ec9efc60377363d5ce8bea1708ac}{FieldHelper::field\_}},\ Eq(0));}
+\DoxyCodeLine{00628\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(m.Matches(helper));}
+\DoxyCodeLine{00629\ }
+\DoxyCodeLine{00630\ \ \ \mbox{\hyperlink{classtesting_1_1Matcher}{Matcher<const\ FieldHelper*>}}\ m2\ =\ Field(\&\mbox{\hyperlink{classFieldHelper_a50a7ec9efc60377363d5ce8bea1708ac}{FieldHelper::field\_}},\ Eq(0));}
+\DoxyCodeLine{00631\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(m2.Matches(\&helper));}
+\DoxyCodeLine{00632\ \}}
+\DoxyCodeLine{00633\ }
+\DoxyCodeLine{00634\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ Property\ matcher.}}
+\DoxyCodeLine{00635\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherProperty)\ \{}
+\DoxyCodeLine{00636\ \ \ \mbox{\hyperlink{classFieldHelper}{FieldHelper}}\ helper(0);}
+\DoxyCodeLine{00637\ }
+\DoxyCodeLine{00638\ \ \ \mbox{\hyperlink{classtesting_1_1Matcher}{Matcher<const\ FieldHelper\&>}}\ m\ =\ Property(\&\mbox{\hyperlink{classFieldHelper_af2959e142813205aeeb4d2ad27430ad3}{FieldHelper::field}},\ Eq(0));}
+\DoxyCodeLine{00639\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(m.Matches(helper));}
+\DoxyCodeLine{00640\ }
+\DoxyCodeLine{00641\ \ \ \mbox{\hyperlink{classtesting_1_1Matcher}{Matcher<const\ FieldHelper*>}}\ m2\ =\ Property(\&\mbox{\hyperlink{classFieldHelper_af2959e142813205aeeb4d2ad27430ad3}{FieldHelper::field}},\ Eq(0));}
+\DoxyCodeLine{00642\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(m2.Matches(\&helper));}
+\DoxyCodeLine{00643\ \}}
+\DoxyCodeLine{00644\ }
+\DoxyCodeLine{00645\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ ResultOf\ matcher.}}
+\DoxyCodeLine{00646\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherResultOf)\ \{}
+\DoxyCodeLine{00647\ \ \ \mbox{\hyperlink{classtesting_1_1Matcher}{Matcher<char*>}}\ m\ =\ ResultOf(\&\mbox{\hyperlink{classInvokeHelper_a5cfb11cca70ec5a9f59e8b7a4d4c2f85}{InvokeHelper::StaticIntFromString}},\ Eq(1));}
+\DoxyCodeLine{00648\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(m.Matches(\textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00649\ \}}
+\DoxyCodeLine{00650\ }
+\DoxyCodeLine{00651\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ ResultOf\ matcher.}}
+\DoxyCodeLine{00652\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherPointee)\ \{}
+\DoxyCodeLine{00653\ \ \ \textcolor{keywordtype}{int}\ n\ =\ 1;}
+\DoxyCodeLine{00654\ }
+\DoxyCodeLine{00655\ \ \ \mbox{\hyperlink{classtesting_1_1Matcher}{Matcher<int*>}}\ m\ =\ Pointee(Eq(1));}
+\DoxyCodeLine{00656\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(m.Matches(\&n));}
+\DoxyCodeLine{00657\ \}}
+\DoxyCodeLine{00658\ }
+\DoxyCodeLine{00659\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ Truly\ matcher.}}
+\DoxyCodeLine{00660\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherTruly)\ \{}
+\DoxyCodeLine{00661\ \ \ \mbox{\hyperlink{classtesting_1_1Matcher}{Matcher<const\ char*>}}\ m\ =\ Truly(\&\mbox{\hyperlink{classInvokeHelper_aef16e38107cd8ddc0a52d7d0ab153211}{InvokeHelper::StaticBoolFromString}});}
+\DoxyCodeLine{00662\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(m.Matches(\textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00663\ \}}
+\DoxyCodeLine{00664\ }
+\DoxyCodeLine{00665\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ AllOf\ matcher.}}
+\DoxyCodeLine{00666\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherAllOf)\ \{}
+\DoxyCodeLine{00667\ \ \ \mbox{\hyperlink{classtesting_1_1Matcher}{Matcher<int>}}\ m\ =\ AllOf(\_,\ Eq(1));}
+\DoxyCodeLine{00668\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(m.Matches(1));}
+\DoxyCodeLine{00669\ \}}
+\DoxyCodeLine{00670\ }
+\DoxyCodeLine{00671\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ AnyOf\ matcher.}}
+\DoxyCodeLine{00672\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherAnyOf)\ \{}
+\DoxyCodeLine{00673\ \ \ \mbox{\hyperlink{classtesting_1_1Matcher}{Matcher<int>}}\ m\ =\ AnyOf(\_,\ Eq(1));}
+\DoxyCodeLine{00674\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(m.Matches(1));}
+\DoxyCodeLine{00675\ \}}
+\DoxyCodeLine{00676\ }
+\DoxyCodeLine{00677\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ Not\ matcher.}}
+\DoxyCodeLine{00678\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherNot)\ \{}
+\DoxyCodeLine{00679\ \ \ \mbox{\hyperlink{classtesting_1_1Matcher}{Matcher<int>}}\ m\ =\ Not(\_);}
+\DoxyCodeLine{00680\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(m.Matches(1));}
+\DoxyCodeLine{00681\ \}}
+\DoxyCodeLine{00682\ }
+\DoxyCodeLine{00683\ \textcolor{comment}{//\ Tests\ the\ linkage\ of\ the\ MatcherCast<T>()\ function.}}
+\DoxyCodeLine{00684\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{gmock__link2__test_8cc_afb3d3e7fd53242710a55460595d750bb}{LinkTest}},\ TestMatcherCast)\ \{}
+\DoxyCodeLine{00685\ \ \ \mbox{\hyperlink{classtesting_1_1Matcher}{Matcher<const\ char*>}}\ m\ =\ MatcherCast<const\ char*>(\_);}
+\DoxyCodeLine{00686\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(m.Matches(\textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00687\ \}}
+\DoxyCodeLine{00688\ }
+\DoxyCodeLine{00689\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ GOOGLEMOCK\_TEST\_GMOCK\_LINK\_TEST\_H\_}}
+
+\end{DoxyCode}

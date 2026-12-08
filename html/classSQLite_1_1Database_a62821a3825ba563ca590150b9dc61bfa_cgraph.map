@@ -1,0 +1,7 @@
+<map id="SQLite::Database::getLastInsertRowid" name="SQLite::Database::getLastInsertRowid">
+<area shape="rect" id="Node000001" title="Get the rowid of the most recent successful INSERT into the database from the current connection." alt="" coords="5,27,196,67"/>
+<area shape="rect" id="Node000002" href="$classSQLite_1_1Database.html#a4e3f0fc4409c10c9f458821bf207ac1b" title="Return raw pointer to SQLite Database Connection Handle." alt="" coords="244,5,453,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,33,230,29,231,35,196,39"/>
+<area shape="rect" id="Node000003" href="$sqlite3_8c.html#adb98868f8066d408f51db8bf8f6be192" title=" " alt="" coords="278,55,419,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="196,55,265,63,264,69,196,61"/>
+</map>

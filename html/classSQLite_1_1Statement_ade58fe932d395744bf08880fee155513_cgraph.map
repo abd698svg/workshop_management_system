@@ -1,0 +1,9 @@
+<map id="SQLite::Statement::getColumnDeclaredType" name="SQLite::Statement::getColumnDeclaredType">
+<area shape="rect" id="Node000001" title="Return the declared type of the specified result column for a SELECT statement." alt="" coords="5,69,187,109"/>
+<area shape="rect" id="Node000002" href="$classSQLite_1_1Statement.html#aaf8dc48b37a892c89641bdf38eb802a4" title="Check if there is a Column index is in the range of columns in the result." alt="" coords="253,5,401,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,67,240,46,242,52,170,72"/>
+<area shape="rect" id="Node000003" href="$classSQLite_1_1Statement.html#a46e52722cbbc56191af59946c1c1f739" title="Return a prepared statement object." alt="" coords="242,69,411,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="187,87,228,87,228,92,187,92"/>
+<area shape="rect" id="Node000004" href="$sqlite3_8c.html#a4d314406103a7bcc1b06d2f11c09df39" title=" " alt="" coords="235,134,419,159"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="178,107,262,128,261,133,176,112"/>
+</map>

@@ -1,0 +1,41 @@
+\doxysection{testing\+::internal\+::Return\+Arg\+Action\texorpdfstring{$<$}{<} k \texorpdfstring{$>$}{>} Struct Template Reference}
+\hypertarget{structtesting_1_1internal_1_1ReturnArgAction}{}\label{structtesting_1_1internal_1_1ReturnArgAction}\index{testing::internal::ReturnArgAction$<$ k $>$@{testing::internal::ReturnArgAction$<$ k $>$}}
+
+
+Collaboration diagram for testing\+::internal\+::Return\+Arg\+Action\texorpdfstring{$<$}{<} k \texorpdfstring{$>$}{>}\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=199pt]{structtesting_1_1internal_1_1ReturnArgAction__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename... Args, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}}  = typename std\+::enable\+\_\+if$<$(k $<$ sizeof...(\+Args))$>$\+::type$>$ }\\\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{auto}} \mbox{\hyperlink{structtesting_1_1internal_1_1ReturnArgAction_ac807779fc276151649d547ad5e0f7a7b}{operator()}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Args}} \&\&... \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{args}}) \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} -\/$>$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{decltype}}(std\+::get$<$ k $>$(std\+::forward\+\_\+as\+\_\+tuple(std\+::forward$<$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Args}} $>$(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{args}})...)))
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structtesting_1_1internal_1_1ReturnArgAction_ac807779fc276151649d547ad5e0f7a7b}\label{structtesting_1_1internal_1_1ReturnArgAction_ac807779fc276151649d547ad5e0f7a7b} 
+\index{testing::internal::ReturnArgAction$<$ k $>$@{testing::internal::ReturnArgAction$<$ k $>$}!operator()@{operator()}}
+\index{operator()@{operator()}!testing::internal::ReturnArgAction$<$ k $>$@{testing::internal::ReturnArgAction$<$ k $>$}}
+\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{size\+\_\+t}} k$>$ \\
+template$<$typename... Args, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}}  = typename std\+::enable\+\_\+if$<$(k $<$ sizeof...(\+Args))$>$\+::type$>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{auto}} \mbox{\hyperlink{structtesting_1_1internal_1_1ReturnArgAction}{testing\+::internal\+::\+Return\+Arg\+Action}}$<$ k $>$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\+::operator}}() (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Args}} \&\&...}]{args }\end{DoxyParamCaption}) const -\/$>$ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{decltype}}(std\+::get$<$k$>$(       std\+::forward\+\_\+as\+\_\+tuple(std\+::forward$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Args}}$>$(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{args}})...))) \hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structtesting_1_1internal_1_1ReturnArgAction_ac807779fc276151649d547ad5e0f7a7b_cgraph}
+\end{center}
+\end{figure}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/googletest/googlemock/include/gmock/\mbox{\hyperlink{gmock-actions_8h}{gmock-\/actions.\+h}}\end{DoxyCompactItemize}

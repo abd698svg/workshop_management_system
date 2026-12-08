@@ -1,0 +1,226 @@
+\doxysection{SQLite\+::Savepoint Class Reference}
+\hypertarget{classSQLite_1_1Savepoint}{}\label{classSQLite_1_1Savepoint}\index{SQLite::Savepoint@{SQLite::Savepoint}}
+
+
+RAII encapsulation of a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Savepoint}{Savepoint}.  
+
+
+
+
+{\ttfamily \#include $<$Savepoint.\+h$>$}
+
+
+
+Collaboration diagram for SQLite\+::Savepoint\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=199pt]{classSQLite_1_1Savepoint__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSQLite_1_1Savepoint_a26eabfdedde20fffd1ac47e2d52094ff}{Savepoint}} (\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&a\+Database, const std\+::string \&a\+Name)
+\begin{DoxyCompactList}\small\item\em Begins the \doxylink{namespaceSQLite}{SQLite} savepoint. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Savepoint_a257e5af5b40746c77c99ef561cc26c09}{Savepoint}} (const \mbox{\hyperlink{classSQLite_1_1Savepoint}{Savepoint}} \&)=delete
+\item 
+\mbox{\hyperlink{classSQLite_1_1Savepoint}{Savepoint}} \& \mbox{\hyperlink{classSQLite_1_1Savepoint_a2c8d5727185dac18ab169f1493e9482a}{operator=}} (const \mbox{\hyperlink{classSQLite_1_1Savepoint}{Savepoint}} \&)=delete
+\item 
+\mbox{\hyperlink{classSQLite_1_1Savepoint_a22fdb2a760ebed98765e98ce6f87572b}{\texorpdfstring{$\sim$}{\string~}\+Savepoint}} ()
+\begin{DoxyCompactList}\small\item\em Safely rollback the savepoint if it has not been committed. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Savepoint_af0c2482fc9dcb39bfd16f20a56d6b8b7}{release}} ()
+\begin{DoxyCompactList}\small\item\em Commit and release the savepoint. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Savepoint_a34c2c4b1eab147c4258683f7db5f734b}{rollback\+To}} ()
+\begin{DoxyCompactList}\small\item\em Rollback to the savepoint, but don\textquotesingle{}t release it. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Savepoint_a1a198713cba1da035684909bca23376e}{rollback}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \& \mbox{\hyperlink{classSQLite_1_1Savepoint_a933850efbd3a683269c606ad2e0fcd40}{m\+Database}}
+\begin{DoxyCompactList}\small\item\em Reference to the \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classSQLite_1_1Savepoint_a3154a501079b3790796735301eb9ab83}{ms\+Name}}
+\begin{DoxyCompactList}\small\item\em Name of the \doxylink{classSQLite_1_1Savepoint}{Savepoint}. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSQLite_1_1Savepoint_a8bae3c4c5b683ad7982b73b919aebff1}{mb\+Released}} = false
+\begin{DoxyCompactList}\small\item\em True when release has been called. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+RAII encapsulation of a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Savepoint}{Savepoint}. 
+
+SAVEPOINTs are a method of creating Transactions, similar to BEGIN and COMMIT, except that the SAVEPOINT and RELEASE commands are named and may be nested..
+
+Resource Acquisition Is Initialization (RAII) means that the \doxylink{classSQLite_1_1Savepoint}{Savepoint} begins in the constructor and is rolled back in the destructor (unless committed before), so that there is no need to worry about memory management or the validity of the underlying \doxylink{namespaceSQLite}{SQLite} Connection.
+
+This method also offers big performances improvements compared to individually executed statements.
+
+Caveats\+:
+
+1) Calling COMMIT or committing a parent transaction or RELEASE on a parent savepoint will cause this savepoint to be released.
+
+2) Calling ROLLBACK TO or rolling back a parent savepoint will cause this savepoint to be rolled back.
+
+3) This savepoint is not saved to the database until this and all savepoints or transaction in the savepoint stack have been released or committed.
+
+See also\+: \href{https://sqlite.org/lang_savepoint.html}{\texttt{ https\+://sqlite.\+org/lang\+\_\+savepoint.\+html}}
+
+Thread-\/safety\+: a \doxylink{classSQLite_1_1Savepoint}{Savepoint} object shall not be shared by multiple threads, because\+: 1) in the \doxylink{namespaceSQLite}{SQLite} "{}\+Thread Safe"{} mode, "{}\+SQLite can be safely used by multiple threads    provided that no single database connection is used simultaneously in two or more threads."{} 2) the \doxylink{namespaceSQLite}{SQLite} "{}\+Serialized"{} mode is not supported by SQLite\+C++, because of the way it shares the underling \doxylink{namespaceSQLite}{SQLite} precompiled statement in a custom shared pointer (See the inner class "{}\+Statement\+::\+Ptr"{}). 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classSQLite_1_1Savepoint_a26eabfdedde20fffd1ac47e2d52094ff}\label{classSQLite_1_1Savepoint_a26eabfdedde20fffd1ac47e2d52094ff} 
+\index{SQLite::Savepoint@{SQLite::Savepoint}!Savepoint@{Savepoint}}
+\index{Savepoint@{Savepoint}!SQLite::Savepoint@{SQLite::Savepoint}}
+\doxysubsubsection{\texorpdfstring{Savepoint()}{Savepoint()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Savepoint\+::\+Savepoint (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&}]{a\+Database,  }\item[{const std\+::string \&}]{a\+Name }\end{DoxyParamCaption})}
+
+
+
+Begins the \doxylink{namespaceSQLite}{SQLite} savepoint. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Database} & the \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection \\
+\hline
+\mbox{\texttt{ in}}  & {\em a\+Name} & the name of the \doxylink{classSQLite_1_1Savepoint}{Savepoint}\\
+\hline
+\end{DoxyParams}
+\doxylink{classSQLite_1_1Exception}{Exception} is thrown in case of error, then the \doxylink{classSQLite_1_1Savepoint}{Savepoint} is NOT initiated. Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Savepoint_a26eabfdedde20fffd1ac47e2d52094ff_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Savepoint_a257e5af5b40746c77c99ef561cc26c09}\label{classSQLite_1_1Savepoint_a257e5af5b40746c77c99ef561cc26c09} 
+\index{SQLite::Savepoint@{SQLite::Savepoint}!Savepoint@{Savepoint}}
+\index{Savepoint@{Savepoint}!SQLite::Savepoint@{SQLite::Savepoint}}
+\doxysubsubsection{\texorpdfstring{Savepoint()}{Savepoint()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily SQLite\+::\+Savepoint\+::\+Savepoint (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSQLite_1_1Savepoint}{Savepoint}} \&}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classSQLite_1_1Savepoint_a22fdb2a760ebed98765e98ce6f87572b}\label{classSQLite_1_1Savepoint_a22fdb2a760ebed98765e98ce6f87572b} 
+\index{SQLite::Savepoint@{SQLite::Savepoint}!````~Savepoint@{\texorpdfstring{$\sim$}{\string~}Savepoint}}
+\index{````~Savepoint@{\texorpdfstring{$\sim$}{\string~}Savepoint}!SQLite::Savepoint@{SQLite::Savepoint}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Savepoint()}{\string~Savepoint()}}
+{\footnotesize\ttfamily Savepoint\+::\texorpdfstring{$\sim$}{\string~}\+Savepoint (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Safely rollback the savepoint if it has not been committed. 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Savepoint_a22fdb2a760ebed98765e98ce6f87572b_cgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classSQLite_1_1Savepoint_a2c8d5727185dac18ab169f1493e9482a}\label{classSQLite_1_1Savepoint_a2c8d5727185dac18ab169f1493e9482a} 
+\index{SQLite::Savepoint@{SQLite::Savepoint}!operator=@{operator=}}
+\index{operator=@{operator=}!SQLite::Savepoint@{SQLite::Savepoint}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classSQLite_1_1Savepoint}{Savepoint}} \& SQLite\+::\+Savepoint\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSQLite_1_1Savepoint}{Savepoint}} \&}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classSQLite_1_1Savepoint_af0c2482fc9dcb39bfd16f20a56d6b8b7}\label{classSQLite_1_1Savepoint_af0c2482fc9dcb39bfd16f20a56d6b8b7} 
+\index{SQLite::Savepoint@{SQLite::Savepoint}!release@{release}}
+\index{release@{release}!SQLite::Savepoint@{SQLite::Savepoint}}
+\doxysubsubsection{\texorpdfstring{release()}{release()}}
+{\footnotesize\ttfamily void Savepoint\+::release (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Commit and release the savepoint. 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Savepoint_af0c2482fc9dcb39bfd16f20a56d6b8b7_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=334pt]{classSQLite_1_1Savepoint_af0c2482fc9dcb39bfd16f20a56d6b8b7_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Savepoint_a1a198713cba1da035684909bca23376e}\label{classSQLite_1_1Savepoint_a1a198713cba1da035684909bca23376e} 
+\index{SQLite::Savepoint@{SQLite::Savepoint}!rollback@{rollback}}
+\index{rollback@{rollback}!SQLite::Savepoint@{SQLite::Savepoint}}
+\doxysubsubsection{\texorpdfstring{rollback()}{rollback()}}
+{\footnotesize\ttfamily void SQLite\+::\+Savepoint\+::rollback (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=334pt]{classSQLite_1_1Savepoint_a1a198713cba1da035684909bca23376e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Savepoint_a34c2c4b1eab147c4258683f7db5f734b}\label{classSQLite_1_1Savepoint_a34c2c4b1eab147c4258683f7db5f734b} 
+\index{SQLite::Savepoint@{SQLite::Savepoint}!rollbackTo@{rollbackTo}}
+\index{rollbackTo@{rollbackTo}!SQLite::Savepoint@{SQLite::Savepoint}}
+\doxysubsubsection{\texorpdfstring{rollbackTo()}{rollbackTo()}}
+{\footnotesize\ttfamily void Savepoint\+::rollback\+To (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Rollback to the savepoint, but don\textquotesingle{}t release it. 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Savepoint_a34c2c4b1eab147c4258683f7db5f734b_cgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classSQLite_1_1Savepoint_a8bae3c4c5b683ad7982b73b919aebff1}\label{classSQLite_1_1Savepoint_a8bae3c4c5b683ad7982b73b919aebff1} 
+\index{SQLite::Savepoint@{SQLite::Savepoint}!mbReleased@{mbReleased}}
+\index{mbReleased@{mbReleased}!SQLite::Savepoint@{SQLite::Savepoint}}
+\doxysubsubsection{\texorpdfstring{mbReleased}{mbReleased}}
+{\footnotesize\ttfamily bool SQLite\+::\+Savepoint\+::mb\+Released = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+True when release has been called. 
+
+\Hypertarget{classSQLite_1_1Savepoint_a933850efbd3a683269c606ad2e0fcd40}\label{classSQLite_1_1Savepoint_a933850efbd3a683269c606ad2e0fcd40} 
+\index{SQLite::Savepoint@{SQLite::Savepoint}!mDatabase@{mDatabase}}
+\index{mDatabase@{mDatabase}!SQLite::Savepoint@{SQLite::Savepoint}}
+\doxysubsubsection{\texorpdfstring{mDatabase}{mDatabase}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classSQLite_1_1Database}{Database}}\& SQLite\+::\+Savepoint\+::m\+Database\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Reference to the \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection. 
+
+\Hypertarget{classSQLite_1_1Savepoint_a3154a501079b3790796735301eb9ab83}\label{classSQLite_1_1Savepoint_a3154a501079b3790796735301eb9ab83} 
+\index{SQLite::Savepoint@{SQLite::Savepoint}!msName@{msName}}
+\index{msName@{msName}!SQLite::Savepoint@{SQLite::Savepoint}}
+\doxysubsubsection{\texorpdfstring{msName}{msName}}
+{\footnotesize\ttfamily std\+::string SQLite\+::\+Savepoint\+::ms\+Name\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Name of the \doxylink{classSQLite_1_1Savepoint}{Savepoint}. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/include/\+SQLite\+Cpp/\mbox{\hyperlink{Savepoint_8h}{Savepoint.\+h}}\item 
+build/\+\_\+deps/sqlitecpp-\/src/src/\mbox{\hyperlink{Savepoint_8cpp}{Savepoint.\+cpp}}\end{DoxyCompactItemize}

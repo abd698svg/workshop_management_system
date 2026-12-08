@@ -1,0 +1,482 @@
+\doxysection{gmock-\/internal-\/utils.h}
+\hypertarget{gmock-internal-utils_8h_source}{}\label{gmock-internal-utils_8h_source}\index{build/\_deps/sqlitecpp-\/src/googletest/googlemock/include/gmock/internal/gmock-\/internal-\/utils.h@{build/\_deps/sqlitecpp-\/src/googletest/googlemock/include/gmock/internal/gmock-\/internal-\/utils.h}}
+\mbox{\hyperlink{gmock-internal-utils_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2007,\ Google\ Inc.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ All\ rights\ reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ \ \ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ copyright\ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ in\ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ distribution.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ \ \ \ \ *\ Neither\ the\ name\ of\ Google\ Inc.\ nor\ the\ names\ of\ its}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived\ from}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ "{}AS\ IS"{}\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ LIMITED\ TO,\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ A\ PARTICULAR\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ OWNER\ OR\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ SPECIAL,\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ LIMITED\ TO,\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,}}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY}}
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT}}
+\DoxyCodeLine{00027\ \textcolor{comment}{//\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE}}
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{comment}{//\ Google\ Mock\ -\/\ a\ framework\ for\ writing\ C++\ mock\ classes.}}
+\DoxyCodeLine{00031\ \textcolor{comment}{//}}
+\DoxyCodeLine{00032\ \textcolor{comment}{//\ This\ file\ defines\ some\ utilities\ useful\ for\ implementing\ Google}}
+\DoxyCodeLine{00033\ \textcolor{comment}{//\ Mock.\ \ They\ are\ subject\ to\ change\ without\ notice,\ so\ please\ DO\ NOT}}
+\DoxyCodeLine{00034\ \textcolor{comment}{//\ USE\ THEM\ IN\ USER\ CODE.}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{comment}{//\ IWYU\ pragma:\ private,\ include\ "{}gmock/gmock.h"{}}}
+\DoxyCodeLine{00037\ \textcolor{comment}{//\ IWYU\ pragma:\ friend\ gmock/.*}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#ifndef\ GOOGLEMOCK\_INCLUDE\_GMOCK\_INTERNAL\_GMOCK\_INTERNAL\_UTILS\_H\_}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#define\ GOOGLEMOCK\_INCLUDE\_GMOCK\_INTERNAL\_GMOCK\_INTERNAL\_UTILS\_H\_}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#include\ <ostream>}\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#include\ <type\_traits>}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gmock-port_8h}{gmock/internal/gmock-\/port.h}}"{}}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gtest_8h}{gtest/gtest.h}}"{}}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacetesting}{testing}}\ \{}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}>}
+\DoxyCodeLine{00055\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1Matcher}{Matcher}};}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{keyword}{namespace\ }internal\ \{}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{comment}{//\ Silence\ MSVC\ C4100\ (unreferenced\ formal\ parameter)\ and}}
+\DoxyCodeLine{00060\ \textcolor{comment}{//\ C4805('==':\ unsafe\ mix\ of\ type\ 'const\ int'\ and\ type\ 'const\ bool')}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#ifdef\ \_MSC\_VER}}
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#pragma\ warning(push)}}
+\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#pragma\ warning(disable\ :\ 4100)}}
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#pragma\ warning(disable\ :\ 4805)}}
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{comment}{//\ Joins\ a\ vector\ of\ strings\ as\ if\ they\ are\ fields\ of\ a\ tuple;\ returns}}
+\DoxyCodeLine{00068\ \textcolor{comment}{//\ the\ joined\ string.}}
+\DoxyCodeLine{00069\ \mbox{\hyperlink{gtest-port_8h_aa73be6f0ba4a7456180a94904ce17790}{GTEST\_API\_}}\ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_ac75a9353286d1b50c872ea2b195f3b4a}{JoinAsKeyValueTuple}}(}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keyword}{const}\ std::vector<const\ char*>\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{names}},\ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a0bc587b0c4e6a800cdff5c014b0fe90a}{Strings}}\&\ values);}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \textcolor{comment}{//\ Converts\ an\ identifier\ name\ to\ a\ space-\/separated\ list\ of\ lower-\/case}}
+\DoxyCodeLine{00073\ \textcolor{comment}{//\ words.\ \ Each\ maximum\ substring\ of\ the\ form\ [A-\/Za-\/z][a-\/z]*|\(\backslash\)d+\ is}}
+\DoxyCodeLine{00074\ \textcolor{comment}{//\ treated\ as\ one\ word.\ \ For\ example,\ both\ "{}FooBar123"{}\ and}}
+\DoxyCodeLine{00075\ \textcolor{comment}{//\ "{}foo\_bar\_123"{}\ are\ converted\ to\ "{}foo\ bar\ 123"{}.}}
+\DoxyCodeLine{00076\ \mbox{\hyperlink{gtest-port_8h_aa73be6f0ba4a7456180a94904ce17790}{GTEST\_API\_}}\ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a0b375abcf3081393e6c420194a541b29}{ConvertIdentifierNameToWords}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{id\_name}});}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \textcolor{comment}{//\ GetRawPointer(p)\ returns\ the\ raw\ pointer\ underlying\ p\ when\ p\ is\ a}}
+\DoxyCodeLine{00079\ \textcolor{comment}{//\ smart\ pointer,\ or\ returns\ p\ itself\ when\ p\ is\ already\ a\ raw\ pointer.}}
+\DoxyCodeLine{00080\ \textcolor{comment}{//\ The\ following\ default\ implementation\ is\ for\ the\ smart\ pointer\ case.}}
+\DoxyCodeLine{00081\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ Po\textcolor{keywordtype}{int}er>}
+\DoxyCodeLine{00082\ \textcolor{keyword}{inline}\ \textcolor{keyword}{const}\ \textcolor{keyword}{typename}\ Pointer::element\_type*\ \mbox{\hyperlink{namespacetesting_1_1internal_ad5e7c706ea3ebdffa1429cf3677062bd}{GetRawPointer}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Pointer}}\&\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_a6bc6b007533335efe02bafff799ec64c}{p}})\ \{}
+\DoxyCodeLine{00083\ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_a6bc6b007533335efe02bafff799ec64c}{p}}.get();}
+\DoxyCodeLine{00084\ \}}
+\DoxyCodeLine{00085\ \textcolor{comment}{//\ This\ overload\ version\ is\ for\ std::reference\_wrapper,\ which\ does\ not\ work\ with}}
+\DoxyCodeLine{00086\ \textcolor{comment}{//\ the\ overload\ above,\ as\ it\ does\ not\ have\ an\ \`{}element\_type`.}}
+\DoxyCodeLine{00087\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ Element>}
+\DoxyCodeLine{00088\ \textcolor{keyword}{inline}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Element}}*\ \mbox{\hyperlink{namespacetesting_1_1internal_ad5e7c706ea3ebdffa1429cf3677062bd}{GetRawPointer}}(\textcolor{keyword}{const}\ std::reference\_wrapper<Element>\&\ r)\ \{}
+\DoxyCodeLine{00089\ \ \ \textcolor{keywordflow}{return}\ \&r.get();}
+\DoxyCodeLine{00090\ \}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \textcolor{comment}{//\ This\ overloaded\ version\ is\ for\ the\ raw\ pointer\ case.}}
+\DoxyCodeLine{00093\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ Element>}
+\DoxyCodeLine{00094\ \textcolor{keyword}{inline}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Element}}*\ \mbox{\hyperlink{namespacetesting_1_1internal_ad5e7c706ea3ebdffa1429cf3677062bd}{GetRawPointer}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Element}}*\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_a6bc6b007533335efe02bafff799ec64c}{p}})\ \{}
+\DoxyCodeLine{00095\ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{gmock-matchers-containers__test_8cc_a6bc6b007533335efe02bafff799ec64c}{p}};}
+\DoxyCodeLine{00096\ \}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \textcolor{comment}{//\ MSVC\ treats\ wchar\_t\ as\ a\ native\ type\ usually,\ but\ treats\ it\ as\ the}}
+\DoxyCodeLine{00099\ \textcolor{comment}{//\ same\ as\ unsigned\ short\ when\ the\ compiler\ option\ /Zc:wchar\_t-\/\ is}}
+\DoxyCodeLine{00100\ \textcolor{comment}{//\ specified.\ \ It\ defines\ \_NATIVE\_WCHAR\_T\_DEFINED\ symbol\ when\ wchar\_t}}
+\DoxyCodeLine{00101\ \textcolor{comment}{//\ is\ a\ native\ type.}}
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\#if\ defined(\_MSC\_VER)\ \&\&\ !defined(\_NATIVE\_WCHAR\_T\_DEFINED)}}
+\DoxyCodeLine{00103\ \textcolor{comment}{//\ wchar\_t\ is\ a\ typedef.}}
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#define\ GMOCK\_WCHAR\_T\_IS\_NATIVE\_\ 1}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \textcolor{comment}{//\ In\ what\ follows,\ we\ use\ the\ term\ "{}kind"{}\ to\ indicate\ whether\ a\ type}}
+\DoxyCodeLine{00109\ \textcolor{comment}{//\ is\ bool,\ an\ integer\ type\ (excluding\ bool),\ a\ floating-\/point\ type,}}
+\DoxyCodeLine{00110\ \textcolor{comment}{//\ or\ none\ of\ them.\ \ This\ categorization\ is\ useful\ for\ determining}}
+\DoxyCodeLine{00111\ \textcolor{comment}{//\ when\ a\ matcher\ argument\ type\ can\ be\ safely\ converted\ to\ another}}
+\DoxyCodeLine{00112\ \textcolor{comment}{//\ type\ in\ the\ implementation\ of\ SafeMatcherCast.}}
+\DoxyCodeLine{00113\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686}{TypeKind}}\ \{\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a3af2191917fb1796599139b3615302fe}{kBool}},\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}},\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686acdce59b8c136926ace18aa9c2995878d}{kFloatingPoint}},\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686ad47f29150ab7a9ec8ce2491f44537347}{kOther}}\ \};}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \textcolor{comment}{//\ KindOf<T>::value\ is\ the\ kind\ of\ type\ T.}}
+\DoxyCodeLine{00116\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00117\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structtesting_1_1internal_1_1KindOf}{KindOf}}\ \{}
+\DoxyCodeLine{00118\ \ \ \textcolor{keyword}{enum}\ \{\ \mbox{\hyperlink{structtesting_1_1internal_1_1KindOf_a4866389a4bc8d5522b5f8ae61a42f520a30d28b30579739dfb2d410825ac3aaa8}{value}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686ad47f29150ab7a9ec8ce2491f44537347}{kOther}}\ \};\ \ \textcolor{comment}{//\ The\ default\ kind.}}
+\DoxyCodeLine{00119\ \};}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \textcolor{comment}{//\ This\ macro\ declares\ that\ the\ kind\ of\ 'type'\ is\ 'kind'.}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#define\ GMOCK\_DECLARE\_KIND\_(type,\ kind)\ \(\backslash\)}}
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\ \ template\ <>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\ \ struct\ KindOf<type>\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\ \ \ \ enum\ \{\ value\ =\ kind\ \};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\ \ \}}}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00128\ \mbox{\hyperlink{gmock-internal-utils_8h_a7d8a1871d7a30543a4e1882a8b2bbcd8}{GMOCK\_DECLARE\_KIND\_}}(\textcolor{keywordtype}{bool},\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a3af2191917fb1796599139b3615302fe}{kBool}});}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \textcolor{comment}{//\ All\ standard\ integer\ types.}}
+\DoxyCodeLine{00131\ \mbox{\hyperlink{gmock-internal-utils_8h_a7d8a1871d7a30543a4e1882a8b2bbcd8}{GMOCK\_DECLARE\_KIND\_}}(\textcolor{keywordtype}{char},\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}});}
+\DoxyCodeLine{00132\ \mbox{\hyperlink{gmock-internal-utils_8h_a7d8a1871d7a30543a4e1882a8b2bbcd8}{GMOCK\_DECLARE\_KIND\_}}(\textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{char},\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}});}
+\DoxyCodeLine{00133\ \mbox{\hyperlink{gmock-internal-utils_8h_a7d8a1871d7a30543a4e1882a8b2bbcd8}{GMOCK\_DECLARE\_KIND\_}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char},\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}});}
+\DoxyCodeLine{00134\ \mbox{\hyperlink{gmock-internal-utils_8h_a7d8a1871d7a30543a4e1882a8b2bbcd8}{GMOCK\_DECLARE\_KIND\_}}(\textcolor{keywordtype}{short},\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}});\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00135\ \mbox{\hyperlink{gmock-internal-utils_8h_a7d8a1871d7a30543a4e1882a8b2bbcd8}{GMOCK\_DECLARE\_KIND\_}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short},\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}});\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00136\ \mbox{\hyperlink{gmock-internal-utils_8h_a7d8a1871d7a30543a4e1882a8b2bbcd8}{GMOCK\_DECLARE\_KIND\_}}(\textcolor{keywordtype}{int},\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}});}
+\DoxyCodeLine{00137\ \mbox{\hyperlink{gmock-internal-utils_8h_a7d8a1871d7a30543a4e1882a8b2bbcd8}{GMOCK\_DECLARE\_KIND\_}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int},\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}});}
+\DoxyCodeLine{00138\ \mbox{\hyperlink{gmock-internal-utils_8h_a7d8a1871d7a30543a4e1882a8b2bbcd8}{GMOCK\_DECLARE\_KIND\_}}(\textcolor{keywordtype}{long},\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}});\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00139\ \mbox{\hyperlink{gmock-internal-utils_8h_a7d8a1871d7a30543a4e1882a8b2bbcd8}{GMOCK\_DECLARE\_KIND\_}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long},\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}});\ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00140\ \mbox{\hyperlink{gmock-internal-utils_8h_a7d8a1871d7a30543a4e1882a8b2bbcd8}{GMOCK\_DECLARE\_KIND\_}}(\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long},\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}});\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00141\ \mbox{\hyperlink{gmock-internal-utils_8h_a7d8a1871d7a30543a4e1882a8b2bbcd8}{GMOCK\_DECLARE\_KIND\_}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long},\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}});\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\#if\ GMOCK\_WCHAR\_T\_IS\_NATIVE\_}}
+\DoxyCodeLine{00144\ \mbox{\hyperlink{gmock-internal-utils_8h_a7d8a1871d7a30543a4e1882a8b2bbcd8}{GMOCK\_DECLARE\_KIND\_}}(\textcolor{keywordtype}{wchar\_t},\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}});}
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \textcolor{comment}{//\ All\ standard\ floating-\/point\ types.}}
+\DoxyCodeLine{00148\ \mbox{\hyperlink{gmock-internal-utils_8h_a7d8a1871d7a30543a4e1882a8b2bbcd8}{GMOCK\_DECLARE\_KIND\_}}(\textcolor{keywordtype}{float},\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686acdce59b8c136926ace18aa9c2995878d}{kFloatingPoint}});}
+\DoxyCodeLine{00149\ \mbox{\hyperlink{gmock-internal-utils_8h_a7d8a1871d7a30543a4e1882a8b2bbcd8}{GMOCK\_DECLARE\_KIND\_}}(\textcolor{keywordtype}{double},\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686acdce59b8c136926ace18aa9c2995878d}{kFloatingPoint}});}
+\DoxyCodeLine{00150\ \mbox{\hyperlink{gmock-internal-utils_8h_a7d8a1871d7a30543a4e1882a8b2bbcd8}{GMOCK\_DECLARE\_KIND\_}}(\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double},\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686acdce59b8c136926ace18aa9c2995878d}{kFloatingPoint}});}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00152\ \textcolor{preprocessor}{\#undef\ GMOCK\_DECLARE\_KIND\_}}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00154\ \textcolor{comment}{//\ Evaluates\ to\ the\ kind\ of\ 'type'.}}
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#define\ GMOCK\_KIND\_OF\_(type)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\ \ static\_cast<\ ::testing::internal::TypeKind>(\ \(\backslash\)}}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\ \ \ \ \ \ ::testing::internal::KindOf<type>::value)}}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00159\ \textcolor{comment}{//\ LosslessArithmeticConvertibleImpl<kFromKind,\ From,\ kToKind,\ To>::value}}
+\DoxyCodeLine{00160\ \textcolor{comment}{//\ is\ true\ if\ and\ only\ if\ arithmetic\ type\ From\ can\ be\ losslessly\ converted\ to}}
+\DoxyCodeLine{00161\ \textcolor{comment}{//\ arithmetic\ type\ To.}}
+\DoxyCodeLine{00162\ \textcolor{comment}{//}}
+\DoxyCodeLine{00163\ \textcolor{comment}{//\ It's\ the\ user's\ responsibility\ to\ ensure\ that\ both\ From\ and\ To\ are}}
+\DoxyCodeLine{00164\ \textcolor{comment}{//\ raw\ (i.e.\ has\ no\ CV\ modifier,\ is\ not\ a\ pointer,\ and\ is\ not\ a}}
+\DoxyCodeLine{00165\ \textcolor{comment}{//\ reference)\ built-\/in\ arithmetic\ types,\ kFromKind\ is\ the\ kind\ of}}
+\DoxyCodeLine{00166\ \textcolor{comment}{//\ From,\ and\ kToKind\ is\ the\ kind\ of\ To;\ the\ value\ is}}
+\DoxyCodeLine{00167\ \textcolor{comment}{//\ implementation-\/defined\ when\ the\ above\ pre-\/condition\ is\ violated.}}
+\DoxyCodeLine{00168\ \textcolor{keyword}{template}\ <TypeKind\ kFromKind,\ \textcolor{keyword}{typename}\ From,\ TypeKind\ kToKind,\ \textcolor{keyword}{typename}\ To>}
+\DoxyCodeLine{00169\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_1_1internal_ac66e9687984566b86192b20eb1eabfda}{LosslessArithmeticConvertibleImpl}}\ =\ std::integral\_constant<}
+\DoxyCodeLine{00170\ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{bool}},}
+\DoxyCodeLine{00171\ \ \ \ \ \textcolor{comment}{//\ clang-\/format\ off}}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \textcolor{comment}{//\ Converting\ from\ bool\ is\ always\ lossless}}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{kFromKind}}\ ==\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a3af2191917fb1796599139b3615302fe}{kBool}})\ ?\ \textcolor{keyword}{true}}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \textcolor{comment}{//\ Converting\ between\ any\ other\ type\ kinds\ will\ be\ lossy\ if\ the\ type}}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \textcolor{comment}{//\ kinds\ are\ not\ the\ same.}}
+\DoxyCodeLine{00176\ \ \ \ \ :\ (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{kFromKind}}\ !=\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{kToKind}})\ ?\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{false}}}
+\DoxyCodeLine{00177\ \ \ \ \ :\ (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{kFromKind}}\ ==\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686a8a52f0fd73e05da35c45d80653633cab}{kInteger}}\ \&\&}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \textcolor{comment}{//\ Converting\ between\ integers\ of\ different\ widths\ is\ allowed\ so\ long}}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \textcolor{comment}{//\ as\ the\ conversion\ does\ not\ go\ from\ signed\ to\ unsigned.}}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ (((\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{sizeof}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}})\ <\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{sizeof}}(\mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}}))\ \&\&}
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ !(\mbox{\hyperlink{namespacestd}{std}}::\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{is\_signed}}<\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}}>::\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{value}}\ \&\&\ !\mbox{\hyperlink{namespacestd}{std}}::\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{is\_signed}}<\mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}}>::\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{value}}))\ ||}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \textcolor{comment}{//\ Converting\ between\ integers\ of\ the\ same\ width\ only\ requires\ the}}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \textcolor{comment}{//\ two\ types\ to\ have\ the\ same\ signedness.}}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ ((\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{sizeof}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}})\ ==\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{sizeof}}(\mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}}))\ \&\&}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ (\mbox{\hyperlink{namespacestd}{std}}::\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{is\_signed}}<\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}}>::\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{value}}\ ==\ \mbox{\hyperlink{namespacestd}{std}}::\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{is\_signed}}<\mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}}>::\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{value}})))}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ )\ ?\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{true}}}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \textcolor{comment}{//\ Floating\ point\ conversions\ are\ lossless\ if\ and\ only\ if\ \`{}To`\ is\ at\ least}}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \textcolor{comment}{//\ as\ wide\ as\ \`{}From`.}}
+\DoxyCodeLine{00189\ \ \ \ \ :\ (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{kFromKind}}\ ==\ \mbox{\hyperlink{namespacetesting_1_1internal_aa8747bda20137c9aa7f846dee830e686acdce59b8c136926ace18aa9c2995878d}{kFloatingPoint}}\ \&\&\ (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{sizeof}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}})\ <=\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{sizeof}}(\mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}})))\ ?\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{true}}}
+\DoxyCodeLine{00190\ \ \ \ \ :\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{false}}}
+\DoxyCodeLine{00191\ \ \ \ \ \textcolor{comment}{//\ clang-\/format\ on}}
+\DoxyCodeLine{00192\ \ \ \ \ >;}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00194\ \textcolor{comment}{//\ LosslessArithmeticConvertible<From,\ To>::value\ is\ true\ if\ and\ only\ if}}
+\DoxyCodeLine{00195\ \textcolor{comment}{//\ arithmetic\ type\ From\ can\ be\ losslessly\ converted\ to\ arithmetic\ type\ To.}}
+\DoxyCodeLine{00196\ \textcolor{comment}{//}}
+\DoxyCodeLine{00197\ \textcolor{comment}{//\ It's\ the\ user's\ responsibility\ to\ ensure\ that\ both\ From\ and\ To\ are}}
+\DoxyCodeLine{00198\ \textcolor{comment}{//\ raw\ (i.e.\ has\ no\ CV\ modifier,\ is\ not\ a\ pointer,\ and\ is\ not\ a}}
+\DoxyCodeLine{00199\ \textcolor{comment}{//\ reference)\ built-\/in\ arithmetic\ types;\ the\ value\ is}}
+\DoxyCodeLine{00200\ \textcolor{comment}{//\ implementation-\/defined\ when\ the\ above\ pre-\/condition\ is\ violated.}}
+\DoxyCodeLine{00201\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ From,\ \textcolor{keyword}{typename}\ To>}
+\DoxyCodeLine{00202\ \textcolor{keyword}{using\ }\mbox{\hyperlink{namespacetesting_1_1internal_aaf1492f6584dbc5074fe93eec2e99704}{LosslessArithmeticConvertible}}\ =}
+\DoxyCodeLine{00203\ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_ac66e9687984566b86192b20eb1eabfda}{LosslessArithmeticConvertibleImpl}}<\mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}}),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{From}},}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{gmock-internal-utils_8h_a72b01bdd08b78e927270885ca880ead4}{GMOCK\_KIND\_OF\_}}(\mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}}),\ \mbox{\hyperlink{classtesting_1_1internal_1_1To}{To}}>;}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00206\ \textcolor{comment}{//\ This\ interface\ knows\ how\ to\ report\ a\ Google\ Mock\ failure\ (either}}
+\DoxyCodeLine{00207\ \textcolor{comment}{//\ non-\/fatal\ or\ fatal).}}
+\DoxyCodeLine{00208\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface}{FailureReporterInterface}}\ \{}
+\DoxyCodeLine{00209\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00210\ \ \ \textcolor{comment}{//\ The\ type\ of\ a\ failure\ (either\ non-\/fatal\ or\ fatal).}}
+\DoxyCodeLine{00211\ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface_aba34db997df0aefbfdc9d199d7d2ab5e}{FailureType}}\ \{\ \mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface_aba34db997df0aefbfdc9d199d7d2ab5ea3b78f131b8ed15245f44e48ba297838d}{kNonfatal}},\ \mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface_aba34db997df0aefbfdc9d199d7d2ab5ea39560d6222d07508d8ef9f0ea6b030dd}{kFatal}}\ \};}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00213\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface_a860ca547b5b8c801b9b41b2f7ecb9a8f}{\string~FailureReporterInterface}}()\ \{\}}
+\DoxyCodeLine{00214\ }
+\DoxyCodeLine{00215\ \ \ \textcolor{comment}{//\ Reports\ a\ failure\ that\ occurred\ at\ the\ given\ source\ file\ location.}}
+\DoxyCodeLine{00216\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface_a0c43ec1946cb4ab51279c96ce1ad941d}{ReportFailure}}(\mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface_aba34db997df0aefbfdc9d199d7d2ab5e}{FailureType}}\ type,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ file,\ \textcolor{keywordtype}{int}\ line,}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ message)\ =\ 0;}
+\DoxyCodeLine{00218\ \};}
+\DoxyCodeLine{00219\ }
+\DoxyCodeLine{00220\ \textcolor{comment}{//\ Returns\ the\ failure\ reporter\ used\ by\ Google\ Mock.}}
+\DoxyCodeLine{00221\ \mbox{\hyperlink{gtest-port_8h_aa73be6f0ba4a7456180a94904ce17790}{GTEST\_API\_}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface}{FailureReporterInterface}}*\ \mbox{\hyperlink{namespacetesting_1_1internal_a93a00bf550dcc6b1de870d24c624869c}{GetFailureReporter}}();}
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00223\ \textcolor{comment}{//\ Asserts\ that\ condition\ is\ true;\ aborts\ the\ process\ with\ the\ given}}
+\DoxyCodeLine{00224\ \textcolor{comment}{//\ message\ if\ condition\ is\ false.\ \ We\ cannot\ use\ LOG(FATAL)\ or\ CHECK()}}
+\DoxyCodeLine{00225\ \textcolor{comment}{//\ as\ Google\ Mock\ might\ be\ used\ to\ mock\ the\ log\ sink\ itself.\ \ We}}
+\DoxyCodeLine{00226\ \textcolor{comment}{//\ inline\ this\ function\ to\ prevent\ it\ from\ showing\ up\ in\ the\ stack}}
+\DoxyCodeLine{00227\ \textcolor{comment}{//\ trace.}}
+\DoxyCodeLine{00228\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacetesting_1_1internal_aa46ca46a5898b2ac75184c62e0355621}{Assert}}(\textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{condition}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ file,\ \textcolor{keywordtype}{int}\ line,}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{msg}})\ \{}
+\DoxyCodeLine{00230\ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{condition}})\ \{}
+\DoxyCodeLine{00231\ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a93a00bf550dcc6b1de870d24c624869c}{GetFailureReporter}}()-\/>\mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface_a0c43ec1946cb4ab51279c96ce1ad941d}{ReportFailure}}(\mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface_aba34db997df0aefbfdc9d199d7d2ab5ea39560d6222d07508d8ef9f0ea6b030dd}{FailureReporterInterface::kFatal}},\ file,}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ line,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{msg}});}
+\DoxyCodeLine{00233\ \ \ \}}
+\DoxyCodeLine{00234\ \}}
+\DoxyCodeLine{00235\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacetesting_1_1internal_aa46ca46a5898b2ac75184c62e0355621}{Assert}}(\textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{condition}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ file,\ \textcolor{keywordtype}{int}\ line)\ \{}
+\DoxyCodeLine{00236\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_aa46ca46a5898b2ac75184c62e0355621}{Assert}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{condition}},\ file,\ line,\ \textcolor{stringliteral}{"{}Assertion\ failed."{}});}
+\DoxyCodeLine{00237\ \}}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00239\ \textcolor{comment}{//\ Verifies\ that\ condition\ is\ true;\ generates\ a\ non-\/fatal\ failure\ if}}
+\DoxyCodeLine{00240\ \textcolor{comment}{//\ condition\ is\ false.}}
+\DoxyCodeLine{00241\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacetesting_1_1internal_ad93379317e10862a77b9fb90aa96e083}{Expect}}(\textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{condition}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ file,\ \textcolor{keywordtype}{int}\ line,}
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{msg}})\ \{}
+\DoxyCodeLine{00243\ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{condition}})\ \{}
+\DoxyCodeLine{00244\ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a93a00bf550dcc6b1de870d24c624869c}{GetFailureReporter}}()-\/>\mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface_a0c43ec1946cb4ab51279c96ce1ad941d}{ReportFailure}}(\mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface_aba34db997df0aefbfdc9d199d7d2ab5ea3b78f131b8ed15245f44e48ba297838d}{FailureReporterInterface::kNonfatal}},}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ file,\ line,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{msg}});}
+\DoxyCodeLine{00246\ \ \ \}}
+\DoxyCodeLine{00247\ \}}
+\DoxyCodeLine{00248\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacetesting_1_1internal_ad93379317e10862a77b9fb90aa96e083}{Expect}}(\textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{condition}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ file,\ \textcolor{keywordtype}{int}\ line)\ \{}
+\DoxyCodeLine{00249\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_ad93379317e10862a77b9fb90aa96e083}{Expect}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{condition}},\ file,\ line,\ \textcolor{stringliteral}{"{}Expectation\ failed."{}});}
+\DoxyCodeLine{00250\ \}}
+\DoxyCodeLine{00251\ }
+\DoxyCodeLine{00252\ \textcolor{comment}{//\ Severity\ level\ of\ a\ log.}}
+\DoxyCodeLine{00253\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914}{LogSeverity}}\ \{\ \mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a396aacfaee2849eaab7c1de9773d624d}{kInfo}}\ =\ 0,\ \mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914a5beeeab1b0a3caabd0afb43356c1a271}{kWarning}}\ =\ 1\ \};}
+\DoxyCodeLine{00254\ }
+\DoxyCodeLine{00255\ \textcolor{comment}{//\ Valid\ values\ for\ the\ -\/-\/gmock\_verbose\ flag.}}
+\DoxyCodeLine{00256\ }
+\DoxyCodeLine{00257\ \textcolor{comment}{//\ All\ logs\ (informational\ and\ warnings)\ are\ printed.}}
+\DoxyCodeLine{00258\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{namespacetesting_1_1internal_a96274a788ffc75a6dffdfa8aa1f34fb9}{kInfoVerbosity}}[]\ =\ \textcolor{stringliteral}{"{}info"{}};}
+\DoxyCodeLine{00259\ \textcolor{comment}{//\ Only\ warnings\ are\ printed.}}
+\DoxyCodeLine{00260\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{namespacetesting_1_1internal_ad9386ccda6b6deac2f7b84784d3088c0}{kWarningVerbosity}}[]\ =\ \textcolor{stringliteral}{"{}warning"{}};}
+\DoxyCodeLine{00261\ \textcolor{comment}{//\ No\ logs\ are\ printed.}}
+\DoxyCodeLine{00262\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3d730761274e7b80dd66e5014171fcb5}{kErrorVerbosity}}[]\ =\ \textcolor{stringliteral}{"{}error"{}};}
+\DoxyCodeLine{00263\ }
+\DoxyCodeLine{00264\ \textcolor{comment}{//\ Returns\ true\ if\ and\ only\ if\ a\ log\ with\ the\ given\ severity\ is\ visible}}
+\DoxyCodeLine{00265\ \textcolor{comment}{//\ according\ to\ the\ -\/-\/gmock\_verbose\ flag.}}
+\DoxyCodeLine{00266\ \mbox{\hyperlink{gtest-port_8h_aa73be6f0ba4a7456180a94904ce17790}{GTEST\_API\_}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacetesting_1_1internal_a69ffdba5ee36743e88d8f89b79e566ff}{LogIsVisible}}(\mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914}{LogSeverity}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{severity}});}
+\DoxyCodeLine{00267\ }
+\DoxyCodeLine{00268\ \textcolor{comment}{//\ Prints\ the\ given\ message\ to\ stdout\ if\ and\ only\ if\ 'severity'\ >=\ the\ level}}
+\DoxyCodeLine{00269\ \textcolor{comment}{//\ specified\ by\ the\ -\/-\/gmock\_verbose\ flag.\ \ If\ stack\_frames\_to\_skip\ >=}}
+\DoxyCodeLine{00270\ \textcolor{comment}{//\ 0,\ also\ prints\ the\ stack\ trace\ excluding\ the\ top}}
+\DoxyCodeLine{00271\ \textcolor{comment}{//\ stack\_frames\_to\_skip\ frames.\ \ In\ opt\ mode,\ any\ positive}}
+\DoxyCodeLine{00272\ \textcolor{comment}{//\ stack\_frames\_to\_skip\ is\ treated\ as\ 0,\ since\ we\ don't\ know\ which}}
+\DoxyCodeLine{00273\ \textcolor{comment}{//\ function\ calls\ will\ be\ inlined\ by\ the\ compiler\ and\ need\ to\ be}}
+\DoxyCodeLine{00274\ \textcolor{comment}{//\ conservative.}}
+\DoxyCodeLine{00275\ \mbox{\hyperlink{gtest-port_8h_aa73be6f0ba4a7456180a94904ce17790}{GTEST\_API\_}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacetesting_1_1internal_a8a57ce0412334a3f487bbaa8321febbe}{Log}}(\mbox{\hyperlink{namespacetesting_1_1internal_a203d1a8a2147a53d12bbdae40d443914}{LogSeverity}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{severity}},\ \textcolor{keyword}{const}\ std::string\&\ message,}
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{stack\_frames\_to\_skip}});}
+\DoxyCodeLine{00277\ }
+\DoxyCodeLine{00278\ \textcolor{comment}{//\ A\ marker\ class\ that\ is\ used\ to\ resolve\ parameterless\ expectations\ to\ the}}
+\DoxyCodeLine{00279\ \textcolor{comment}{//\ correct\ overload.\ This\ must\ not\ be\ instantiable,\ to\ prevent\ client\ code\ from}}
+\DoxyCodeLine{00280\ \textcolor{comment}{//\ accidentally\ resolving\ to\ the\ overload;\ for\ example:}}
+\DoxyCodeLine{00281\ \textcolor{comment}{//}}
+\DoxyCodeLine{00282\ \textcolor{comment}{//\ \ \ \ ON\_CALL(mock,\ Method(\{\},\ nullptr))...}}
+\DoxyCodeLine{00283\ \textcolor{comment}{//}}
+\DoxyCodeLine{00284\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1WithoutMatchers}{WithoutMatchers}}\ \{}
+\DoxyCodeLine{00285\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00286\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1WithoutMatchers_ab4bc9ba864d2daed9c186e7d472dfaed}{WithoutMatchers}}()\ \{\}}
+\DoxyCodeLine{00287\ \ \ \textcolor{keyword}{friend}\ \mbox{\hyperlink{gtest-port_8h_aa73be6f0ba4a7456180a94904ce17790}{GTEST\_API\_}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1WithoutMatchers}{WithoutMatchers}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1WithoutMatchers_aec6c0de08b3c9096e2365c023664a848}{GetWithoutMatchers}}();}
+\DoxyCodeLine{00288\ \};}
+\DoxyCodeLine{00289\ }
+\DoxyCodeLine{00290\ \textcolor{comment}{//\ Internal\ use\ only:\ access\ the\ singleton\ instance\ of\ WithoutMatchers.}}
+\DoxyCodeLine{00291\ \mbox{\hyperlink{gtest-port_8h_aa73be6f0ba4a7456180a94904ce17790}{GTEST\_API\_}}\ WithoutMatchers\ \mbox{\hyperlink{namespacetesting_1_1internal_ad4e02ea077a717f95a10a03c10272f1c}{GetWithoutMatchers}}();}
+\DoxyCodeLine{00292\ }
+\DoxyCodeLine{00293\ \textcolor{comment}{//\ Disable\ MSVC\ warnings\ for\ infinite\ recursion,\ since\ in\ this\ case\ the}}
+\DoxyCodeLine{00294\ \textcolor{comment}{//\ recursion\ is\ unreachable.}}
+\DoxyCodeLine{00295\ \textcolor{preprocessor}{\#ifdef\ \_MSC\_VER}}
+\DoxyCodeLine{00296\ \textcolor{preprocessor}{\#pragma\ warning(push)}}
+\DoxyCodeLine{00297\ \textcolor{preprocessor}{\#pragma\ warning(disable\ :\ 4717)}}
+\DoxyCodeLine{00298\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00299\ }
+\DoxyCodeLine{00300\ \textcolor{comment}{//\ Invalid<T>()\ is\ usable\ as\ an\ expression\ of\ type\ T,\ but\ will\ terminate}}
+\DoxyCodeLine{00301\ \textcolor{comment}{//\ the\ program\ with\ an\ assertion\ failure\ if\ actually\ run.\ \ This\ is\ useful}}
+\DoxyCodeLine{00302\ \textcolor{comment}{//\ when\ a\ value\ of\ type\ T\ is\ needed\ for\ compilation,\ but\ the\ statement}}
+\DoxyCodeLine{00303\ \textcolor{comment}{//\ will\ not\ really\ be\ executed\ (or\ we\ don't\ care\ if\ the\ statement}}
+\DoxyCodeLine{00304\ \textcolor{comment}{//\ crashes).}}
+\DoxyCodeLine{00305\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00306\ \textcolor{keyword}{inline}\ T\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Invalid}}()\ \{}
+\DoxyCodeLine{00307\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_aa46ca46a5898b2ac75184c62e0355621}{Assert}}(\textcolor{keyword}{false},\ \textcolor{stringliteral}{"{}"{}},\ -\/1,\ \textcolor{stringliteral}{"{}Internal\ error:\ attempt\ to\ return\ invalid\ value"{}});}
+\DoxyCodeLine{00308\ \textcolor{preprocessor}{\#if\ defined(\_\_GNUC\_\_)\ ||\ defined(\_\_clang\_\_)}}
+\DoxyCodeLine{00309\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_\_builtin\_unreachable}}();}
+\DoxyCodeLine{00310\ \textcolor{preprocessor}{\#elif\ defined(\_MSC\_VER)}}
+\DoxyCodeLine{00311\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_\_assume}}(0);}
+\DoxyCodeLine{00312\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00313\ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Invalid<T>}}();}
+\DoxyCodeLine{00314\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00315\ \}}
+\DoxyCodeLine{00316\ }
+\DoxyCodeLine{00317\ \textcolor{preprocessor}{\#ifdef\ \_MSC\_VER}}
+\DoxyCodeLine{00318\ \textcolor{preprocessor}{\#pragma\ warning(pop)}}
+\DoxyCodeLine{00319\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00320\ }
+\DoxyCodeLine{00321\ \textcolor{comment}{//\ Given\ a\ raw\ type\ (i.e.\ having\ no\ top-\/level\ reference\ or\ const}}
+\DoxyCodeLine{00322\ \textcolor{comment}{//\ modifier)\ RawContainer\ that's\ either\ an\ STL-\/style\ container\ or\ a}}
+\DoxyCodeLine{00323\ \textcolor{comment}{//\ native\ array,\ class\ StlContainerView<RawContainer>\ has\ the}}
+\DoxyCodeLine{00324\ \textcolor{comment}{//\ following\ members:}}
+\DoxyCodeLine{00325\ \textcolor{comment}{//}}
+\DoxyCodeLine{00326\ \textcolor{comment}{//\ \ \ -\/\ type\ is\ a\ type\ that\ provides\ an\ STL-\/style\ container\ view\ to}}
+\DoxyCodeLine{00327\ \textcolor{comment}{//\ \ \ \ \ (i.e.\ implements\ the\ STL\ container\ concept\ for)\ RawContainer;}}
+\DoxyCodeLine{00328\ \textcolor{comment}{//\ \ \ -\/\ const\_reference\ is\ a\ type\ that\ provides\ a\ reference\ to\ a\ const}}
+\DoxyCodeLine{00329\ \textcolor{comment}{//\ \ \ \ \ RawContainer;}}
+\DoxyCodeLine{00330\ \textcolor{comment}{//\ \ \ -\/\ ConstReference(raw\_container)\ returns\ a\ const\ reference\ to\ an\ STL-\/style}}
+\DoxyCodeLine{00331\ \textcolor{comment}{//\ \ \ \ \ container\ view\ to\ raw\_container,\ which\ is\ a\ RawContainer.}}
+\DoxyCodeLine{00332\ \textcolor{comment}{//\ \ \ -\/\ Copy(raw\_container)\ returns\ an\ STL-\/style\ container\ view\ of\ a}}
+\DoxyCodeLine{00333\ \textcolor{comment}{//\ \ \ \ \ copy\ of\ raw\_container,\ which\ is\ a\ RawContainer.}}
+\DoxyCodeLine{00334\ \textcolor{comment}{//}}
+\DoxyCodeLine{00335\ \textcolor{comment}{//\ This\ generic\ version\ is\ used\ when\ RawContainer\ itself\ is\ already\ an}}
+\DoxyCodeLine{00336\ \textcolor{comment}{//\ STL-\/style\ container.}}
+\DoxyCodeLine{00337\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ RawContainer>}
+\DoxyCodeLine{00338\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView}{StlContainerView}}\ \{}
+\DoxyCodeLine{00339\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00340\ \ \ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RawContainer}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a2b2c63a6dcdbfe63fb0ee121ebf463ba}{type}};}
+\DoxyCodeLine{00341\ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a2b2c63a6dcdbfe63fb0ee121ebf463ba}{type}}\&\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a9cd4f6ed689b3938cdb7b3c4cbf1b36b}{const\_reference}};}
+\DoxyCodeLine{00342\ }
+\DoxyCodeLine{00343\ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a9cd4f6ed689b3938cdb7b3c4cbf1b36b}{const\_reference}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a36eccf53329730f6e55c12002128bf25}{ConstReference}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RawContainer}}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{container}})\ \{}
+\DoxyCodeLine{00344\ \ \ \ \ \textcolor{keyword}{static\_assert}(!std::is\_const<RawContainer>::value,}
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}RawContainer\ type\ must\ not\ be\ const"{}});}
+\DoxyCodeLine{00346\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{container}};}
+\DoxyCodeLine{00347\ \ \ \}}
+\DoxyCodeLine{00348\ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a2b2c63a6dcdbfe63fb0ee121ebf463ba}{type}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a441123838221f1284873f66ed968f279}{Copy}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RawContainer}}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{container}})\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{container}};\ \}}
+\DoxyCodeLine{00349\ \};}
+\DoxyCodeLine{00350\ }
+\DoxyCodeLine{00351\ \textcolor{comment}{//\ This\ specialization\ is\ used\ when\ RawContainer\ is\ a\ native\ array\ type.}}
+\DoxyCodeLine{00352\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ Element,\ \textcolor{keywordtype}{size\_t}\ N>}
+\DoxyCodeLine{00353\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView}{StlContainerView}}<\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Element}}[\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{N}}]>\ \{}
+\DoxyCodeLine{00354\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00355\ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{typename}\ std::remove\_const<Element>::type\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_3_01Element_0fN_0e_4_a5675942dbaf84eee41e8e74f4c8864fb}{RawElement}};}
+\DoxyCodeLine{00356\ \ \ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{classtesting_1_1internal_1_1NativeArray}{internal::NativeArray<RawElement>}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_3_01Element_0fN_0e_4_a364efca99cc5a02829b4e3413c506b09}{type}};}
+\DoxyCodeLine{00357\ \ \ \textcolor{comment}{//\ NativeArray<T>\ can\ represent\ a\ native\ array\ either\ by\ value\ or\ by}}
+\DoxyCodeLine{00358\ \ \ \textcolor{comment}{//\ reference\ (selected\ by\ a\ constructor\ argument),\ so\ 'const\ type'}}
+\DoxyCodeLine{00359\ \ \ \textcolor{comment}{//\ can\ be\ used\ to\ reference\ a\ const\ native\ array.\ \ We\ cannot}}
+\DoxyCodeLine{00360\ \ \ \textcolor{comment}{//\ 'typedef\ const\ type\&\ const\_reference'\ here,\ as\ that\ would\ mean}}
+\DoxyCodeLine{00361\ \ \ \textcolor{comment}{//\ ConstReference()\ has\ to\ return\ a\ reference\ to\ a\ local\ variable.}}
+\DoxyCodeLine{00362\ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1NativeArray}{type}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_3_01Element_0fN_0e_4_a481e6ab99316939484fad9c561af5e28}{const\_reference}};}
+\DoxyCodeLine{00363\ }
+\DoxyCodeLine{00364\ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{classtesting_1_1internal_1_1NativeArray}{const\_reference}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_3_01Element_0fN_0e_4_aa1b15d7f43d38751ae19f6dbdcb6aba3}{ConstReference}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Element}}\ (\&array)[\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{N}}])\ \{}
+\DoxyCodeLine{00365\ \ \ \ \ \textcolor{keyword}{static\_assert}(std::is\_same<Element,\ RawElement>::value,}
+\DoxyCodeLine{00366\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Element\ type\ must\ not\ be\ const"{}});}
+\DoxyCodeLine{00367\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a2b2c63a6dcdbfe63fb0ee121ebf463ba}{type}}(array,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{N}},\ \mbox{\hyperlink{structtesting_1_1internal_1_1RelationToSourceReference}{RelationToSourceReference}}());}
+\DoxyCodeLine{00368\ \ \ \}}
+\DoxyCodeLine{00369\ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{classtesting_1_1internal_1_1NativeArray}{type}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_3_01Element_0fN_0e_4_af2cf79fbd7f829229a47b52f863c68f8}{Copy}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Element}}\ (\&array)[\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{N}}])\ \{}
+\DoxyCodeLine{00370\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a2b2c63a6dcdbfe63fb0ee121ebf463ba}{type}}(array,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{N}},\ \mbox{\hyperlink{structtesting_1_1internal_1_1RelationToSourceCopy}{RelationToSourceCopy}}());}
+\DoxyCodeLine{00371\ \ \ \}}
+\DoxyCodeLine{00372\ \};}
+\DoxyCodeLine{00373\ }
+\DoxyCodeLine{00374\ \textcolor{comment}{//\ This\ specialization\ is\ used\ when\ RawContainer\ is\ a\ native\ array}}
+\DoxyCodeLine{00375\ \textcolor{comment}{//\ represented\ as\ a\ (pointer,\ size)\ tuple.}}
+\DoxyCodeLine{00376\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ ElementPo\textcolor{keywordtype}{int}er,\ \textcolor{keyword}{typename}\ Size>}
+\DoxyCodeLine{00377\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView}{StlContainerView}}<\ ::std::tuple<ElementPointer,\ Size>\ >\ \{}
+\DoxyCodeLine{00378\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00379\ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{typename}\ std::remove\_const<}
+\DoxyCodeLine{00380\ \ \ \ \ \ \ \textcolor{keyword}{typename}\ std::pointer\_traits<ElementPointer>::element\_type>\mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a2b2c63a6dcdbfe63fb0ee121ebf463ba}{::type}}}
+\DoxyCodeLine{00381\ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_3_01_1_1std_1_1tuple_3_01ElementPointer_00_01Size_01_4_01_4_a537814528efc8544d57ce5bf62a4285c}{RawElement}};}
+\DoxyCodeLine{00382\ \ \ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{classtesting_1_1internal_1_1NativeArray}{internal::NativeArray<RawElement>}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_3_01_1_1std_1_1tuple_3_01ElementPointer_00_01Size_01_4_01_4_aaa0289cd65ef99ea632d2fb0ad5480eb}{type}};}
+\DoxyCodeLine{00383\ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1NativeArray}{type}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_3_01_1_1std_1_1tuple_3_01ElementPointer_00_01Size_01_4_01_4_a0c2c9116c784cce6554d4aac9910482b}{const\_reference}};}
+\DoxyCodeLine{00384\ }
+\DoxyCodeLine{00385\ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{classtesting_1_1internal_1_1NativeArray}{const\_reference}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_3_01_1_1std_1_1tuple_3_01ElementPointer_00_01Size_01_4_01_4_af58cbd5be79a8884b3425d39465f4bce}{ConstReference}}(}
+\DoxyCodeLine{00386\ \ \ \ \ \ \ const\ ::std::tuple<ElementPointer,\ Size>\&\ array)\ \{}
+\DoxyCodeLine{00387\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a2b2c63a6dcdbfe63fb0ee121ebf463ba}{type}}(std::get<0>(array),\ std::get<1>(array),}
+\DoxyCodeLine{00388\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1RelationToSourceReference}{RelationToSourceReference}}());}
+\DoxyCodeLine{00389\ \ \ \}}
+\DoxyCodeLine{00390\ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{classtesting_1_1internal_1_1NativeArray}{type}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_3_01_1_1std_1_1tuple_3_01ElementPointer_00_01Size_01_4_01_4_acd52f4f1bbc1fe4341e8f60e6d5f0190}{Copy}}(const\ ::std::tuple<ElementPointer,\ Size>\&\ array)\ \{}
+\DoxyCodeLine{00391\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classtesting_1_1internal_1_1StlContainerView_a2b2c63a6dcdbfe63fb0ee121ebf463ba}{type}}(std::get<0>(array),\ std::get<1>(array),\ \mbox{\hyperlink{structtesting_1_1internal_1_1RelationToSourceCopy}{RelationToSourceCopy}}());}
+\DoxyCodeLine{00392\ \ \ \}}
+\DoxyCodeLine{00393\ \};}
+\DoxyCodeLine{00394\ }
+\DoxyCodeLine{00395\ \textcolor{comment}{//\ The\ following\ specialization\ prevents\ the\ user\ from\ instantiating}}
+\DoxyCodeLine{00396\ \textcolor{comment}{//\ StlContainer\ with\ a\ reference\ type.}}
+\DoxyCodeLine{00397\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00398\ \textcolor{keyword}{class\ }StlContainerView<T\&>;}
+\DoxyCodeLine{00399\ }
+\DoxyCodeLine{00400\ \textcolor{comment}{//\ A\ type\ transform\ to\ remove\ constness\ from\ the\ first\ part\ of\ a\ pair.}}
+\DoxyCodeLine{00401\ \textcolor{comment}{//\ Pairs\ like\ that\ are\ used\ as\ the\ value\_type\ of\ associative\ containers,}}
+\DoxyCodeLine{00402\ \textcolor{comment}{//\ and\ this\ transform\ produces\ a\ similar\ but\ assignable\ pair.}}
+\DoxyCodeLine{00403\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00404\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structtesting_1_1internal_1_1RemoveConstFromKey}{RemoveConstFromKey}}\ \{}
+\DoxyCodeLine{00405\ \ \ \textcolor{keyword}{typedef}\ T\ \mbox{\hyperlink{structtesting_1_1internal_1_1RemoveConstFromKey_ab657b0a0fe4ebc499d27011f73c794c1}{type}};}
+\DoxyCodeLine{00406\ \};}
+\DoxyCodeLine{00407\ }
+\DoxyCodeLine{00408\ \textcolor{comment}{//\ Partially\ specialized\ to\ remove\ constness\ from\ std::pair<const\ K,\ V>.}}
+\DoxyCodeLine{00409\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ K,\ \textcolor{keyword}{typename}\ V>}
+\DoxyCodeLine{00410\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structtesting_1_1internal_1_1RemoveConstFromKey}{RemoveConstFromKey}}<\mbox{\hyperlink{namespacestd}{std}}::pair<const\ K,\ V>\ >\ \{}
+\DoxyCodeLine{00411\ \ \ \textcolor{keyword}{typedef}\ std::pair<K,\ V>\ \mbox{\hyperlink{structtesting_1_1internal_1_1RemoveConstFromKey_3_01std_1_1pair_3_01const_01K_00_01V_01_4_01_4_ac1d76274964aa8172889a4714246e86f}{type}};}
+\DoxyCodeLine{00412\ \};}
+\DoxyCodeLine{00413\ }
+\DoxyCodeLine{00414\ \textcolor{comment}{//\ Emit\ an\ assertion\ failure\ due\ to\ incorrect\ DoDefault()\ usage.\ Out-\/of-\/lined\ to}}
+\DoxyCodeLine{00415\ \textcolor{comment}{//\ reduce\ code\ size.}}
+\DoxyCodeLine{00416\ \mbox{\hyperlink{gtest-port_8h_aa73be6f0ba4a7456180a94904ce17790}{GTEST\_API\_}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacetesting_1_1internal_aa67e1e9d28122eedffbb7b6636824f2d}{IllegalDoDefault}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ file,\ \textcolor{keywordtype}{int}\ line);}
+\DoxyCodeLine{00417\ }
+\DoxyCodeLine{00418\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ F,\ \textcolor{keyword}{typename}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Tuple}},\ \textcolor{keywordtype}{size\_t}...\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Idx}}>}
+\DoxyCodeLine{00419\ \textcolor{keyword}{auto}\ \mbox{\hyperlink{namespacetesting_1_1internal_a6d3a67138bf4d8de81606b37127509df}{ApplyImpl}}(F\&\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{f}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Tuple}}\&\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{args}},\ \mbox{\hyperlink{structtesting_1_1internal_1_1IndexSequence}{IndexSequence<Idx...>}})}
+\DoxyCodeLine{00420\ \ \ \ \ -\/>\ \textcolor{keyword}{decltype}(std::forward<F>(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{f}})(}
+\DoxyCodeLine{00421\ \ \ \ \ \ \ \ \ std::get<Idx>(std::forward<Tuple>(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{args}}))...))\ \{}
+\DoxyCodeLine{00422\ \ \ \textcolor{keywordflow}{return}\ std::forward<F>(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{f}})(std::get<Idx>(std::forward<Tuple>(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{args}}))...);}
+\DoxyCodeLine{00423\ \}}
+\DoxyCodeLine{00424\ }
+\DoxyCodeLine{00425\ \textcolor{comment}{//\ Apply\ the\ function\ to\ a\ tuple\ of\ arguments.}}
+\DoxyCodeLine{00426\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ F,\ \textcolor{keyword}{typename}\ Tuple>}
+\DoxyCodeLine{00427\ \textcolor{keyword}{auto}\ \mbox{\hyperlink{namespacetesting_1_1internal_a4aeac7ea6170d7347ff9212026e115e8}{Apply}}(F\&\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{f}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Tuple}}\&\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{args}})\ -\/>\ \textcolor{keyword}{decltype}(\mbox{\hyperlink{namespacetesting_1_1internal_a6d3a67138bf4d8de81606b37127509df}{ApplyImpl}}(}
+\DoxyCodeLine{00428\ \ \ \ \ std::forward<F>(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{f}}),\ std::forward<Tuple>(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{args}}),}
+\DoxyCodeLine{00429\ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_ac4603a2df7edcb3e2302ac9e2aa0c11d}{MakeIndexSequence}}<std::tuple\_size<}
+\DoxyCodeLine{00430\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ std::remove\_reference<Tuple>::type>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}>()))\ \{}
+\DoxyCodeLine{00431\ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacetesting_1_1internal_a6d3a67138bf4d8de81606b37127509df}{ApplyImpl}}(std::forward<F>(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{f}}),\ std::forward<Tuple>(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{args}}),}
+\DoxyCodeLine{00432\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_ac4603a2df7edcb3e2302ac9e2aa0c11d}{MakeIndexSequence}}<std::tuple\_size<}
+\DoxyCodeLine{00433\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ std::remove\_reference<Tuple>::type>\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{::value}}>());}
+\DoxyCodeLine{00434\ \}}
+\DoxyCodeLine{00435\ }
+\DoxyCodeLine{00436\ \textcolor{comment}{//\ Template\ struct\ Function<F>,\ where\ F\ must\ be\ a\ function\ type,\ contains}}
+\DoxyCodeLine{00437\ \textcolor{comment}{//\ the\ following\ typedefs:}}
+\DoxyCodeLine{00438\ \textcolor{comment}{//}}
+\DoxyCodeLine{00439\ \textcolor{comment}{//\ \ \ Result:\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ the\ function's\ return\ type.}}
+\DoxyCodeLine{00440\ \textcolor{comment}{//\ \ \ Arg<N>:\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ the\ type\ of\ the\ N-\/th\ argument,\ where\ N\ starts\ with\ 0.}}
+\DoxyCodeLine{00441\ \textcolor{comment}{//\ \ \ ArgumentTuple:\ \ \ \ \ \ \ \ the\ tuple\ type\ consisting\ of\ all\ parameters\ of\ F.}}
+\DoxyCodeLine{00442\ \textcolor{comment}{//\ \ \ ArgumentMatcherTuple:\ the\ tuple\ type\ consisting\ of\ Matchers\ for\ all}}
+\DoxyCodeLine{00443\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ parameters\ of\ F.}}
+\DoxyCodeLine{00444\ \textcolor{comment}{//\ \ \ MakeResultVoid:\ \ \ \ \ \ \ the\ function\ type\ obtained\ by\ substituting\ void}}
+\DoxyCodeLine{00445\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ for\ the\ return\ type\ of\ F.}}
+\DoxyCodeLine{00446\ \textcolor{comment}{//\ \ \ MakeResultIgnoredValue:}}
+\DoxyCodeLine{00447\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ the\ function\ type\ obtained\ by\ substituting\ Something}}
+\DoxyCodeLine{00448\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ for\ the\ return\ type\ of\ F.}}
+\DoxyCodeLine{00449\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00450\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structtesting_1_1internal_1_1Function}{Function}};}
+\DoxyCodeLine{00451\ }
+\DoxyCodeLine{00452\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}},\ \textcolor{keyword}{typename}...\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Args}}>}
+\DoxyCodeLine{00453\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structtesting_1_1internal_1_1Function}{Function}}<\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Args}}...)>\ \{}
+\DoxyCodeLine{00454\ \ \ \textcolor{keyword}{using\ }\mbox{\hyperlink{structtesting_1_1internal_1_1Function_3_01R_07Args_8_8_8_08_4_a71efbc408f9ce64e36e2cc41df0da194}{Result}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}};}
+\DoxyCodeLine{00455\ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{size\_t}\ ArgumentCount\ =\ \textcolor{keyword}{sizeof}...(Args);}
+\DoxyCodeLine{00456\ \ \ \textcolor{keyword}{template}\ <\textcolor{keywordtype}{size\_t}\ I>}
+\DoxyCodeLine{00457\ \ \ \textcolor{keyword}{using\ }\mbox{\hyperlink{structtesting_1_1internal_1_1ElemFromList}{Arg}}\ =\ \mbox{\hyperlink{structtesting_1_1internal_1_1ElemFromList}{ElemFromList}}<\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{I}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Args}}...>;}
+\DoxyCodeLine{00458\ \ \ \textcolor{keyword}{using\ }\mbox{\hyperlink{structtesting_1_1internal_1_1Function_3_01R_07Args_8_8_8_08_4_afc6bddfcfc78f9308c268123ebc2a99b}{ArgumentTuple}}\ =\ std::tuple<\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Args}}...>;}
+\DoxyCodeLine{00459\ \ \ \textcolor{keyword}{using\ }\mbox{\hyperlink{structtesting_1_1internal_1_1Function_3_01R_07Args_8_8_8_08_4_aa1b4dca988b45fea2307518af5ac8a09}{ArgumentMatcherTuple}}\ =\ std::tuple<Matcher<Args>...>;}
+\DoxyCodeLine{00460\ \ \ \textcolor{keyword}{using\ }\mbox{\hyperlink{structtesting_1_1internal_1_1Function_3_01R_07Args_8_8_8_08_4_a763920d3647641e1100bc4ade26d1d0c}{MakeResultVoid}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Args}}...);}
+\DoxyCodeLine{00461\ \ \ \textcolor{keyword}{using\ }\mbox{\hyperlink{structtesting_1_1internal_1_1Function_3_01R_07Args_8_8_8_08_4_a23361a5e5eb49aad2e1dfe784e60b5da}{MakeResultIgnoredValue}}\ =\ \mbox{\hyperlink{classtesting_1_1internal_1_1IgnoredValue}{IgnoredValue}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Args}}...);}
+\DoxyCodeLine{00462\ \};}
+\DoxyCodeLine{00463\ }
+\DoxyCodeLine{00464\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}},\ \textcolor{keyword}{typename}...\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Args}}>}
+\DoxyCodeLine{00465\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structtesting_1_1internal_1_1Function}{Function}}<\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{R}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Args}}...)>::ArgumentCount;}
+\DoxyCodeLine{00466\ }
+\DoxyCodeLine{00467\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacetesting_1_1internal_a7ebfee596839f25b8aec40192af1dcdc}{Base64Unescape}}(\textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{encoded}},\ std::string*\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{decoded}});}
+\DoxyCodeLine{00468\ }
+\DoxyCodeLine{00469\ \textcolor{preprocessor}{\#ifdef\ \_MSC\_VER}}
+\DoxyCodeLine{00470\ \textcolor{preprocessor}{\#pragma\ warning(pop)}}
+\DoxyCodeLine{00471\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00472\ }
+\DoxyCodeLine{00473\ \}\ \ \textcolor{comment}{//\ namespace\ internal}}
+\DoxyCodeLine{00474\ \}\ \ \textcolor{comment}{//\ namespace\ testing}}
+\DoxyCodeLine{00475\ }
+\DoxyCodeLine{00476\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ GOOGLEMOCK\_INCLUDE\_GMOCK\_INTERNAL\_GMOCK\_INTERNAL\_UTILS\_H\_}}
+
+\end{DoxyCode}

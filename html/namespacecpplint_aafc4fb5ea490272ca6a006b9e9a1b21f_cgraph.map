@@ -1,0 +1,19 @@
+<map id="cpplint.CheckBraces" name="cpplint.CheckBraces">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,117,160,142"/>
+<area shape="rect" id="Node000002" href="$namespacecpplint.html#a1b6021bb43f15b2ba6d35664a529b9b2" title=" " alt="" coords="239,14,416,39"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,114,147,83,207,52,242,40,244,45,209,57,149,88,103,119"/>
+<area shape="rect" id="Node000004" href="$namespacecpplint.html#a42b46bcf4926559c5b946a0bccef5bf3" title=" " alt="" coords="208,67,447,93"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="146,114,207,101,250,93,251,98,209,107,147,119"/>
+<area shape="rect" id="Node000006" href="$namespacecpplint.html#aa0db7290fc6bd23f44b6602a6ae22738" title=" " alt="" coords="272,117,383,142"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="161,127,258,127,258,132,161,132"/>
+<area shape="rect" id="Node000007" href="$namespacecpplint.html#a6334cf8e2b362b9cc6f28fb84a3cef48" title=" " alt="" coords="212,166,443,191"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="147,139,209,152,251,161,250,166,207,157,146,145"/>
+<area shape="rect" id="Node000009" href="$namespacecpplint.html#a515e256f8ccda50d15b9b7401f5264f7" title=" " alt="" coords="270,215,385,241"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="103,140,149,171,209,202,257,215,256,220,207,206,146,176,100,144"/>
+<area shape="rect" id="Node000003" href="$namespacecpplint.html#a0d6c42237570290ed845c860ba1743bf" title=" " alt="" coords="499,5,705,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="416,24,485,23,485,29,416,29"/>
+<area shape="rect" id="Node000005" href="$namespacecpplint.html#a98bd45db7f6376b48ba397d1b06df2e7" title=" " alt="" coords="529,70,675,95"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="447,78,516,79,516,85,447,84"/>
+<area shape="rect" id="Node000008" href="$namespacecpplint.html#a198678927b7a7377efa4e95491db4d37" title=" " alt="" coords="495,159,709,199"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="443,176,481,176,481,181,443,181"/>
+</map>

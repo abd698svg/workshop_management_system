@@ -1,0 +1,13 @@
+<map id="SQLite::Backup::executeStep" name="SQLite::Backup::executeStep">
+<area shape="rect" id="Node000001" title="Execute a step of backup with a given number of source pages to be copied." alt="" coords="344,80,551,105"/>
+<area shape="rect" id="Node000002" href="$classSQLite_1_1Database.html#a45a39fbe65e287fc643eb98ba9a98569" title="Load or save the database content." alt="" coords="108,5,296,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="397,78,295,45,254,33,256,28,297,39,399,73"/>
+<area shape="rect" id="Node000004" href="$Backup__test_8cpp.html#a42933950dc7e6f9d5609996b94735975" title=" " alt="" coords="175,55,229,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="330,83,229,73,230,67,331,78"/>
+<area shape="rect" id="Node000005" href="$Backup__test_8cpp.html#af33f7751d2421ae261a746c98dfe60fb" title=" " alt="" coords="175,104,229,129"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="331,107,230,117,230,111,330,101"/>
+<area shape="rect" id="Node000006" href="$Backup__test_8cpp.html#ad71e6935c7346986d9e2238f15777cea" title=" " alt="" coords="175,153,229,179"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="396,112,297,143,230,162,229,157,295,138,394,107"/>
+<area shape="rect" id="Node000003" href="$Database__test_8cpp.html#aae30bb1a2b08d21982c3164fac3d51b3" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>

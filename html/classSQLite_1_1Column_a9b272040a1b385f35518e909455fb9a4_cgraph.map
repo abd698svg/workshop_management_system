@@ -1,0 +1,7 @@
+<map id="SQLite::Column::getString" name="SQLite::Column::getString">
+<area shape="rect" id="Node000001" title="Return a std::string for a TEXT or BLOB column." alt="" coords="5,31,195,56"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#acf65ddc2853f9ee7bbbd17b1ac812e54" title=" " alt="" coords="247,5,403,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,30,233,26,233,31,195,35"/>
+<area shape="rect" id="Node000003" href="$sqlite3_8c.html#a001421375b25195e3f80871dcb1be172" title=" " alt="" coords="243,55,407,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="195,51,230,55,229,60,195,56"/>
+</map>

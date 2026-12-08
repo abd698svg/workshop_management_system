@@ -1,0 +1,657 @@
+\doxysection{googletest-\/filepath-\/test.cc}
+\hypertarget{googletest-filepath-test_8cc_source}{}\label{googletest-filepath-test_8cc_source}\index{build/\_deps/sqlitecpp-\/src/googletest/googletest/test/googletest-\/filepath-\/test.cc@{build/\_deps/sqlitecpp-\/src/googletest/googletest/test/googletest-\/filepath-\/test.cc}}
+\mbox{\hyperlink{googletest-filepath-test_8cc}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2008,\ Google\ Inc.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ All\ rights\ reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ \ \ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ copyright\ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ in\ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ distribution.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ \ \ \ \ *\ Neither\ the\ name\ of\ Google\ Inc.\ nor\ the\ names\ of\ its}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived\ from}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ "{}AS\ IS"{}\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ LIMITED\ TO,\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ A\ PARTICULAR\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ OWNER\ OR\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ SPECIAL,\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ LIMITED\ TO,\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,}}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY}}
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT}}
+\DoxyCodeLine{00027\ \textcolor{comment}{//\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE}}
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00029\ \textcolor{comment}{//}}
+\DoxyCodeLine{00030\ \textcolor{comment}{//\ Google\ Test\ filepath\ utilities}}
+\DoxyCodeLine{00031\ \textcolor{comment}{//}}
+\DoxyCodeLine{00032\ \textcolor{comment}{//\ This\ file\ tests\ classes\ and\ functions\ used\ internally\ by}}
+\DoxyCodeLine{00033\ \textcolor{comment}{//\ Google\ Test.\ \ They\ are\ subject\ to\ change\ without\ notice.}}
+\DoxyCodeLine{00034\ \textcolor{comment}{//}}
+\DoxyCodeLine{00035\ \textcolor{comment}{//\ This\ file\ is\ \#included\ from\ gtest-\/internal.h.}}
+\DoxyCodeLine{00036\ \textcolor{comment}{//\ Do\ not\ \#include\ this\ file\ anywhere\ else!}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gtest_8h}{gtest/gtest.h}}"{}}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gtest-filepath_8h}{gtest/internal/gtest-\/filepath.h}}"{}}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gtest-internal-inl_8h}{src/gtest-\/internal-\/inl.h}}"{}}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#if\ GTEST\_OS\_WINDOWS\_MOBILE}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#include\ <windows.h>}\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#elif\ GTEST\_OS\_WINDOWS}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#include\ <direct.h>}\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#endif\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\textcolor{comment}{//\ GTEST\_OS\_WINDOWS\_MOBILE}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacetesting}{testing}}\ \{}
+\DoxyCodeLine{00049\ \textcolor{keyword}{namespace\ }internal\ \{}
+\DoxyCodeLine{00050\ \textcolor{keyword}{namespace\ }\{}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#if\ GTEST\_OS\_WINDOWS\_MOBILE}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{comment}{//\ Windows\ CE\ doesn't\ have\ the\ remove\ C\ function.}}
+\DoxyCodeLine{00055\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{remove}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{path}})\ \{}
+\DoxyCodeLine{00056\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LPCWSTR}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{wpath}}\ =\ String::AnsiToUtf16(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{path}});}
+\DoxyCodeLine{00057\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ret}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DeleteFile}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{wpath}})\ ?\ 0\ :\ -\/1;}
+\DoxyCodeLine{00058\ \ \ \textcolor{keyword}{delete}[]\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{wpath}};}
+\DoxyCodeLine{00059\ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ret}};}
+\DoxyCodeLine{00060\ \}}
+\DoxyCodeLine{00061\ \textcolor{comment}{//\ Windows\ CE\ doesn't\ have\ the\ \_rmdir\ C\ function.}}
+\DoxyCodeLine{00062\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_rmdir}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{path}})\ \{}
+\DoxyCodeLine{00063\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{filepath}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{path}});}
+\DoxyCodeLine{00064\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{LPCWSTR}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{wpath}}\ =}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ String::AnsiToUtf16(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{filepath}}.RemoveTrailingPathSeparator().c\_str());}
+\DoxyCodeLine{00066\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ret}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectory}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{wpath}})\ ?\ 0\ :\ -\/1;}
+\DoxyCodeLine{00067\ \ \ \textcolor{keyword}{delete}[]\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{wpath}};}
+\DoxyCodeLine{00068\ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ret}};}
+\DoxyCodeLine{00069\ \}}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GetCurrentDirTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ReturnsCurrentDir}})\ \{}
+\DoxyCodeLine{00074\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{original\_dir}}\ =\ FilePath::GetCurrentDir();}
+\DoxyCodeLine{00075\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{original\_dir}}.IsEmpty());}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_1_1posix_a1ddc8a4fc6bb21da372307485591a212}{posix::ChDir}}(\mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}});}
+\DoxyCodeLine{00078\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{cwd}}\ =\ FilePath::GetCurrentDir();}
+\DoxyCodeLine{00079\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_1_1posix_a1ddc8a4fc6bb21da372307485591a212}{posix::ChDir}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{original\_dir}}.c\_str());}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#if\ GTEST\_OS\_WINDOWS\ ||\ GTEST\_OS\_OS2}}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \ \ \textcolor{comment}{//\ Skips\ the\ "{}:"{}.}}
+\DoxyCodeLine{00084\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{cwd\_without\_drive}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{strchr}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{cwd}}.c\_str(),\ \textcolor{charliteral}{':'});}
+\DoxyCodeLine{00085\ \ \ \mbox{\hyperlink{gtest_8h_ae9244bfbda562e8b798789b001993fa5}{ASSERT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{cwd\_without\_drive}}\ !=\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{NULL}});}
+\DoxyCodeLine{00086\ \ \ \mbox{\hyperlink{gtest_8h_ad20f7b94ac5081e16f0005b94e95f0c6}{EXPECT\_STREQ}}(\mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{cwd\_without\_drive}}\ +\ 1);}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{cwd}}.string());}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00093\ \}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ GTEST\_OS\_WINDOWS\_MOBILE}}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsEmptyTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ReturnsTrueForEmptyPath}})\ \{}
+\DoxyCodeLine{00098\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsEmpty}}());}
+\DoxyCodeLine{00099\ \}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsEmptyTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ReturnsFalseForNonEmptyPath}})\ \{}
+\DoxyCodeLine{00102\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}a"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsEmpty}}());}
+\DoxyCodeLine{00103\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}."{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsEmpty}}());}
+\DoxyCodeLine{00104\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}a/b"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsEmpty}}());}
+\DoxyCodeLine{00105\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}a\(\backslash\)\(\backslash\)b\(\backslash\)\(\backslash\)"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsEmpty}}());}
+\DoxyCodeLine{00106\ \}}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \textcolor{comment}{//\ RemoveDirectoryName\ "{}"{}\ -\/>\ "{}"{}}}
+\DoxyCodeLine{00109\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WhenEmptyName}})\ \{}
+\DoxyCodeLine{00110\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryName}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00111\ \}}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00113\ \textcolor{comment}{//\ RemoveDirectoryName\ "{}afile"{}\ -\/>\ "{}afile"{}}}
+\DoxyCodeLine{00114\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ButNoDirectory}})\ \{}
+\DoxyCodeLine{00115\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}afile"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}afile"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryName}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00116\ \}}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \textcolor{comment}{//\ RemoveDirectoryName\ "{}/afile"{}\ -\/>\ "{}afile"{}}}
+\DoxyCodeLine{00119\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RootFileShouldGiveFileName}})\ \{}
+\DoxyCodeLine{00120\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}afile"{}},}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}afile"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryName}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00122\ \}}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \textcolor{comment}{//\ RemoveDirectoryName\ "{}adir/"{}\ -\/>\ "{}"{}}}
+\DoxyCodeLine{00125\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WhereThereIsNoFileName}})\ \{}
+\DoxyCodeLine{00126\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}"{}},}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}adir"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryName}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00128\ \}}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \textcolor{comment}{//\ RemoveDirectoryName\ "{}adir/afile"{}\ -\/>\ "{}afile"{}}}
+\DoxyCodeLine{00131\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ShouldGiveFileName}})\ \{}
+\DoxyCodeLine{00132\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}afile"{}},}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}adir"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}afile"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryName}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00135\ \}}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \textcolor{comment}{//\ RemoveDirectoryName\ "{}adir/subdir/afile"{}\ -\/>\ "{}afile"{}}}
+\DoxyCodeLine{00138\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ShouldAlsoGiveFileName}})\ \{}
+\DoxyCodeLine{00139\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}afile"{}},}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}adir"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}subdir"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}afile"{}})}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ .\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryName}}()}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ .\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00143\ \}}
+\DoxyCodeLine{00144\ }
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\#if\ GTEST\_HAS\_ALT\_PATH\_SEP\_}}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \textcolor{comment}{//\ Tests\ that\ RemoveDirectoryName()\ works\ with\ the\ alternate\ separator}}
+\DoxyCodeLine{00148\ \textcolor{comment}{//\ on\ Windows.}}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00150\ \textcolor{comment}{//\ RemoveDirectoryName("{}/afile"{})\ -\/>\ "{}afile"{}}}
+\DoxyCodeLine{00151\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RootFileShouldGiveFileNameForAlternateSeparator}})\ \{}
+\DoxyCodeLine{00152\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}afile"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}/afile"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryName}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00153\ \}}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \textcolor{comment}{//\ RemoveDirectoryName("{}adir/"{})\ -\/>\ "{}"{}}}
+\DoxyCodeLine{00156\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WhereThereIsNoFileNameForAlternateSeparator}})\ \{}
+\DoxyCodeLine{00157\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}adir/"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryName}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00158\ \}}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00160\ \textcolor{comment}{//\ RemoveDirectoryName("{}adir/afile"{})\ -\/>\ "{}afile"{}}}
+\DoxyCodeLine{00161\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ShouldGiveFileNameForAlternateSeparator}})\ \{}
+\DoxyCodeLine{00162\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}afile"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}adir/afile"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryName}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00163\ \}}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00165\ \textcolor{comment}{//\ RemoveDirectoryName("{}adir/subdir/afile"{})\ -\/>\ "{}afile"{}}}
+\DoxyCodeLine{00166\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ShouldAlsoGiveFileNameForAlternateSeparator}})\ \{}
+\DoxyCodeLine{00167\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}afile"{}},}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}adir/subdir/afile"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveDirectoryName}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00169\ \}}
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00171\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \textcolor{comment}{//\ RemoveFileName\ "{}"{}\ -\/>\ "{}./"{}}}
+\DoxyCodeLine{00174\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveFileNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{EmptyName}})\ \{}
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#if\ GTEST\_OS\_WINDOWS\_MOBILE}}
+\DoxyCodeLine{00176\ \ \ \textcolor{comment}{//\ On\ Windows\ CE,\ we\ use\ the\ root\ as\ the\ current\ directory.}}
+\DoxyCodeLine{00177\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveFileName}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00179\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}."{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveFileName}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00181\ \}}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00183\ \textcolor{comment}{//\ RemoveFileName\ "{}adir/"{}\ -\/>\ "{}adir/"{}}}
+\DoxyCodeLine{00184\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveFileNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ButNoFile}})\ \{}
+\DoxyCodeLine{00185\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}adir"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}adir"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveFileName}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00187\ \}}
+\DoxyCodeLine{00188\ }
+\DoxyCodeLine{00189\ \textcolor{comment}{//\ RemoveFileName\ "{}adir/afile"{}\ -\/>\ "{}adir/"{}}}
+\DoxyCodeLine{00190\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveFileNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GivesDirName}})\ \{}
+\DoxyCodeLine{00191\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}adir"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}adir"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}afile"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveFileName}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00193\ \}}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00195\ \textcolor{comment}{//\ RemoveFileName\ "{}adir/subdir/afile"{}\ -\/>\ "{}adir/subdir/"{}}}
+\DoxyCodeLine{00196\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveFileNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GivesDirAndSubDirName}})\ \{}
+\DoxyCodeLine{00197\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}adir"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}subdir"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}adir"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}subdir"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}afile"{}})}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ .\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveFileName}}()}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ .\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00201\ \}}
+\DoxyCodeLine{00202\ }
+\DoxyCodeLine{00203\ \textcolor{comment}{//\ RemoveFileName\ "{}/afile"{}\ -\/>\ "{}/"{}}}
+\DoxyCodeLine{00204\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveFileNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GivesRootDir}})\ \{}
+\DoxyCodeLine{00205\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}afile"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveFileName}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00207\ \}}
+\DoxyCodeLine{00208\ }
+\DoxyCodeLine{00209\ \textcolor{preprocessor}{\#if\ GTEST\_HAS\_ALT\_PATH\_SEP\_}}
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00211\ \textcolor{comment}{//\ Tests\ that\ RemoveFileName()\ works\ with\ the\ alternate\ separator\ on}}
+\DoxyCodeLine{00212\ \textcolor{comment}{//\ Windows.}}
+\DoxyCodeLine{00213\ }
+\DoxyCodeLine{00214\ \textcolor{comment}{//\ RemoveFileName("{}adir/"{})\ -\/>\ "{}adir/"{}}}
+\DoxyCodeLine{00215\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveFileNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ButNoFileForAlternateSeparator}})\ \{}
+\DoxyCodeLine{00216\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}adir"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}adir/"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveFileName}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00218\ \}}
+\DoxyCodeLine{00219\ }
+\DoxyCodeLine{00220\ \textcolor{comment}{//\ RemoveFileName("{}adir/afile"{})\ -\/>\ "{}adir/"{}}}
+\DoxyCodeLine{00221\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveFileNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GivesDirNameForAlternateSeparator}})\ \{}
+\DoxyCodeLine{00222\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}adir"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}adir/afile"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveFileName}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00224\ \}}
+\DoxyCodeLine{00225\ }
+\DoxyCodeLine{00226\ \textcolor{comment}{//\ RemoveFileName("{}adir/subdir/afile"{})\ -\/>\ "{}adir/subdir/"{}}}
+\DoxyCodeLine{00227\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveFileNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GivesDirAndSubDirNameForAlternateSeparator}})\ \{}
+\DoxyCodeLine{00228\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}adir"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}subdir"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}adir/subdir/afile"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveFileName}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00230\ \}}
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00232\ \textcolor{comment}{//\ RemoveFileName("{}/afile"{})\ -\/>\ "{}\(\backslash\)"{}}}
+\DoxyCodeLine{00233\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveFileNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GivesRootDirForAlternateSeparator}})\ \{}
+\DoxyCodeLine{00234\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}/afile"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveFileName}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00235\ \}}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00239\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{MakeFileNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GenerateWhenNumberIsZero}})\ \{}
+\DoxyCodeLine{00240\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}\ =}
+\DoxyCodeLine{00241\ \ \ \ \ \ \ FilePath::MakeFileName(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}bar"{}}),\ 0,\ \textcolor{stringliteral}{"{}xml"{}});}
+\DoxyCodeLine{00242\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar.xml"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}.string());}
+\DoxyCodeLine{00243\ \}}
+\DoxyCodeLine{00244\ }
+\DoxyCodeLine{00245\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{MakeFileNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GenerateFileNameNumberGtZero}})\ \{}
+\DoxyCodeLine{00246\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}\ =}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ FilePath::MakeFileName(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}bar"{}}),\ 12,\ \textcolor{stringliteral}{"{}xml"{}});}
+\DoxyCodeLine{00248\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar\_12.xml"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}.string());}
+\DoxyCodeLine{00249\ \}}
+\DoxyCodeLine{00250\ }
+\DoxyCodeLine{00251\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{MakeFileNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GenerateFileNameWithSlashNumberIsZero}})\ \{}
+\DoxyCodeLine{00252\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}\ =\ FilePath::MakeFileName(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}),}
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}bar"{}}),\ 0,\ \textcolor{stringliteral}{"{}xml"{}});}
+\DoxyCodeLine{00254\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar.xml"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}.string());}
+\DoxyCodeLine{00255\ \}}
+\DoxyCodeLine{00256\ }
+\DoxyCodeLine{00257\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{MakeFileNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GenerateFileNameWithSlashNumberGtZero}})\ \{}
+\DoxyCodeLine{00258\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}\ =\ FilePath::MakeFileName(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}),}
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}bar"{}}),\ 12,\ \textcolor{stringliteral}{"{}xml"{}});}
+\DoxyCodeLine{00260\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar\_12.xml"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}.string());}
+\DoxyCodeLine{00261\ \}}
+\DoxyCodeLine{00262\ }
+\DoxyCodeLine{00263\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{MakeFileNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GenerateWhenNumberIsZeroAndDirIsEmpty}})\ \{}
+\DoxyCodeLine{00264\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}\ =}
+\DoxyCodeLine{00265\ \ \ \ \ \ \ FilePath::MakeFileName(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}"{}}),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}bar"{}}),\ 0,\ \textcolor{stringliteral}{"{}xml"{}});}
+\DoxyCodeLine{00266\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}bar.xml"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}.string());}
+\DoxyCodeLine{00267\ \}}
+\DoxyCodeLine{00268\ }
+\DoxyCodeLine{00269\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{MakeFileNameTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GenerateWhenNumberIsNotZeroAndDirIsEmpty}})\ \{}
+\DoxyCodeLine{00270\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}\ =}
+\DoxyCodeLine{00271\ \ \ \ \ \ \ FilePath::MakeFileName(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}"{}}),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}bar"{}}),\ 14,\ \textcolor{stringliteral}{"{}xml"{}});}
+\DoxyCodeLine{00272\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}bar\_14.xml"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}.string());}
+\DoxyCodeLine{00273\ \}}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00275\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ConcatPathsTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WorksWhenDirDoesNotEndWithPathSep}})\ \{}
+\DoxyCodeLine{00276\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}\ =\ FilePath::ConcatPaths(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}bar.xml"{}}));}
+\DoxyCodeLine{00277\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar.xml"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}.string());}
+\DoxyCodeLine{00278\ \}}
+\DoxyCodeLine{00279\ }
+\DoxyCodeLine{00280\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ConcatPathsTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{WorksWhenPath1EndsWithPathSep}})\ \{}
+\DoxyCodeLine{00281\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}\ =\ FilePath::ConcatPaths(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}),}
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}bar.xml"{}}));}
+\DoxyCodeLine{00283\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar.xml"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}.string());}
+\DoxyCodeLine{00284\ \}}
+\DoxyCodeLine{00285\ }
+\DoxyCodeLine{00286\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ConcatPathsTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Path1BeingEmpty}})\ \{}
+\DoxyCodeLine{00287\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}\ =\ FilePath::ConcatPaths(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}"{}}),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}bar.xml"{}}));}
+\DoxyCodeLine{00288\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}bar.xml"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}.string());}
+\DoxyCodeLine{00289\ \}}
+\DoxyCodeLine{00290\ }
+\DoxyCodeLine{00291\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ConcatPathsTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Path2BeingEmpty}})\ \{}
+\DoxyCodeLine{00292\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}\ =\ FilePath::ConcatPaths(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}"{}}));}
+\DoxyCodeLine{00293\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}.string());}
+\DoxyCodeLine{00294\ \}}
+\DoxyCodeLine{00295\ }
+\DoxyCodeLine{00296\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ConcatPathsTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{BothPathBeingEmpty}})\ \{}
+\DoxyCodeLine{00297\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}\ =\ FilePath::ConcatPaths(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}"{}}),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}"{}}));}
+\DoxyCodeLine{00298\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}.string());}
+\DoxyCodeLine{00299\ \}}
+\DoxyCodeLine{00300\ }
+\DoxyCodeLine{00301\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ConcatPathsTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Path1ContainsPathSep}})\ \{}
+\DoxyCodeLine{00302\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}\ =\ FilePath::ConcatPaths(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}}),}
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foobar.xml"{}}));}
+\DoxyCodeLine{00304\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}foobar.xml"{}},}
+\DoxyCodeLine{00305\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}.string());}
+\DoxyCodeLine{00306\ \}}
+\DoxyCodeLine{00307\ }
+\DoxyCodeLine{00308\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ConcatPathsTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Path2ContainsPathSep}})\ \{}
+\DoxyCodeLine{00309\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}\ =}
+\DoxyCodeLine{00310\ \ \ \ \ \ \ FilePath::ConcatPaths(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}),}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}bar"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar.xml"{}}));}
+\DoxyCodeLine{00312\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar.xml"{}},}
+\DoxyCodeLine{00313\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}.string());}
+\DoxyCodeLine{00314\ \}}
+\DoxyCodeLine{00315\ }
+\DoxyCodeLine{00316\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ConcatPathsTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Path2EndsWithPathSep}})\ \{}
+\DoxyCodeLine{00317\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}\ =}
+\DoxyCodeLine{00318\ \ \ \ \ \ \ FilePath::ConcatPaths(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}bar"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}));}
+\DoxyCodeLine{00319\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{actual}}.string());}
+\DoxyCodeLine{00320\ \}}
+\DoxyCodeLine{00321\ }
+\DoxyCodeLine{00322\ \textcolor{comment}{//\ RemoveTrailingPathSeparator\ "{}"{}\ -\/>\ "{}"{}}}
+\DoxyCodeLine{00323\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveTrailingPathSeparatorTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{EmptyString}})\ \{}
+\DoxyCodeLine{00324\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveTrailingPathSeparator}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00325\ \}}
+\DoxyCodeLine{00326\ }
+\DoxyCodeLine{00327\ \textcolor{comment}{//\ RemoveTrailingPathSeparator\ "{}foo"{}\ -\/>\ "{}foo"{}}}
+\DoxyCodeLine{00328\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveTrailingPathSeparatorTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FileNoSlashString}})\ \{}
+\DoxyCodeLine{00329\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveTrailingPathSeparator}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00330\ \}}
+\DoxyCodeLine{00331\ }
+\DoxyCodeLine{00332\ \textcolor{comment}{//\ RemoveTrailingPathSeparator\ "{}foo/"{}\ -\/>\ "{}foo"{}}}
+\DoxyCodeLine{00333\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveTrailingPathSeparatorTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ShouldRemoveTrailingSeparator}})\ \{}
+\DoxyCodeLine{00334\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(}
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}foo"{}},}
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveTrailingPathSeparator}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00337\ \textcolor{preprocessor}{\#if\ GTEST\_HAS\_ALT\_PATH\_SEP\_}}
+\DoxyCodeLine{00338\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo/"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveTrailingPathSeparator}}().\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00339\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00340\ \}}
+\DoxyCodeLine{00341\ }
+\DoxyCodeLine{00342\ \textcolor{comment}{//\ RemoveTrailingPathSeparator\ "{}foo/bar/"{}\ -\/>\ "{}foo/bar/"{}}}
+\DoxyCodeLine{00343\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveTrailingPathSeparatorTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ShouldRemoveLastSeparator}})\ \{}
+\DoxyCodeLine{00344\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}},}
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}})}
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ .\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveTrailingPathSeparator}}()}
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ .\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00348\ \}}
+\DoxyCodeLine{00349\ }
+\DoxyCodeLine{00350\ \textcolor{comment}{//\ RemoveTrailingPathSeparator\ "{}foo/bar"{}\ -\/>\ "{}foo/bar"{}}}
+\DoxyCodeLine{00351\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveTrailingPathSeparatorTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ShouldReturnUnmodified}})\ \{}
+\DoxyCodeLine{00352\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}})}
+\DoxyCodeLine{00353\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ .\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveTrailingPathSeparator}}()}
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ .\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00355\ \}}
+\DoxyCodeLine{00356\ }
+\DoxyCodeLine{00357\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DirectoryTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RootDirectoryExists}})\ \{}
+\DoxyCodeLine{00358\ \textcolor{preprocessor}{\#if\ GTEST\_OS\_WINDOWS\ \ \ \ \ \ \ \ \ \ \ \ \ \ }\textcolor{comment}{//\ We\ are\ on\ Windows.}}
+\DoxyCodeLine{00359\ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{current\_drive}}[\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_MAX\_PATH}}];\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00360\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{current\_drive}}[0]\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{char}\textcolor{keyword}{>}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_getdrive}}()\ +\ \textcolor{charliteral}{'A'}\ -\/\ 1);}
+\DoxyCodeLine{00361\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{current\_drive}}[1]\ =\ \textcolor{charliteral}{':'};}
+\DoxyCodeLine{00362\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{current\_drive}}[2]\ =\ \textcolor{charliteral}{'\(\backslash\)\(\backslash\)'};}
+\DoxyCodeLine{00363\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{current\_drive}}[3]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00364\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{current\_drive}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DirectoryExists}}());}
+\DoxyCodeLine{00365\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00366\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}/"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DirectoryExists}}());}
+\DoxyCodeLine{00367\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ GTEST\_OS\_WINDOWS}}
+\DoxyCodeLine{00368\ \}}
+\DoxyCodeLine{00369\ }
+\DoxyCodeLine{00370\ \textcolor{preprocessor}{\#if\ GTEST\_OS\_WINDOWS}}
+\DoxyCodeLine{00371\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DirectoryTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RootOfWrongDriveDoesNotExists}})\ \{}
+\DoxyCodeLine{00372\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{saved\_drive\_}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_getdrive}}();}
+\DoxyCodeLine{00373\ \ \ \textcolor{comment}{//\ Find\ a\ drive\ that\ doesn't\ exist.\ Start\ with\ 'Z'\ to\ avoid\ common\ ones.}}
+\DoxyCodeLine{00374\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{char}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{drive}}\ =\ \textcolor{charliteral}{'Z'};\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{drive}}\ >=\ \textcolor{charliteral}{'A'};\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{drive}}-\/-\/)}
+\DoxyCodeLine{00375\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_chdrive}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{drive}}\ -\/\ \textcolor{charliteral}{'A'}\ +\ 1)\ ==\ -\/1)\ \{}
+\DoxyCodeLine{00376\ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{non\_drive}}[\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_MAX\_PATH}}];\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00377\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{non\_drive}}[0]\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{drive}};}
+\DoxyCodeLine{00378\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{non\_drive}}[1]\ =\ \textcolor{charliteral}{':'};}
+\DoxyCodeLine{00379\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{non\_drive}}[2]\ =\ \textcolor{charliteral}{'\(\backslash\)\(\backslash\)'};}
+\DoxyCodeLine{00380\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{non\_drive}}[3]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00381\ \ \ \ \ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{non\_drive}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DirectoryExists}}());}
+\DoxyCodeLine{00382\ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00383\ \ \ \ \ \}}
+\DoxyCodeLine{00384\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\_chdrive}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{saved\_drive\_}});}
+\DoxyCodeLine{00385\ \}}
+\DoxyCodeLine{00386\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ GTEST\_OS\_WINDOWS}}
+\DoxyCodeLine{00387\ }
+\DoxyCodeLine{00388\ \textcolor{preprocessor}{\#if\ !GTEST\_OS\_WINDOWS\_MOBILE}}
+\DoxyCodeLine{00389\ \textcolor{comment}{//\ Windows\ CE\ \_does\_\ consider\ an\ empty\ directory\ to\ exist.}}
+\DoxyCodeLine{00390\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DirectoryTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{EmptyPathDirectoryDoesNotExist}})\ \{}
+\DoxyCodeLine{00391\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DirectoryExists}}());}
+\DoxyCodeLine{00392\ \}}
+\DoxyCodeLine{00393\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ !GTEST\_OS\_WINDOWS\_MOBILE}}
+\DoxyCodeLine{00394\ }
+\DoxyCodeLine{00395\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DirectoryTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{CurrentDirectoryExists}})\ \{}
+\DoxyCodeLine{00396\ \textcolor{preprocessor}{\#if\ GTEST\_OS\_WINDOWS\ \ }\textcolor{comment}{//\ We\ are\ on\ Windows.}}
+\DoxyCodeLine{00397\ \textcolor{preprocessor}{\#ifndef\ \_WIN32\_CE\ \ \ \ \ }\textcolor{comment}{//\ Windows\ CE\ doesn't\ have\ a\ current\ directory.}}
+\DoxyCodeLine{00398\ }
+\DoxyCodeLine{00399\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}."{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DirectoryExists}}());}
+\DoxyCodeLine{00400\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}.\(\backslash\)\(\backslash\)"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DirectoryExists}}());}
+\DoxyCodeLine{00401\ }
+\DoxyCodeLine{00402\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ \_WIN32\_CE}}
+\DoxyCodeLine{00403\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00404\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}."{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DirectoryExists}}());}
+\DoxyCodeLine{00405\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}./"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DirectoryExists}}());}
+\DoxyCodeLine{00406\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ GTEST\_OS\_WINDOWS}}
+\DoxyCodeLine{00407\ \}}
+\DoxyCodeLine{00408\ }
+\DoxyCodeLine{00409\ \textcolor{comment}{//\ "{}foo/bar"{}\ ==\ foo//bar"{}\ ==\ "{}foo///bar"{}}}
+\DoxyCodeLine{00410\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{NormalizeTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{MultipleConsecutiveSeparatorsInMidstring}})\ \{}
+\DoxyCodeLine{00411\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}},}
+\DoxyCodeLine{00412\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}}).\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00413\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}},}
+\DoxyCodeLine{00414\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}}).\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00415\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(}
+\DoxyCodeLine{00416\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}},}
+\DoxyCodeLine{00417\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}})}
+\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ \ \ .\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00419\ \}}
+\DoxyCodeLine{00420\ }
+\DoxyCodeLine{00421\ \textcolor{comment}{//\ "{}/bar"{}\ ==\ //bar"{}\ ==\ "{}///bar"{}}}
+\DoxyCodeLine{00422\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{NormalizeTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{MultipleConsecutiveSeparatorsAtStringStart}})\ \{}
+\DoxyCodeLine{00423\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}}).\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00424\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}},}
+\DoxyCodeLine{00425\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}}).\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00426\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(}
+\DoxyCodeLine{00427\ \ \ \ \ \ \ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}},}
+\DoxyCodeLine{00428\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}}).\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00429\ \}}
+\DoxyCodeLine{00430\ }
+\DoxyCodeLine{00431\ \textcolor{comment}{//\ "{}foo/"{}\ ==\ foo//"{}\ ==\ "{}foo///"{}}}
+\DoxyCodeLine{00432\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{NormalizeTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{MultipleConsecutiveSeparatorsAtStringEnd}})\ \{}
+\DoxyCodeLine{00433\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}).\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00434\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},}
+\DoxyCodeLine{00435\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}).\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00436\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(}
+\DoxyCodeLine{00437\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},}
+\DoxyCodeLine{00438\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}).\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00439\ \}}
+\DoxyCodeLine{00440\ }
+\DoxyCodeLine{00441\ \textcolor{preprocessor}{\#if\ GTEST\_HAS\_ALT\_PATH\_SEP\_}}
+\DoxyCodeLine{00442\ }
+\DoxyCodeLine{00443\ \textcolor{comment}{//\ Tests\ that\ separators\ at\ the\ end\ of\ the\ string\ are\ normalized}}
+\DoxyCodeLine{00444\ \textcolor{comment}{//\ regardless\ of\ their\ combination\ (e.g.\ "{}foo\(\backslash\)"{}\ =="{}foo/\(\backslash\)"{}\ ==}}
+\DoxyCodeLine{00445\ \textcolor{comment}{//\ "{}foo\(\backslash\)\(\backslash\)/"{}).}}
+\DoxyCodeLine{00446\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{NormalizeTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{MixAlternateSeparatorAtStringEnd}})\ \{}
+\DoxyCodeLine{00447\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo/"{}}).\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00448\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},}
+\DoxyCodeLine{00449\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}/"{}}).\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00450\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}foo//"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}).\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00451\ \}}
+\DoxyCodeLine{00452\ }
+\DoxyCodeLine{00453\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00454\ }
+\DoxyCodeLine{00455\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{AssignmentOperatorTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DefaultAssignedToNonDefault}})\ \{}
+\DoxyCodeLine{00456\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{default\_path}};}
+\DoxyCodeLine{00457\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{non\_default\_path}}(\textcolor{stringliteral}{"{}path"{}});}
+\DoxyCodeLine{00458\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{non\_default\_path}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{default\_path}};}
+\DoxyCodeLine{00459\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{non\_default\_path}}.string());}
+\DoxyCodeLine{00460\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{default\_path}}.string());\ \ \textcolor{comment}{//\ RHS\ var\ is\ unchanged.}}
+\DoxyCodeLine{00461\ \}}
+\DoxyCodeLine{00462\ }
+\DoxyCodeLine{00463\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{AssignmentOperatorTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{NonDefaultAssignedToDefault}})\ \{}
+\DoxyCodeLine{00464\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{non\_default\_path}}(\textcolor{stringliteral}{"{}path"{}});}
+\DoxyCodeLine{00465\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{default\_path}};}
+\DoxyCodeLine{00466\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{default\_path}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{non\_default\_path}};}
+\DoxyCodeLine{00467\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}path"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{default\_path}}.string());}
+\DoxyCodeLine{00468\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}path"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{non\_default\_path}}.string());\ \ \textcolor{comment}{//\ RHS\ var\ is\ unchanged.}}
+\DoxyCodeLine{00469\ \}}
+\DoxyCodeLine{00470\ }
+\DoxyCodeLine{00471\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{AssignmentOperatorTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ConstAssignedToNonConst}})\ \{}
+\DoxyCodeLine{00472\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const\_default\_path}}(\textcolor{stringliteral}{"{}const\_path"{}});}
+\DoxyCodeLine{00473\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{non\_default\_path}}(\textcolor{stringliteral}{"{}path"{}});}
+\DoxyCodeLine{00474\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{non\_default\_path}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const\_default\_path}};}
+\DoxyCodeLine{00475\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}const\_path"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{non\_default\_path}}.string());}
+\DoxyCodeLine{00476\ \}}
+\DoxyCodeLine{00477\ }
+\DoxyCodeLine{00478\ \textcolor{keyword}{class\ }DirectoryCreationTest\ :\ \textcolor{keyword}{public}\ Test\ \{}
+\DoxyCodeLine{00479\ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00480\ \ \ \textcolor{keywordtype}{void}\ SetUp()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00481\ \ \ \ \ \mbox{\hyperlink{googletest-filepath-test_8cc_aed9839d60eafc7d5afbf14281a31caea}{testdata\_path\_}}.Set(}
+\DoxyCodeLine{00482\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\mbox{\hyperlink{namespacetesting_aae1bbe7c3cc99bf56263d51d3982a52e}{TempDir}}()\ +\ \mbox{\hyperlink{namespacetesting_1_1internal_a7a2bbf069f75bc99873976ad6fc356ad}{GetCurrentExecutableName}}().\textcolor{keywordtype}{string}()\ +}
+\DoxyCodeLine{00483\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\_directory\_creation"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}test"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}));}
+\DoxyCodeLine{00484\ \ \ \ \ \mbox{\hyperlink{googletest-filepath-test_8cc_ab25205b360de0f1648175ccbc1cc4365}{testdata\_file\_}}.Set(\mbox{\hyperlink{googletest-filepath-test_8cc_aed9839d60eafc7d5afbf14281a31caea}{testdata\_path\_}}.RemoveTrailingPathSeparator());}
+\DoxyCodeLine{00485\ }
+\DoxyCodeLine{00486\ \ \ \ \ \mbox{\hyperlink{googletest-filepath-test_8cc_adcfc0d513af262b152f09de5a6094636}{unique\_file0\_}}.Set(}
+\DoxyCodeLine{00487\ \ \ \ \ \ \ \ \ FilePath::MakeFileName(testdata\_path\_,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}unique"{}}),\ 0,\ \textcolor{stringliteral}{"{}txt"{}}));}
+\DoxyCodeLine{00488\ \ \ \ \ \mbox{\hyperlink{googletest-filepath-test_8cc_a2a86ee575545592eb81059360eda7379}{unique\_file1\_}}.Set(}
+\DoxyCodeLine{00489\ \ \ \ \ \ \ \ \ FilePath::MakeFileName(testdata\_path\_,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}unique"{}}),\ 1,\ \textcolor{stringliteral}{"{}txt"{}}));}
+\DoxyCodeLine{00490\ }
+\DoxyCodeLine{00491\ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{remove}}(\mbox{\hyperlink{googletest-filepath-test_8cc_ab25205b360de0f1648175ccbc1cc4365}{testdata\_file\_}}.c\_str());}
+\DoxyCodeLine{00492\ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{remove}}(\mbox{\hyperlink{googletest-filepath-test_8cc_adcfc0d513af262b152f09de5a6094636}{unique\_file0\_}}.c\_str());}
+\DoxyCodeLine{00493\ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{remove}}(\mbox{\hyperlink{googletest-filepath-test_8cc_a2a86ee575545592eb81059360eda7379}{unique\_file1\_}}.c\_str());}
+\DoxyCodeLine{00494\ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_1_1posix_acbad5d4ea5b73fd1765f5f760642932a}{posix::RmDir}}(\mbox{\hyperlink{googletest-filepath-test_8cc_aed9839d60eafc7d5afbf14281a31caea}{testdata\_path\_}}.c\_str());}
+\DoxyCodeLine{00495\ \ \ \}}
+\DoxyCodeLine{00496\ }
+\DoxyCodeLine{00497\ \ \ \textcolor{keywordtype}{void}\ TearDown()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00498\ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{remove}}(\mbox{\hyperlink{googletest-filepath-test_8cc_ab25205b360de0f1648175ccbc1cc4365}{testdata\_file\_}}.c\_str());}
+\DoxyCodeLine{00499\ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{remove}}(\mbox{\hyperlink{googletest-filepath-test_8cc_adcfc0d513af262b152f09de5a6094636}{unique\_file0\_}}.c\_str());}
+\DoxyCodeLine{00500\ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{remove}}(\mbox{\hyperlink{googletest-filepath-test_8cc_a2a86ee575545592eb81059360eda7379}{unique\_file1\_}}.c\_str());}
+\DoxyCodeLine{00501\ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_1_1posix_acbad5d4ea5b73fd1765f5f760642932a}{posix::RmDir}}(\mbox{\hyperlink{googletest-filepath-test_8cc_aed9839d60eafc7d5afbf14281a31caea}{testdata\_path\_}}.c\_str());}
+\DoxyCodeLine{00502\ \ \ \}}
+\DoxyCodeLine{00503\ }
+\DoxyCodeLine{00504\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{CreateTextFile}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{filename}})\ \{}
+\DoxyCodeLine{00505\ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FILE}}*\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{f}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_1_1posix_affa05d06d3e3b1ce975935cb0eac4fa7}{posix::FOpen}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{filename}},\ \textcolor{stringliteral}{"{}w"{}});}
+\DoxyCodeLine{00506\ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{fprintf}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{f}},\ \textcolor{stringliteral}{"{}text\(\backslash\)n"{}});}
+\DoxyCodeLine{00507\ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{fclose}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{f}});}
+\DoxyCodeLine{00508\ \ \ \}}
+\DoxyCodeLine{00509\ }
+\DoxyCodeLine{00510\ \ \ \textcolor{comment}{//\ Strings\ representing\ a\ directory\ and\ a\ file,\ with\ identical\ paths}}
+\DoxyCodeLine{00511\ \ \ \textcolor{comment}{//\ except\ for\ the\ trailing\ separator\ character\ that\ distinquishes}}
+\DoxyCodeLine{00512\ \ \ \textcolor{comment}{//\ a\ directory\ named\ 'test'\ from\ a\ file\ named\ 'test'.\ Example\ names:}}
+\DoxyCodeLine{00513\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{googletest-filepath-test_8cc_aed9839d60eafc7d5afbf14281a31caea}{testdata\_path\_}};\ \ \textcolor{comment}{//\ "{}/tmp/directory\_creation/test/"{}}}
+\DoxyCodeLine{00514\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{googletest-filepath-test_8cc_ab25205b360de0f1648175ccbc1cc4365}{testdata\_file\_}};\ \ \textcolor{comment}{//\ "{}/tmp/directory\_creation/test"{}}}
+\DoxyCodeLine{00515\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{googletest-filepath-test_8cc_adcfc0d513af262b152f09de5a6094636}{unique\_file0\_}};\ \ \ \textcolor{comment}{//\ "{}/tmp/directory\_creation/test/unique.txt"{}}}
+\DoxyCodeLine{00516\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{googletest-filepath-test_8cc_a2a86ee575545592eb81059360eda7379}{unique\_file1\_}};\ \ \ \textcolor{comment}{//\ "{}/tmp/directory\_creation/test/unique\_1.txt"{}}}
+\DoxyCodeLine{00517\ \};}
+\DoxyCodeLine{00518\ }
+\DoxyCodeLine{00519\ \mbox{\hyperlink{gtest_8h_a0ee66d464d1a06c20c1929cae09d8758}{TEST\_F}}(DirectoryCreationTest,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{CreateDirectoriesRecursively}})\ \{}
+\DoxyCodeLine{00520\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{googletest-filepath-test_8cc_aed9839d60eafc7d5afbf14281a31caea}{testdata\_path\_}}.DirectoryExists())\ <<\ \mbox{\hyperlink{googletest-filepath-test_8cc_aed9839d60eafc7d5afbf14281a31caea}{testdata\_path\_}}.string();}
+\DoxyCodeLine{00521\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{googletest-filepath-test_8cc_aed9839d60eafc7d5afbf14281a31caea}{testdata\_path\_}}.CreateDirectoriesRecursively());}
+\DoxyCodeLine{00522\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{googletest-filepath-test_8cc_aed9839d60eafc7d5afbf14281a31caea}{testdata\_path\_}}.DirectoryExists());}
+\DoxyCodeLine{00523\ \}}
+\DoxyCodeLine{00524\ }
+\DoxyCodeLine{00525\ \mbox{\hyperlink{gtest_8h_a0ee66d464d1a06c20c1929cae09d8758}{TEST\_F}}(DirectoryCreationTest,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{CreateDirectoriesForAlreadyExistingPath}})\ \{}
+\DoxyCodeLine{00526\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{googletest-filepath-test_8cc_aed9839d60eafc7d5afbf14281a31caea}{testdata\_path\_}}.DirectoryExists())\ <<\ \mbox{\hyperlink{googletest-filepath-test_8cc_aed9839d60eafc7d5afbf14281a31caea}{testdata\_path\_}}.string();}
+\DoxyCodeLine{00527\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{googletest-filepath-test_8cc_aed9839d60eafc7d5afbf14281a31caea}{testdata\_path\_}}.CreateDirectoriesRecursively());}
+\DoxyCodeLine{00528\ \ \ \textcolor{comment}{//\ Call\ 'create'\ again...\ should\ still\ succeed.}}
+\DoxyCodeLine{00529\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{googletest-filepath-test_8cc_aed9839d60eafc7d5afbf14281a31caea}{testdata\_path\_}}.CreateDirectoriesRecursively());}
+\DoxyCodeLine{00530\ \}}
+\DoxyCodeLine{00531\ }
+\DoxyCodeLine{00532\ \mbox{\hyperlink{gtest_8h_a0ee66d464d1a06c20c1929cae09d8758}{TEST\_F}}(DirectoryCreationTest,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{CreateDirectoriesAndUniqueFilename}})\ \{}
+\DoxyCodeLine{00533\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{file\_path}}(FilePath::GenerateUniqueFileName(}
+\DoxyCodeLine{00534\ \ \ \ \ \ \ \mbox{\hyperlink{googletest-filepath-test_8cc_aed9839d60eafc7d5afbf14281a31caea}{testdata\_path\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}unique"{}}),\ \textcolor{stringliteral}{"{}txt"{}}));}
+\DoxyCodeLine{00535\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{googletest-filepath-test_8cc_adcfc0d513af262b152f09de5a6094636}{unique\_file0\_}}.string(),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{file\_path}}.string());}
+\DoxyCodeLine{00536\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{file\_path}}.FileOrDirectoryExists());\ \ \textcolor{comment}{//\ file\ not\ there}}
+\DoxyCodeLine{00537\ }
+\DoxyCodeLine{00538\ \ \ \mbox{\hyperlink{googletest-filepath-test_8cc_aed9839d60eafc7d5afbf14281a31caea}{testdata\_path\_}}.CreateDirectoriesRecursively();}
+\DoxyCodeLine{00539\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{file\_path}}.FileOrDirectoryExists());\ \ \textcolor{comment}{//\ file\ still\ not\ there}}
+\DoxyCodeLine{00540\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{CreateTextFile}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{file\_path}}.c\_str());}
+\DoxyCodeLine{00541\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{file\_path}}.FileOrDirectoryExists());}
+\DoxyCodeLine{00542\ }
+\DoxyCodeLine{00543\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{file\_path2}}(FilePath::GenerateUniqueFileName(}
+\DoxyCodeLine{00544\ \ \ \ \ \ \ \mbox{\hyperlink{googletest-filepath-test_8cc_aed9839d60eafc7d5afbf14281a31caea}{testdata\_path\_}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}unique"{}}),\ \textcolor{stringliteral}{"{}txt"{}}));}
+\DoxyCodeLine{00545\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\mbox{\hyperlink{googletest-filepath-test_8cc_a2a86ee575545592eb81059360eda7379}{unique\_file1\_}}.string(),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{file\_path2}}.string());}
+\DoxyCodeLine{00546\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{file\_path2}}.FileOrDirectoryExists());\ \ \textcolor{comment}{//\ file\ not\ there}}
+\DoxyCodeLine{00547\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{CreateTextFile}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{file\_path2}}.c\_str());}
+\DoxyCodeLine{00548\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{file\_path2}}.FileOrDirectoryExists());}
+\DoxyCodeLine{00549\ \}}
+\DoxyCodeLine{00550\ }
+\DoxyCodeLine{00551\ \mbox{\hyperlink{gtest_8h_a0ee66d464d1a06c20c1929cae09d8758}{TEST\_F}}(DirectoryCreationTest,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{CreateDirectoriesFail}})\ \{}
+\DoxyCodeLine{00552\ \ \ \textcolor{comment}{//\ force\ a\ failure\ by\ putting\ a\ file\ where\ we\ will\ try\ to\ create\ a\ directory.}}
+\DoxyCodeLine{00553\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{CreateTextFile}}(\mbox{\hyperlink{googletest-filepath-test_8cc_ab25205b360de0f1648175ccbc1cc4365}{testdata\_file\_}}.c\_str());}
+\DoxyCodeLine{00554\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{googletest-filepath-test_8cc_ab25205b360de0f1648175ccbc1cc4365}{testdata\_file\_}}.FileOrDirectoryExists());}
+\DoxyCodeLine{00555\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{googletest-filepath-test_8cc_ab25205b360de0f1648175ccbc1cc4365}{testdata\_file\_}}.DirectoryExists());}
+\DoxyCodeLine{00556\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{googletest-filepath-test_8cc_ab25205b360de0f1648175ccbc1cc4365}{testdata\_file\_}}.CreateDirectoriesRecursively());}
+\DoxyCodeLine{00557\ \}}
+\DoxyCodeLine{00558\ }
+\DoxyCodeLine{00559\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{NoDirectoryCreationTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{CreateNoDirectoriesForDefaultXmlFile}})\ \{}
+\DoxyCodeLine{00560\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_detail\_xml}}(\textcolor{stringliteral}{"{}test\_detail.xml"{}});}
+\DoxyCodeLine{00561\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_detail\_xml}}.CreateDirectoriesRecursively());}
+\DoxyCodeLine{00562\ \}}
+\DoxyCodeLine{00563\ }
+\DoxyCodeLine{00564\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePathTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{DefaultConstructor}})\ \{}
+\DoxyCodeLine{00565\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{fp}};}
+\DoxyCodeLine{00566\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{fp}}.string());}
+\DoxyCodeLine{00567\ \}}
+\DoxyCodeLine{00568\ }
+\DoxyCodeLine{00569\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePathTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{CharAndCopyConstructors}})\ \{}
+\DoxyCodeLine{00570\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{fp}}(\textcolor{stringliteral}{"{}spicy"{}});}
+\DoxyCodeLine{00571\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}spicy"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{fp}}.string());}
+\DoxyCodeLine{00572\ }
+\DoxyCodeLine{00573\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{fp\_copy}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{fp}});}
+\DoxyCodeLine{00574\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}spicy"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{fp\_copy}}.string());}
+\DoxyCodeLine{00575\ \}}
+\DoxyCodeLine{00576\ }
+\DoxyCodeLine{00577\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePathTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{StringConstructor}})\ \{}
+\DoxyCodeLine{00578\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{fp}}(std::string(\textcolor{stringliteral}{"{}cider"{}}));}
+\DoxyCodeLine{00579\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}cider"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{fp}}.string());}
+\DoxyCodeLine{00580\ \}}
+\DoxyCodeLine{00581\ }
+\DoxyCodeLine{00582\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePathTest}},\ Set)\ \{}
+\DoxyCodeLine{00583\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{apple}}(\textcolor{stringliteral}{"{}apple"{}});}
+\DoxyCodeLine{00584\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{mac}}(\textcolor{stringliteral}{"{}mac"{}});}
+\DoxyCodeLine{00585\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{mac}}.Set(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{apple}});\ \ \textcolor{comment}{//\ Implement\ Set()\ since\ overloading\ operator=\ is\ forbidden.}}
+\DoxyCodeLine{00586\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}apple"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{mac}}.string());}
+\DoxyCodeLine{00587\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}apple"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{apple}}.string());}
+\DoxyCodeLine{00588\ \}}
+\DoxyCodeLine{00589\ }
+\DoxyCodeLine{00590\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePathTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ToString}})\ \{}
+\DoxyCodeLine{00591\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}\ file(\textcolor{stringliteral}{"{}drink"{}});}
+\DoxyCodeLine{00592\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}drink"{}},\ file.string());}
+\DoxyCodeLine{00593\ \}}
+\DoxyCodeLine{00594\ }
+\DoxyCodeLine{00595\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePathTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveExtension}})\ \{}
+\DoxyCodeLine{00596\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}app"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}app.cc"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveExtension}}(\textcolor{stringliteral}{"{}cc"{}}).\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00597\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}app"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}app.exe"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveExtension}}(\textcolor{stringliteral}{"{}exe"{}}).\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00598\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}APP"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}APP.EXE"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveExtension}}(\textcolor{stringliteral}{"{}exe"{}}).\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00599\ \}}
+\DoxyCodeLine{00600\ }
+\DoxyCodeLine{00601\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePathTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveExtensionWhenThereIsNoExtension}})\ \{}
+\DoxyCodeLine{00602\ \ \ \mbox{\hyperlink{gtest_8h_a4159019abda84f5366acdb7604ff220a}{EXPECT\_EQ}}(\textcolor{stringliteral}{"{}app"{}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}app"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{RemoveExtension}}(\textcolor{stringliteral}{"{}exe"{}}).\textcolor{keywordtype}{string}());}
+\DoxyCodeLine{00603\ \}}
+\DoxyCodeLine{00604\ }
+\DoxyCodeLine{00605\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePathTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsDirectory}})\ \{}
+\DoxyCodeLine{00606\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}cola"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsDirectory}}());}
+\DoxyCodeLine{00607\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}koala"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsDirectory}}());}
+\DoxyCodeLine{00608\ \textcolor{preprocessor}{\#if\ GTEST\_HAS\_ALT\_PATH\_SEP\_}}
+\DoxyCodeLine{00609\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}koala/"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsDirectory}}());}
+\DoxyCodeLine{00610\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00611\ \}}
+\DoxyCodeLine{00612\ }
+\DoxyCodeLine{00613\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePathTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsAbsolutePath}})\ \{}
+\DoxyCodeLine{00614\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}is"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}relative"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsAbsolutePath}}());}
+\DoxyCodeLine{00615\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsAbsolutePath}}());}
+\DoxyCodeLine{00616\ \textcolor{preprocessor}{\#if\ GTEST\_OS\_WINDOWS}}
+\DoxyCodeLine{00617\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(}
+\DoxyCodeLine{00618\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}c:\(\backslash\)\(\backslash\)"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}is\_not"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}relative"{}})}
+\DoxyCodeLine{00619\ \ \ \ \ \ \ \ \ \ \ .\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsAbsolutePath}}());}
+\DoxyCodeLine{00620\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}c:foo"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}bar"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsAbsolutePath}}());}
+\DoxyCodeLine{00621\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(}
+\DoxyCodeLine{00622\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}c:/"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}is\_not"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}relative"{}})}
+\DoxyCodeLine{00623\ \ \ \ \ \ \ \ \ \ \ .\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsAbsolutePath}}());}
+\DoxyCodeLine{00624\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00625\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}is\_not"{}}\ \mbox{\hyperlink{gtest-port_8h_afbb636e91bdd50267dbef11a50490b29}{GTEST\_PATH\_SEP\_}}\ \textcolor{stringliteral}{"{}relative"{}})}
+\DoxyCodeLine{00626\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ .\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsAbsolutePath}}());}
+\DoxyCodeLine{00627\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ GTEST\_OS\_WINDOWS}}
+\DoxyCodeLine{00628\ \}}
+\DoxyCodeLine{00629\ }
+\DoxyCodeLine{00630\ \mbox{\hyperlink{gtest_8h_ab5540a6d621853916be8240ff51819cf}{TEST}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePathTest}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsRootDirectory}})\ \{}
+\DoxyCodeLine{00631\ \textcolor{preprocessor}{\#if\ GTEST\_OS\_WINDOWS}}
+\DoxyCodeLine{00632\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}a:\(\backslash\)\(\backslash\)"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsRootDirectory}}());}
+\DoxyCodeLine{00633\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}Z:/"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsRootDirectory}}());}
+\DoxyCodeLine{00634\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}e://"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsRootDirectory}}());}
+\DoxyCodeLine{00635\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsRootDirectory}}());}
+\DoxyCodeLine{00636\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}b:"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsRootDirectory}}());}
+\DoxyCodeLine{00637\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}b:a"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsRootDirectory}}());}
+\DoxyCodeLine{00638\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}8:/"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsRootDirectory}}());}
+\DoxyCodeLine{00639\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}c|/"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsRootDirectory}}());}
+\DoxyCodeLine{00640\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00641\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}/"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsRootDirectory}}());}
+\DoxyCodeLine{00642\ \ \ \mbox{\hyperlink{gtest_8h_ac33e7cdfb5d44a7a0f0ab552eb5c3c6a}{EXPECT\_TRUE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}//"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsRootDirectory}}());}
+\DoxyCodeLine{00643\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsRootDirectory}}());}
+\DoxyCodeLine{00644\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}\(\backslash\)\(\backslash\)"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsRootDirectory}}());}
+\DoxyCodeLine{00645\ \ \ \mbox{\hyperlink{gtest_8h_aeb6c7ae89f440c90c1a1815951c836da}{EXPECT\_FALSE}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{FilePath}}(\textcolor{stringliteral}{"{}/x"{}}).\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IsRootDirectory}}());}
+\DoxyCodeLine{00646\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00647\ \}}
+\DoxyCodeLine{00648\ }
+\DoxyCodeLine{00649\ \}\ \ \textcolor{comment}{//\ namespace}}
+\DoxyCodeLine{00650\ \}\ \ \textcolor{comment}{//\ namespace\ internal}}
+\DoxyCodeLine{00651\ \}\ \ \textcolor{comment}{//\ namespace\ testing}}
+
+\end{DoxyCode}

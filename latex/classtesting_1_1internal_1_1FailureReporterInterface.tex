@@ -1,0 +1,94 @@
+\doxysection{testing\+::internal\+::Failure\+Reporter\+Interface Class Reference}
+\hypertarget{classtesting_1_1internal_1_1FailureReporterInterface}{}\label{classtesting_1_1internal_1_1FailureReporterInterface}\index{testing::internal::FailureReporterInterface@{testing::internal::FailureReporterInterface}}
+
+
+{\ttfamily \#include $<$gmock-\/internal-\/utils.\+h$>$}
+
+
+
+Inheritance diagram for testing\+::internal\+::Failure\+Reporter\+Interface\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=235pt]{classtesting_1_1internal_1_1FailureReporterInterface__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for testing\+::internal\+::Failure\+Reporter\+Interface\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=235pt]{classtesting_1_1internal_1_1FailureReporterInterface__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface_aba34db997df0aefbfdc9d199d7d2ab5e}{Failure\+Type}} \{ \mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface_aba34db997df0aefbfdc9d199d7d2ab5ea3b78f131b8ed15245f44e48ba297838d}{k\+Nonfatal}}
+, \mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface_aba34db997df0aefbfdc9d199d7d2ab5ea39560d6222d07508d8ef9f0ea6b030dd}{k\+Fatal}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{virtual}} \mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface_a860ca547b5b8c801b9b41b2f7ecb9a8f}{\texorpdfstring{$\sim$}{\string~}\+Failure\+Reporter\+Interface}} ()
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{virtual}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface_a0c43ec1946cb4ab51279c96ce1ad941d}{Report\+Failure}} (\mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface_aba34db997df0aefbfdc9d199d7d2ab5e}{Failure\+Type}} type, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}file, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}} line, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&message)=0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Enumeration Documentation}
+\Hypertarget{classtesting_1_1internal_1_1FailureReporterInterface_aba34db997df0aefbfdc9d199d7d2ab5e}\label{classtesting_1_1internal_1_1FailureReporterInterface_aba34db997df0aefbfdc9d199d7d2ab5e} 
+\index{testing::internal::FailureReporterInterface@{testing::internal::FailureReporterInterface}!FailureType@{FailureType}}
+\index{FailureType@{FailureType}!testing::internal::FailureReporterInterface@{testing::internal::FailureReporterInterface}}
+\doxysubsubsection{\texorpdfstring{FailureType}{FailureType}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{enum}} \mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface_aba34db997df0aefbfdc9d199d7d2ab5e}{testing\+::internal\+::\+Failure\+Reporter\+Interface\+::\+Failure\+Type}}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{kNonfatal@{kNonfatal}!testing::internal::FailureReporterInterface@{testing::internal::FailureReporterInterface}}\index{testing::internal::FailureReporterInterface@{testing::internal::FailureReporterInterface}!kNonfatal@{kNonfatal}}}\Hypertarget{classtesting_1_1internal_1_1FailureReporterInterface_aba34db997df0aefbfdc9d199d7d2ab5ea3b78f131b8ed15245f44e48ba297838d}\label{classtesting_1_1internal_1_1FailureReporterInterface_aba34db997df0aefbfdc9d199d7d2ab5ea3b78f131b8ed15245f44e48ba297838d} 
+k\+Nonfatal&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{kFatal@{kFatal}!testing::internal::FailureReporterInterface@{testing::internal::FailureReporterInterface}}\index{testing::internal::FailureReporterInterface@{testing::internal::FailureReporterInterface}!kFatal@{kFatal}}}\Hypertarget{classtesting_1_1internal_1_1FailureReporterInterface_aba34db997df0aefbfdc9d199d7d2ab5ea39560d6222d07508d8ef9f0ea6b030dd}\label{classtesting_1_1internal_1_1FailureReporterInterface_aba34db997df0aefbfdc9d199d7d2ab5ea39560d6222d07508d8ef9f0ea6b030dd} 
+k\+Fatal&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classtesting_1_1internal_1_1FailureReporterInterface_a860ca547b5b8c801b9b41b2f7ecb9a8f}\label{classtesting_1_1internal_1_1FailureReporterInterface_a860ca547b5b8c801b9b41b2f7ecb9a8f} 
+\index{testing::internal::FailureReporterInterface@{testing::internal::FailureReporterInterface}!````~FailureReporterInterface@{\texorpdfstring{$\sim$}{\string~}FailureReporterInterface}}
+\index{````~FailureReporterInterface@{\texorpdfstring{$\sim$}{\string~}FailureReporterInterface}!testing::internal::FailureReporterInterface@{testing::internal::FailureReporterInterface}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}FailureReporterInterface()}{\string~FailureReporterInterface()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{virtual}} testing\+::internal\+::\+Failure\+Reporter\+Interface\+::\texorpdfstring{$\sim$}{\string~}\+Failure\+Reporter\+Interface (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classtesting_1_1internal_1_1FailureReporterInterface_a0c43ec1946cb4ab51279c96ce1ad941d}\label{classtesting_1_1internal_1_1FailureReporterInterface_a0c43ec1946cb4ab51279c96ce1ad941d} 
+\index{testing::internal::FailureReporterInterface@{testing::internal::FailureReporterInterface}!ReportFailure@{ReportFailure}}
+\index{ReportFailure@{ReportFailure}!testing::internal::FailureReporterInterface@{testing::internal::FailureReporterInterface}}
+\doxysubsubsection{\texorpdfstring{ReportFailure()}{ReportFailure()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{virtual}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} testing\+::internal\+::\+Failure\+Reporter\+Interface\+::\+Report\+Failure (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classtesting_1_1internal_1_1FailureReporterInterface_aba34db997df0aefbfdc9d199d7d2ab5e}{Failure\+Type}}}]{type,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{char}} \texorpdfstring{$\ast$}{*}}]{file,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}}}]{line,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} std\+::string \&}]{message }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implemented in \mbox{\hyperlink{classtesting_1_1internal_1_1GoogleTestFailureReporter_aff7bfa8521e770d718172c99c807ec39}{testing\+::internal\+::\+Google\+Test\+Failure\+Reporter}}.
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classtesting_1_1internal_1_1FailureReporterInterface_a0c43ec1946cb4ab51279c96ce1ad941d_icgraph}
+\end{center}
+\end{figure}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/googletest/googlemock/include/gmock/internal/\mbox{\hyperlink{gmock-internal-utils_8h}{gmock-\/internal-\/utils.\+h}}\end{DoxyCompactItemize}

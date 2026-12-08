@@ -1,0 +1,33 @@
+\doxysection{SQLite\+Cpp\+Export.\+h}
+\hypertarget{SQLiteCppExport_8h_source}{}\label{SQLiteCppExport_8h_source}\index{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/SQLiteCppExport.h@{build/\_deps/sqlitecpp-\/src/include/SQLiteCpp/SQLiteCppExport.h}}
+\mbox{\hyperlink{SQLiteCppExport_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00016\ \textcolor{comment}{*\ \#define\ SQLITECPP\_COMPILE\_DLL\ to\ compile\ a\ DLL\ under\ Windows}}
+\DoxyCodeLine{00017\ \textcolor{comment}{*\ \#define\ SQLITECPP\_EXPORT\ to\ export\ symbols\ when\ creating\ the\ DLL,\ otherwise\ it\ defaults\ to\ importing\ symbols}}
+\DoxyCodeLine{00018\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{comment}{/*\ Windows\ DLL\ export/import\ */}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#if\ defined(\_WIN32)\&\&\ !defined(\_\_GNUC\_\_)\ \&\&\ defined(SQLITECPP\_COMPILE\_DLL)}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\ \ \ \ \#if\ SQLITECPP\_DLL\_EXPORT}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \#define\ SQLITECPP\_API\ \_\_declspec(dllexport)}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\ \ \ \ \#else}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \#define\ SQLITECPP\_API\ \_\_declspec(dllimport)}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\ \ \ \ \#endif\ \ \ \ }}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#else\ \ \ \ }}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\ \ \ \ \#if\ \_\_GNUC\_\_\ >=\ 4}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \#define\ SQLITECPP\_API\ \_\_attribute\_\_\ ((visibility\ ("{}default"{})))}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\ \ \ \ \#else}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \#define\ SQLITECPP\_API}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\ \ \ \ \#endif}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#if\ defined(WIN32)\ \&\&\ defined(SQLITECPP\_COMPILE\_DLL)}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\ \ \ \ \#pragma\ warning(\ disable\ :\ 4251\ )}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\ \ \ \ \#pragma\ warning(\ disable\ :\ 4275\ )}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

@@ -1,0 +1,617 @@
+\doxysection{Parse Struct Reference}
+\hypertarget{structParse}{}\label{structParse}\index{Parse@{Parse}}
+
+
+Collaboration diagram for Parse\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structParse__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structsqlite3}{sqlite3}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_a44364e5e1197927f89864ec345bc5491}{db}}
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_a04146757986ff4654c7b321654896e81}{z\+Err\+Msg}}
+\item 
+\mbox{\hyperlink{structVdbe}{Vdbe}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_a81774053fd5063046f532c07e3daa98b}{p\+Vdbe}}
+\item 
+int \mbox{\hyperlink{structParse_a897c2ea40a1065d49a134f18ca251637}{rc}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structParse_a4c71fde634168abc1e3e32c70704b1ac}{col\+Names\+Set}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structParse_a13b660ed90fc83565aa542a10549ec9f}{check\+Schema}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structParse_a33d62687b6d368acf94e954490358819}{nested}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structParse_ae292001c732781b6b94d28ca303e1aa5}{n\+Temp\+Reg}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structParse_a027d06007eab8e01b8930357f321344b}{is\+Multi\+Write}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structParse_a1813c80797fcdba29e95813284619e57}{may\+Abort}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structParse_a53c500179a70ea59816dea3f6fa04b96}{has\+Compound}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structParse_ad9f3adb62af32e4fa5fe0c0d8621ae7b}{ok\+Const\+Factor}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structParse_a633c38a8e4512eb6415813636e2e97b4}{disable\+Lookaside}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structParse_a4c56b93c1ab5b6cd10a42131c5bacfa1}{prep\+Flags}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structParse_a5606445c6588be884f3395b4cdedcfcb}{within\+RJSubrtn}}
+\item 
+int \mbox{\hyperlink{structParse_ae32922d3d20171f4acc426714b497e6f}{n\+Range\+Reg}}
+\item 
+int \mbox{\hyperlink{structParse_a715f56a596d5172926c20dd7f91600b6}{i\+Range\+Reg}}
+\item 
+int \mbox{\hyperlink{structParse_ac7206f0c7e580ab32b7dfb20950bb1c9}{n\+Err}}
+\item 
+int \mbox{\hyperlink{structParse_a6b3a46e1f275962fa8808dddba20ba23}{n\+Tab}}
+\item 
+int \mbox{\hyperlink{structParse_aa66b48b0ababc17403615c899cddec9c}{n\+Mem}}
+\item 
+int \mbox{\hyperlink{structParse_af9d073fc2f41afbe5a2f1c580f2333c9}{sz\+Op\+Alloc}}
+\item 
+int \mbox{\hyperlink{structParse_a5858bb3d9d291446cb5c435aa0ce9dbc}{i\+Self\+Tab}}
+\item 
+int \mbox{\hyperlink{structParse_ab1a2fa5eb16fefcff4f61b19a1468f7d}{n\+Label}}
+\item 
+int \mbox{\hyperlink{structParse_ad8e8b4ed479e1ed891a99af550388ea6}{n\+Label\+Alloc}}
+\item 
+int \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_a67e861822e4cec97b0e45ec16fac3250}{a\+Label}}
+\item 
+\mbox{\hyperlink{structExprList}{Expr\+List}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_ab908ea67b6ac078ee3836fb8bf243002}{p\+Const\+Expr}}
+\item 
+\mbox{\hyperlink{structIndexedExpr}{Indexed\+Expr}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_a83427d0573ea6f5e3f1d865de75576e8}{p\+Idx\+Epr}}
+\item 
+\mbox{\hyperlink{structToken}{Token}} \mbox{\hyperlink{structParse_a40cbce90eedbd57143416c8bc28fec46}{constraint\+Name}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_aa9f65e0e36379aa834aac7932ba91bc3}{y\+Db\+Mask}} \mbox{\hyperlink{structParse_a4939b6d4fd3f48731b58b8a6f51417cd}{write\+Mask}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_aa9f65e0e36379aa834aac7932ba91bc3}{y\+Db\+Mask}} \mbox{\hyperlink{structParse_a7c0b37cf797fd157234cb2e306cba2e4}{cookie\+Mask}}
+\item 
+int \mbox{\hyperlink{structParse_a63f71c268a7a77cb0df5619dd8ebbacd}{reg\+Rowid}}
+\item 
+int \mbox{\hyperlink{structParse_afcf3d47e9424b79e6911cf366cb73bd4}{reg\+Root}}
+\item 
+int \mbox{\hyperlink{structParse_aab781bff62f93c0f9a7ca979a3b3a820}{n\+Max\+Arg}}
+\item 
+int \mbox{\hyperlink{structParse_ac1bec2d3dffc86e3b404e11c77724b6d}{n\+Select}}
+\item 
+int \mbox{\hyperlink{structParse_a8c61b1b13dcb394b190fa09f5c253928}{n\+Table\+Lock}}
+\item 
+\mbox{\hyperlink{structTableLock}{Table\+Lock}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_ae8e553d660dc69d285945d3db8f127c7}{a\+Table\+Lock}}
+\item 
+\mbox{\hyperlink{structAutoincInfo}{Autoinc\+Info}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_a23de0e2b2dc60ac5f5932c5b2cd34f10}{p\+Ainc}}
+\item 
+\mbox{\hyperlink{structParse}{Parse}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_a739df7b56510f22e64aba1ed203fec76}{p\+Toplevel}}
+\item 
+\mbox{\hyperlink{structTable}{Table}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_aad9b1145e39b240e842f9c2ad8e7e230}{p\+Trigger\+Tab}}
+\item 
+\mbox{\hyperlink{structTriggerPrg}{Trigger\+Prg}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_a0891dbd3b583594c5d07d7b061026ea4}{p\+Trigger\+Prg}}
+\item 
+\mbox{\hyperlink{structParseCleanup}{Parse\+Cleanup}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_a727eac3038a967608528a1d940a91ddb}{p\+Cleanup}}
+\item 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+union \{\\
+\>int \mbox{\hyperlink{structParse_a4ca16d26d451cd965dbb81906f9c6b0e}{addrCrTab}}\\
+\>\mbox{\hyperlink{structReturning}{Returning}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_a5d91a9770a1e8a2d8c1b82f57275395b}{pReturning}}\\
+\} \mbox{\hyperlink{structParse_ade5f4bae1619e9bf932f7c42a60641d7}{u1}}\\
+
+\end{tabbing}\item 
+\mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} \mbox{\hyperlink{structParse_ae85aa19104aeeab3cc7241bfd8b5d553}{n\+Query\+Loop}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} \mbox{\hyperlink{structParse_acda3334b932ac6541f45fa939053e942}{oldmask}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} \mbox{\hyperlink{structParse_a698d9e9d4938cc35a4ef9137a46f1840}{newmask}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} \mbox{\hyperlink{structParse_a0b24c53f0cf550e44735277367b57abd}{n\+Progress\+Steps}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structParse_addd3028173ab100a8802dfcc9b13ffb7}{e\+Trigger\+Op}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structParse_a8db4545a2c9a1574b13608ace37e637e}{b\+Returning}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structParse_a67083fd2286b7d5276831e84a1a16680}{e\+Orconf}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structParse_a5ea9b658f4cfacf4b35f18c51e144ef1}{disable\+Triggers}}
+\item 
+int \mbox{\hyperlink{structParse_ae2bd2e74d0caaab7a741d17b62f01ebc}{a\+Temp\+Reg}} \mbox{[}8\mbox{]}
+\item 
+\mbox{\hyperlink{structParse}{Parse}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_a517c78dfcbfaa84f0a3a45011c988854}{p\+Outer\+Parse}}
+\item 
+\mbox{\hyperlink{structToken}{Token}} \mbox{\hyperlink{structParse_afd929c54566cfc4d6f748fcc6b79b973}{s\+Name\+Token}}
+\item 
+\mbox{\hyperlink{structToken}{Token}} \mbox{\hyperlink{structParse_ad499020d1bf06f3c98c8d36e2ceb83fd}{s\+Last\+Token}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a8f09a8707e1c321e17c3625018c599ce}{yn\+Var}} \mbox{\hyperlink{structParse_ae529f84d792c36e3f474e2ff89f0b6e4}{n\+Var}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structParse_a2be71f432ab79d2db44f1fcbbce55488}{i\+Pk\+Sort\+Order}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structParse_a41f7ea55f0d6523295a5d958e25a2787}{explain}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} \mbox{\hyperlink{structParse_adffdbb46216bb0bf06d611212d16d717}{e\+Parse\+Mode}}
+\item 
+int \mbox{\hyperlink{structParse_a7db8fe1ce2f0ec6bda7dc729a0e6a6e3}{n\+Vtab\+Lock}}
+\item 
+int \mbox{\hyperlink{structParse_af4ec053d44a2a3bc8ae82b69a7327c3c}{n\+Height}}
+\item 
+int \mbox{\hyperlink{structParse_a24c2b30303fafcdd561cb4ecaa4b6dbd}{addr\+Explain}}
+\item 
+\mbox{\hyperlink{sqlite3_8c_a91118cced9c1c35f5b446709cca64157}{VList}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_a431655fd69a241f54bb096bf9ea65b81}{p\+VList}}
+\item 
+\mbox{\hyperlink{structVdbe}{Vdbe}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_a5e250f77353fb3df6660ff29ffa53790}{p\+Reprepare}}
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_a14f58728b3ae2a297272510ae4bd9a89}{z\+Tail}}
+\item 
+\mbox{\hyperlink{structTable}{Table}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_a4788769c077dc86ffa3ee1e40ed6b4a1}{p\+New\+Table}}
+\item 
+\mbox{\hyperlink{structIndex}{Index}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_adbc2b0a704e2a27dae3ee54542916a70}{p\+New\+Index}}
+\item 
+\mbox{\hyperlink{structTrigger}{Trigger}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_a92ea8f2ac3190dd7c8360e0334ae78b3}{p\+New\+Trigger}}
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_a12c6e2fb69848bcc57169d44993c351f}{z\+Auth\+Context}}
+\item 
+\mbox{\hyperlink{structToken}{Token}} \mbox{\hyperlink{structParse_aa3fe38b31dd1cd0fbea4de0e77891642}{s\+Arg}}
+\item 
+\mbox{\hyperlink{structTable}{Table}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_acdfd318c0f04ec640d6affc85ef8a009}{ap\+Vtab\+Lock}}
+\item 
+\mbox{\hyperlink{structWith}{With}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_a7a812b036ddcc4b838b956328e1ff03e}{p\+With}}
+\item 
+\mbox{\hyperlink{structRenameToken}{Rename\+Token}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structParse_a9e84b7014b4e62bc2db78c6530c2df60}{p\+Rename}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structParse_a4ca16d26d451cd965dbb81906f9c6b0e}\label{structParse_a4ca16d26d451cd965dbb81906f9c6b0e} 
+\index{Parse@{Parse}!addrCrTab@{addrCrTab}}
+\index{addrCrTab@{addrCrTab}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{addrCrTab}{addrCrTab}}
+{\footnotesize\ttfamily int Parse\+::addr\+Cr\+Tab}
+
+\Hypertarget{structParse_a24c2b30303fafcdd561cb4ecaa4b6dbd}\label{structParse_a24c2b30303fafcdd561cb4ecaa4b6dbd} 
+\index{Parse@{Parse}!addrExplain@{addrExplain}}
+\index{addrExplain@{addrExplain}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{addrExplain}{addrExplain}}
+{\footnotesize\ttfamily int Parse\+::addr\+Explain}
+
+\Hypertarget{structParse_a67e861822e4cec97b0e45ec16fac3250}\label{structParse_a67e861822e4cec97b0e45ec16fac3250} 
+\index{Parse@{Parse}!aLabel@{aLabel}}
+\index{aLabel@{aLabel}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{aLabel}{aLabel}}
+{\footnotesize\ttfamily int\texorpdfstring{$\ast$}{*} Parse\+::a\+Label}
+
+\Hypertarget{structParse_acdfd318c0f04ec640d6affc85ef8a009}\label{structParse_acdfd318c0f04ec640d6affc85ef8a009} 
+\index{Parse@{Parse}!apVtabLock@{apVtabLock}}
+\index{apVtabLock@{apVtabLock}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{apVtabLock}{apVtabLock}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structTable}{Table}}\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} Parse\+::ap\+Vtab\+Lock}
+
+\Hypertarget{structParse_ae8e553d660dc69d285945d3db8f127c7}\label{structParse_ae8e553d660dc69d285945d3db8f127c7} 
+\index{Parse@{Parse}!aTableLock@{aTableLock}}
+\index{aTableLock@{aTableLock}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{aTableLock}{aTableLock}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structTableLock}{Table\+Lock}}\texorpdfstring{$\ast$}{*} Parse\+::a\+Table\+Lock}
+
+\Hypertarget{structParse_ae2bd2e74d0caaab7a741d17b62f01ebc}\label{structParse_ae2bd2e74d0caaab7a741d17b62f01ebc} 
+\index{Parse@{Parse}!aTempReg@{aTempReg}}
+\index{aTempReg@{aTempReg}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{aTempReg}{aTempReg}}
+{\footnotesize\ttfamily int Parse\+::a\+Temp\+Reg\mbox{[}8\mbox{]}}
+
+\Hypertarget{structParse_a8db4545a2c9a1574b13608ace37e637e}\label{structParse_a8db4545a2c9a1574b13608ace37e637e} 
+\index{Parse@{Parse}!bReturning@{bReturning}}
+\index{bReturning@{bReturning}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{bReturning}{bReturning}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Parse\+::b\+Returning}
+
+\Hypertarget{structParse_a13b660ed90fc83565aa542a10549ec9f}\label{structParse_a13b660ed90fc83565aa542a10549ec9f} 
+\index{Parse@{Parse}!checkSchema@{checkSchema}}
+\index{checkSchema@{checkSchema}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{checkSchema}{checkSchema}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Parse\+::check\+Schema}
+
+\Hypertarget{structParse_a4c71fde634168abc1e3e32c70704b1ac}\label{structParse_a4c71fde634168abc1e3e32c70704b1ac} 
+\index{Parse@{Parse}!colNamesSet@{colNamesSet}}
+\index{colNamesSet@{colNamesSet}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{colNamesSet}{colNamesSet}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Parse\+::col\+Names\+Set}
+
+\Hypertarget{structParse_a40cbce90eedbd57143416c8bc28fec46}\label{structParse_a40cbce90eedbd57143416c8bc28fec46} 
+\index{Parse@{Parse}!constraintName@{constraintName}}
+\index{constraintName@{constraintName}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{constraintName}{constraintName}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structToken}{Token}} Parse\+::constraint\+Name}
+
+\Hypertarget{structParse_a7c0b37cf797fd157234cb2e306cba2e4}\label{structParse_a7c0b37cf797fd157234cb2e306cba2e4} 
+\index{Parse@{Parse}!cookieMask@{cookieMask}}
+\index{cookieMask@{cookieMask}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{cookieMask}{cookieMask}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_aa9f65e0e36379aa834aac7932ba91bc3}{y\+Db\+Mask}} Parse\+::cookie\+Mask}
+
+\Hypertarget{structParse_a44364e5e1197927f89864ec345bc5491}\label{structParse_a44364e5e1197927f89864ec345bc5491} 
+\index{Parse@{Parse}!db@{db}}
+\index{db@{db}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{db}{db}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structsqlite3}{sqlite3}}\texorpdfstring{$\ast$}{*} Parse\+::db}
+
+\Hypertarget{structParse_a633c38a8e4512eb6415813636e2e97b4}\label{structParse_a633c38a8e4512eb6415813636e2e97b4} 
+\index{Parse@{Parse}!disableLookaside@{disableLookaside}}
+\index{disableLookaside@{disableLookaside}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{disableLookaside}{disableLookaside}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Parse\+::disable\+Lookaside}
+
+\Hypertarget{structParse_a5ea9b658f4cfacf4b35f18c51e144ef1}\label{structParse_a5ea9b658f4cfacf4b35f18c51e144ef1} 
+\index{Parse@{Parse}!disableTriggers@{disableTriggers}}
+\index{disableTriggers@{disableTriggers}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{disableTriggers}{disableTriggers}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Parse\+::disable\+Triggers}
+
+\Hypertarget{structParse_a67083fd2286b7d5276831e84a1a16680}\label{structParse_a67083fd2286b7d5276831e84a1a16680} 
+\index{Parse@{Parse}!eOrconf@{eOrconf}}
+\index{eOrconf@{eOrconf}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{eOrconf}{eOrconf}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Parse\+::e\+Orconf}
+
+\Hypertarget{structParse_adffdbb46216bb0bf06d611212d16d717}\label{structParse_adffdbb46216bb0bf06d611212d16d717} 
+\index{Parse@{Parse}!eParseMode@{eParseMode}}
+\index{eParseMode@{eParseMode}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{eParseMode}{eParseMode}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Parse\+::e\+Parse\+Mode}
+
+\Hypertarget{structParse_addd3028173ab100a8802dfcc9b13ffb7}\label{structParse_addd3028173ab100a8802dfcc9b13ffb7} 
+\index{Parse@{Parse}!eTriggerOp@{eTriggerOp}}
+\index{eTriggerOp@{eTriggerOp}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{eTriggerOp}{eTriggerOp}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Parse\+::e\+Trigger\+Op}
+
+\Hypertarget{structParse_a41f7ea55f0d6523295a5d958e25a2787}\label{structParse_a41f7ea55f0d6523295a5d958e25a2787} 
+\index{Parse@{Parse}!explain@{explain}}
+\index{explain@{explain}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{explain}{explain}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Parse\+::explain}
+
+\Hypertarget{structParse_a53c500179a70ea59816dea3f6fa04b96}\label{structParse_a53c500179a70ea59816dea3f6fa04b96} 
+\index{Parse@{Parse}!hasCompound@{hasCompound}}
+\index{hasCompound@{hasCompound}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{hasCompound}{hasCompound}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Parse\+::has\+Compound}
+
+\Hypertarget{structParse_a2be71f432ab79d2db44f1fcbbce55488}\label{structParse_a2be71f432ab79d2db44f1fcbbce55488} 
+\index{Parse@{Parse}!iPkSortOrder@{iPkSortOrder}}
+\index{iPkSortOrder@{iPkSortOrder}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{iPkSortOrder}{iPkSortOrder}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Parse\+::i\+Pk\+Sort\+Order}
+
+\Hypertarget{structParse_a715f56a596d5172926c20dd7f91600b6}\label{structParse_a715f56a596d5172926c20dd7f91600b6} 
+\index{Parse@{Parse}!iRangeReg@{iRangeReg}}
+\index{iRangeReg@{iRangeReg}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{iRangeReg}{iRangeReg}}
+{\footnotesize\ttfamily int Parse\+::i\+Range\+Reg}
+
+\Hypertarget{structParse_a5858bb3d9d291446cb5c435aa0ce9dbc}\label{structParse_a5858bb3d9d291446cb5c435aa0ce9dbc} 
+\index{Parse@{Parse}!iSelfTab@{iSelfTab}}
+\index{iSelfTab@{iSelfTab}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{iSelfTab}{iSelfTab}}
+{\footnotesize\ttfamily int Parse\+::i\+Self\+Tab}
+
+\Hypertarget{structParse_a027d06007eab8e01b8930357f321344b}\label{structParse_a027d06007eab8e01b8930357f321344b} 
+\index{Parse@{Parse}!isMultiWrite@{isMultiWrite}}
+\index{isMultiWrite@{isMultiWrite}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{isMultiWrite}{isMultiWrite}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Parse\+::is\+Multi\+Write}
+
+\Hypertarget{structParse_a1813c80797fcdba29e95813284619e57}\label{structParse_a1813c80797fcdba29e95813284619e57} 
+\index{Parse@{Parse}!mayAbort@{mayAbort}}
+\index{mayAbort@{mayAbort}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{mayAbort}{mayAbort}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Parse\+::may\+Abort}
+
+\Hypertarget{structParse_ac7206f0c7e580ab32b7dfb20950bb1c9}\label{structParse_ac7206f0c7e580ab32b7dfb20950bb1c9} 
+\index{Parse@{Parse}!nErr@{nErr}}
+\index{nErr@{nErr}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{nErr}{nErr}}
+{\footnotesize\ttfamily int Parse\+::n\+Err}
+
+\Hypertarget{structParse_a33d62687b6d368acf94e954490358819}\label{structParse_a33d62687b6d368acf94e954490358819} 
+\index{Parse@{Parse}!nested@{nested}}
+\index{nested@{nested}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{nested}{nested}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Parse\+::nested}
+
+\Hypertarget{structParse_a698d9e9d4938cc35a4ef9137a46f1840}\label{structParse_a698d9e9d4938cc35a4ef9137a46f1840} 
+\index{Parse@{Parse}!newmask@{newmask}}
+\index{newmask@{newmask}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{newmask}{newmask}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} Parse\+::newmask}
+
+\Hypertarget{structParse_af4ec053d44a2a3bc8ae82b69a7327c3c}\label{structParse_af4ec053d44a2a3bc8ae82b69a7327c3c} 
+\index{Parse@{Parse}!nHeight@{nHeight}}
+\index{nHeight@{nHeight}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{nHeight}{nHeight}}
+{\footnotesize\ttfamily int Parse\+::n\+Height}
+
+\Hypertarget{structParse_ab1a2fa5eb16fefcff4f61b19a1468f7d}\label{structParse_ab1a2fa5eb16fefcff4f61b19a1468f7d} 
+\index{Parse@{Parse}!nLabel@{nLabel}}
+\index{nLabel@{nLabel}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{nLabel}{nLabel}}
+{\footnotesize\ttfamily int Parse\+::n\+Label}
+
+\Hypertarget{structParse_ad8e8b4ed479e1ed891a99af550388ea6}\label{structParse_ad8e8b4ed479e1ed891a99af550388ea6} 
+\index{Parse@{Parse}!nLabelAlloc@{nLabelAlloc}}
+\index{nLabelAlloc@{nLabelAlloc}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{nLabelAlloc}{nLabelAlloc}}
+{\footnotesize\ttfamily int Parse\+::n\+Label\+Alloc}
+
+\Hypertarget{structParse_aab781bff62f93c0f9a7ca979a3b3a820}\label{structParse_aab781bff62f93c0f9a7ca979a3b3a820} 
+\index{Parse@{Parse}!nMaxArg@{nMaxArg}}
+\index{nMaxArg@{nMaxArg}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{nMaxArg}{nMaxArg}}
+{\footnotesize\ttfamily int Parse\+::n\+Max\+Arg}
+
+\Hypertarget{structParse_aa66b48b0ababc17403615c899cddec9c}\label{structParse_aa66b48b0ababc17403615c899cddec9c} 
+\index{Parse@{Parse}!nMem@{nMem}}
+\index{nMem@{nMem}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{nMem}{nMem}}
+{\footnotesize\ttfamily int Parse\+::n\+Mem}
+
+\Hypertarget{structParse_a0b24c53f0cf550e44735277367b57abd}\label{structParse_a0b24c53f0cf550e44735277367b57abd} 
+\index{Parse@{Parse}!nProgressSteps@{nProgressSteps}}
+\index{nProgressSteps@{nProgressSteps}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{nProgressSteps}{nProgressSteps}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} Parse\+::n\+Progress\+Steps}
+
+\Hypertarget{structParse_ae85aa19104aeeab3cc7241bfd8b5d553}\label{structParse_ae85aa19104aeeab3cc7241bfd8b5d553} 
+\index{Parse@{Parse}!nQueryLoop@{nQueryLoop}}
+\index{nQueryLoop@{nQueryLoop}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{nQueryLoop}{nQueryLoop}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} Parse\+::n\+Query\+Loop}
+
+\Hypertarget{structParse_ae32922d3d20171f4acc426714b497e6f}\label{structParse_ae32922d3d20171f4acc426714b497e6f} 
+\index{Parse@{Parse}!nRangeReg@{nRangeReg}}
+\index{nRangeReg@{nRangeReg}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{nRangeReg}{nRangeReg}}
+{\footnotesize\ttfamily int Parse\+::n\+Range\+Reg}
+
+\Hypertarget{structParse_ac1bec2d3dffc86e3b404e11c77724b6d}\label{structParse_ac1bec2d3dffc86e3b404e11c77724b6d} 
+\index{Parse@{Parse}!nSelect@{nSelect}}
+\index{nSelect@{nSelect}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{nSelect}{nSelect}}
+{\footnotesize\ttfamily int Parse\+::n\+Select}
+
+\Hypertarget{structParse_a6b3a46e1f275962fa8808dddba20ba23}\label{structParse_a6b3a46e1f275962fa8808dddba20ba23} 
+\index{Parse@{Parse}!nTab@{nTab}}
+\index{nTab@{nTab}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{nTab}{nTab}}
+{\footnotesize\ttfamily int Parse\+::n\+Tab}
+
+\Hypertarget{structParse_a8c61b1b13dcb394b190fa09f5c253928}\label{structParse_a8c61b1b13dcb394b190fa09f5c253928} 
+\index{Parse@{Parse}!nTableLock@{nTableLock}}
+\index{nTableLock@{nTableLock}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{nTableLock}{nTableLock}}
+{\footnotesize\ttfamily int Parse\+::n\+Table\+Lock}
+
+\Hypertarget{structParse_ae292001c732781b6b94d28ca303e1aa5}\label{structParse_ae292001c732781b6b94d28ca303e1aa5} 
+\index{Parse@{Parse}!nTempReg@{nTempReg}}
+\index{nTempReg@{nTempReg}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{nTempReg}{nTempReg}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Parse\+::n\+Temp\+Reg}
+
+\Hypertarget{structParse_ae529f84d792c36e3f474e2ff89f0b6e4}\label{structParse_ae529f84d792c36e3f474e2ff89f0b6e4} 
+\index{Parse@{Parse}!nVar@{nVar}}
+\index{nVar@{nVar}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{nVar}{nVar}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a8f09a8707e1c321e17c3625018c599ce}{yn\+Var}} Parse\+::n\+Var}
+
+\Hypertarget{structParse_a7db8fe1ce2f0ec6bda7dc729a0e6a6e3}\label{structParse_a7db8fe1ce2f0ec6bda7dc729a0e6a6e3} 
+\index{Parse@{Parse}!nVtabLock@{nVtabLock}}
+\index{nVtabLock@{nVtabLock}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{nVtabLock}{nVtabLock}}
+{\footnotesize\ttfamily int Parse\+::n\+Vtab\+Lock}
+
+\Hypertarget{structParse_ad9f3adb62af32e4fa5fe0c0d8621ae7b}\label{structParse_ad9f3adb62af32e4fa5fe0c0d8621ae7b} 
+\index{Parse@{Parse}!okConstFactor@{okConstFactor}}
+\index{okConstFactor@{okConstFactor}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{okConstFactor}{okConstFactor}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Parse\+::ok\+Const\+Factor}
+
+\Hypertarget{structParse_acda3334b932ac6541f45fa939053e942}\label{structParse_acda3334b932ac6541f45fa939053e942} 
+\index{Parse@{Parse}!oldmask@{oldmask}}
+\index{oldmask@{oldmask}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{oldmask}{oldmask}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a03ad5adfaeb9b7640dde78a0cc390319}{u32}} Parse\+::oldmask}
+
+\Hypertarget{structParse_a23de0e2b2dc60ac5f5932c5b2cd34f10}\label{structParse_a23de0e2b2dc60ac5f5932c5b2cd34f10} 
+\index{Parse@{Parse}!pAinc@{pAinc}}
+\index{pAinc@{pAinc}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{pAinc}{pAinc}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAutoincInfo}{Autoinc\+Info}}\texorpdfstring{$\ast$}{*} Parse\+::p\+Ainc}
+
+\Hypertarget{structParse_a727eac3038a967608528a1d940a91ddb}\label{structParse_a727eac3038a967608528a1d940a91ddb} 
+\index{Parse@{Parse}!pCleanup@{pCleanup}}
+\index{pCleanup@{pCleanup}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{pCleanup}{pCleanup}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structParseCleanup}{Parse\+Cleanup}}\texorpdfstring{$\ast$}{*} Parse\+::p\+Cleanup}
+
+\Hypertarget{structParse_ab908ea67b6ac078ee3836fb8bf243002}\label{structParse_ab908ea67b6ac078ee3836fb8bf243002} 
+\index{Parse@{Parse}!pConstExpr@{pConstExpr}}
+\index{pConstExpr@{pConstExpr}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{pConstExpr}{pConstExpr}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExprList}{Expr\+List}}\texorpdfstring{$\ast$}{*} Parse\+::p\+Const\+Expr}
+
+\Hypertarget{structParse_a83427d0573ea6f5e3f1d865de75576e8}\label{structParse_a83427d0573ea6f5e3f1d865de75576e8} 
+\index{Parse@{Parse}!pIdxEpr@{pIdxEpr}}
+\index{pIdxEpr@{pIdxEpr}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{pIdxEpr}{pIdxEpr}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structIndexedExpr}{Indexed\+Expr}}\texorpdfstring{$\ast$}{*} Parse\+::p\+Idx\+Epr}
+
+\Hypertarget{structParse_adbc2b0a704e2a27dae3ee54542916a70}\label{structParse_adbc2b0a704e2a27dae3ee54542916a70} 
+\index{Parse@{Parse}!pNewIndex@{pNewIndex}}
+\index{pNewIndex@{pNewIndex}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{pNewIndex}{pNewIndex}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structIndex}{Index}}\texorpdfstring{$\ast$}{*} Parse\+::p\+New\+Index}
+
+\Hypertarget{structParse_a4788769c077dc86ffa3ee1e40ed6b4a1}\label{structParse_a4788769c077dc86ffa3ee1e40ed6b4a1} 
+\index{Parse@{Parse}!pNewTable@{pNewTable}}
+\index{pNewTable@{pNewTable}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{pNewTable}{pNewTable}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structTable}{Table}}\texorpdfstring{$\ast$}{*} Parse\+::p\+New\+Table}
+
+\Hypertarget{structParse_a92ea8f2ac3190dd7c8360e0334ae78b3}\label{structParse_a92ea8f2ac3190dd7c8360e0334ae78b3} 
+\index{Parse@{Parse}!pNewTrigger@{pNewTrigger}}
+\index{pNewTrigger@{pNewTrigger}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{pNewTrigger}{pNewTrigger}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structTrigger}{Trigger}}\texorpdfstring{$\ast$}{*} Parse\+::p\+New\+Trigger}
+
+\Hypertarget{structParse_a517c78dfcbfaa84f0a3a45011c988854}\label{structParse_a517c78dfcbfaa84f0a3a45011c988854} 
+\index{Parse@{Parse}!pOuterParse@{pOuterParse}}
+\index{pOuterParse@{pOuterParse}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{pOuterParse}{pOuterParse}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structParse}{Parse}}\texorpdfstring{$\ast$}{*} Parse\+::p\+Outer\+Parse}
+
+\Hypertarget{structParse_a9e84b7014b4e62bc2db78c6530c2df60}\label{structParse_a9e84b7014b4e62bc2db78c6530c2df60} 
+\index{Parse@{Parse}!pRename@{pRename}}
+\index{pRename@{pRename}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{pRename}{pRename}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structRenameToken}{Rename\+Token}}\texorpdfstring{$\ast$}{*} Parse\+::p\+Rename}
+
+\Hypertarget{structParse_a4c56b93c1ab5b6cd10a42131c5bacfa1}\label{structParse_a4c56b93c1ab5b6cd10a42131c5bacfa1} 
+\index{Parse@{Parse}!prepFlags@{prepFlags}}
+\index{prepFlags@{prepFlags}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{prepFlags}{prepFlags}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Parse\+::prep\+Flags}
+
+\Hypertarget{structParse_a5e250f77353fb3df6660ff29ffa53790}\label{structParse_a5e250f77353fb3df6660ff29ffa53790} 
+\index{Parse@{Parse}!pReprepare@{pReprepare}}
+\index{pReprepare@{pReprepare}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{pReprepare}{pReprepare}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structVdbe}{Vdbe}}\texorpdfstring{$\ast$}{*} Parse\+::p\+Reprepare}
+
+\Hypertarget{structParse_a5d91a9770a1e8a2d8c1b82f57275395b}\label{structParse_a5d91a9770a1e8a2d8c1b82f57275395b} 
+\index{Parse@{Parse}!pReturning@{pReturning}}
+\index{pReturning@{pReturning}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{pReturning}{pReturning}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structReturning}{Returning}}\texorpdfstring{$\ast$}{*} Parse\+::p\+Returning}
+
+\Hypertarget{structParse_a739df7b56510f22e64aba1ed203fec76}\label{structParse_a739df7b56510f22e64aba1ed203fec76} 
+\index{Parse@{Parse}!pToplevel@{pToplevel}}
+\index{pToplevel@{pToplevel}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{pToplevel}{pToplevel}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structParse}{Parse}}\texorpdfstring{$\ast$}{*} Parse\+::p\+Toplevel}
+
+\Hypertarget{structParse_a0891dbd3b583594c5d07d7b061026ea4}\label{structParse_a0891dbd3b583594c5d07d7b061026ea4} 
+\index{Parse@{Parse}!pTriggerPrg@{pTriggerPrg}}
+\index{pTriggerPrg@{pTriggerPrg}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{pTriggerPrg}{pTriggerPrg}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structTriggerPrg}{Trigger\+Prg}}\texorpdfstring{$\ast$}{*} Parse\+::p\+Trigger\+Prg}
+
+\Hypertarget{structParse_aad9b1145e39b240e842f9c2ad8e7e230}\label{structParse_aad9b1145e39b240e842f9c2ad8e7e230} 
+\index{Parse@{Parse}!pTriggerTab@{pTriggerTab}}
+\index{pTriggerTab@{pTriggerTab}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{pTriggerTab}{pTriggerTab}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structTable}{Table}}\texorpdfstring{$\ast$}{*} Parse\+::p\+Trigger\+Tab}
+
+\Hypertarget{structParse_a81774053fd5063046f532c07e3daa98b}\label{structParse_a81774053fd5063046f532c07e3daa98b} 
+\index{Parse@{Parse}!pVdbe@{pVdbe}}
+\index{pVdbe@{pVdbe}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{pVdbe}{pVdbe}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structVdbe}{Vdbe}}\texorpdfstring{$\ast$}{*} Parse\+::p\+Vdbe}
+
+\Hypertarget{structParse_a431655fd69a241f54bb096bf9ea65b81}\label{structParse_a431655fd69a241f54bb096bf9ea65b81} 
+\index{Parse@{Parse}!pVList@{pVList}}
+\index{pVList@{pVList}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{pVList}{pVList}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a91118cced9c1c35f5b446709cca64157}{VList}}\texorpdfstring{$\ast$}{*} Parse\+::p\+VList}
+
+\Hypertarget{structParse_a7a812b036ddcc4b838b956328e1ff03e}\label{structParse_a7a812b036ddcc4b838b956328e1ff03e} 
+\index{Parse@{Parse}!pWith@{pWith}}
+\index{pWith@{pWith}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{pWith}{pWith}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structWith}{With}}\texorpdfstring{$\ast$}{*} Parse\+::p\+With}
+
+\Hypertarget{structParse_a897c2ea40a1065d49a134f18ca251637}\label{structParse_a897c2ea40a1065d49a134f18ca251637} 
+\index{Parse@{Parse}!rc@{rc}}
+\index{rc@{rc}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{rc}{rc}}
+{\footnotesize\ttfamily int Parse\+::rc}
+
+\Hypertarget{structParse_afcf3d47e9424b79e6911cf366cb73bd4}\label{structParse_afcf3d47e9424b79e6911cf366cb73bd4} 
+\index{Parse@{Parse}!regRoot@{regRoot}}
+\index{regRoot@{regRoot}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{regRoot}{regRoot}}
+{\footnotesize\ttfamily int Parse\+::reg\+Root}
+
+\Hypertarget{structParse_a63f71c268a7a77cb0df5619dd8ebbacd}\label{structParse_a63f71c268a7a77cb0df5619dd8ebbacd} 
+\index{Parse@{Parse}!regRowid@{regRowid}}
+\index{regRowid@{regRowid}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{regRowid}{regRowid}}
+{\footnotesize\ttfamily int Parse\+::reg\+Rowid}
+
+\Hypertarget{structParse_aa3fe38b31dd1cd0fbea4de0e77891642}\label{structParse_aa3fe38b31dd1cd0fbea4de0e77891642} 
+\index{Parse@{Parse}!sArg@{sArg}}
+\index{sArg@{sArg}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{sArg}{sArg}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structToken}{Token}} Parse\+::s\+Arg}
+
+\Hypertarget{structParse_ad499020d1bf06f3c98c8d36e2ceb83fd}\label{structParse_ad499020d1bf06f3c98c8d36e2ceb83fd} 
+\index{Parse@{Parse}!sLastToken@{sLastToken}}
+\index{sLastToken@{sLastToken}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{sLastToken}{sLastToken}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structToken}{Token}} Parse\+::s\+Last\+Token}
+
+\Hypertarget{structParse_afd929c54566cfc4d6f748fcc6b79b973}\label{structParse_afd929c54566cfc4d6f748fcc6b79b973} 
+\index{Parse@{Parse}!sNameToken@{sNameToken}}
+\index{sNameToken@{sNameToken}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{sNameToken}{sNameToken}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structToken}{Token}} Parse\+::s\+Name\+Token}
+
+\Hypertarget{structParse_af9d073fc2f41afbe5a2f1c580f2333c9}\label{structParse_af9d073fc2f41afbe5a2f1c580f2333c9} 
+\index{Parse@{Parse}!szOpAlloc@{szOpAlloc}}
+\index{szOpAlloc@{szOpAlloc}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{szOpAlloc}{szOpAlloc}}
+{\footnotesize\ttfamily int Parse\+::sz\+Op\+Alloc}
+
+\Hypertarget{structParse_ade5f4bae1619e9bf932f7c42a60641d7}\label{structParse_ade5f4bae1619e9bf932f7c42a60641d7} 
+\index{Parse@{Parse}!u1@{u1}}
+\index{u1@{u1}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{[union]}{[union]}}
+{\footnotesize\ttfamily union  \{ ... \}  Parse\+::u1}
+
+\Hypertarget{structParse_a5606445c6588be884f3395b4cdedcfcb}\label{structParse_a5606445c6588be884f3395b4cdedcfcb} 
+\index{Parse@{Parse}!withinRJSubrtn@{withinRJSubrtn}}
+\index{withinRJSubrtn@{withinRJSubrtn}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{withinRJSubrtn}{withinRJSubrtn}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_a74a0f6424ae628af25f23f0a35f6ead3}{u8}} Parse\+::within\+RJSubrtn}
+
+\Hypertarget{structParse_a4939b6d4fd3f48731b58b8a6f51417cd}\label{structParse_a4939b6d4fd3f48731b58b8a6f51417cd} 
+\index{Parse@{Parse}!writeMask@{writeMask}}
+\index{writeMask@{writeMask}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{writeMask}{writeMask}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sqlite3_8c_aa9f65e0e36379aa834aac7932ba91bc3}{y\+Db\+Mask}} Parse\+::write\+Mask}
+
+\Hypertarget{structParse_a12c6e2fb69848bcc57169d44993c351f}\label{structParse_a12c6e2fb69848bcc57169d44993c351f} 
+\index{Parse@{Parse}!zAuthContext@{zAuthContext}}
+\index{zAuthContext@{zAuthContext}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{zAuthContext}{zAuthContext}}
+{\footnotesize\ttfamily const char\texorpdfstring{$\ast$}{*} Parse\+::z\+Auth\+Context}
+
+\Hypertarget{structParse_a04146757986ff4654c7b321654896e81}\label{structParse_a04146757986ff4654c7b321654896e81} 
+\index{Parse@{Parse}!zErrMsg@{zErrMsg}}
+\index{zErrMsg@{zErrMsg}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{zErrMsg}{zErrMsg}}
+{\footnotesize\ttfamily char\texorpdfstring{$\ast$}{*} Parse\+::z\+Err\+Msg}
+
+\Hypertarget{structParse_a14f58728b3ae2a297272510ae4bd9a89}\label{structParse_a14f58728b3ae2a297272510ae4bd9a89} 
+\index{Parse@{Parse}!zTail@{zTail}}
+\index{zTail@{zTail}!Parse@{Parse}}
+\doxysubsubsection{\texorpdfstring{zTail}{zTail}}
+{\footnotesize\ttfamily const char\texorpdfstring{$\ast$}{*} Parse\+::z\+Tail}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/sqlite3/\mbox{\hyperlink{sqlite3_8c}{sqlite3.\+c}}\end{DoxyCompactItemize}

@@ -1,0 +1,142 @@
+\doxysection{Pre\+Calculated\+Prime\+Table Class Reference}
+\hypertarget{classPreCalculatedPrimeTable}{}\label{classPreCalculatedPrimeTable}\index{PreCalculatedPrimeTable@{PreCalculatedPrimeTable}}
+
+
+{\ttfamily \#include $<$prime\+\_\+tables.\+h$>$}
+
+
+
+Inheritance diagram for Pre\+Calculated\+Prime\+Table\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=239pt]{classPreCalculatedPrimeTable__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Pre\+Calculated\+Prime\+Table\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=239pt]{classPreCalculatedPrimeTable__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classPreCalculatedPrimeTable_a6bb947504421e31da70d2c71576be350}{Pre\+Calculated\+Prime\+Table}} (int max)
+\item 
+\mbox{\hyperlink{classPreCalculatedPrimeTable_aeb9fb66a80367344b6ffe9c343b73464}{\texorpdfstring{$\sim$}{\string~}\+Pre\+Calculated\+Prime\+Table}} () override
+\item 
+bool \mbox{\hyperlink{classPreCalculatedPrimeTable_a62be946777f7f98bbfc01edc0f15a4bb}{Is\+Prime}} (int n) const override
+\item 
+int \mbox{\hyperlink{classPreCalculatedPrimeTable_a0b99de0a790db9f0cc2b3cd4b527fd5a}{Get\+Next\+Prime}} (int \mbox{\hyperlink{gmock-matchers-containers__test_8cc_a6bc6b007533335efe02bafff799ec64c}{p}}) const override
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classPrimeTable}{Prime\+Table}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual \mbox{\hyperlink{classPrimeTable_af2cdea4896fd86a42b4dfd5e5027d640}{\texorpdfstring{$\sim$}{\string~}\+Prime\+Table}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classPreCalculatedPrimeTable_a393cb4947a57da9442e435eeff168b76}{Calculate\+Primes\+Up\+To}} (int max)
+\item 
+void \mbox{\hyperlink{classPreCalculatedPrimeTable_a67012c43b78cee27b891a9934becc455}{operator=}} (const \mbox{\hyperlink{classPreCalculatedPrimeTable}{Pre\+Calculated\+Prime\+Table}} \&rhs)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+const int \mbox{\hyperlink{classPreCalculatedPrimeTable_ad4275df41c5e5be3cad8c5abeaad1ac6}{is\+\_\+prime\+\_\+size\+\_\+}}
+\item 
+bool \texorpdfstring{$\ast$}{*}const \mbox{\hyperlink{classPreCalculatedPrimeTable_ac393ebf41a32b3cba39fe67f7aa5fa38}{is\+\_\+prime\+\_\+}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classPreCalculatedPrimeTable_a6bb947504421e31da70d2c71576be350}\label{classPreCalculatedPrimeTable_a6bb947504421e31da70d2c71576be350} 
+\index{PreCalculatedPrimeTable@{PreCalculatedPrimeTable}!PreCalculatedPrimeTable@{PreCalculatedPrimeTable}}
+\index{PreCalculatedPrimeTable@{PreCalculatedPrimeTable}!PreCalculatedPrimeTable@{PreCalculatedPrimeTable}}
+\doxysubsubsection{\texorpdfstring{PreCalculatedPrimeTable()}{PreCalculatedPrimeTable()}}
+{\footnotesize\ttfamily Pre\+Calculated\+Prime\+Table\+::\+Pre\+Calculated\+Prime\+Table (\begin{DoxyParamCaption}\item[{int}]{max }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPreCalculatedPrimeTable_a6bb947504421e31da70d2c71576be350_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classPreCalculatedPrimeTable_aeb9fb66a80367344b6ffe9c343b73464}\label{classPreCalculatedPrimeTable_aeb9fb66a80367344b6ffe9c343b73464} 
+\index{PreCalculatedPrimeTable@{PreCalculatedPrimeTable}!````~PreCalculatedPrimeTable@{\texorpdfstring{$\sim$}{\string~}PreCalculatedPrimeTable}}
+\index{````~PreCalculatedPrimeTable@{\texorpdfstring{$\sim$}{\string~}PreCalculatedPrimeTable}!PreCalculatedPrimeTable@{PreCalculatedPrimeTable}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}PreCalculatedPrimeTable()}{\string~PreCalculatedPrimeTable()}}
+{\footnotesize\ttfamily Pre\+Calculated\+Prime\+Table\+::\texorpdfstring{$\sim$}{\string~}\+Pre\+Calculated\+Prime\+Table (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classPreCalculatedPrimeTable_a393cb4947a57da9442e435eeff168b76}\label{classPreCalculatedPrimeTable_a393cb4947a57da9442e435eeff168b76} 
+\index{PreCalculatedPrimeTable@{PreCalculatedPrimeTable}!CalculatePrimesUpTo@{CalculatePrimesUpTo}}
+\index{CalculatePrimesUpTo@{CalculatePrimesUpTo}!PreCalculatedPrimeTable@{PreCalculatedPrimeTable}}
+\doxysubsubsection{\texorpdfstring{CalculatePrimesUpTo()}{CalculatePrimesUpTo()}}
+{\footnotesize\ttfamily void Pre\+Calculated\+Prime\+Table\+::\+Calculate\+Primes\+Up\+To (\begin{DoxyParamCaption}\item[{int}]{max }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPreCalculatedPrimeTable_a393cb4947a57da9442e435eeff168b76_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classPreCalculatedPrimeTable_a0b99de0a790db9f0cc2b3cd4b527fd5a}\label{classPreCalculatedPrimeTable_a0b99de0a790db9f0cc2b3cd4b527fd5a} 
+\index{PreCalculatedPrimeTable@{PreCalculatedPrimeTable}!GetNextPrime@{GetNextPrime}}
+\index{GetNextPrime@{GetNextPrime}!PreCalculatedPrimeTable@{PreCalculatedPrimeTable}}
+\doxysubsubsection{\texorpdfstring{GetNextPrime()}{GetNextPrime()}}
+{\footnotesize\ttfamily int Pre\+Calculated\+Prime\+Table\+::\+Get\+Next\+Prime (\begin{DoxyParamCaption}\item[{int}]{p }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classPrimeTable_ae537c939f56617d8937d57bbbae3ab30}{Prime\+Table}}.
+
+\Hypertarget{classPreCalculatedPrimeTable_a62be946777f7f98bbfc01edc0f15a4bb}\label{classPreCalculatedPrimeTable_a62be946777f7f98bbfc01edc0f15a4bb} 
+\index{PreCalculatedPrimeTable@{PreCalculatedPrimeTable}!IsPrime@{IsPrime}}
+\index{IsPrime@{IsPrime}!PreCalculatedPrimeTable@{PreCalculatedPrimeTable}}
+\doxysubsubsection{\texorpdfstring{IsPrime()}{IsPrime()}}
+{\footnotesize\ttfamily bool Pre\+Calculated\+Prime\+Table\+::\+Is\+Prime (\begin{DoxyParamCaption}\item[{int}]{n }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classPrimeTable_a2ab9243364ded0c51541f641b2df362a}{Prime\+Table}}.
+
+\Hypertarget{classPreCalculatedPrimeTable_a67012c43b78cee27b891a9934becc455}\label{classPreCalculatedPrimeTable_a67012c43b78cee27b891a9934becc455} 
+\index{PreCalculatedPrimeTable@{PreCalculatedPrimeTable}!operator=@{operator=}}
+\index{operator=@{operator=}!PreCalculatedPrimeTable@{PreCalculatedPrimeTable}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily void Pre\+Calculated\+Prime\+Table\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classPreCalculatedPrimeTable}{Pre\+Calculated\+Prime\+Table}} \&}]{rhs }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classPreCalculatedPrimeTable_ac393ebf41a32b3cba39fe67f7aa5fa38}\label{classPreCalculatedPrimeTable_ac393ebf41a32b3cba39fe67f7aa5fa38} 
+\index{PreCalculatedPrimeTable@{PreCalculatedPrimeTable}!is\_prime\_@{is\_prime\_}}
+\index{is\_prime\_@{is\_prime\_}!PreCalculatedPrimeTable@{PreCalculatedPrimeTable}}
+\doxysubsubsection{\texorpdfstring{is\_prime\_}{is\_prime\_}}
+{\footnotesize\ttfamily bool\texorpdfstring{$\ast$}{*} const Pre\+Calculated\+Prime\+Table\+::is\+\_\+prime\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classPreCalculatedPrimeTable_ad4275df41c5e5be3cad8c5abeaad1ac6}\label{classPreCalculatedPrimeTable_ad4275df41c5e5be3cad8c5abeaad1ac6} 
+\index{PreCalculatedPrimeTable@{PreCalculatedPrimeTable}!is\_prime\_size\_@{is\_prime\_size\_}}
+\index{is\_prime\_size\_@{is\_prime\_size\_}!PreCalculatedPrimeTable@{PreCalculatedPrimeTable}}
+\doxysubsubsection{\texorpdfstring{is\_prime\_size\_}{is\_prime\_size\_}}
+{\footnotesize\ttfamily const int Pre\+Calculated\+Prime\+Table\+::is\+\_\+prime\+\_\+size\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/googletest/googletest/samples/\mbox{\hyperlink{prime__tables_8h}{prime\+\_\+tables.\+h}}\end{DoxyCompactItemize}

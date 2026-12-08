@@ -1,0 +1,12 @@
+<map id="build/_deps/sqlitecpp&#45;src/include/SQLiteCpp/Savepoint.h" name="build/_deps/sqlitecpp&#45;src/include/SQLiteCpp/Savepoint.h">
+<area shape="rect" id="Node000001" title="A Savepoint is a way to group multiple SQL statements into an atomic secured operation...." alt="" coords="115,5,283,60"/>
+<area shape="rect" id="Node000002" href="$SQLiteCppExport_8h.html" title="File with macros needed in the generation of Windows DLLs." alt="" coords="5,181,220,207"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,61,128,171,123,168,183,59"/>
+<area shape="rect" id="Node000003" href="$Exception_8h.html" title="Encapsulation of the error message from SQLite3 on a std::runtime_error." alt="" coords="189,108,359,133"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="224,58,257,96,253,99,220,62"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="249,136,153,178,150,173,247,131"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="244,181,331,207"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="279,133,285,167,280,168,274,134"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="355,181,414,207"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="293,131,356,171,353,176,290,136"/>
+</map>

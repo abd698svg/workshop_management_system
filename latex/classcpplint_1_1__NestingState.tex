@@ -1,0 +1,201 @@
+\doxysection{cpplint.\+\_\+\+Nesting\+State Class Reference}
+\hypertarget{classcpplint_1_1__NestingState}{}\label{classcpplint_1_1__NestingState}\index{cpplint.\_NestingState@{cpplint.\_NestingState}}
+
+
+Inheritance diagram for cpplint.\+\_\+\+Nesting\+State\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=225pt]{classcpplint_1_1__NestingState__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for cpplint.\+\_\+\+Nesting\+State\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=225pt]{classcpplint_1_1__NestingState__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classcpplint_1_1__NestingState_aa860479a304582cb313cecd13b9cffd9}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self)
+\item 
+\mbox{\hyperlink{classcpplint_1_1__NestingState_a49c30c643596cb3c1f1d7172a129a3a8}{Seen\+Open\+Brace}} (self)
+\item 
+\mbox{\hyperlink{classcpplint_1_1__NestingState_ab9b8b8445c658a2f39137e259d545396}{In\+Namespace\+Body}} (self)
+\item 
+\mbox{\hyperlink{classcpplint_1_1__NestingState_afc1e5cb5ee43f4f9d0735f597056db71}{Update\+Preprocessor}} (self, line)
+\item 
+\mbox{\hyperlink{classcpplint_1_1__NestingState_ac9728362b576bea2bdcbfef6c2f0a717}{Update}} (self, filename, clean\+\_\+lines, linenum, error)
+\item 
+\mbox{\hyperlink{classcpplint_1_1__NestingState_a53e813b7546fa7796247289279817c6c}{Innermost\+Class}} (self)
+\item 
+\mbox{\hyperlink{classcpplint_1_1__NestingState_a7c6d03c70d8c6aac11636c17c524fb02}{Check\+Completed\+Blocks}} (self, filename, error)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classcpplint_1_1__NestingState_a76f31b5b1ddfd564ccb86987d17335d6}{stack}}
+\item 
+\mbox{\hyperlink{classcpplint_1_1__NestingState_abc84f533555a94d1f36b15b499372403}{pp\+\_\+stack}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}Holds states related to parsing braces.\end{DoxyVerb}
+ 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classcpplint_1_1__NestingState_aa860479a304582cb313cecd13b9cffd9}\label{classcpplint_1_1__NestingState_aa860479a304582cb313cecd13b9cffd9} 
+\index{cpplint.\_NestingState@{cpplint.\_NestingState}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!cpplint.\_NestingState@{cpplint.\_NestingState}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily cpplint.\+\_\+\+Nesting\+State.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classcpplint_1_1__NestingState_a7c6d03c70d8c6aac11636c17c524fb02}\label{classcpplint_1_1__NestingState_a7c6d03c70d8c6aac11636c17c524fb02} 
+\index{cpplint.\_NestingState@{cpplint.\_NestingState}!CheckCompletedBlocks@{CheckCompletedBlocks}}
+\index{CheckCompletedBlocks@{CheckCompletedBlocks}!cpplint.\_NestingState@{cpplint.\_NestingState}}
+\doxysubsubsection{\texorpdfstring{CheckCompletedBlocks()}{CheckCompletedBlocks()}}
+{\footnotesize\ttfamily cpplint.\+\_\+\+Nesting\+State.\+Check\+Completed\+Blocks (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{filename,  }\item[{}]{error }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Checks that all classes and namespaces have been completely parsed.
+
+Call this when all lines in a file have been processed.
+Args:
+  filename: The name of the current file.
+  error: The function to call with any errors found.
+\end{DoxyVerb}
+ \Hypertarget{classcpplint_1_1__NestingState_ab9b8b8445c658a2f39137e259d545396}\label{classcpplint_1_1__NestingState_ab9b8b8445c658a2f39137e259d545396} 
+\index{cpplint.\_NestingState@{cpplint.\_NestingState}!InNamespaceBody@{InNamespaceBody}}
+\index{InNamespaceBody@{InNamespaceBody}!cpplint.\_NestingState@{cpplint.\_NestingState}}
+\doxysubsubsection{\texorpdfstring{InNamespaceBody()}{InNamespaceBody()}}
+{\footnotesize\ttfamily cpplint.\+\_\+\+Nesting\+State.\+In\+Namespace\+Body (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Check if we are currently one level inside a namespace body.
+
+Returns:
+  True if top of the stack is a namespace block, False otherwise.
+\end{DoxyVerb}
+ \Hypertarget{classcpplint_1_1__NestingState_a53e813b7546fa7796247289279817c6c}\label{classcpplint_1_1__NestingState_a53e813b7546fa7796247289279817c6c} 
+\index{cpplint.\_NestingState@{cpplint.\_NestingState}!InnermostClass@{InnermostClass}}
+\index{InnermostClass@{InnermostClass}!cpplint.\_NestingState@{cpplint.\_NestingState}}
+\doxysubsubsection{\texorpdfstring{InnermostClass()}{InnermostClass()}}
+{\footnotesize\ttfamily cpplint.\+\_\+\+Nesting\+State.\+Innermost\+Class (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Get class info on the top of the stack.
+
+Returns:
+  A _ClassInfo object if we are inside a class, or None otherwise.
+\end{DoxyVerb}
+ \Hypertarget{classcpplint_1_1__NestingState_a49c30c643596cb3c1f1d7172a129a3a8}\label{classcpplint_1_1__NestingState_a49c30c643596cb3c1f1d7172a129a3a8} 
+\index{cpplint.\_NestingState@{cpplint.\_NestingState}!SeenOpenBrace@{SeenOpenBrace}}
+\index{SeenOpenBrace@{SeenOpenBrace}!cpplint.\_NestingState@{cpplint.\_NestingState}}
+\doxysubsubsection{\texorpdfstring{SeenOpenBrace()}{SeenOpenBrace()}}
+{\footnotesize\ttfamily cpplint.\+\_\+\+Nesting\+State.\+Seen\+Open\+Brace (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Check if we have seen the opening brace for the innermost block.
+
+Returns:
+  True if we have seen the opening brace, False if the innermost
+  block is still expecting an opening brace.
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classcpplint_1_1__NestingState_a49c30c643596cb3c1f1d7172a129a3a8_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classcpplint_1_1__NestingState_ac9728362b576bea2bdcbfef6c2f0a717}\label{classcpplint_1_1__NestingState_ac9728362b576bea2bdcbfef6c2f0a717} 
+\index{cpplint.\_NestingState@{cpplint.\_NestingState}!Update@{Update}}
+\index{Update@{Update}!cpplint.\_NestingState@{cpplint.\_NestingState}}
+\doxysubsubsection{\texorpdfstring{Update()}{Update()}}
+{\footnotesize\ttfamily cpplint.\+\_\+\+Nesting\+State.\+Update (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{filename,  }\item[{}]{clean\+\_\+lines,  }\item[{}]{linenum,  }\item[{}]{error }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Update nesting state with current line.
+
+Args:
+  filename: The name of the current file.
+  clean_lines: A CleansedLines instance containing the file.
+  linenum: The number of the line to check.
+  error: The function to call with any errors found.
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classcpplint_1_1__NestingState_ac9728362b576bea2bdcbfef6c2f0a717_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classcpplint_1_1__NestingState_afc1e5cb5ee43f4f9d0735f597056db71}\label{classcpplint_1_1__NestingState_afc1e5cb5ee43f4f9d0735f597056db71} 
+\index{cpplint.\_NestingState@{cpplint.\_NestingState}!UpdatePreprocessor@{UpdatePreprocessor}}
+\index{UpdatePreprocessor@{UpdatePreprocessor}!cpplint.\_NestingState@{cpplint.\_NestingState}}
+\doxysubsubsection{\texorpdfstring{UpdatePreprocessor()}{UpdatePreprocessor()}}
+{\footnotesize\ttfamily cpplint.\+\_\+\+Nesting\+State.\+Update\+Preprocessor (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{line }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Update preprocessor stack.
+
+We need to handle preprocessors due to classes like this:
+  #ifdef SWIG
+  struct ResultDetailsPageElementExtensionPoint {
+  #else
+  struct ResultDetailsPageElementExtensionPoint : public Extension {
+  #endif
+
+We make the following assumptions (good enough for most files):
+- Preprocessor condition evaluates to true from #if up to first
+  #else/#elif/#endif.
+
+- Preprocessor condition evaluates to false from #else/#elif up
+  to #endif.  We still perform lint checks on these lines, but
+  these do not affect nesting stack.
+
+Args:
+  line: current line to check.
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classcpplint_1_1__NestingState_afc1e5cb5ee43f4f9d0735f597056db71_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classcpplint_1_1__NestingState_afc1e5cb5ee43f4f9d0735f597056db71_icgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classcpplint_1_1__NestingState_abc84f533555a94d1f36b15b499372403}\label{classcpplint_1_1__NestingState_abc84f533555a94d1f36b15b499372403} 
+\index{cpplint.\_NestingState@{cpplint.\_NestingState}!pp\_stack@{pp\_stack}}
+\index{pp\_stack@{pp\_stack}!cpplint.\_NestingState@{cpplint.\_NestingState}}
+\doxysubsubsection{\texorpdfstring{pp\_stack}{pp\_stack}}
+{\footnotesize\ttfamily cpplint.\+\_\+\+Nesting\+State.\+pp\+\_\+stack}
+
+\Hypertarget{classcpplint_1_1__NestingState_a76f31b5b1ddfd564ccb86987d17335d6}\label{classcpplint_1_1__NestingState_a76f31b5b1ddfd564ccb86987d17335d6} 
+\index{cpplint.\_NestingState@{cpplint.\_NestingState}!stack@{stack}}
+\index{stack@{stack}!cpplint.\_NestingState@{cpplint.\_NestingState}}
+\doxysubsubsection{\texorpdfstring{stack}{stack}}
+{\footnotesize\ttfamily cpplint.\+\_\+\+Nesting\+State.\+stack}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/\mbox{\hyperlink{cpplint_8py}{cpplint.\+py}}\end{DoxyCompactItemize}

@@ -1,0 +1,11 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$classtesting_1_1ActionInterface.html" title=" " alt="" coords="5,125,217,150"/>
+<area shape="rect" id="Node000001" href="$classtesting_1_1PolymorphicAction_1_1MonomorphicImpl.html" title=" " alt="" coords="265,5,511,45"/>
+<area shape="poly" id="edge185_Node000000_Node000001" title=" " alt="" coords="143,115,199,85,264,55,300,43,301,48,266,60,201,90,146,120"/>
+<area shape="rect" id="Node000002" href="$classtesting_1_1internal_1_1IgnoreResultAction_1_1Impl.html" title=" " alt="" coords="310,70,466,125"/>
+<area shape="poly" id="edge186_Node000000_Node000002" title=" " alt="" coords="213,120,310,106,310,111,214,125"/>
+<area shape="rect" id="Node000003" href="$classtesting_1_1internal_1_1ReturnRefAction_1_1Impl.html" title=" " alt="" coords="305,149,471,203"/>
+<area shape="poly" id="edge187_Node000000_Node000003" title=" " alt="" coords="216,149,305,162,304,167,216,155"/>
+<area shape="rect" id="Node000004" href="$classtesting_1_1internal_1_1ReturnRefOfCopyAction_1_1Impl.html" title=" " alt="" coords="300,227,476,282"/>
+<area shape="poly" id="edge188_Node000000_Node000004" title=" " alt="" coords="149,155,203,183,266,212,301,225,299,230,264,217,201,188,146,159"/>
+</map>

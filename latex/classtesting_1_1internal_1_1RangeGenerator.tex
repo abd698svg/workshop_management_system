@@ -1,0 +1,174 @@
+\doxysection{testing\+::internal\+::Range\+Generator\texorpdfstring{$<$}{<} T, IncrementT \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classtesting_1_1internal_1_1RangeGenerator}{}\label{classtesting_1_1internal_1_1RangeGenerator}\index{testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}}
+
+
+{\ttfamily \#include $<$gtest-\/param-\/util.\+h$>$}
+
+
+
+Inheritance diagram for testing\+::internal\+::Range\+Generator\texorpdfstring{$<$}{<} T, IncrementT \texorpdfstring{$>$}{>}\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=260pt]{classtesting_1_1internal_1_1RangeGenerator__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for testing\+::internal\+::Range\+Generator\texorpdfstring{$<$}{<} T, IncrementT \texorpdfstring{$>$}{>}\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=260pt]{classtesting_1_1internal_1_1RangeGenerator__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator}{Iterator}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_a5b3b83223b9cada3569bcee729e0fdf3}{Range\+Generator}} (T begin, T end, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} step)
+\item 
+\mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_a72f6e6f65f1dd3f86672f6ed47df74ef}{\texorpdfstring{$\sim$}{\string~}\+Range\+Generator}} () \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{override}}
+\item 
+\mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{Param\+Iterator\+Interface}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_aa3e9359b2313748d31e19782de47bf53}{Begin}} () \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{override}}
+\item 
+\mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{Param\+Iterator\+Interface}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_afeed1b481fe0cbcea98fa35f32078dbe}{End}} () \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{override}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface}{testing\+::internal\+::\+Param\+Generator\+Interface$<$ T $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{virtual}} \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface_ac2767cb9ad2e292e291c4903323c6eff}{\texorpdfstring{$\sim$}{\string~}\+Param\+Generator\+Interface}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_a00ef0f268e44d48d129a52bf0f9f9539}{operator=}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator}{Range\+Generator}} \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}} \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_af617ad3b3e40bef967f1055dc7ae8ae6}{Calculate\+End\+Index}} (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} T \&begin, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} T \&end, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} \&step)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} T \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_af16307fd21766bcbb973d8b3335f1a3f}{begin\+\_\+}}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} T \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_ac36eecbaf80b51a59d59a4a4fdf5b5db}{end\+\_\+}}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_ae7f3c4b76d8610f030fdd12285ebd8fb}{step\+\_\+}}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}} \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_a336878a1871133e49665df60ea944076}{end\+\_\+index\+\_\+}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Public Types inherited from \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface}{testing\+::internal\+::\+Param\+Generator\+Interface$<$ T $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typedef}} T \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface_ab33d2ea424c50beaf503cb125b3cd003}{Param\+Type}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classtesting_1_1internal_1_1RangeGenerator_a5b3b83223b9cada3569bcee729e0fdf3}\label{classtesting_1_1internal_1_1RangeGenerator_a5b3b83223b9cada3569bcee729e0fdf3} 
+\index{testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}!RangeGenerator@{RangeGenerator}}
+\index{RangeGenerator@{RangeGenerator}!testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}}
+\doxysubsubsection{\texorpdfstring{RangeGenerator()}{RangeGenerator()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$ \\
+\mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator}{testing\+::internal\+::\+Range\+Generator}}$<$ T, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$\+::\+Range\+Generator (\begin{DoxyParamCaption}\item[{T}]{begin,  }\item[{T}]{end,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}}}]{step }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classtesting_1_1internal_1_1RangeGenerator_a72f6e6f65f1dd3f86672f6ed47df74ef}\label{classtesting_1_1internal_1_1RangeGenerator_a72f6e6f65f1dd3f86672f6ed47df74ef} 
+\index{testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}!````~RangeGenerator@{\texorpdfstring{$\sim$}{\string~}RangeGenerator}}
+\index{````~RangeGenerator@{\texorpdfstring{$\sim$}{\string~}RangeGenerator}!testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}RangeGenerator()}{\string~RangeGenerator()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$ \\
+\mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator}{testing\+::internal\+::\+Range\+Generator}}$<$ T, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$\+::\texorpdfstring{$\sim$}{\string~}\mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator}{Range\+Generator}} (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classtesting_1_1internal_1_1RangeGenerator_aa3e9359b2313748d31e19782de47bf53}\label{classtesting_1_1internal_1_1RangeGenerator_aa3e9359b2313748d31e19782de47bf53} 
+\index{testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}!Begin@{Begin}}
+\index{Begin@{Begin}!testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}}
+\doxysubsubsection{\texorpdfstring{Begin()}{Begin()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$ \\
+\mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{Param\+Iterator\+Interface}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator}{testing\+::internal\+::\+Range\+Generator}}$<$ T, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$\+::\+Begin (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface_adcb074da01e5fac94fcbbc3aee629978}{testing\+::internal\+::\+Param\+Generator\+Interface$<$ T $>$}}.
+
+\Hypertarget{classtesting_1_1internal_1_1RangeGenerator_af617ad3b3e40bef967f1055dc7ae8ae6}\label{classtesting_1_1internal_1_1RangeGenerator_af617ad3b3e40bef967f1055dc7ae8ae6} 
+\index{testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}!CalculateEndIndex@{CalculateEndIndex}}
+\index{CalculateEndIndex@{CalculateEndIndex}!testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}}
+\doxysubsubsection{\texorpdfstring{CalculateEndIndex()}{CalculateEndIndex()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{static}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}} \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator}{testing\+::internal\+::\+Range\+Generator}}$<$ T, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$\+::\+Calculate\+End\+Index (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} T \&}]{begin,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} T \&}]{end,  }\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} \&}]{step }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [private]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classtesting_1_1internal_1_1RangeGenerator_af617ad3b3e40bef967f1055dc7ae8ae6_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classtesting_1_1internal_1_1RangeGenerator_afeed1b481fe0cbcea98fa35f32078dbe}\label{classtesting_1_1internal_1_1RangeGenerator_afeed1b481fe0cbcea98fa35f32078dbe} 
+\index{testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}!End@{End}}
+\index{End@{End}!testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}}
+\doxysubsubsection{\texorpdfstring{End()}{End()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$ \\
+\mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{Param\+Iterator\+Interface}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator}{testing\+::internal\+::\+Range\+Generator}}$<$ T, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$\+::\+End (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface_a070e0a223d832886685522075d80304f}{testing\+::internal\+::\+Param\+Generator\+Interface$<$ T $>$}}.
+
+\Hypertarget{classtesting_1_1internal_1_1RangeGenerator_a00ef0f268e44d48d129a52bf0f9f9539}\label{classtesting_1_1internal_1_1RangeGenerator_a00ef0f268e44d48d129a52bf0f9f9539} 
+\index{testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}} \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator}{testing\+::internal\+::\+Range\+Generator}}$<$ T, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{\+::operator}}= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator}{Range\+Generator}}$<$ T, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$ \&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classtesting_1_1internal_1_1RangeGenerator_af16307fd21766bcbb973d8b3335f1a3f}\label{classtesting_1_1internal_1_1RangeGenerator_af16307fd21766bcbb973d8b3335f1a3f} 
+\index{testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}!begin\_@{begin\_}}
+\index{begin\_@{begin\_}!testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}}
+\doxysubsubsection{\texorpdfstring{begin\_}{begin\_}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} T \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator}{testing\+::internal\+::\+Range\+Generator}}$<$ T, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$\+::begin\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classtesting_1_1internal_1_1RangeGenerator_ac36eecbaf80b51a59d59a4a4fdf5b5db}\label{classtesting_1_1internal_1_1RangeGenerator_ac36eecbaf80b51a59d59a4a4fdf5b5db} 
+\index{testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}!end\_@{end\_}}
+\index{end\_@{end\_}!testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}}
+\doxysubsubsection{\texorpdfstring{end\_}{end\_}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} T \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator}{testing\+::internal\+::\+Range\+Generator}}$<$ T, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$\+::end\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classtesting_1_1internal_1_1RangeGenerator_a336878a1871133e49665df60ea944076}\label{classtesting_1_1internal_1_1RangeGenerator_a336878a1871133e49665df60ea944076} 
+\index{testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}!end\_index\_@{end\_index\_}}
+\index{end\_index\_@{end\_index\_}!testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}}
+\doxysubsubsection{\texorpdfstring{end\_index\_}{end\_index\_}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{int}} \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator}{testing\+::internal\+::\+Range\+Generator}}$<$ T, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$\+::end\+\_\+index\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classtesting_1_1internal_1_1RangeGenerator_ae7f3c4b76d8610f030fdd12285ebd8fb}\label{classtesting_1_1internal_1_1RangeGenerator_ae7f3c4b76d8610f030fdd12285ebd8fb} 
+\index{testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}!step\_@{step\_}}
+\index{step\_@{step\_}!testing::internal::RangeGenerator$<$ T, IncrementT $>$@{testing::internal::RangeGenerator$<$ T, IncrementT $>$}}
+\doxysubsubsection{\texorpdfstring{step\_}{step\_}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} T , \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typename}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$ \\
+\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{const}} \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator}{testing\+::internal\+::\+Range\+Generator}}$<$ T, \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}} $>$\+::step\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/googletest/googletest/include/gtest/internal/\mbox{\hyperlink{gtest-param-util_8h}{gtest-\/param-\/util.\+h}}\end{DoxyCompactItemize}

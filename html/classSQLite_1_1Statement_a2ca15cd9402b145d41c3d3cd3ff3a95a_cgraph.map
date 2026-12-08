@@ -1,0 +1,11 @@
+<map id="SQLite::Statement::exec" name="SQLite::Statement::exec">
+<area shape="rect" id="Node000001" title="Execute a one&#45;step query with no expected result, and return the number of changes." alt="" coords="5,55,184,80"/>
+<area shape="rect" id="Node000002" href="$sqlite3_8c.html#a8d082cca92afdcfae0a00ddb7c965205" title=" " alt="" coords="243,5,369,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,52,237,31,238,36,150,57"/>
+<area shape="rect" id="Node000003" href="$sqlite3_8c.html#a79bd13f5c8b7a6ccc6fd76fc7fc2104c" title=" " alt="" coords="245,55,367,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="184,65,231,65,231,70,184,70"/>
+<area shape="rect" id="Node000004" href="$classSQLite_1_1Statement.html#a82e2e481bf33fc3f644a664f6da061d0" title="Try to execute a step of the prepared query to fetch one row of results, returning the sqlite result ..." alt="" coords="232,105,380,145"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="143,77,219,98,218,104,142,83"/>
+<area shape="rect" id="Node000005" href="$sqlite3_8c.html#ac1e491ce36b7471eb28387f7d3c74334" title=" " alt="" coords="428,112,529,137"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="380,122,414,122,414,127,380,127"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="MemFile" name="MemFile">
+<area shape="rect" id="Node000001" title=" " alt="" coords="134,641,205,707"/>
+<area shape="rect" id="Node000002" href="$structsqlite3__file.html" title=" " alt="" coords="72,423,157,489"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,488,127,549,143,617,146,625,141,627,137,618,121,550,114,489"/>
+<area shape="rect" id="Node000003" href="$structsqlite3__io__methods.html" title=" " alt="" coords="5,5,173,271"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,271,114,407,108,408,97,271"/>
+<area shape="rect" id="Node000004" href="$structMemStore.html" title=" " alt="" coords="195,333,280,579"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="202,580,187,626,182,625,196,578"/>
+<area shape="rect" id="Node000005" href="$structsqlite3__mutex.html" title=" " alt="" coords="197,105,304,171"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="252,171,246,317,240,317,247,171"/>
+</map>

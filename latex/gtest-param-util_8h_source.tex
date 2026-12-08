@@ -1,0 +1,962 @@
+\doxysection{gtest-\/param-\/util.h}
+\hypertarget{gtest-param-util_8h_source}{}\label{gtest-param-util_8h_source}\index{build/\_deps/sqlitecpp-\/src/googletest/googletest/include/gtest/internal/gtest-\/param-\/util.h@{build/\_deps/sqlitecpp-\/src/googletest/googletest/include/gtest/internal/gtest-\/param-\/util.h}}
+\mbox{\hyperlink{gtest-param-util_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2008\ Google\ Inc.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ All\ Rights\ Reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ \ *\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ \ \ \ \ *\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ copyright\ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ in\ the\ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ distribution.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ \ \ \ \ *\ Neither\ the\ name\ of\ Google\ Inc.\ nor\ the\ names\ of\ its}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived\ from}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ "{}AS\ IS"{}\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ LIMITED\ TO,\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ A\ PARTICULAR\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ OWNER\ OR\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ SPECIAL,\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ LIMITED\ TO,\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,}}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY}}
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT}}
+\DoxyCodeLine{00027\ \textcolor{comment}{//\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE}}
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{comment}{//\ Type\ and\ function\ utilities\ for\ implementing\ parameterized\ tests.}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{comment}{//\ IWYU\ pragma:\ private,\ include\ "{}gtest/gtest.h"{}}}
+\DoxyCodeLine{00033\ \textcolor{comment}{//\ IWYU\ pragma:\ friend\ gtest/.*}}
+\DoxyCodeLine{00034\ \textcolor{comment}{//\ IWYU\ pragma:\ friend\ gmock/.*}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#ifndef\ GOOGLETEST\_INCLUDE\_GTEST\_INTERNAL\_GTEST\_PARAM\_UTIL\_H\_}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ GOOGLETEST\_INCLUDE\_GTEST\_INTERNAL\_GTEST\_PARAM\_UTIL\_H\_}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#include\ <ctype.h>}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#include\ <cassert>}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#include\ <iterator>}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#include\ <set>}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#include\ <tuple>}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#include\ <type\_traits>}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#include\ <utility>}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gtest-printers_8h}{gtest/gtest-\/printers.h}}"{}}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gtest-test-part_8h}{gtest/gtest-\/test-\/part.h}}"{}}}
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gtest-internal_8h}{gtest/internal/gtest-\/internal.h}}"{}}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gtest-port_8h}{gtest/internal/gtest-\/port.h}}"{}}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacetesting}{testing}}\ \{}
+\DoxyCodeLine{00056\ \textcolor{comment}{//\ Input\ to\ a\ parameterized\ test\ name\ generator,\ describing\ a\ test\ parameter.}}
+\DoxyCodeLine{00057\ \textcolor{comment}{//\ Consists\ of\ the\ parameter\ value\ and\ the\ integer\ parameter\ index.}}
+\DoxyCodeLine{00058\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ ParamType>}
+\DoxyCodeLine{00059\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structtesting_1_1TestParamInfo}{TestParamInfo}}\ \{}
+\DoxyCodeLine{00060\ \ \ \mbox{\hyperlink{structtesting_1_1TestParamInfo_aa54199319bcad5a33c8538ecaecb6de5}{TestParamInfo}}(\textcolor{keyword}{const}\ ParamType\&\ a\_param,\ \textcolor{keywordtype}{size\_t}\ an\_index)}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ :\ \mbox{\hyperlink{structtesting_1_1TestParamInfo_a146d921039f9da8b1336f7cc6e8436c2}{param}}(a\_param),\ \mbox{\hyperlink{structtesting_1_1TestParamInfo_ad4d7bc02cbcc571eb3c1d2ec3ba5bb53}{index}}(an\_index)\ \{\}}
+\DoxyCodeLine{00062\ \ \ ParamType\ \mbox{\hyperlink{structtesting_1_1TestParamInfo_a146d921039f9da8b1336f7cc6e8436c2}{param}};}
+\DoxyCodeLine{00063\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structtesting_1_1TestParamInfo_ad4d7bc02cbcc571eb3c1d2ec3ba5bb53}{index}};}
+\DoxyCodeLine{00064\ \};}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \textcolor{comment}{//\ A\ builtin\ parameterized\ test\ name\ generator\ which\ returns\ the\ result\ of}}
+\DoxyCodeLine{00067\ \textcolor{comment}{//\ testing::PrintToString.}}
+\DoxyCodeLine{00068\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structtesting_1_1PrintToStringParamName}{PrintToStringParamName}}\ \{}
+\DoxyCodeLine{00069\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ ParamType>}
+\DoxyCodeLine{00070\ \ \ std::string\ \mbox{\hyperlink{structtesting_1_1PrintToStringParamName_a05b411cfb75dadb2c3c0355aee1dcf21}{operator()}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structtesting_1_1TestParamInfo}{TestParamInfo<ParamType>}}\&\ info)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacetesting_aa5717bb1144edd1d262d310ba70c82ed}{PrintToString}}(info.\mbox{\hyperlink{structtesting_1_1TestParamInfo_a146d921039f9da8b1336f7cc6e8436c2}{param}});}
+\DoxyCodeLine{00072\ \ \ \}}
+\DoxyCodeLine{00073\ \};}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \textcolor{keyword}{namespace\ }internal\ \{}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \textcolor{comment}{//\ INTERNAL\ IMPLEMENTATION\ -\/\ DO\ NOT\ USE\ IN\ USER\ CODE.}}
+\DoxyCodeLine{00078\ \textcolor{comment}{//\ Utility\ Functions}}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \textcolor{comment}{//\ Outputs\ a\ message\ explaining\ invalid\ registration\ of\ different}}
+\DoxyCodeLine{00081\ \textcolor{comment}{//\ fixture\ class\ for\ the\ same\ test\ suite.\ This\ may\ happen\ when}}
+\DoxyCodeLine{00082\ \textcolor{comment}{//\ TEST\_P\ macro\ is\ used\ to\ define\ two\ tests\ with\ the\ same\ name}}
+\DoxyCodeLine{00083\ \textcolor{comment}{//\ but\ in\ different\ namespaces.}}
+\DoxyCodeLine{00084\ \mbox{\hyperlink{gtest-port_8h_aa73be6f0ba4a7456180a94904ce17790}{GTEST\_API\_}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacetesting_1_1internal_abbc0c3f8d5ee67a39d26167138effbe8}{ReportInvalidTestSuiteType}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ test\_suite\_name,}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ CodeLocation\ code\_location);}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}>}
+\DoxyCodeLine{00088\ \textcolor{keyword}{class\ }ParamGeneratorInterface;}
+\DoxyCodeLine{00089\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}>}
+\DoxyCodeLine{00090\ \textcolor{keyword}{class\ }ParamGenerator;}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \textcolor{comment}{//\ Interface\ for\ iterating\ over\ elements\ provided\ by\ an\ implementation}}
+\DoxyCodeLine{00093\ \textcolor{comment}{//\ of\ ParamGeneratorInterface<T>.}}
+\DoxyCodeLine{00094\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00095\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface}}\ \{}
+\DoxyCodeLine{00096\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00097\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface_adf6ba49e6b54a6e3b15dbd5733988bef}{\string~ParamIteratorInterface}}()\ \{\}}
+\DoxyCodeLine{00098\ \ \ \textcolor{comment}{//\ A\ pointer\ to\ the\ base\ generator\ instance.}}
+\DoxyCodeLine{00099\ \ \ \textcolor{comment}{//\ Used\ only\ for\ the\ purposes\ of\ iterator\ comparison}}
+\DoxyCodeLine{00100\ \ \ \textcolor{comment}{//\ to\ make\ sure\ that\ two\ iterators\ belong\ to\ the\ same\ generator.}}
+\DoxyCodeLine{00101\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface}{ParamGeneratorInterface<T>}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface_a717c299a43b4db6c85b94b827276b8a1}{BaseGenerator}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00102\ \ \ \textcolor{comment}{//\ Advances\ iterator\ to\ point\ to\ the\ next\ element}}
+\DoxyCodeLine{00103\ \ \ \textcolor{comment}{//\ provided\ by\ the\ generator.\ The\ caller\ is\ responsible}}
+\DoxyCodeLine{00104\ \ \ \textcolor{comment}{//\ for\ not\ calling\ Advance()\ on\ an\ iterator\ equal\ to}}
+\DoxyCodeLine{00105\ \ \ \textcolor{comment}{//\ BaseGenerator()-\/>End().}}
+\DoxyCodeLine{00106\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface_a600dbd35fcb551463e379516a1abea48}{Advance}}()\ =\ 0;}
+\DoxyCodeLine{00107\ \ \ \textcolor{comment}{//\ Clones\ the\ iterator\ object.\ Used\ for\ implementing\ copy\ semantics}}
+\DoxyCodeLine{00108\ \ \ \textcolor{comment}{//\ of\ ParamIterator<T>.}}
+\DoxyCodeLine{00109\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface_a1a320971ce300a235669fa340b7dda3f}{Clone}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00110\ \ \ \textcolor{comment}{//\ Dereferences\ the\ current\ iterator\ and\ provides\ (read-\/only)\ access}}
+\DoxyCodeLine{00111\ \ \ \textcolor{comment}{//\ to\ the\ pointed\ value.\ It\ is\ the\ caller's\ responsibility\ not\ to\ call}}
+\DoxyCodeLine{00112\ \ \ \textcolor{comment}{//\ Current()\ on\ an\ iterator\ equal\ to\ BaseGenerator()-\/>End().}}
+\DoxyCodeLine{00113\ \ \ \textcolor{comment}{//\ Used\ for\ implementing\ ParamGenerator<T>::operator*().}}
+\DoxyCodeLine{00114\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ T*\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface_a7a4cac3986c1c59a048f24f5c5e26bf4}{Current}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00115\ \ \ \textcolor{comment}{//\ Determines\ whether\ the\ given\ iterator\ and\ other\ point\ to\ the\ same}}
+\DoxyCodeLine{00116\ \ \ \textcolor{comment}{//\ element\ in\ the\ sequence\ generated\ by\ the\ generator.}}
+\DoxyCodeLine{00117\ \ \ \textcolor{comment}{//\ Used\ for\ implementing\ ParamGenerator<T>::operator==().}}
+\DoxyCodeLine{00118\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface_a9d811697a752d46f7bd6a0082f9040a3}{Equals}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface}}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}})\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00119\ \};}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \textcolor{comment}{//\ Class\ iterating\ over\ elements\ provided\ by\ an\ implementation\ of}}
+\DoxyCodeLine{00122\ \textcolor{comment}{//\ ParamGeneratorInterface<T>.\ It\ wraps\ ParamIteratorInterface<T>}}
+\DoxyCodeLine{00123\ \textcolor{comment}{//\ and\ implements\ the\ const\ forward\ iterator\ concept.}}
+\DoxyCodeLine{00124\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00125\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator}{ParamIterator}}\ \{}
+\DoxyCodeLine{00126\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00127\ \ \ \textcolor{keyword}{typedef}\ T\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_a4afe3a68db0d0744753c8afe262e35df}{value\_type}};}
+\DoxyCodeLine{00128\ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{const}\ T\&\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_ac96f133ffa06fc0f9faff5a1c7954382}{reference}};}
+\DoxyCodeLine{00129\ \ \ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ptrdiff\_t}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_a6c37240a04ba3fc4c56f6c413cf4771d}{difference\_type}};}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \ \ \textcolor{comment}{//\ ParamIterator\ assumes\ ownership\ of\ the\ impl\_\ pointer.}}
+\DoxyCodeLine{00132\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_aa10585055ee055e304703a3004f24f33}{ParamIterator}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator}{ParamIterator}}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}})\ :\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_ab8ca1e4a23e205e4edded0adf42634c9}{impl\_}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}}.\mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_ab8ca1e4a23e205e4edded0adf42634c9}{impl\_}}-\/>Clone())\ \{\}}
+\DoxyCodeLine{00133\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator}{ParamIterator}}\&\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_acbb319ec83532708814b804886b19eda}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator}{ParamIterator}}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}})\ \{}
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{this}\ !=\ \&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}})\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_ab8ca1e4a23e205e4edded0adf42634c9}{impl\_}}.reset(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}}.impl\_-\/>Clone());}
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00136\ \ \ \}}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \ \ \textcolor{keyword}{const}\ T\&\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_a741e81903a998cba4a2f8c505cb90d16}{operator*}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ *\mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_ab8ca1e4a23e205e4edded0adf42634c9}{impl\_}}-\/>Current();\ \}}
+\DoxyCodeLine{00139\ \ \ \textcolor{keyword}{const}\ T*\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_aa1475bc6c013340393f7530698fe4137}{operator-\/>}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_ab8ca1e4a23e205e4edded0adf42634c9}{impl\_}}-\/>Current();\ \}}
+\DoxyCodeLine{00140\ \ \ \textcolor{comment}{//\ Prefix\ version\ of\ operator++.}}
+\DoxyCodeLine{00141\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator}{ParamIterator}}\&\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_a93d750e873c3df35f55665013202387e}{operator++}}()\ \{}
+\DoxyCodeLine{00142\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_ab8ca1e4a23e205e4edded0adf42634c9}{impl\_}}-\/>Advance();}
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00144\ \ \ \}}
+\DoxyCodeLine{00145\ \ \ \textcolor{comment}{//\ Postfix\ version\ of\ operator++.}}
+\DoxyCodeLine{00146\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator}{ParamIterator}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_af51e17827dd54977165937550c0fb030}{operator++}}(\textcolor{keywordtype}{int}\ \textcolor{comment}{/*unused*/})\ \{}
+\DoxyCodeLine{00147\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface<T>}}*\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{clone}}\ =\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_ab8ca1e4a23e205e4edded0adf42634c9}{impl\_}}-\/>\mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface_a1a320971ce300a235669fa340b7dda3f}{Clone}}();}
+\DoxyCodeLine{00148\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_ab8ca1e4a23e205e4edded0adf42634c9}{impl\_}}-\/>\mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface_a600dbd35fcb551463e379516a1abea48}{Advance}}();}
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator}{ParamIterator}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{clone}});}
+\DoxyCodeLine{00150\ \ \ \}}
+\DoxyCodeLine{00151\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_adc356b4789eb0c2a1b5b033c7874e5a6}{operator==}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator}{ParamIterator}}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}})\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_ab8ca1e4a23e205e4edded0adf42634c9}{impl\_}}.get()\ ==\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}}.impl\_.get()\ ||\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_ab8ca1e4a23e205e4edded0adf42634c9}{impl\_}}-\/>Equals(*\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}}.impl\_);}
+\DoxyCodeLine{00153\ \ \ \}}
+\DoxyCodeLine{00154\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_a7a6aee04e8e44b5c8294929951cfac2b}{operator!=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator}{ParamIterator}}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}})\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{keywordflow}{return}\ !(*\textcolor{keyword}{this}\ ==\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}});}
+\DoxyCodeLine{00156\ \ \ \}}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00159\ \ \ \textcolor{keyword}{friend}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator}{ParamGenerator}}<T>;}
+\DoxyCodeLine{00160\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_acf5ad898e7f50eb82a6c367889aa07c4}{ParamIterator}}(\mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface<T>}}*\ impl)\ :\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_ab8ca1e4a23e205e4edded0adf42634c9}{impl\_}}(impl)\ \{\}}
+\DoxyCodeLine{00161\ \ \ std::unique\_ptr<ParamIteratorInterface<T>>\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator_ab8ca1e4a23e205e4edded0adf42634c9}{impl\_}};}
+\DoxyCodeLine{00162\ \};}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00164\ \textcolor{comment}{//\ ParamGeneratorInterface<T>\ is\ the\ binary\ interface\ to\ access\ generators}}
+\DoxyCodeLine{00165\ \textcolor{comment}{//\ defined\ in\ other\ translation\ units.}}
+\DoxyCodeLine{00166\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00167\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface}{ParamGeneratorInterface}}\ \{}
+\DoxyCodeLine{00168\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00169\ \ \ \textcolor{keyword}{typedef}\ T\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface_ab33d2ea424c50beaf503cb125b3cd003}{ParamType}};}
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00171\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface_ac2767cb9ad2e292e291c4903323c6eff}{\string~ParamGeneratorInterface}}()\ \{\}}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \ \ \textcolor{comment}{//\ Generator\ interface\ definition}}
+\DoxyCodeLine{00174\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface<T>}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface_adcb074da01e5fac94fcbbc3aee629978}{Begin}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00175\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface<T>}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface_a070e0a223d832886685522075d80304f}{End}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00176\ \};}
+\DoxyCodeLine{00177\ }
+\DoxyCodeLine{00178\ \textcolor{comment}{//\ Wraps\ ParamGeneratorInterface<T>\ and\ provides\ general\ generator\ syntax}}
+\DoxyCodeLine{00179\ \textcolor{comment}{//\ compatible\ with\ the\ STL\ Container\ concept.}}
+\DoxyCodeLine{00180\ \textcolor{comment}{//\ This\ class\ implements\ copy\ initialization\ semantics\ and\ the\ contained}}
+\DoxyCodeLine{00181\ \textcolor{comment}{//\ ParamGeneratorInterface<T>\ instance\ is\ shared\ among\ all\ copies}}
+\DoxyCodeLine{00182\ \textcolor{comment}{//\ of\ the\ original\ object.\ This\ is\ possible\ because\ that\ instance\ is\ immutable.}}
+\DoxyCodeLine{00183\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00184\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator}{ParamGenerator}}\ \{}
+\DoxyCodeLine{00185\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00186\ \ \ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator}{ParamIterator<T>}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator_a448b08a8eaae1f1d27840d4dbd66c357}{iterator}};}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator_a6b017d4d030927714d495ee95ae92fbc}{ParamGenerator}}(\mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface}{ParamGeneratorInterface<T>}}*\ impl)\ :\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator_a2ea0b72d470d5a961272c2b818a3f78d}{impl\_}}(impl)\ \{\}}
+\DoxyCodeLine{00189\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator_a5891d25c31919b3099489f8bbcd58b5e}{ParamGenerator}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator}{ParamGenerator}}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}})\ :\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator_a2ea0b72d470d5a961272c2b818a3f78d}{impl\_}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}}.\mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator_a2ea0b72d470d5a961272c2b818a3f78d}{impl\_}})\ \{\}}
+\DoxyCodeLine{00190\ }
+\DoxyCodeLine{00191\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator}{ParamGenerator}}\&\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator_afea19efc38617dca495a8027e24d4d32}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator}{ParamGenerator}}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}})\ \{}
+\DoxyCodeLine{00192\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator_a2ea0b72d470d5a961272c2b818a3f78d}{impl\_}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}}.\mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator_a2ea0b72d470d5a961272c2b818a3f78d}{impl\_}};}
+\DoxyCodeLine{00193\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00194\ \ \ \}}
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00196\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator}{iterator}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator_a14e735c8bd113556ae905a560cd2d607}{begin}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator_a448b08a8eaae1f1d27840d4dbd66c357}{iterator}}(\mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator_a2ea0b72d470d5a961272c2b818a3f78d}{impl\_}}-\/>Begin());\ \}}
+\DoxyCodeLine{00197\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator}{iterator}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator_aaf8f75df1099a07ff771a550b48f9fbe}{end}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator_a448b08a8eaae1f1d27840d4dbd66c357}{iterator}}(\mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator_a2ea0b72d470d5a961272c2b818a3f78d}{impl\_}}-\/>End());\ \}}
+\DoxyCodeLine{00198\ }
+\DoxyCodeLine{00199\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00200\ \ \ std::shared\_ptr<const\ ParamGeneratorInterface<T>>\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator_a2ea0b72d470d5a961272c2b818a3f78d}{impl\_}};}
+\DoxyCodeLine{00201\ \};}
+\DoxyCodeLine{00202\ }
+\DoxyCodeLine{00203\ \textcolor{comment}{//\ Generates\ values\ from\ a\ range\ of\ two\ comparable\ values.\ Can\ be\ used\ to}}
+\DoxyCodeLine{00204\ \textcolor{comment}{//\ generate\ sequences\ of\ user-\/defined\ types\ that\ implement\ operator+()\ and}}
+\DoxyCodeLine{00205\ \textcolor{comment}{//\ operator<().}}
+\DoxyCodeLine{00206\ \textcolor{comment}{//\ This\ class\ is\ used\ in\ the\ Range()\ function.}}
+\DoxyCodeLine{00207\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T,\ \textcolor{keyword}{typename}\ IncrementT>}
+\DoxyCodeLine{00208\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator}{RangeGenerator}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface}{ParamGeneratorInterface}}<T>\ \{}
+\DoxyCodeLine{00209\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00210\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_a5b3b83223b9cada3569bcee729e0fdf3}{RangeGenerator}}(T\ begin,\ T\ end,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}}\ step)}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ :\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_af16307fd21766bcbb973d8b3335f1a3f}{begin\_}}(begin),}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_ac36eecbaf80b51a59d59a4a4fdf5b5db}{end\_}}(end),}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_ae7f3c4b76d8610f030fdd12285ebd8fb}{step\_}}(step),}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_a336878a1871133e49665df60ea944076}{end\_index\_}}(\mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_af617ad3b3e40bef967f1055dc7ae8ae6}{CalculateEndIndex}}(begin,\ end,\ step))\ \{\}}
+\DoxyCodeLine{00215\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_a72f6e6f65f1dd3f86672f6ed47df74ef}{\string~RangeGenerator}}()\textcolor{keyword}{\ override\ }\{\}}
+\DoxyCodeLine{00216\ }
+\DoxyCodeLine{00217\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface<T>}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_aa3e9359b2313748d31e19782de47bf53}{Begin}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00218\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator}{Iterator}}(\textcolor{keyword}{this},\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_af16307fd21766bcbb973d8b3335f1a3f}{begin\_}},\ 0,\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_ae7f3c4b76d8610f030fdd12285ebd8fb}{step\_}});}
+\DoxyCodeLine{00219\ \ \ \}}
+\DoxyCodeLine{00220\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface<T>}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_afeed1b481fe0cbcea98fa35f32078dbe}{End}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00221\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator}{Iterator}}(\textcolor{keyword}{this},\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_ac36eecbaf80b51a59d59a4a4fdf5b5db}{end\_}},\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_a336878a1871133e49665df60ea944076}{end\_index\_}},\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_ae7f3c4b76d8610f030fdd12285ebd8fb}{step\_}});}
+\DoxyCodeLine{00222\ \ \ \}}
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00224\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00225\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator}{Iterator}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface}}<T>\ \{}
+\DoxyCodeLine{00226\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00227\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a960184d2ea0ff223d9cf4d6ab015baa8}{Iterator}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface}{ParamGeneratorInterface<T>}}*\ base,\ T\ \mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{value}},\ \textcolor{keywordtype}{int}\ index,}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}}\ step)}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_aa6767ad52e3cbd87c457fb5b8b6a21d9}{base\_}}(base),\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_aab59a7070669d64348494a1fb1795934}{value\_}}(\mbox{\hyperlink{gmock-actions__test_8cc_ac4f474c82e82cbb89ca7c36dd52be0ed}{value}}),\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a2e9064f8da43367550e82eea8adabc2c}{index\_}}(index),\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a18ebb51d061695f102c2ef74cade8618}{step\_}}(step)\ \{\}}
+\DoxyCodeLine{00230\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a09f0f9f1d40f7a3d04e4e82f7274b2ab}{\string~Iterator}}()\textcolor{keyword}{\ override\ }\{\}}
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00232\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface}{ParamGeneratorInterface<T>}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a2c601d710f4c5dd87caaad40e4fca813}{BaseGenerator}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_aa6767ad52e3cbd87c457fb5b8b6a21d9}{base\_}};}
+\DoxyCodeLine{00234\ \ \ \ \ \}}
+\DoxyCodeLine{00235\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_ad17bd99e352c43b8ab654a4ad479d06e}{Advance}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00236\ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_aab59a7070669d64348494a1fb1795934}{value\_}}\ =\ \textcolor{keyword}{static\_cast<}T\textcolor{keyword}{>}(\mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_aab59a7070669d64348494a1fb1795934}{value\_}}\ +\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a18ebb51d061695f102c2ef74cade8618}{step\_}});}
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a2e9064f8da43367550e82eea8adabc2c}{index\_}}++;}
+\DoxyCodeLine{00238\ \ \ \ \ \}}
+\DoxyCodeLine{00239\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface<T>}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a088063ac177810a3ab3cff7ec13bfd54}{Clone}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator}{Iterator}}(*\textcolor{keyword}{this});}
+\DoxyCodeLine{00241\ \ \ \ \ \}}
+\DoxyCodeLine{00242\ \ \ \ \ \textcolor{keyword}{const}\ T*\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a0f7a6c380022b37bcc36952c512cddb0}{Current}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \&\mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_aab59a7070669d64348494a1fb1795934}{value\_}};\ \}}
+\DoxyCodeLine{00243\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a534406abbddb137d7672c2b53d5bff0b}{Equals}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface<T>}}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}})\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \textcolor{comment}{//\ Having\ the\ same\ base\ generator\ guarantees\ that\ the\ other}}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \textcolor{comment}{//\ iterator\ is\ of\ the\ same\ type\ and\ we\ can\ downcast.}}
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \mbox{\hyperlink{gtest-port_8h_ab54343f0a36dc4cb0ce8a478dd7847b8}{GTEST\_CHECK\_}}(\mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a2c601d710f4c5dd87caaad40e4fca813}{BaseGenerator}}()\ ==\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}}.BaseGenerator())}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}The\ program\ attempted\ to\ compare\ iterators\ "{}}}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}from\ different\ generators."{}}\ <<\ std::endl;}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other\_index}}\ =}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{CheckedDowncastToActualType<const\ Iterator>}}(\&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}})-\/>index\_;}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a2e9064f8da43367550e82eea8adabc2c}{index\_}}\ ==\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other\_index}};}
+\DoxyCodeLine{00252\ \ \ \ \ \}}
+\DoxyCodeLine{00253\ }
+\DoxyCodeLine{00254\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00255\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a14150df56c79ae26f1beaea1e7548ebc}{Iterator}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator}{Iterator}}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}})}
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface}}<T>(),}
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_aa6767ad52e3cbd87c457fb5b8b6a21d9}{base\_}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}}.\mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_aa6767ad52e3cbd87c457fb5b8b6a21d9}{base\_}}),}
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_aab59a7070669d64348494a1fb1795934}{value\_}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}}.\mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_aab59a7070669d64348494a1fb1795934}{value\_}}),}
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a2e9064f8da43367550e82eea8adabc2c}{index\_}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}}.\mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a2e9064f8da43367550e82eea8adabc2c}{index\_}}),}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a18ebb51d061695f102c2ef74cade8618}{step\_}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}}.\mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a18ebb51d061695f102c2ef74cade8618}{step\_}})\ \{\}}
+\DoxyCodeLine{00261\ }
+\DoxyCodeLine{00262\ \ \ \ \ \textcolor{comment}{//\ No\ implementation\ -\/\ assignment\ is\ unsupported.}}
+\DoxyCodeLine{00263\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_acd95aafca4a92db473dd4a88bbc9ab1b}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator}{Iterator}}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}});}
+\DoxyCodeLine{00264\ }
+\DoxyCodeLine{00265\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface}{ParamGeneratorInterface<T>}}*\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_aa6767ad52e3cbd87c457fb5b8b6a21d9}{base\_}};}
+\DoxyCodeLine{00266\ \ \ \ \ T\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_aab59a7070669d64348494a1fb1795934}{value\_}};}
+\DoxyCodeLine{00267\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a2e9064f8da43367550e82eea8adabc2c}{index\_}};}
+\DoxyCodeLine{00268\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_1_1Iterator_a18ebb51d061695f102c2ef74cade8618}{step\_}};}
+\DoxyCodeLine{00269\ \ \ \};\ \ \textcolor{comment}{//\ class\ RangeGenerator::Iterator}}
+\DoxyCodeLine{00270\ }
+\DoxyCodeLine{00271\ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_af617ad3b3e40bef967f1055dc7ae8ae6}{CalculateEndIndex}}(\textcolor{keyword}{const}\ T\&\ begin,\ \textcolor{keyword}{const}\ T\&\ end,}
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}}\&\ step)\ \{}
+\DoxyCodeLine{00273\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{end\_index}}\ =\ 0;}
+\DoxyCodeLine{00274\ \ \ \ \ \textcolor{keywordflow}{for}\ (T\ \mbox{\hyperlink{gmock-matchers-comparisons__test_8cc_acb559820d9ca11295b4500f179ef6392}{i}}\ =\ begin;\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{i\ <\ end;\ i\ =\ static\_cast<T>}}(\mbox{\hyperlink{gmock-matchers-comparisons__test_8cc_acb559820d9ca11295b4500f179ef6392}{i}}\ +\ step))\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{end\_index}}++;}
+\DoxyCodeLine{00275\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{end\_index}};}
+\DoxyCodeLine{00276\ \ \ \}}
+\DoxyCodeLine{00277\ }
+\DoxyCodeLine{00278\ \ \ \textcolor{comment}{//\ No\ implementation\ -\/\ assignment\ is\ unsupported.}}
+\DoxyCodeLine{00279\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_a00ef0f268e44d48d129a52bf0f9f9539}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator}{RangeGenerator}}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}});}
+\DoxyCodeLine{00280\ }
+\DoxyCodeLine{00281\ \ \ \textcolor{keyword}{const}\ T\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_af16307fd21766bcbb973d8b3335f1a3f}{begin\_}};}
+\DoxyCodeLine{00282\ \ \ \textcolor{keyword}{const}\ T\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_ac36eecbaf80b51a59d59a4a4fdf5b5db}{end\_}};}
+\DoxyCodeLine{00283\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{IncrementT}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_ae7f3c4b76d8610f030fdd12285ebd8fb}{step\_}};}
+\DoxyCodeLine{00284\ \ \ \textcolor{comment}{//\ The\ index\ for\ the\ end()\ iterator.\ All\ the\ elements\ in\ the\ generated}}
+\DoxyCodeLine{00285\ \ \ \textcolor{comment}{//\ sequence\ are\ indexed\ (0-\/based)\ to\ aid\ iterator\ comparison.}}
+\DoxyCodeLine{00286\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classtesting_1_1internal_1_1RangeGenerator_a336878a1871133e49665df60ea944076}{end\_index\_}};}
+\DoxyCodeLine{00287\ \};\ \ \textcolor{comment}{//\ class\ RangeGenerator}}
+\DoxyCodeLine{00288\ }
+\DoxyCodeLine{00289\ \textcolor{comment}{//\ Generates\ values\ from\ a\ pair\ of\ STL-\/style\ iterators.\ Used\ in\ the}}
+\DoxyCodeLine{00290\ \textcolor{comment}{//\ ValuesIn()\ function.\ The\ elements\ are\ copied\ from\ the\ source\ range}}
+\DoxyCodeLine{00291\ \textcolor{comment}{//\ since\ the\ source\ can\ be\ located\ on\ the\ stack,\ and\ the\ generator}}
+\DoxyCodeLine{00292\ \textcolor{comment}{//\ is\ likely\ to\ persist\ beyond\ that\ stack\ frame.}}
+\DoxyCodeLine{00293\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00294\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator}{ValuesInIteratorRangeGenerator}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface}{ParamGeneratorInterface}}<T>\ \{}
+\DoxyCodeLine{00295\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00296\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ ForwardIterator>}
+\DoxyCodeLine{00297\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_a8b30f6028bc5739bbd7c24b0f0e409f7}{ValuesInIteratorRangeGenerator}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ForwardIterator}}\ begin,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ForwardIterator}}\ end)}
+\DoxyCodeLine{00298\ \ \ \ \ \ \ :\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_ad2701e9149384e64b1b98da5d31eb7a4}{container\_}}(begin,\ end)\ \{\}}
+\DoxyCodeLine{00299\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_a9070d5b79803164625d3aa77a1659e9f}{\string~ValuesInIteratorRangeGenerator}}()\textcolor{keyword}{\ override\ }\{\}}
+\DoxyCodeLine{00300\ }
+\DoxyCodeLine{00301\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface<T>}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_aa3dc4b6972cfc8a5912e00826062a1e7}{Begin}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00302\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator}{Iterator}}(\textcolor{keyword}{this},\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_ad2701e9149384e64b1b98da5d31eb7a4}{container\_}}.begin());}
+\DoxyCodeLine{00303\ \ \ \}}
+\DoxyCodeLine{00304\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface<T>}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_a468c44c1c0e747d9471d715709e306f1}{End}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00305\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator}{Iterator}}(\textcolor{keyword}{this},\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_ad2701e9149384e64b1b98da5d31eb7a4}{container\_}}.end());}
+\DoxyCodeLine{00306\ \ \ \}}
+\DoxyCodeLine{00307\ }
+\DoxyCodeLine{00308\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00309\ \ \ \textcolor{keyword}{typedef}\ typename\ ::std::vector<T>\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_afab6b799a125b471a8784ced9cf7335c}{ContainerType}};}
+\DoxyCodeLine{00310\ }
+\DoxyCodeLine{00311\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator}{Iterator}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface}}<T>\ \{}
+\DoxyCodeLine{00312\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00313\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_aebd635efe7082e6fc45bb8ae0dbefd2e}{Iterator}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface}{ParamGeneratorInterface<T>}}*\ base,}
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ ContainerType::const\_iterator\ iterator)}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_a904df7e46beda1ce5ac2c0ecd6680e0d}{base\_}}(base),\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_aaff15b9f8addac71b91c32053bf9ea1e}{iterator\_}}(iterator)\ \{\}}
+\DoxyCodeLine{00316\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_a265c1facb4cbd4669686d5f331df4a95}{\string~Iterator}}()\textcolor{keyword}{\ override\ }\{\}}
+\DoxyCodeLine{00317\ }
+\DoxyCodeLine{00318\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface}{ParamGeneratorInterface<T>}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_abd03050f1b7a526bfaa6b71b6de61392}{BaseGenerator}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00319\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_a904df7e46beda1ce5ac2c0ecd6680e0d}{base\_}};}
+\DoxyCodeLine{00320\ \ \ \ \ \}}
+\DoxyCodeLine{00321\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_a5ff56489536cf5d90ed0ac07ffeb476b}{Advance}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00322\ \ \ \ \ \ \ ++\mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_aaff15b9f8addac71b91c32053bf9ea1e}{iterator\_}};}
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_af51f1a21ffb0cd531de7574f4ad1f9b6}{value\_}}.reset();}
+\DoxyCodeLine{00324\ \ \ \ \ \}}
+\DoxyCodeLine{00325\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface<T>}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_aee36bc67b3346d6f2cb2f939a6bfa4c4}{Clone}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00326\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator}{Iterator}}(*\textcolor{keyword}{this});}
+\DoxyCodeLine{00327\ \ \ \ \ \}}
+\DoxyCodeLine{00328\ \ \ \ \ \textcolor{comment}{//\ We\ need\ to\ use\ cached\ value\ referenced\ by\ iterator\_\ because\ *iterator\_}}
+\DoxyCodeLine{00329\ \ \ \ \ \textcolor{comment}{//\ can\ return\ a\ temporary\ object\ (and\ of\ type\ other\ then\ T),\ so\ just}}
+\DoxyCodeLine{00330\ \ \ \ \ \textcolor{comment}{//\ having\ "{}return\ \&*iterator\_;"{}\ doesn't\ work.}}
+\DoxyCodeLine{00331\ \ \ \ \ \textcolor{comment}{//\ value\_\ is\ updated\ here\ and\ not\ in\ Advance()\ because\ Advance()}}
+\DoxyCodeLine{00332\ \ \ \ \ \textcolor{comment}{//\ can\ advance\ iterator\_\ beyond\ the\ end\ of\ the\ range,\ and\ we\ cannot}}
+\DoxyCodeLine{00333\ \ \ \ \ \textcolor{comment}{//\ detect\ that\ fact.\ The\ client\ code,\ on\ the\ other\ hand,\ is}}
+\DoxyCodeLine{00334\ \ \ \ \ \textcolor{comment}{//\ responsible\ for\ not\ calling\ Current()\ on\ an\ out-\/of-\/range\ iterator.}}
+\DoxyCodeLine{00335\ \ \ \ \ \textcolor{keyword}{const}\ T*\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_a3435eaf94148394a341d492820628d3b}{Current}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_af51f1a21ffb0cd531de7574f4ad1f9b6}{value\_}}.get()\ ==\ \textcolor{keyword}{nullptr})\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_af51f1a21ffb0cd531de7574f4ad1f9b6}{value\_}}.reset(\textcolor{keyword}{new}\ T(*\mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_aaff15b9f8addac71b91c32053bf9ea1e}{iterator\_}}));}
+\DoxyCodeLine{00337\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_af51f1a21ffb0cd531de7574f4ad1f9b6}{value\_}}.get();}
+\DoxyCodeLine{00338\ \ \ \ \ \}}
+\DoxyCodeLine{00339\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_a75604bc318aca22ff8607b68bfb44e96}{Equals}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface<T>}}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}})\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00340\ \ \ \ \ \ \ \textcolor{comment}{//\ Having\ the\ same\ base\ generator\ guarantees\ that\ the\ other}}
+\DoxyCodeLine{00341\ \ \ \ \ \ \ \textcolor{comment}{//\ iterator\ is\ of\ the\ same\ type\ and\ we\ can\ downcast.}}
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \mbox{\hyperlink{gtest-port_8h_ab54343f0a36dc4cb0ce8a478dd7847b8}{GTEST\_CHECK\_}}(\mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_abd03050f1b7a526bfaa6b71b6de61392}{BaseGenerator}}()\ ==\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}}.BaseGenerator())}
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}The\ program\ attempted\ to\ compare\ iterators\ "{}}}
+\DoxyCodeLine{00344\ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}from\ different\ generators."{}}\ <<\ std::endl;}
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_aaff15b9f8addac71b91c32053bf9ea1e}{iterator\_}}\ ==}
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{CheckedDowncastToActualType<const\ Iterator>}}(\&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}})-\/>iterator\_;}
+\DoxyCodeLine{00347\ \ \ \ \ \}}
+\DoxyCodeLine{00348\ }
+\DoxyCodeLine{00349\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00350\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_a87cadeed020bb8bfbdce636fca31b9ef}{Iterator}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator}{Iterator}}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}})}
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ The\ explicit\ constructor\ call\ suppresses\ a\ false\ warning}}
+\DoxyCodeLine{00352\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ emitted\ by\ gcc\ when\ supplied\ with\ the\ -\/Wextra\ option.}}
+\DoxyCodeLine{00353\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface}}<T>(),}
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_a904df7e46beda1ce5ac2c0ecd6680e0d}{base\_}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}}.\mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_a904df7e46beda1ce5ac2c0ecd6680e0d}{base\_}}),}
+\DoxyCodeLine{00355\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_aaff15b9f8addac71b91c32053bf9ea1e}{iterator\_}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}}.\mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_aaff15b9f8addac71b91c32053bf9ea1e}{iterator\_}})\ \{\}}
+\DoxyCodeLine{00356\ }
+\DoxyCodeLine{00357\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface}{ParamGeneratorInterface<T>}}*\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_a904df7e46beda1ce5ac2c0ecd6680e0d}{base\_}};}
+\DoxyCodeLine{00358\ \ \ \ \ \textcolor{keyword}{typename}\ ContainerType::const\_iterator\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_aaff15b9f8addac71b91c32053bf9ea1e}{iterator\_}};}
+\DoxyCodeLine{00359\ \ \ \ \ \textcolor{comment}{//\ A\ cached\ value\ of\ *iterator\_.\ We\ keep\ it\ here\ to\ allow\ access\ by}}
+\DoxyCodeLine{00360\ \ \ \ \ \textcolor{comment}{//\ pointer\ in\ the\ wrapping\ iterator's\ operator-\/>().}}
+\DoxyCodeLine{00361\ \ \ \ \ \textcolor{comment}{//\ value\_\ needs\ to\ be\ mutable\ to\ be\ accessed\ in\ Current().}}
+\DoxyCodeLine{00362\ \ \ \ \ \textcolor{comment}{//\ Use\ of\ std::unique\_ptr\ helps\ manage\ cached\ value's\ lifetime,}}
+\DoxyCodeLine{00363\ \ \ \ \ \textcolor{comment}{//\ which\ is\ bound\ by\ the\ lifespan\ of\ the\ iterator\ itself.}}
+\DoxyCodeLine{00364\ \ \ \ \ \textcolor{keyword}{mutable}\ std::unique\_ptr<const\ T>\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_1_1Iterator_af51f1a21ffb0cd531de7574f4ad1f9b6}{value\_}};}
+\DoxyCodeLine{00365\ \ \ \};\ \ \textcolor{comment}{//\ class\ ValuesInIteratorRangeGenerator::Iterator}}
+\DoxyCodeLine{00366\ }
+\DoxyCodeLine{00367\ \ \ \textcolor{comment}{//\ No\ implementation\ -\/\ assignment\ is\ unsupported.}}
+\DoxyCodeLine{00368\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_ab43e1feff118f5be232ae1b85d539dd1}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator}{ValuesInIteratorRangeGenerator}}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}});}
+\DoxyCodeLine{00369\ }
+\DoxyCodeLine{00370\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_afab6b799a125b471a8784ced9cf7335c}{ContainerType}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValuesInIteratorRangeGenerator_ad2701e9149384e64b1b98da5d31eb7a4}{container\_}};}
+\DoxyCodeLine{00371\ \};\ \ \textcolor{comment}{//\ class\ ValuesInIteratorRangeGenerator}}
+\DoxyCodeLine{00372\ }
+\DoxyCodeLine{00373\ \textcolor{comment}{//\ INTERNAL\ IMPLEMENTATION\ -\/\ DO\ NOT\ USE\ IN\ USER\ CODE.}}
+\DoxyCodeLine{00374\ \textcolor{comment}{//}}
+\DoxyCodeLine{00375\ \textcolor{comment}{//\ Default\ parameterized\ test\ name\ generator,\ returns\ a\ string\ containing\ the}}
+\DoxyCodeLine{00376\ \textcolor{comment}{//\ integer\ test\ parameter\ index.}}
+\DoxyCodeLine{00377\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ ParamType>}
+\DoxyCodeLine{00378\ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a954ec4a8a932dac7743e77e459ffefdc}{DefaultParamName}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structtesting_1_1TestParamInfo}{TestParamInfo<ParamType>}}\&\ info)\ \{}
+\DoxyCodeLine{00379\ \ \ \mbox{\hyperlink{classtesting_1_1Message}{Message}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{name\_stream}};}
+\DoxyCodeLine{00380\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{name\_stream}}\ <<\ info.\mbox{\hyperlink{structtesting_1_1TestParamInfo_ad4d7bc02cbcc571eb3c1d2ec3ba5bb53}{index}};}
+\DoxyCodeLine{00381\ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{name\_stream}}.GetString();}
+\DoxyCodeLine{00382\ \}}
+\DoxyCodeLine{00383\ }
+\DoxyCodeLine{00384\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T\ =\ \textcolor{keywordtype}{int}>}
+\DoxyCodeLine{00385\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacetesting_1_1internal_aa07a04b597551a51d862911b22a94eb9}{TestNotEmpty}}()\ \{}
+\DoxyCodeLine{00386\ \ \ \textcolor{keyword}{static\_assert}(\textcolor{keyword}{sizeof}(T)\ ==\ 0,\ \textcolor{stringliteral}{"{}Empty\ arguments\ are\ not\ allowed."{}});}
+\DoxyCodeLine{00387\ \}}
+\DoxyCodeLine{00388\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T\ =\ \textcolor{keywordtype}{int}>}
+\DoxyCodeLine{00389\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacetesting_1_1internal_aa07a04b597551a51d862911b22a94eb9}{TestNotEmpty}}(\textcolor{keyword}{const}\ T\&)\ \{\}}
+\DoxyCodeLine{00390\ }
+\DoxyCodeLine{00391\ \textcolor{comment}{//\ INTERNAL\ IMPLEMENTATION\ -\/\ DO\ NOT\ USE\ IN\ USER\ CODE.}}
+\DoxyCodeLine{00392\ \textcolor{comment}{//}}
+\DoxyCodeLine{00393\ \textcolor{comment}{//\ Stores\ a\ parameter\ value\ and\ later\ creates\ tests\ parameterized\ with\ that}}
+\DoxyCodeLine{00394\ \textcolor{comment}{//\ value.}}
+\DoxyCodeLine{00395\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ TestClass>}
+\DoxyCodeLine{00396\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestFactory}{ParameterizedTestFactory}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classtesting_1_1internal_1_1TestFactoryBase}{TestFactoryBase}}\ \{}
+\DoxyCodeLine{00397\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00398\ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{typename}\ TestClass::ParamType\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestFactory_ad9a27b8e1a83de2f1687625bccff460d}{ParamType}};}
+\DoxyCodeLine{00399\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestFactory_a82d78356cd402224255edec760a048fb}{ParameterizedTestFactory}}(\mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestFactory_ad9a27b8e1a83de2f1687625bccff460d}{ParamType}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{parameter}})}
+\DoxyCodeLine{00400\ \ \ \ \ \ \ :\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestFactory_a9ee3e72cb3b169924b5328009ed48b5e}{parameter\_}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{parameter}})\ \{\}}
+\DoxyCodeLine{00401\ \ \ \mbox{\hyperlink{classtesting_1_1Test}{Test}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestFactory_aba0986f5025f9ce674758c333c52a134}{CreateTest}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00402\ \ \ \ \ TestClass::SetParam(\&\mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestFactory_a9ee3e72cb3b169924b5328009ed48b5e}{parameter\_}});}
+\DoxyCodeLine{00403\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{TestClass}}();}
+\DoxyCodeLine{00404\ \ \ \}}
+\DoxyCodeLine{00405\ }
+\DoxyCodeLine{00406\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00407\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestFactory_ad9a27b8e1a83de2f1687625bccff460d}{ParamType}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestFactory_a9ee3e72cb3b169924b5328009ed48b5e}{parameter\_}};}
+\DoxyCodeLine{00408\ }
+\DoxyCodeLine{00409\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestFactory_a1dd8ba6985162f174220c49667bf63f9}{ParameterizedTestFactory}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestFactory}{ParameterizedTestFactory}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00410\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestFactory}{ParameterizedTestFactory}}\&\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestFactory_afd087ae6c7e5d827582a09676c290ed7}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestFactory}{ParameterizedTestFactory}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00411\ \};}
+\DoxyCodeLine{00412\ }
+\DoxyCodeLine{00413\ \textcolor{comment}{//\ INTERNAL\ IMPLEMENTATION\ -\/\ DO\ NOT\ USE\ IN\ USER\ CODE.}}
+\DoxyCodeLine{00414\ \textcolor{comment}{//}}
+\DoxyCodeLine{00415\ \textcolor{comment}{//\ TestMetaFactoryBase\ is\ a\ base\ class\ for\ meta-\/factories\ that\ create}}
+\DoxyCodeLine{00416\ \textcolor{comment}{//\ test\ factories\ for\ passing\ into\ MakeAndRegisterTestInfo\ function.}}
+\DoxyCodeLine{00417\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ ParamType>}
+\DoxyCodeLine{00418\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1TestMetaFactoryBase}{TestMetaFactoryBase}}\ \{}
+\DoxyCodeLine{00419\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00420\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classtesting_1_1internal_1_1TestMetaFactoryBase_aad80adf04686f7dfcf952e44afc02767}{\string~TestMetaFactoryBase}}()\ \{\}}
+\DoxyCodeLine{00421\ }
+\DoxyCodeLine{00422\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classtesting_1_1internal_1_1TestFactoryBase}{TestFactoryBase}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1TestMetaFactoryBase_afc7c9ec623d7045a4b3e3c45e171ae78}{CreateTestFactory}}(ParamType\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{parameter}})\ =\ 0;}
+\DoxyCodeLine{00423\ \};}
+\DoxyCodeLine{00424\ }
+\DoxyCodeLine{00425\ \textcolor{comment}{//\ INTERNAL\ IMPLEMENTATION\ -\/\ DO\ NOT\ USE\ IN\ USER\ CODE.}}
+\DoxyCodeLine{00426\ \textcolor{comment}{//}}
+\DoxyCodeLine{00427\ \textcolor{comment}{//\ TestMetaFactory\ creates\ test\ factories\ for\ passing\ into}}
+\DoxyCodeLine{00428\ \textcolor{comment}{//\ MakeAndRegisterTestInfo\ function.\ Since\ MakeAndRegisterTestInfo\ receives}}
+\DoxyCodeLine{00429\ \textcolor{comment}{//\ ownership\ of\ test\ factory\ pointer,\ same\ factory\ object\ cannot\ be\ passed}}
+\DoxyCodeLine{00430\ \textcolor{comment}{//\ into\ that\ method\ twice.\ But\ ParameterizedTestSuiteInfo\ is\ going\ to\ call}}
+\DoxyCodeLine{00431\ \textcolor{comment}{//\ it\ for\ each\ Test/Parameter\ value\ combination.\ Thus\ it\ needs\ meta\ factory}}
+\DoxyCodeLine{00432\ \textcolor{comment}{//\ creator\ class.}}
+\DoxyCodeLine{00433\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ TestSuite>}
+\DoxyCodeLine{00434\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1TestMetaFactory}{TestMetaFactory}}}
+\DoxyCodeLine{00435\ \ \ \ \ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classtesting_1_1internal_1_1TestMetaFactoryBase}{TestMetaFactoryBase}}<typename\ TestSuite::ParamType>\ \{}
+\DoxyCodeLine{00436\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00437\ \ \ \textcolor{keyword}{using\ }\mbox{\hyperlink{classtesting_1_1internal_1_1TestMetaFactory_a392ebab15dfdcfa1b54bbe15878aa9cd}{ParamType}}\ =\ \textcolor{keyword}{typename}\ TestSuite::ParamType;}
+\DoxyCodeLine{00438\ }
+\DoxyCodeLine{00439\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1TestMetaFactory_a1a48d63fbff650741c8f718af5c373d2}{TestMetaFactory}}()\ \{\}}
+\DoxyCodeLine{00440\ }
+\DoxyCodeLine{00441\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1TestFactoryBase}{TestFactoryBase}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1TestMetaFactory_aeb40bef0ec3021eab6ebf6e41593604f}{CreateTestFactory}}(\mbox{\hyperlink{classtesting_1_1internal_1_1TestMetaFactory_a392ebab15dfdcfa1b54bbe15878aa9cd}{ParamType}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{parameter}})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00442\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ParameterizedTestFactory<TestSuite>}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{parameter}});}
+\DoxyCodeLine{00443\ \ \ \}}
+\DoxyCodeLine{00444\ }
+\DoxyCodeLine{00445\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00446\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1TestMetaFactory_aa51f2d6cae9e66392bc7e22b3e1a4b89}{TestMetaFactory}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1TestMetaFactory}{TestMetaFactory}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00447\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1TestMetaFactory}{TestMetaFactory}}\&\ \mbox{\hyperlink{classtesting_1_1internal_1_1TestMetaFactory_ad5f4b55d81daa6d97f9029020618c4e9}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1TestMetaFactory}{TestMetaFactory}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00448\ \};}
+\DoxyCodeLine{00449\ }
+\DoxyCodeLine{00450\ \textcolor{comment}{//\ INTERNAL\ IMPLEMENTATION\ -\/\ DO\ NOT\ USE\ IN\ USER\ CODE.}}
+\DoxyCodeLine{00451\ \textcolor{comment}{//}}
+\DoxyCodeLine{00452\ \textcolor{comment}{//\ ParameterizedTestSuiteInfoBase\ is\ a\ generic\ interface}}
+\DoxyCodeLine{00453\ \textcolor{comment}{//\ to\ ParameterizedTestSuiteInfo\ classes.\ ParameterizedTestSuiteInfoBase}}
+\DoxyCodeLine{00454\ \textcolor{comment}{//\ accumulates\ test\ information\ provided\ by\ TEST\_P\ macro\ invocations}}
+\DoxyCodeLine{00455\ \textcolor{comment}{//\ and\ generators\ provided\ by\ INSTANTIATE\_TEST\_SUITE\_P\ macro\ invocations}}
+\DoxyCodeLine{00456\ \textcolor{comment}{//\ and\ uses\ that\ information\ to\ register\ all\ resulting\ test\ instances}}
+\DoxyCodeLine{00457\ \textcolor{comment}{//\ in\ RegisterTests\ method.\ The\ ParameterizeTestSuiteRegistry\ class\ holds}}
+\DoxyCodeLine{00458\ \textcolor{comment}{//\ a\ collection\ of\ pointers\ to\ the\ ParameterizedTestSuiteInfo\ objects}}
+\DoxyCodeLine{00459\ \textcolor{comment}{//\ and\ calls\ RegisterTests()\ on\ each\ of\ them\ when\ asked.}}
+\DoxyCodeLine{00460\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfoBase}{ParameterizedTestSuiteInfoBase}}\ \{}
+\DoxyCodeLine{00461\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00462\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfoBase_ac2aa0664f56e84cacab823d345c7d67b}{\string~ParameterizedTestSuiteInfoBase}}()\ \{\}}
+\DoxyCodeLine{00463\ }
+\DoxyCodeLine{00464\ \ \ \textcolor{comment}{//\ Base\ part\ of\ test\ suite\ name\ for\ display\ purposes.}}
+\DoxyCodeLine{00465\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfoBase_a9b14d82904635fb3d477641a43998b50}{GetTestSuiteName}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00466\ \ \ \textcolor{comment}{//\ Test\ suite\ id\ to\ verify\ identity.}}
+\DoxyCodeLine{00467\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{namespacetesting_1_1internal_ab1114197d3c657d8b7f8e0c5caa12d00}{TypeId}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfoBase_ac5bcbf8c50a44472d697e0c80b54387d}{GetTestSuiteTypeId}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00468\ \ \ \textcolor{comment}{//\ UnitTest\ class\ invokes\ this\ method\ to\ register\ tests\ in\ this}}
+\DoxyCodeLine{00469\ \ \ \textcolor{comment}{//\ test\ suite\ right\ before\ running\ them\ in\ RUN\_ALL\_TESTS\ macro.}}
+\DoxyCodeLine{00470\ \ \ \textcolor{comment}{//\ This\ method\ should\ not\ be\ called\ more\ than\ once\ on\ any\ single}}
+\DoxyCodeLine{00471\ \ \ \textcolor{comment}{//\ instance\ of\ a\ ParameterizedTestSuiteInfoBase\ derived\ class.}}
+\DoxyCodeLine{00472\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfoBase_a41d7d663014af0c1e614c5a61293cb5a}{RegisterTests}}()\ =\ 0;}
+\DoxyCodeLine{00473\ }
+\DoxyCodeLine{00474\ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00475\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfoBase_a3b50ae419b0de858f3ad9b8dd49989de}{ParameterizedTestSuiteInfoBase}}()\ \{\}}
+\DoxyCodeLine{00476\ }
+\DoxyCodeLine{00477\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00478\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfoBase_ae29d6fd75c4c24f8f170d148e6b4f4b6}{ParameterizedTestSuiteInfoBase}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfoBase}{ParameterizedTestSuiteInfoBase}}\&)\ =}
+\DoxyCodeLine{00479\ \ \ \ \ \ \ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00480\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfoBase}{ParameterizedTestSuiteInfoBase}}\&\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfoBase_a9e8ba693258ced440c91303679f69b84}{operator=}}(}
+\DoxyCodeLine{00481\ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfoBase}{ParameterizedTestSuiteInfoBase}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00482\ \};}
+\DoxyCodeLine{00483\ }
+\DoxyCodeLine{00484\ \textcolor{comment}{//\ INTERNAL\ IMPLEMENTATION\ -\/\ DO\ NOT\ USE\ IN\ USER\ CODE.}}
+\DoxyCodeLine{00485\ \textcolor{comment}{//}}
+\DoxyCodeLine{00486\ \textcolor{comment}{//\ Report\ a\ the\ name\ of\ a\ test\_suit\ as\ safe\ to\ ignore}}
+\DoxyCodeLine{00487\ \textcolor{comment}{//\ as\ the\ side\ effect\ of\ construction\ of\ this\ type.}}
+\DoxyCodeLine{00488\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{gtest-port_8h_aa73be6f0ba4a7456180a94904ce17790}{GTEST\_API\_}}\ \mbox{\hyperlink{structtesting_1_1internal_1_1MarkAsIgnored}{MarkAsIgnored}}\ \{}
+\DoxyCodeLine{00489\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{structtesting_1_1internal_1_1MarkAsIgnored}{MarkAsIgnored}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ test\_suite);}
+\DoxyCodeLine{00490\ \};}
+\DoxyCodeLine{00491\ }
+\DoxyCodeLine{00492\ \mbox{\hyperlink{gtest-port_8h_aa73be6f0ba4a7456180a94904ce17790}{GTEST\_API\_}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacetesting_1_1internal_a40954f99c6dca121628c34cc6b9d9196}{InsertSyntheticTestCase}}(\textcolor{keyword}{const}\ std::string\&\ name,}
+\DoxyCodeLine{00493\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1CodeLocation}{CodeLocation}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{location}},\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{has\_test\_p}});}
+\DoxyCodeLine{00494\ }
+\DoxyCodeLine{00495\ \textcolor{comment}{//\ INTERNAL\ IMPLEMENTATION\ -\/\ DO\ NOT\ USE\ IN\ USER\ CODE.}}
+\DoxyCodeLine{00496\ \textcolor{comment}{//}}
+\DoxyCodeLine{00497\ \textcolor{comment}{//\ ParameterizedTestSuiteInfo\ accumulates\ tests\ obtained\ from\ TEST\_P}}
+\DoxyCodeLine{00498\ \textcolor{comment}{//\ macro\ invocations\ for\ a\ particular\ test\ suite\ and\ generators}}
+\DoxyCodeLine{00499\ \textcolor{comment}{//\ obtained\ from\ INSTANTIATE\_TEST\_SUITE\_P\ macro\ invocations\ for\ that}}
+\DoxyCodeLine{00500\ \textcolor{comment}{//\ test\ suite.\ It\ registers\ tests\ with\ all\ values\ generated\ by\ all}}
+\DoxyCodeLine{00501\ \textcolor{comment}{//\ generators\ when\ asked.}}
+\DoxyCodeLine{00502\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ TestSuite>}
+\DoxyCodeLine{00503\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo}{ParameterizedTestSuiteInfo}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfoBase}{ParameterizedTestSuiteInfoBase}}\ \{}
+\DoxyCodeLine{00504\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00505\ \ \ \textcolor{comment}{//\ ParamType\ and\ GeneratorCreationFunc\ are\ private\ types\ but\ are\ required}}
+\DoxyCodeLine{00506\ \ \ \textcolor{comment}{//\ for\ declarations\ of\ public\ methods\ AddTestPattern()\ and}}
+\DoxyCodeLine{00507\ \ \ \textcolor{comment}{//\ AddTestSuiteInstantiation().}}
+\DoxyCodeLine{00508\ \ \ \textcolor{keyword}{using\ }\mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a10761bd750a6820a8d8d2c654b10fe54}{ParamType}}\ =\ \textcolor{keyword}{typename}\ TestSuite::ParamType;}
+\DoxyCodeLine{00509\ \ \ \textcolor{comment}{//\ A\ function\ that\ returns\ an\ instance\ of\ appropriate\ generator\ type.}}
+\DoxyCodeLine{00510\ \ \ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ParamGenerator<ParamType>}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GeneratorCreationFunc}})();}
+\DoxyCodeLine{00511\ \ \ \textcolor{keyword}{using\ }\mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a3b4f232b7d6d3df941bb8e81b6b534a4}{ParamNameGeneratorFunc}}\ =\ std::string(\textcolor{keyword}{const}\ \mbox{\hyperlink{structtesting_1_1TestParamInfo}{TestParamInfo<ParamType>}}\&);}
+\DoxyCodeLine{00512\ }
+\DoxyCodeLine{00513\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a56fc02ddec2cf2101332d1125e4c75a9}{ParameterizedTestSuiteInfo}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ name,}
+\DoxyCodeLine{00514\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1CodeLocation}{CodeLocation}}\ code\_location)}
+\DoxyCodeLine{00515\ \ \ \ \ \ \ :\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a59effa7c65294abcc39772281f97f13f}{test\_suite\_name\_}}(name),\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a64949444440296996cd9ee66e270a459}{code\_location\_}}(code\_location)\ \{\}}
+\DoxyCodeLine{00516\ }
+\DoxyCodeLine{00517\ \ \ \textcolor{comment}{//\ Test\ suite\ base\ name\ for\ display\ purposes.}}
+\DoxyCodeLine{00518\ \ \ \textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_ad136c9c13ff0b55dc7afcf1d4b4b0d2e}{GetTestSuiteName}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00519\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a59effa7c65294abcc39772281f97f13f}{test\_suite\_name\_}};}
+\DoxyCodeLine{00520\ \ \ \}}
+\DoxyCodeLine{00521\ \ \ \textcolor{comment}{//\ Test\ suite\ id\ to\ verify\ identity.}}
+\DoxyCodeLine{00522\ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_ab1114197d3c657d8b7f8e0c5caa12d00}{TypeId}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_af488d1d7c1889a250acff2ea6eba4c84}{GetTestSuiteTypeId}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GetTypeId<TestSuite>}}();\ \}}
+\DoxyCodeLine{00523\ \ \ \textcolor{comment}{//\ TEST\_P\ macro\ uses\ AddTestPattern()\ to\ record\ information}}
+\DoxyCodeLine{00524\ \ \ \textcolor{comment}{//\ about\ a\ single\ test\ in\ a\ LocalTestInfo\ structure.}}
+\DoxyCodeLine{00525\ \ \ \textcolor{comment}{//\ test\_suite\_name\ is\ the\ base\ name\ of\ the\ test\ suite\ (without\ invocation}}
+\DoxyCodeLine{00526\ \ \ \textcolor{comment}{//\ prefix).\ test\_base\_name\ is\ the\ name\ of\ an\ individual\ test\ without}}
+\DoxyCodeLine{00527\ \ \ \textcolor{comment}{//\ parameter\ index.\ For\ the\ test\ SequenceA/FooTest.DoBar/1\ FooTest\ is}}
+\DoxyCodeLine{00528\ \ \ \textcolor{comment}{//\ test\ suite\ base\ name\ and\ DoBar\ is\ test\ base\ name.}}
+\DoxyCodeLine{00529\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a9d57a40601784b785e9a057b42f3336d}{AddTestPattern}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ test\_suite\_name,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ test\_base\_name,}
+\DoxyCodeLine{00530\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1TestMetaFactoryBase}{TestMetaFactoryBase<ParamType>}}*\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{meta\_factory}},}
+\DoxyCodeLine{00531\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1CodeLocation}{CodeLocation}}\ code\_location)\ \{}
+\DoxyCodeLine{00532\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a44e991246e79e6587ffd35533ab4e2d3}{tests\_}}.push\_back(std::shared\_ptr<TestInfo>(\textcolor{keyword}{new}\ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1TestInfo}{TestInfo}}(}
+\DoxyCodeLine{00533\ \ \ \ \ \ \ \ \ test\_suite\_name,\ test\_base\_name,\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{meta\_factory}},\ code\_location)));}
+\DoxyCodeLine{00534\ \ \ \}}
+\DoxyCodeLine{00535\ \ \ \textcolor{comment}{//\ INSTANTIATE\_TEST\_SUITE\_P\ macro\ uses\ AddGenerator()\ to\ record\ information}}
+\DoxyCodeLine{00536\ \ \ \textcolor{comment}{//\ about\ a\ generator.}}
+\DoxyCodeLine{00537\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a174f164f38e522a3935da911a9c1e450}{AddTestSuiteInstantiation}}(\textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{instantiation\_name}},}
+\DoxyCodeLine{00538\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GeneratorCreationFunc}}*\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{func}},}
+\DoxyCodeLine{00539\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a3b4f232b7d6d3df941bb8e81b6b534a4}{ParamNameGeneratorFunc}}*\ name\_func,}
+\DoxyCodeLine{00540\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ file,\ \textcolor{keywordtype}{int}\ line)\ \{}
+\DoxyCodeLine{00541\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a7334ea96f0aab82af68c36e3c62c49ab}{instantiations\_}}.push\_back(}
+\DoxyCodeLine{00542\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1InstantiationInfo}{InstantiationInfo}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{instantiation\_name}},\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{func}},\ name\_func,\ file,\ line));}
+\DoxyCodeLine{00543\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;\ \ \textcolor{comment}{//\ Return\ value\ used\ only\ to\ run\ this\ method\ in\ namespace\ scope.}}
+\DoxyCodeLine{00544\ \ \ \}}
+\DoxyCodeLine{00545\ \ \ \textcolor{comment}{//\ UnitTest\ class\ invokes\ this\ method\ to\ register\ tests\ in\ this\ test\ suite}}
+\DoxyCodeLine{00546\ \ \ \textcolor{comment}{//\ right\ before\ running\ tests\ in\ RUN\_ALL\_TESTS\ macro.}}
+\DoxyCodeLine{00547\ \ \ \textcolor{comment}{//\ This\ method\ should\ not\ be\ called\ more\ than\ once\ on\ any\ single}}
+\DoxyCodeLine{00548\ \ \ \textcolor{comment}{//\ instance\ of\ a\ ParameterizedTestSuiteInfoBase\ derived\ class.}}
+\DoxyCodeLine{00549\ \ \ \textcolor{comment}{//\ UnitTest\ has\ a\ guard\ to\ prevent\ from\ calling\ this\ method\ more\ than\ once.}}
+\DoxyCodeLine{00550\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a8c0af866d3c291a63d3f4581ccd452d1}{RegisterTests}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00551\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{generated\_instantiations}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00552\ }
+\DoxyCodeLine{00553\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{typename}\ TestInfoContainer::iterator\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_it}}\ =\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a44e991246e79e6587ffd35533ab4e2d3}{tests\_}}.begin();}
+\DoxyCodeLine{00554\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_it}}\ !=\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a44e991246e79e6587ffd35533ab4e2d3}{tests\_}}.end();\ ++\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_it}})\ \{}
+\DoxyCodeLine{00555\ \ \ \ \ \ \ std::shared\_ptr<TestInfo>\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_info}}\ =\ *\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_it}};}
+\DoxyCodeLine{00556\ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{typename}\ InstantiationContainer::iterator\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{gen\_it}}\ =}
+\DoxyCodeLine{00557\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a7334ea96f0aab82af68c36e3c62c49ab}{instantiations\_}}.begin();}
+\DoxyCodeLine{00558\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{gen\_it}}\ !=\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a7334ea96f0aab82af68c36e3c62c49ab}{instantiations\_}}.end();\ ++\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{gen\_it}})\ \{}
+\DoxyCodeLine{00559\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{instantiation\_name}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{gen\_it}}-\/>name;}
+\DoxyCodeLine{00560\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator}{ParamGenerator<ParamType>}}\ generator((*\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{gen\_it}}-\/>generator)());}
+\DoxyCodeLine{00561\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a3b4f232b7d6d3df941bb8e81b6b534a4}{ParamNameGeneratorFunc}}*\ name\_func\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{gen\_it}}-\/>name\_func;}
+\DoxyCodeLine{00562\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ file\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{gen\_it}}-\/>file;}
+\DoxyCodeLine{00563\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ line\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{gen\_it}}-\/>line;}
+\DoxyCodeLine{00564\ }
+\DoxyCodeLine{00565\ \ \ \ \ \ \ \ \ std::string\ test\_suite\_name;}
+\DoxyCodeLine{00566\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{instantiation\_name}}.empty())}
+\DoxyCodeLine{00567\ \ \ \ \ \ \ \ \ \ \ test\_suite\_name\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{instantiation\_name}}\ +\ \textcolor{stringliteral}{"{}/"{}};}
+\DoxyCodeLine{00568\ \ \ \ \ \ \ \ \ test\_suite\_name\ +=\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_info}}-\/>test\_suite\_base\_name;}
+\DoxyCodeLine{00569\ }
+\DoxyCodeLine{00570\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{gmock-matchers-comparisons__test_8cc_acb559820d9ca11295b4500f179ef6392}{i}}\ =\ 0;}
+\DoxyCodeLine{00571\ \ \ \ \ \ \ \ \ std::set<std::string>\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_param\_names}};}
+\DoxyCodeLine{00572\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{typename}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIterator}{ParamGenerator<ParamType>::iterator}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{param\_it}}\ =}
+\DoxyCodeLine{00573\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ generator.\mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator_a14e735c8bd113556ae905a560cd2d607}{begin}}();}
+\DoxyCodeLine{00574\ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{param\_it}}\ !=\ generator.\mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator_aaf8f75df1099a07ff771a550b48f9fbe}{end}}();\ ++\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{param\_it}},\ ++\mbox{\hyperlink{gmock-matchers-comparisons__test_8cc_acb559820d9ca11295b4500f179ef6392}{i}})\ \{}
+\DoxyCodeLine{00575\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{generated\_instantiations}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00576\ }
+\DoxyCodeLine{00577\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1Message}{Message}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_name\_stream}};}
+\DoxyCodeLine{00578\ }
+\DoxyCodeLine{00579\ \ \ \ \ \ \ \ \ \ \ std::string\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{param\_name}}\ =}
+\DoxyCodeLine{00580\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ name\_func(\mbox{\hyperlink{structtesting_1_1TestParamInfo}{TestParamInfo<ParamType>}}(*\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{param\_it}},\ \mbox{\hyperlink{gmock-matchers-comparisons__test_8cc_acb559820d9ca11295b4500f179ef6392}{i}}));}
+\DoxyCodeLine{00581\ }
+\DoxyCodeLine{00582\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{gtest-port_8h_ab54343f0a36dc4cb0ce8a478dd7847b8}{GTEST\_CHECK\_}}(\mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a978b6780b449fc1ad63dec758e899679}{IsValidParamName}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{param\_name}}))}
+\DoxyCodeLine{00583\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}Parameterized\ test\ name\ '"{}}\ <<\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{param\_name}}}
+\DoxyCodeLine{00584\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}'\ is\ invalid,\ in\ "{}}\ <<\ file\ <<\ \textcolor{stringliteral}{"{}\ line\ "{}}\ <<\ line\ <<\ std::endl;}
+\DoxyCodeLine{00585\ }
+\DoxyCodeLine{00586\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{gtest-port_8h_ab54343f0a36dc4cb0ce8a478dd7847b8}{GTEST\_CHECK\_}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_param\_names}}.count(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{param\_name}})\ ==\ 0)}
+\DoxyCodeLine{00587\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}Duplicate\ parameterized\ test\ name\ '"{}}\ <<\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{param\_name}}\ <<\ \textcolor{stringliteral}{"{}',\ in\ "{}}}
+\DoxyCodeLine{00588\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ file\ <<\ \textcolor{stringliteral}{"{}\ line\ "{}}\ <<\ line\ <<\ std::endl;}
+\DoxyCodeLine{00589\ }
+\DoxyCodeLine{00590\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_param\_names}}.insert(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{param\_name}});}
+\DoxyCodeLine{00591\ }
+\DoxyCodeLine{00592\ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_info}}-\/>test\_base\_name.empty())\ \{}
+\DoxyCodeLine{00593\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_name\_stream}}\ <<\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_info}}-\/>test\_base\_name\ <<\ \textcolor{stringliteral}{"{}/"{}};}
+\DoxyCodeLine{00594\ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00595\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_name\_stream}}\ <<\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{param\_name}};}
+\DoxyCodeLine{00596\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a82087d14f1d2e6b1930237a644658d3a}{MakeAndRegisterTestInfo}}(}
+\DoxyCodeLine{00597\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ test\_suite\_name.c\_str(),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_name\_stream}}.GetString().c\_str(),}
+\DoxyCodeLine{00598\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{nullptr},\ \ \textcolor{comment}{//\ No\ type\ parameter.}}
+\DoxyCodeLine{00599\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_aa5717bb1144edd1d262d310ba70c82ed}{PrintToString}}(*param\_it).c\_str(),\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_info}}-\/>code\_location,}
+\DoxyCodeLine{00600\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_af488d1d7c1889a250acff2ea6eba4c84}{GetTestSuiteTypeId}}(),}
+\DoxyCodeLine{00601\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1SuiteApiResolver}{SuiteApiResolver<TestSuite>::GetSetUpCaseOrSuite}}(file,\ line),}
+\DoxyCodeLine{00602\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1SuiteApiResolver}{SuiteApiResolver<TestSuite>::GetTearDownCaseOrSuite}}(file,\ line),}
+\DoxyCodeLine{00603\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_info}}-\/>test\_meta\_factory-\/>CreateTestFactory(*\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{param\_it}}));}
+\DoxyCodeLine{00604\ \ \ \ \ \ \ \ \ \}\ \ \textcolor{comment}{//\ for\ param\_it}}
+\DoxyCodeLine{00605\ \ \ \ \ \ \ \}\ \ \ \ \textcolor{comment}{//\ for\ gen\_it}}
+\DoxyCodeLine{00606\ \ \ \ \ \}\ \ \ \ \ \ \textcolor{comment}{//\ for\ test\_it}}
+\DoxyCodeLine{00607\ }
+\DoxyCodeLine{00608\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{generated\_instantiations}})\ \{}
+\DoxyCodeLine{00609\ \ \ \ \ \ \ \textcolor{comment}{//\ There\ are\ no\ generaotrs,\ or\ they\ all\ generate\ nothing\ ...}}
+\DoxyCodeLine{00610\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a40954f99c6dca121628c34cc6b9d9196}{InsertSyntheticTestCase}}(\mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_ad136c9c13ff0b55dc7afcf1d4b4b0d2e}{GetTestSuiteName}}(),\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a64949444440296996cd9ee66e270a459}{code\_location\_}},}
+\DoxyCodeLine{00611\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ !\mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a44e991246e79e6587ffd35533ab4e2d3}{tests\_}}.empty());}
+\DoxyCodeLine{00612\ \ \ \ \ \}}
+\DoxyCodeLine{00613\ \ \ \}\ \ \textcolor{comment}{//\ RegisterTests}}
+\DoxyCodeLine{00614\ }
+\DoxyCodeLine{00615\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00616\ \ \ \textcolor{comment}{//\ LocalTestInfo\ structure\ keeps\ information\ about\ a\ single\ test\ registered}}
+\DoxyCodeLine{00617\ \ \ \textcolor{comment}{//\ with\ TEST\_P\ macro.}}
+\DoxyCodeLine{00618\ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1TestInfo}{TestInfo}}\ \{}
+\DoxyCodeLine{00619\ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1TestInfo_a34992f593654aed7b4e7fedb0e224a4c}{TestInfo}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a\_test\_suite\_base\_name}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a\_test\_base\_name}},}
+\DoxyCodeLine{00620\ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1TestMetaFactoryBase}{TestMetaFactoryBase<ParamType>}}*\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a\_test\_meta\_factory}},}
+\DoxyCodeLine{00621\ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1CodeLocation}{CodeLocation}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a\_code\_location}})}
+\DoxyCodeLine{00622\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1TestInfo_aa66b8784771455cb1ec38636a9c4fbb7}{test\_suite\_base\_name}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a\_test\_suite\_base\_name}}),}
+\DoxyCodeLine{00623\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1TestInfo_a1c3faeadf1be6b9fd32f0321d9bfafce}{test\_base\_name}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a\_test\_base\_name}}),}
+\DoxyCodeLine{00624\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1TestInfo_a317db7c71ce8ee73df2489a6b895f98a}{test\_meta\_factory}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a\_test\_meta\_factory}}),}
+\DoxyCodeLine{00625\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1TestInfo_aef86e81777fae14a8d816404c6326428}{code\_location}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{a\_code\_location}})\ \{\}}
+\DoxyCodeLine{00626\ }
+\DoxyCodeLine{00627\ \ \ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1TestInfo_aa66b8784771455cb1ec38636a9c4fbb7}{test\_suite\_base\_name}};}
+\DoxyCodeLine{00628\ \ \ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1TestInfo_a1c3faeadf1be6b9fd32f0321d9bfafce}{test\_base\_name}};}
+\DoxyCodeLine{00629\ \ \ \ \ \textcolor{keyword}{const}\ std::unique\_ptr<TestMetaFactoryBase<ParamType>>\ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1TestInfo_a317db7c71ce8ee73df2489a6b895f98a}{test\_meta\_factory}};}
+\DoxyCodeLine{00630\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structtesting_1_1internal_1_1CodeLocation}{CodeLocation}}\ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1TestInfo_aef86e81777fae14a8d816404c6326428}{code\_location}};}
+\DoxyCodeLine{00631\ \ \ \};}
+\DoxyCodeLine{00632\ \ \ \textcolor{keyword}{using\ }\mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a0578de1b5b1852655771349b785d7fb7}{TestInfoContainer}}\ =\ ::std::vector<std::shared\_ptr<TestInfo>>;}
+\DoxyCodeLine{00633\ \ \ \textcolor{comment}{//\ Records\ data\ received\ from\ INSTANTIATE\_TEST\_SUITE\_P\ macros:}}
+\DoxyCodeLine{00634\ \ \ \textcolor{comment}{//\ \ <Instantiation\ name,\ Sequence\ generator\ creation\ function,}}
+\DoxyCodeLine{00635\ \ \ \textcolor{comment}{//\ \ \ \ \ Name\ generator\ function,\ Source\ file,\ Source\ line>}}
+\DoxyCodeLine{00636\ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1InstantiationInfo}{InstantiationInfo}}\ \{}
+\DoxyCodeLine{00637\ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1InstantiationInfo_a1cde67cef70758ca16047040747e19c0}{InstantiationInfo}}(\textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{name\_in}},}
+\DoxyCodeLine{00638\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GeneratorCreationFunc}}*\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{generator\_in}},}
+\DoxyCodeLine{00639\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a3b4f232b7d6d3df941bb8e81b6b534a4}{ParamNameGeneratorFunc}}*\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{name\_func\_in}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{file\_in}},}
+\DoxyCodeLine{00640\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{line\_in}})}
+\DoxyCodeLine{00641\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1InstantiationInfo_a7e66a4d302537389c8c8efcc9acbe826}{name}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{name\_in}}),}
+\DoxyCodeLine{00642\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1InstantiationInfo_a98306e8a0d25571d84821206d79629cf}{generator}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{generator\_in}}),}
+\DoxyCodeLine{00643\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1InstantiationInfo_a754244a7055f2d8c83b1b5e1656afe5f}{name\_func}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{name\_func\_in}}),}
+\DoxyCodeLine{00644\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1InstantiationInfo_ab9cb66c639c2af3dbb30afe4cf56256c}{file}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{file\_in}}),}
+\DoxyCodeLine{00645\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1InstantiationInfo_a95d4b9adfe5d42f66cc12214f434fa0d}{line}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{line\_in}})\ \{\}}
+\DoxyCodeLine{00646\ }
+\DoxyCodeLine{00647\ \ \ \ \ std::string\ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1InstantiationInfo_a7e66a4d302537389c8c8efcc9acbe826}{name}};}
+\DoxyCodeLine{00648\ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GeneratorCreationFunc}}*\ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1InstantiationInfo_a98306e8a0d25571d84821206d79629cf}{generator}};}
+\DoxyCodeLine{00649\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a3b4f232b7d6d3df941bb8e81b6b534a4}{ParamNameGeneratorFunc}}*\ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1InstantiationInfo_a754244a7055f2d8c83b1b5e1656afe5f}{name\_func}};}
+\DoxyCodeLine{00650\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1InstantiationInfo_ab9cb66c639c2af3dbb30afe4cf56256c}{file}};}
+\DoxyCodeLine{00651\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structtesting_1_1internal_1_1ParameterizedTestSuiteInfo_1_1InstantiationInfo_a95d4b9adfe5d42f66cc12214f434fa0d}{line}};}
+\DoxyCodeLine{00652\ \ \ \};}
+\DoxyCodeLine{00653\ \ \ typedef\ ::std::vector<InstantiationInfo>\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a65cee35a4b9653272b6017640816eb68}{InstantiationContainer}};}
+\DoxyCodeLine{00654\ }
+\DoxyCodeLine{00655\ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a978b6780b449fc1ad63dec758e899679}{IsValidParamName}}(\textcolor{keyword}{const}\ std::string\&\ name)\ \{}
+\DoxyCodeLine{00656\ \ \ \ \ \textcolor{comment}{//\ Check\ for\ empty\ string}}
+\DoxyCodeLine{00657\ \ \ \ \ \textcolor{keywordflow}{if}\ (name.empty())\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00658\ }
+\DoxyCodeLine{00659\ \ \ \ \ \textcolor{comment}{//\ Check\ for\ invalid\ characters}}
+\DoxyCodeLine{00660\ \ \ \ \ \textcolor{keywordflow}{for}\ (std::string::size\_type\ index\ =\ 0;\ index\ <\ name.size();\ ++index)\ \{}
+\DoxyCodeLine{00661\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{namespacetesting_1_1internal_a83802e7f23324cd512232203662e1a98}{IsAlNum}}(name[index])\ \&\&\ name[index]\ !=\ \textcolor{charliteral}{'\_'})\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00662\ \ \ \ \ \}}
+\DoxyCodeLine{00663\ }
+\DoxyCodeLine{00664\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00665\ \ \ \}}
+\DoxyCodeLine{00666\ }
+\DoxyCodeLine{00667\ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a59effa7c65294abcc39772281f97f13f}{test\_suite\_name\_}};}
+\DoxyCodeLine{00668\ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1CodeLocation}{CodeLocation}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a64949444440296996cd9ee66e270a459}{code\_location\_}};}
+\DoxyCodeLine{00669\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a0578de1b5b1852655771349b785d7fb7}{TestInfoContainer}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a44e991246e79e6587ffd35533ab4e2d3}{tests\_}};}
+\DoxyCodeLine{00670\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a65cee35a4b9653272b6017640816eb68}{InstantiationContainer}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_a7334ea96f0aab82af68c36e3c62c49ab}{instantiations\_}};}
+\DoxyCodeLine{00671\ }
+\DoxyCodeLine{00672\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_ae8229b3bed040c0155bc158c190bab0b}{ParameterizedTestSuiteInfo}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo}{ParameterizedTestSuiteInfo}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00673\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo}{ParameterizedTestSuiteInfo}}\&\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo_aaab4df3ce561d4e2e396fd71eda7c397}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo}{ParameterizedTestSuiteInfo}}\&)\ =}
+\DoxyCodeLine{00674\ \ \ \ \ \ \ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00675\ \};\ \ \textcolor{comment}{//\ class\ ParameterizedTestSuiteInfo}}
+\DoxyCodeLine{00676\ }
+\DoxyCodeLine{00677\ \textcolor{comment}{//\ \ Legacy\ API\ is\ deprecated\ but\ still\ available}}
+\DoxyCodeLine{00678\ \textcolor{preprocessor}{\#ifndef\ GTEST\_REMOVE\_LEGACY\_TEST\_CASEAPI\_}}
+\DoxyCodeLine{00679\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ TestCase>}
+\DoxyCodeLine{00680\ \textcolor{keyword}{using\ }\mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo}{ParameterizedTestCaseInfo}}\ =\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo}{ParameterizedTestSuiteInfo<TestCase>}};}
+\DoxyCodeLine{00681\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ \ GTEST\_REMOVE\_LEGACY\_TEST\_CASEAPI\_}}
+\DoxyCodeLine{00682\ }
+\DoxyCodeLine{00683\ \textcolor{comment}{//\ INTERNAL\ IMPLEMENTATION\ -\/\ DO\ NOT\ USE\ IN\ USER\ CODE.}}
+\DoxyCodeLine{00684\ \textcolor{comment}{//}}
+\DoxyCodeLine{00685\ \textcolor{comment}{//\ ParameterizedTestSuiteRegistry\ contains\ a\ map\ of}}
+\DoxyCodeLine{00686\ \textcolor{comment}{//\ ParameterizedTestSuiteInfoBase\ classes\ accessed\ by\ test\ suite\ names.\ TEST\_P}}
+\DoxyCodeLine{00687\ \textcolor{comment}{//\ and\ INSTANTIATE\_TEST\_SUITE\_P\ macros\ use\ it\ to\ locate\ their\ corresponding}}
+\DoxyCodeLine{00688\ \textcolor{comment}{//\ ParameterizedTestSuiteInfo\ descriptors.}}
+\DoxyCodeLine{00689\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteRegistry}{ParameterizedTestSuiteRegistry}}\ \{}
+\DoxyCodeLine{00690\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00691\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteRegistry_ae3827c085ed16faaa9197486513292c0}{ParameterizedTestSuiteRegistry}}()\ \{\}}
+\DoxyCodeLine{00692\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteRegistry_ab29f7a321883945d7f86f3292c100eb5}{\string~ParameterizedTestSuiteRegistry}}()\ \{}
+\DoxyCodeLine{00693\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_suite\_info}}\ :\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteRegistry_afb0271d017a518724a075986bd16c69c}{test\_suite\_infos\_}})\ \{}
+\DoxyCodeLine{00694\ \ \ \ \ \ \ \textcolor{keyword}{delete}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_suite\_info}};}
+\DoxyCodeLine{00695\ \ \ \ \ \}}
+\DoxyCodeLine{00696\ \ \ \}}
+\DoxyCodeLine{00697\ }
+\DoxyCodeLine{00698\ \ \ \textcolor{comment}{//\ Looks\ up\ or\ creates\ and\ returns\ a\ structure\ containing\ information\ about}}
+\DoxyCodeLine{00699\ \ \ \textcolor{comment}{//\ tests\ and\ instantiations\ of\ a\ particular\ test\ suite.}}
+\DoxyCodeLine{00700\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ TestSuite>}
+\DoxyCodeLine{00701\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo}{ParameterizedTestSuiteInfo<TestSuite>}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteRegistry_a80a1d4f43b0b6c019db8eb09f9b32319}{GetTestSuitePatternHolder}}(}
+\DoxyCodeLine{00702\ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ test\_suite\_name,\ \mbox{\hyperlink{structtesting_1_1internal_1_1CodeLocation}{CodeLocation}}\ code\_location)\ \{}
+\DoxyCodeLine{00703\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo}{ParameterizedTestSuiteInfo<TestSuite>}}*\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typed\_test\_info}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00704\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_suite\_info}}\ :\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteRegistry_afb0271d017a518724a075986bd16c69c}{test\_suite\_infos\_}})\ \{}
+\DoxyCodeLine{00705\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_suite\_info}}-\/>GetTestSuiteName()\ ==\ test\_suite\_name)\ \{}
+\DoxyCodeLine{00706\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_suite\_info}}-\/>GetTestSuiteTypeId()\ !=\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GetTypeId<TestSuite>}}())\ \{}
+\DoxyCodeLine{00707\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Complain\ about\ incorrect\ usage\ of\ Google\ Test\ facilities}}
+\DoxyCodeLine{00708\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ and\ terminate\ the\ program\ since\ we\ cannot\ guaranty\ correct}}
+\DoxyCodeLine{00709\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ test\ suite\ setup\ and\ tear-\/down\ in\ this\ case.}}
+\DoxyCodeLine{00710\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_abbc0c3f8d5ee67a39d26167138effbe8}{ReportInvalidTestSuiteType}}(test\_suite\_name,\ code\_location);}
+\DoxyCodeLine{00711\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_1_1posix_a69b8278c59359dd6a6f941b4643db9fb}{posix::Abort}}();}
+\DoxyCodeLine{00712\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00713\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ At\ this\ point\ we\ are\ sure\ that\ the\ object\ we\ found\ is\ of\ the\ same}}
+\DoxyCodeLine{00714\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ type\ we\ are\ looking\ for,\ so\ we\ downcast\ it\ to\ that\ type}}
+\DoxyCodeLine{00715\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ without\ further\ checks.}}
+\DoxyCodeLine{00716\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typed\_test\_info}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_af54f5cf4d9e03836ecc0316d090cb4ed}{CheckedDowncastToActualType}}<}
+\DoxyCodeLine{00717\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo}{ParameterizedTestSuiteInfo<TestSuite>}}>(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_suite\_info}});}
+\DoxyCodeLine{00718\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00719\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00720\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00721\ \ \ \ \ \}}
+\DoxyCodeLine{00722\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typed\_test\_info}}\ ==\ \textcolor{keyword}{nullptr})\ \{}
+\DoxyCodeLine{00723\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typed\_test\_info}}\ =\ \textcolor{keyword}{new}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ParameterizedTestSuiteInfo<TestSuite>}}(}
+\DoxyCodeLine{00724\ \ \ \ \ \ \ \ \ \ \ test\_suite\_name,\ code\_location);}
+\DoxyCodeLine{00725\ \ \ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteRegistry_afb0271d017a518724a075986bd16c69c}{test\_suite\_infos\_}}.push\_back(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typed\_test\_info}});}
+\DoxyCodeLine{00726\ \ \ \ \ \}}
+\DoxyCodeLine{00727\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typed\_test\_info}};}
+\DoxyCodeLine{00728\ \ \ \}}
+\DoxyCodeLine{00729\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteRegistry_a44c2ee0296de42dc6ca7abbf48d00495}{RegisterTests}}()\ \{}
+\DoxyCodeLine{00730\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_suite\_info}}\ :\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteRegistry_afb0271d017a518724a075986bd16c69c}{test\_suite\_infos\_}})\ \{}
+\DoxyCodeLine{00731\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{test\_suite\_info}}-\/>RegisterTests();}
+\DoxyCodeLine{00732\ \ \ \ \ \}}
+\DoxyCodeLine{00733\ \ \ \}}
+\DoxyCodeLine{00734\ \textcolor{comment}{//\ \ Legacy\ API\ is\ deprecated\ but\ still\ available}}
+\DoxyCodeLine{00735\ \textcolor{preprocessor}{\#ifndef\ GTEST\_REMOVE\_LEGACY\_TEST\_CASEAPI\_}}
+\DoxyCodeLine{00736\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ TestCase>}
+\DoxyCodeLine{00737\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteInfo}{ParameterizedTestCaseInfo<TestCase>}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteRegistry_a6ca2fb178b27fc002bdf7a642758ceb4}{GetTestCasePatternHolder}}(}
+\DoxyCodeLine{00738\ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ test\_case\_name,\ \mbox{\hyperlink{structtesting_1_1internal_1_1CodeLocation}{CodeLocation}}\ code\_location)\ \{}
+\DoxyCodeLine{00739\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{GetTestSuitePatternHolder<TestCase>}}(test\_case\_name,\ code\_location);}
+\DoxyCodeLine{00740\ \ \ \}}
+\DoxyCodeLine{00741\ }
+\DoxyCodeLine{00742\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ \ GTEST\_REMOVE\_LEGACY\_TEST\_CASEAPI\_}}
+\DoxyCodeLine{00743\ }
+\DoxyCodeLine{00744\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00745\ \ \ \textcolor{keyword}{using\ }\mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteRegistry_a39a8d3dfa91cb48329bfcf0853f0e72b}{TestSuiteInfoContainer}}\ =\ ::std::vector<ParameterizedTestSuiteInfoBase*>;}
+\DoxyCodeLine{00746\ }
+\DoxyCodeLine{00747\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteRegistry_a39a8d3dfa91cb48329bfcf0853f0e72b}{TestSuiteInfoContainer}}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteRegistry_afb0271d017a518724a075986bd16c69c}{test\_suite\_infos\_}};}
+\DoxyCodeLine{00748\ }
+\DoxyCodeLine{00749\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteRegistry_a6735273fcdf148d3c26411c82a79efcf}{ParameterizedTestSuiteRegistry}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteRegistry}{ParameterizedTestSuiteRegistry}}\&)\ =}
+\DoxyCodeLine{00750\ \ \ \ \ \ \ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00751\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteRegistry}{ParameterizedTestSuiteRegistry}}\&\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteRegistry_a20ac1ea6093853166b7b7550fa5d3d4a}{operator=}}(}
+\DoxyCodeLine{00752\ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParameterizedTestSuiteRegistry}{ParameterizedTestSuiteRegistry}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00753\ \};}
+\DoxyCodeLine{00754\ }
+\DoxyCodeLine{00755\ \textcolor{comment}{//\ Keep\ track\ of\ what\ type-\/parameterized\ test\ suite\ are\ defined\ and}}
+\DoxyCodeLine{00756\ \textcolor{comment}{//\ where\ as\ well\ as\ which\ are\ intatiated.\ This\ allows\ susequently}}
+\DoxyCodeLine{00757\ \textcolor{comment}{//\ identifying\ suits\ that\ are\ defined\ but\ never\ used.}}
+\DoxyCodeLine{00758\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1TypeParameterizedTestSuiteRegistry}{TypeParameterizedTestSuiteRegistry}}\ \{}
+\DoxyCodeLine{00759\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00760\ \ \ \textcolor{comment}{//\ Add\ a\ suite\ definition}}
+\DoxyCodeLine{00761\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtesting_1_1internal_1_1TypeParameterizedTestSuiteRegistry_a8a41503ac32be0f634583a2e7ee1159a}{RegisterTestSuite}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ test\_suite\_name,}
+\DoxyCodeLine{00762\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1CodeLocation}{CodeLocation}}\ code\_location);}
+\DoxyCodeLine{00763\ }
+\DoxyCodeLine{00764\ \ \ \textcolor{comment}{//\ Add\ an\ instantiation\ of\ a\ suit.}}
+\DoxyCodeLine{00765\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtesting_1_1internal_1_1TypeParameterizedTestSuiteRegistry_ad6413d7c6df0b08e54aa1bbd166fc949}{RegisterInstantiation}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ test\_suite\_name);}
+\DoxyCodeLine{00766\ }
+\DoxyCodeLine{00767\ \ \ \textcolor{comment}{//\ For\ each\ suit\ repored\ as\ defined\ but\ not\ reported\ as\ instantiation,}}
+\DoxyCodeLine{00768\ \ \ \textcolor{comment}{//\ emit\ a\ test\ that\ reports\ that\ fact\ (configurably,\ as\ an\ error).}}
+\DoxyCodeLine{00769\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtesting_1_1internal_1_1TypeParameterizedTestSuiteRegistry_ad3b086596f2a84f3344fe1558126afbb}{CheckForInstantiations}}();}
+\DoxyCodeLine{00770\ }
+\DoxyCodeLine{00771\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00772\ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structtesting_1_1internal_1_1TypeParameterizedTestSuiteRegistry_1_1TypeParameterizedTestSuiteInfo}{TypeParameterizedTestSuiteInfo}}\ \{}
+\DoxyCodeLine{00773\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{structtesting_1_1internal_1_1TypeParameterizedTestSuiteRegistry_1_1TypeParameterizedTestSuiteInfo_a15c2374c7de4c268cbaee0e674bcd999}{TypeParameterizedTestSuiteInfo}}(\mbox{\hyperlink{structtesting_1_1internal_1_1CodeLocation}{CodeLocation}}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{c}})}
+\DoxyCodeLine{00774\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{structtesting_1_1internal_1_1TypeParameterizedTestSuiteRegistry_1_1TypeParameterizedTestSuiteInfo_ada719ee260efc17f970c8006e51feb73}{code\_location}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{c}}),\ \mbox{\hyperlink{structtesting_1_1internal_1_1TypeParameterizedTestSuiteRegistry_1_1TypeParameterizedTestSuiteInfo_ac8427b7de8871ec9baff2d95e5d6e819}{instantiated}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{false}})\ \{\}}
+\DoxyCodeLine{00775\ }
+\DoxyCodeLine{00776\ \ \ \ \ \mbox{\hyperlink{structtesting_1_1internal_1_1CodeLocation}{CodeLocation}}\ \mbox{\hyperlink{structtesting_1_1internal_1_1TypeParameterizedTestSuiteRegistry_1_1TypeParameterizedTestSuiteInfo_ada719ee260efc17f970c8006e51feb73}{code\_location}};}
+\DoxyCodeLine{00777\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structtesting_1_1internal_1_1TypeParameterizedTestSuiteRegistry_1_1TypeParameterizedTestSuiteInfo_ac8427b7de8871ec9baff2d95e5d6e819}{instantiated}};}
+\DoxyCodeLine{00778\ \ \ \};}
+\DoxyCodeLine{00779\ }
+\DoxyCodeLine{00780\ \ \ std::map<std::string,\ TypeParameterizedTestSuiteInfo>\ \mbox{\hyperlink{classtesting_1_1internal_1_1TypeParameterizedTestSuiteRegistry_a23da4b4cbd411f4c54e2f2ea0eefe7f3}{suites\_}};}
+\DoxyCodeLine{00781\ \};}
+\DoxyCodeLine{00782\ }
+\DoxyCodeLine{00783\ \}\ \ \textcolor{comment}{//\ namespace\ internal}}
+\DoxyCodeLine{00784\ }
+\DoxyCodeLine{00785\ \textcolor{comment}{//\ Forward\ declarations\ of\ ValuesIn(),\ which\ is\ implemented\ in}}
+\DoxyCodeLine{00786\ \textcolor{comment}{//\ include/gtest/gtest-\/param-\/test.h.}}
+\DoxyCodeLine{00787\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ Container>}
+\DoxyCodeLine{00788\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator}{internal::ParamGenerator<typename\ Container::value\_type>}}\ \mbox{\hyperlink{namespacetesting_a350c2610dbc5a30904732c3675c7fdce}{ValuesIn}}(}
+\DoxyCodeLine{00789\ \ \ \ \ \textcolor{keyword}{const}\ Container\&\ container);}
+\DoxyCodeLine{00790\ }
+\DoxyCodeLine{00791\ \textcolor{keyword}{namespace\ }internal\ \{}
+\DoxyCodeLine{00792\ \textcolor{comment}{//\ Used\ in\ the\ Values()\ function\ to\ provide\ polymorphic\ capabilities.}}
+\DoxyCodeLine{00793\ }
+\DoxyCodeLine{00794\ \textcolor{preprocessor}{\#ifdef\ \_MSC\_VER}}
+\DoxyCodeLine{00795\ \textcolor{preprocessor}{\#pragma\ warning(push)}}
+\DoxyCodeLine{00796\ \textcolor{preprocessor}{\#pragma\ warning(disable\ :\ 4100)}}
+\DoxyCodeLine{00797\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00798\ }
+\DoxyCodeLine{00799\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}...\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Ts}}>}
+\DoxyCodeLine{00800\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1ValueArray}{ValueArray}}\ \{}
+\DoxyCodeLine{00801\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00802\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValueArray_acd7cd6a969a7e95152eac1787c42c9ed}{ValueArray}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Ts}}...\ v)\ :\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValueArray_a13322bd870795fdd18dde7f95c4cedb0}{v\_}}(\mbox{\hyperlink{structtesting_1_1internal_1_1FlatTupleConstructTag}{FlatTupleConstructTag}}\{\},\ \mbox{\hyperlink{namespacestd}{std}}::\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{move}}(v)...)\ \{\}}
+\DoxyCodeLine{00803\ }
+\DoxyCodeLine{00804\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00805\ \ \ \textcolor{keyword}{operator}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator}{ParamGenerator<T>}}()\textcolor{keyword}{\ const\ }\{\ \ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00806\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacetesting_a350c2610dbc5a30904732c3675c7fdce}{ValuesIn}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{MakeVector<T>}}(\mbox{\hyperlink{namespacetesting_1_1internal_ac4603a2df7edcb3e2302ac9e2aa0c11d}{MakeIndexSequence}}<\textcolor{keyword}{sizeof}...(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Ts}})>()));}
+\DoxyCodeLine{00807\ \ \ \}}
+\DoxyCodeLine{00808\ }
+\DoxyCodeLine{00809\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00810\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T,\ \textcolor{keywordtype}{size\_t}...\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{I}}>}
+\DoxyCodeLine{00811\ \ \ std::vector<T>\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValueArray_ab23efae4c59674a213cff33fa5d93262}{MakeVector}}(\mbox{\hyperlink{structtesting_1_1internal_1_1IndexSequence}{IndexSequence<I...>}})\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00812\ \ \ \ \ \textcolor{keywordflow}{return}\ std::vector<T>\{\textcolor{keyword}{static\_cast<}T\textcolor{keyword}{>}(\mbox{\hyperlink{classtesting_1_1internal_1_1ValueArray_a13322bd870795fdd18dde7f95c4cedb0}{v\_}}.template\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Get<I>}}())...\};}
+\DoxyCodeLine{00813\ \ \ \}}
+\DoxyCodeLine{00814\ }
+\DoxyCodeLine{00815\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1FlatTuple}{FlatTuple}}<\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Ts}}...>\ \mbox{\hyperlink{classtesting_1_1internal_1_1ValueArray_a13322bd870795fdd18dde7f95c4cedb0}{v\_}};}
+\DoxyCodeLine{00816\ \};}
+\DoxyCodeLine{00817\ }
+\DoxyCodeLine{00818\ \textcolor{preprocessor}{\#ifdef\ \_MSC\_VER}}
+\DoxyCodeLine{00819\ \textcolor{preprocessor}{\#pragma\ warning(pop)}}
+\DoxyCodeLine{00820\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00821\ }
+\DoxyCodeLine{00822\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}...\ T>}
+\DoxyCodeLine{00823\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator}{CartesianProductGenerator}}}
+\DoxyCodeLine{00824\ \ \ \ \ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface}{ParamGeneratorInterface}}<::std::tuple<T...>>\ \{}
+\DoxyCodeLine{00825\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00826\ \ \ \textcolor{keyword}{typedef}\ ::std::tuple<T...>\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_af27131157a9347f0c82420ca081ee7dd}{ParamType}};}
+\DoxyCodeLine{00827\ }
+\DoxyCodeLine{00828\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_af89630ce27d49f999f323e6c3d2867af}{CartesianProductGenerator}}(\textcolor{keyword}{const}\ std::tuple<\mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator}{ParamGenerator<T>}}...>\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{g}})}
+\DoxyCodeLine{00829\ \ \ \ \ \ \ :\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_adb1f110ba803c09b0b1c38b7602652b1}{generators\_}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{g}})\ \{\}}
+\DoxyCodeLine{00830\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_a19fb6a9435f038520cef7643fdf6da71}{\string~CartesianProductGenerator}}()\textcolor{keyword}{\ override\ }\{\}}
+\DoxyCodeLine{00831\ }
+\DoxyCodeLine{00832\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface<ParamType>}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_a1810e0712b9b98c9f724a8fbfbe5ece3}{Begin}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00833\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_a01d41f7e7634ce6c4408af397f86bce3}{Iterator}}(\textcolor{keyword}{this},\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_adb1f110ba803c09b0b1c38b7602652b1}{generators\_}},\ \textcolor{keyword}{false});}
+\DoxyCodeLine{00834\ \ \ \}}
+\DoxyCodeLine{00835\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface<ParamType>}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_a541b6765ea847e55c0b0ac3f44bfbe03}{End}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00836\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_a01d41f7e7634ce6c4408af397f86bce3}{Iterator}}(\textcolor{keyword}{this},\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_adb1f110ba803c09b0b1c38b7602652b1}{generators\_}},\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00837\ \ \ \}}
+\DoxyCodeLine{00838\ }
+\DoxyCodeLine{00839\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00840\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ I>}
+\DoxyCodeLine{00841\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl}{IteratorImpl}};}
+\DoxyCodeLine{00842\ \ \ \textcolor{keyword}{template}\ <\textcolor{keywordtype}{size\_t}...\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{I}}>}
+\DoxyCodeLine{00843\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl}{IteratorImpl}}<\mbox{\hyperlink{structtesting_1_1internal_1_1IndexSequence}{IndexSequence}}<\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{I}}...>>}
+\DoxyCodeLine{00844\ \ \ \ \ \ \ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface}}<ParamType>\ \{}
+\DoxyCodeLine{00845\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00846\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl_3_01IndexSequence_3_01I_8_8_8_01_4_01_4_a3c28d20b4527f146a97c5490326f869f}{IteratorImpl}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface}{ParamGeneratorInterface<ParamType>}}*\ base,}
+\DoxyCodeLine{00847\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::tuple<\mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator}{ParamGenerator<T>}}...>\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{generators}},}
+\DoxyCodeLine{00848\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{is\_end}})}
+\DoxyCodeLine{00849\ \ \ \ \ \ \ \ \ :\ base\_(base),}
+\DoxyCodeLine{00850\ \ \ \ \ \ \ \ \ \ \ begin\_(\mbox{\hyperlink{namespacestd}{std}}::get<\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{I}}>(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{generators}}).begin()...),}
+\DoxyCodeLine{00851\ \ \ \ \ \ \ \ \ \ \ end\_(\mbox{\hyperlink{namespacestd}{std}}::get<\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{I}}>(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{generators}}).end()...),}
+\DoxyCodeLine{00852\ \ \ \ \ \ \ \ \ \ \ current\_(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{is\_end}}\ ?\ end\_\ :\ begin\_)\ \{}
+\DoxyCodeLine{00853\ \ \ \ \ \ \ ComputeCurrentValue();}
+\DoxyCodeLine{00854\ \ \ \ \ \}}
+\DoxyCodeLine{00855\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl_3_01IndexSequence_3_01I_8_8_8_01_4_01_4_adf6a47392283d7e236b604f487cf8cfc}{\string~IteratorImpl}}()\textcolor{keyword}{\ override\ }\{\}}
+\DoxyCodeLine{00856\ }
+\DoxyCodeLine{00857\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface}{ParamGeneratorInterface<ParamType>}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl_3_01IndexSequence_3_01I_8_8_8_01_4_01_4_a0262bcb7fabcc60246163af93b7b95e4}{BaseGenerator}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00858\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ base\_;}
+\DoxyCodeLine{00859\ \ \ \ \ \}}
+\DoxyCodeLine{00860\ \ \ \ \ \textcolor{comment}{//\ Advance\ should\ not\ be\ called\ on\ beyond-\/of-\/range\ iterators}}
+\DoxyCodeLine{00861\ \ \ \ \ \textcolor{comment}{//\ so\ no\ component\ iterators\ must\ be\ beyond\ end\ of\ range,\ either.}}
+\DoxyCodeLine{00862\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl_3_01IndexSequence_3_01I_8_8_8_01_4_01_4_a167e8b38118c8635d5849daf924a517b}{Advance}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00863\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{assert}}(!AtEnd());}
+\DoxyCodeLine{00864\ \ \ \ \ \ \ \textcolor{comment}{//\ Advance\ the\ last\ iterator.}}
+\DoxyCodeLine{00865\ \ \ \ \ \ \ ++std::get<\textcolor{keyword}{sizeof}...(T)\ -\/\ 1>(current\_);}
+\DoxyCodeLine{00866\ \ \ \ \ \ \ \textcolor{comment}{//\ if\ that\ reaches\ end,\ propagate\ that\ up.}}
+\DoxyCodeLine{00867\ \ \ \ \ \ \ AdvanceIfEnd<\textcolor{keyword}{sizeof}...(T)\ -\/\ 1>();}
+\DoxyCodeLine{00868\ \ \ \ \ \ \ ComputeCurrentValue();}
+\DoxyCodeLine{00869\ \ \ \ \ \}}
+\DoxyCodeLine{00870\ \ \ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface<ParamType>}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl_3_01IndexSequence_3_01I_8_8_8_01_4_01_4_a5dac073f403a3350863662c344c3d513}{Clone}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00871\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl}{IteratorImpl}}(*\textcolor{keyword}{this});}
+\DoxyCodeLine{00872\ \ \ \ \ \}}
+\DoxyCodeLine{00873\ }
+\DoxyCodeLine{00874\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_af27131157a9347f0c82420ca081ee7dd}{ParamType}}*\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl_3_01IndexSequence_3_01I_8_8_8_01_4_01_4_ab815499ef3d11196724a36e905e085f5}{Current}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ current\_value\_.get();\ \}}
+\DoxyCodeLine{00875\ }
+\DoxyCodeLine{00876\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl_3_01IndexSequence_3_01I_8_8_8_01_4_01_4_a7ba6129ccd025c1cb0e00fe71b8c8489}{Equals}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamIteratorInterface}{ParamIteratorInterface<ParamType>}}\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}})\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00877\ \ \ \ \ \ \ \textcolor{comment}{//\ Having\ the\ same\ base\ generator\ guarantees\ that\ the\ other}}
+\DoxyCodeLine{00878\ \ \ \ \ \ \ \textcolor{comment}{//\ iterator\ is\ of\ the\ same\ type\ and\ we\ can\ downcast.}}
+\DoxyCodeLine{00879\ \ \ \ \ \ \ \mbox{\hyperlink{gtest-port_8h_ab54343f0a36dc4cb0ce8a478dd7847b8}{GTEST\_CHECK\_}}(BaseGenerator()\ ==\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}}.BaseGenerator())}
+\DoxyCodeLine{00880\ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}The\ program\ attempted\ to\ compare\ iterators\ "{}}}
+\DoxyCodeLine{00881\ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}from\ different\ generators."{}}\ <<\ std::endl;}
+\DoxyCodeLine{00882\ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl}{IteratorImpl}}*\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typed\_other}}\ =}
+\DoxyCodeLine{00883\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{CheckedDowncastToActualType<const\ IteratorImpl>}}(\&\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{other}});}
+\DoxyCodeLine{00884\ }
+\DoxyCodeLine{00885\ \ \ \ \ \ \ \textcolor{comment}{//\ We\ must\ report\ iterators\ equal\ if\ they\ both\ point\ beyond\ their}}
+\DoxyCodeLine{00886\ \ \ \ \ \ \ \textcolor{comment}{//\ respective\ ranges.\ That\ can\ happen\ in\ a\ variety\ of\ fashions,}}
+\DoxyCodeLine{00887\ \ \ \ \ \ \ \textcolor{comment}{//\ so\ we\ have\ to\ consult\ AtEnd().}}
+\DoxyCodeLine{00888\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (AtEnd()\ \&\&\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typed\_other}}-\/>AtEnd())\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00889\ }
+\DoxyCodeLine{00890\ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{same}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00891\ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{dummy}}[]\ =\ \{}
+\DoxyCodeLine{00892\ \ \ \ \ \ \ \ \ \ \ (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{same}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{same}}\ \&\&\ std::get<I>(current\_)\ ==}
+\DoxyCodeLine{00893\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::get<I>(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{typed\_other}}-\/>current\_))...\};}
+\DoxyCodeLine{00894\ \ \ \ \ \ \ (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}})\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{dummy}};}
+\DoxyCodeLine{00895\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{same}};}
+\DoxyCodeLine{00896\ \ \ \ \ \}}
+\DoxyCodeLine{00897\ }
+\DoxyCodeLine{00898\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00899\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keywordtype}{size\_t}\ ThisI>}
+\DoxyCodeLine{00900\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl_3_01IndexSequence_3_01I_8_8_8_01_4_01_4_a6a5fd8b4a0cd8e27c0ca1fbbfee4f997}{AdvanceIfEnd}}()\ \{}
+\DoxyCodeLine{00901\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (std::get<ThisI>(current\_)\ !=\ std::get<ThisI>(end\_))\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00902\ }
+\DoxyCodeLine{00903\ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ last\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ThisI}}\ ==\ 0;}
+\DoxyCodeLine{00904\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (last)\ \{}
+\DoxyCodeLine{00905\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ We\ are\ done.\ Nothing\ else\ to\ propagate.}}
+\DoxyCodeLine{00906\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00907\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00908\ }
+\DoxyCodeLine{00909\ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{NextI}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ThisI}}\ -\/\ (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{ThisI}}\ !=\ 0);}
+\DoxyCodeLine{00910\ \ \ \ \ \ \ std::get<ThisI>(current\_)\ =\ std::get<ThisI>(begin\_);}
+\DoxyCodeLine{00911\ \ \ \ \ \ \ ++std::get<NextI>(current\_);}
+\DoxyCodeLine{00912\ \ \ \ \ \ \ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{AdvanceIfEnd<NextI>}}();}
+\DoxyCodeLine{00913\ \ \ \ \ \}}
+\DoxyCodeLine{00914\ }
+\DoxyCodeLine{00915\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl_3_01IndexSequence_3_01I_8_8_8_01_4_01_4_a0e6c088fed9a27254a657755d05bdcae}{ComputeCurrentValue}}()\ \{}
+\DoxyCodeLine{00916\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!AtEnd())}
+\DoxyCodeLine{00917\ \ \ \ \ \ \ \ \ current\_value\_\ =\ std::make\_shared<ParamType>(*std::get<I>(current\_)...);}
+\DoxyCodeLine{00918\ \ \ \ \ \}}
+\DoxyCodeLine{00919\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl_3_01IndexSequence_3_01I_8_8_8_01_4_01_4_abdf53ad1a435b992d399210178b35b70}{AtEnd}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00920\ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{at\_end}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00921\ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{dummy}}[]\ =\ \{}
+\DoxyCodeLine{00922\ \ \ \ \ \ \ \ \ \ \ (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{at\_end}}\ =\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{at\_end}}\ ||\ std::get<I>(current\_)\ ==\ std::get<I>(end\_))...\};}
+\DoxyCodeLine{00923\ \ \ \ \ \ \ (\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{void}})\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{dummy}};}
+\DoxyCodeLine{00924\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{at\_end}};}
+\DoxyCodeLine{00925\ \ \ \ \ \}}
+\DoxyCodeLine{00926\ }
+\DoxyCodeLine{00927\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGeneratorInterface}{ParamGeneratorInterface<ParamType>}}*\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl_3_01IndexSequence_3_01I_8_8_8_01_4_01_4_ae434c3fd6b3fc5055960563a6d550376}{base\_}};}
+\DoxyCodeLine{00928\ \ \ \ \ std::tuple<typename\ ParamGenerator<T>::iterator...>\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl_3_01IndexSequence_3_01I_8_8_8_01_4_01_4_aae7fbddbf01df185226712ee2a38d410}{begin\_}};}
+\DoxyCodeLine{00929\ \ \ \ \ std::tuple<typename\ ParamGenerator<T>::iterator...>\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl_3_01IndexSequence_3_01I_8_8_8_01_4_01_4_aae9ccfd177834224412f9ac194bd8b68}{end\_}};}
+\DoxyCodeLine{00930\ \ \ \ \ std::tuple<typename\ ParamGenerator<T>::iterator...>\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl_3_01IndexSequence_3_01I_8_8_8_01_4_01_4_a0678508a97f8b218fb5af11915678abf}{current\_}};}
+\DoxyCodeLine{00931\ \ \ \ \ std::shared\_ptr<ParamType>\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl_3_01IndexSequence_3_01I_8_8_8_01_4_01_4_ab7ce5ae5ae5dbdcca97e1824d77736b0}{current\_value\_}};}
+\DoxyCodeLine{00932\ \ \ \};}
+\DoxyCodeLine{00933\ }
+\DoxyCodeLine{00934\ \ \ \textcolor{keyword}{using\ }\mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl}{Iterator}}\ =\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_1_1IteratorImpl}{IteratorImpl}}<\textcolor{keyword}{typename}\ \mbox{\hyperlink{namespacetesting_1_1internal_ac4603a2df7edcb3e2302ac9e2aa0c11d}{MakeIndexSequence}}<\textcolor{keyword}{sizeof}...(T)>::type>;}
+\DoxyCodeLine{00935\ }
+\DoxyCodeLine{00936\ \ \ std::tuple<ParamGenerator<T>...>\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator_adb1f110ba803c09b0b1c38b7602652b1}{generators\_}};}
+\DoxyCodeLine{00937\ \};}
+\DoxyCodeLine{00938\ }
+\DoxyCodeLine{00939\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}...\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Gen}}>}
+\DoxyCodeLine{00940\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductHolder}{CartesianProductHolder}}\ \{}
+\DoxyCodeLine{00941\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00942\ \ \ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductHolder_a3584d073ddbe024d6bc478a988c4111c}{CartesianProductHolder}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Gen}}\&...\ \mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{g}})\ :\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductHolder_a6efba108d2025dbbce1129506284feaf}{generators\_}}(\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{g}}...)\ \{\}}
+\DoxyCodeLine{00943\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}...\ T>}
+\DoxyCodeLine{00944\ \ \ \textcolor{keyword}{operator}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator}{ParamGenerator}}<::std::tuple<T...>>()\ \textcolor{keyword}{const}\ \{}
+\DoxyCodeLine{00945\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classtesting_1_1internal_1_1ParamGenerator}{ParamGenerator}}<::std::tuple<T...>>(}
+\DoxyCodeLine{00946\ \ \ \ \ \ \ \ \ \textcolor{keyword}{new}\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductGenerator}{CartesianProductGenerator}}<T...>(\mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductHolder_a6efba108d2025dbbce1129506284feaf}{generators\_}}));}
+\DoxyCodeLine{00947\ \ \ \}}
+\DoxyCodeLine{00948\ }
+\DoxyCodeLine{00949\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00950\ \ \ std::tuple<\mbox{\hyperlink{namespacetesting_1_1internal_a3316c24e8a79f5def3e85d763ae50854}{Gen}}...>\ \mbox{\hyperlink{classtesting_1_1internal_1_1CartesianProductHolder_a6efba108d2025dbbce1129506284feaf}{generators\_}};}
+\DoxyCodeLine{00951\ \};}
+\DoxyCodeLine{00952\ }
+\DoxyCodeLine{00953\ \}\ \ \textcolor{comment}{//\ namespace\ internal}}
+\DoxyCodeLine{00954\ \}\ \ \textcolor{comment}{//\ namespace\ testing}}
+\DoxyCodeLine{00955\ }
+\DoxyCodeLine{00956\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ GOOGLETEST\_INCLUDE\_GTEST\_INTERNAL\_GTEST\_PARAM\_UTIL\_H\_}}
+
+\end{DoxyCode}

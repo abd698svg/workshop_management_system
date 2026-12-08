@@ -1,0 +1,1156 @@
+\doxysection{SQLite\+::Database Class Reference}
+\hypertarget{classSQLite_1_1Database}{}\label{classSQLite_1_1Database}\index{SQLite::Database@{SQLite::Database}}
+
+
+RAII management of a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection.  
+
+
+
+
+{\ttfamily \#include $<$Database.\+h$>$}
+
+
+
+Collaboration diagram for SQLite\+::Database\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=189pt]{classSQLite_1_1Database__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structSQLite_1_1Database_1_1Deleter}{Deleter}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{classSQLite_1_1Database_a72d6635887ad60944efe4c13f52aca4a}{Backup\+Type}} \{ \mbox{\hyperlink{classSQLite_1_1Database_a72d6635887ad60944efe4c13f52aca4aacc39b8a96fb2f086c3b93f7992c4645c}{Save}}
+, \mbox{\hyperlink{classSQLite_1_1Database_a72d6635887ad60944efe4c13f52aca4aaf20274894ea1955cb562b0125d501f0a}{Load}}
+ \}
+\begin{DoxyCompactList}\small\item\em Backup\+Type for the \doxylink{classSQLite_1_1Database_a45a39fbe65e287fc643eb98ba9a98569}{backup()} method. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSQLite_1_1Database_aea8f65d361ca4c174166b4894088dcae}{Database}} (const char \texorpdfstring{$\ast$}{*}ap\+Filename, const int a\+Flags=\mbox{\hyperlink{namespaceSQLite_a3863c8e2210bc26716448c9d88555575}{SQLite\+::\+OPEN\+\_\+\+READONLY}}, const int a\+Busy\+Timeout\+Ms=0, const char \texorpdfstring{$\ast$}{*}ap\+Vfs=nullptr)
+\begin{DoxyCompactList}\small\item\em Open the provided database UTF-\/8 filename. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Database_a85e909abf22126b66b772b42c1d4f433}{Database}} (const std\+::string \&a\+Filename, const int a\+Flags=\mbox{\hyperlink{namespaceSQLite_a3863c8e2210bc26716448c9d88555575}{SQLite\+::\+OPEN\+\_\+\+READONLY}}, const int a\+Busy\+Timeout\+Ms=0, const std\+::string \&a\+Vfs="{}"{})
+\begin{DoxyCompactList}\small\item\em Open the provided database UTF-\/8 filename. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Database_a8dc147ccd27a5a574e788695775d76b7}{Database}} (const \mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&)=delete
+\item 
+\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \& \mbox{\hyperlink{classSQLite_1_1Database_ab22cfafd8a07aefe5e6a3a7101c68edd}{operator=}} (const \mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&)=delete
+\item 
+\mbox{\hyperlink{classSQLite_1_1Database_ab4e84251330ab83e9e73eece708f37b9}{Database}} (\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&\&a\+Database)=default
+\item 
+\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \& \mbox{\hyperlink{classSQLite_1_1Database_a83a0acbcea6ca52ba0031af190d45ef8}{operator=}} (\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&\&a\+Database)=default
+\item 
+\mbox{\hyperlink{classSQLite_1_1Database_a25d63a448c4cbfd1726ab8c396890a5d}{\texorpdfstring{$\sim$}{\string~}\+Database}} ()=default
+\begin{DoxyCompactList}\small\item\em Close the \doxylink{namespaceSQLite}{SQLite} database connection. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Database_a1696433c36952762cdf3a8c6f86be0c9}{set\+Busy\+Timeout}} (const int a\+Busy\+Timeout\+Ms)
+\begin{DoxyCompactList}\small\item\em Set a busy handler that sleeps for a specified amount of time when a table is locked. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Database_a0158bf527b79317679c9cf1e6daf1c43}{exec}} (const char \texorpdfstring{$\ast$}{*}ap\+Queries)
+\begin{DoxyCompactList}\small\item\em Shortcut to execute one or multiple statements without results. Return the number of changes. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Database_a9a9624afc44e434eca8f3b2bffad273e}{exec}} (const std\+::string \&a\+Queries)
+\begin{DoxyCompactList}\small\item\em Shortcut to execute one or multiple statements without results. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Database_a324e8c9e4afa272d0133d284b7bff5f2}{try\+Exec}} (const char \texorpdfstring{$\ast$}{*}ap\+Queries) noexcept
+\begin{DoxyCompactList}\small\item\em Try to execute one or multiple statements, returning the sqlite result code. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Database_a198fd88574a732eb1d633868fcd67a49}{try\+Exec}} (const std\+::string \&a\+Queries) noexcept
+\begin{DoxyCompactList}\small\item\em Try to execute one or multiple statements, returning the sqlite result code. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Column}{Column}} \mbox{\hyperlink{classSQLite_1_1Database_ac828a49fab425564e65c95ff1fd03c74}{exec\+And\+Get}} (const char \texorpdfstring{$\ast$}{*}ap\+Query)
+\begin{DoxyCompactList}\small\item\em Shortcut to execute a one step query and fetch the first column of the result. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classSQLite_1_1Column}{Column}} \mbox{\hyperlink{classSQLite_1_1Database_a1be6b77cc0a359b965e1ad5465da3809}{exec\+And\+Get}} (const std\+::string \&a\+Query)
+\begin{DoxyCompactList}\small\item\em Shortcut to execute a one step query and fetch the first column of the result. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSQLite_1_1Database_a0ed2d261436c390e54bd21a6e411f3df}{table\+Exists}} (const char \texorpdfstring{$\ast$}{*}ap\+Table\+Name) const
+\begin{DoxyCompactList}\small\item\em Shortcut to test if a table exists. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSQLite_1_1Database_a14633e2e4728030e644ec54be04d9a92}{table\+Exists}} (const std\+::string \&a\+Table\+Name) const
+\begin{DoxyCompactList}\small\item\em Shortcut to test if a table exists. \end{DoxyCompactList}\item 
+int64\+\_\+t \mbox{\hyperlink{classSQLite_1_1Database_a62821a3825ba563ca590150b9dc61bfa}{get\+Last\+Insert\+Rowid}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Get the rowid of the most recent successful INSERT into the database from the current connection. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Database_a4f741048110e4fba4d4fdbe75e289402}{get\+Changes}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Get number of rows modified by last INSERT, UPDATE or DELETE statement (not DROP table). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Database_a09017412b2e471238b252f7f688b6005}{get\+Total\+Changes}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Get total number of rows modified by all INSERT, UPDATE or DELETE statement since connection (not DROP table). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Database_a796cb6d29a5c6182ee278ba042ce4aa5}{get\+Error\+Code}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return the numeric result code for the most recent failed API call (if any). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSQLite_1_1Database_adc6c9f500614f88cbbc8dbd2b61c0b04}{get\+Extended\+Error\+Code}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return the extended numeric result code for the most recent failed API call (if any). \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classSQLite_1_1Database_a4ea185c419b9fb145fb9a07845aaae16}{get\+Error\+Msg}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return UTF-\/8 encoded English language explanation of the most recent failed API call (if any). \end{DoxyCompactList}\item 
+const std\+::string \& \mbox{\hyperlink{classSQLite_1_1Database_a9508bbc09650f24c01f7188e8643b0e4}{get\+Filename}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return the filename used to open the database. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structsqlite3}{sqlite3}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classSQLite_1_1Database_a4e3f0fc4409c10c9f458821bf207ac1b}{get\+Handle}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Return raw pointer to \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection Handle. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Database_af0acc6e6cfe2fd052c8a6dad5047d22e}{create\+Function}} (const char \texorpdfstring{$\ast$}{*}ap\+Func\+Name, int a\+Nb\+Arg, bool ab\+Deterministic, void \texorpdfstring{$\ast$}{*}ap\+App, void(\texorpdfstring{$\ast$}{*}ap\+Func)(\mbox{\hyperlink{structsqlite3__context}{sqlite3\+\_\+context}} \texorpdfstring{$\ast$}{*}, int, \mbox{\hyperlink{structsqlite3__value}{sqlite3\+\_\+value}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}), void(\texorpdfstring{$\ast$}{*}ap\+Step)(\mbox{\hyperlink{structsqlite3__context}{sqlite3\+\_\+context}} \texorpdfstring{$\ast$}{*}, int, \mbox{\hyperlink{structsqlite3__value}{sqlite3\+\_\+value}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*})=nullptr, void(\texorpdfstring{$\ast$}{*}ap\+Final)(\mbox{\hyperlink{structsqlite3__context}{sqlite3\+\_\+context}} \texorpdfstring{$\ast$}{*})=nullptr, void(\texorpdfstring{$\ast$}{*}ap\+Destroy)(void \texorpdfstring{$\ast$}{*})=nullptr)
+\begin{DoxyCompactList}\small\item\em Create or redefine a SQL function or aggregate in the sqlite database. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Database_abb7f057d6c0cfeb9284c3b0ae1bc32b4}{load\+Extension}} (const char \texorpdfstring{$\ast$}{*}ap\+Extension\+Name, const char \texorpdfstring{$\ast$}{*}ap\+Entry\+Point\+Name)
+\begin{DoxyCompactList}\small\item\em Load a module into the current sqlite database instance. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Database_a0b5d61f83806ca0055c38d8f07ba4851}{key}} (const std\+::string \&a\+Key) const
+\begin{DoxyCompactList}\small\item\em Set the key for the current sqlite database instance. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Database_a913d14a5d66d0461d87b7db8a1d3b5b3}{rekey}} (const std\+::string \&a\+New\+Key) const
+\begin{DoxyCompactList}\small\item\em Reset the key for the current sqlite database instance. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structSQLite_1_1Header}{Header}} \mbox{\hyperlink{classSQLite_1_1Database_a5f469e42f8535167f7390968a6ad3aa3}{get\+Header\+Info}} () const
+\item 
+void \mbox{\hyperlink{classSQLite_1_1Database_a45a39fbe65e287fc643eb98ba9a98569}{backup}} (const char \texorpdfstring{$\ast$}{*}ap\+Filename, \mbox{\hyperlink{classSQLite_1_1Database_a72d6635887ad60944efe4c13f52aca4a}{Backup\+Type}} a\+Type)
+\begin{DoxyCompactList}\small\item\em Load or save the database content. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSQLite_1_1Database_a7fb6877d69907634c6c5b7251ffe9c37}{check}} (const int a\+Ret) const
+\begin{DoxyCompactList}\small\item\em Check if a\+Ret equal SQLITE\+\_\+\+OK, else throw a \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception} with the \doxylink{namespaceSQLite}{SQLite} error message. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static bool \mbox{\hyperlink{classSQLite_1_1Database_a42f6d71644b2c4521ecb5e9f1e0e4237}{is\+Unencrypted}} (const std\+::string \&a\+Filename)
+\begin{DoxyCompactList}\small\item\em Test if a file contains an unencrypted database. \end{DoxyCompactList}\item 
+static \mbox{\hyperlink{structSQLite_1_1Header}{Header}} \mbox{\hyperlink{classSQLite_1_1Database_a92b433bbc6a46d16bd809a82a91b3f5d}{get\+Header\+Info}} (const std\+::string \&a\+Filename)
+\begin{DoxyCompactList}\small\item\em \doxylink{structParse}{Parse} \doxylink{namespaceSQLite}{SQLite} header data from a database file. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{structsqlite3}{sqlite3}}, \mbox{\hyperlink{structSQLite_1_1Database_1_1Deleter}{Deleter}} $>$ \mbox{\hyperlink{classSQLite_1_1Database_adc8e8386a5d3a02929491edad44fe11a}{m\+SQLite\+Ptr}}
+\begin{DoxyCompactList}\small\item\em Pointer to \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection Handle. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classSQLite_1_1Database_a16228b9581bddd5010da884d548d9b29}{m\+Filename}}
+\begin{DoxyCompactList}\small\item\em UTF-\/8 filename used to open the database. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classSQLite_1_1Database_adab6e13caeb507948d0ee0b059b1a1af}{Statement}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+RAII management of a \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection. 
+
+A \doxylink{classSQLite_1_1Database}{Database} object manage a list of all \doxylink{namespaceSQLite}{SQLite} Statements associated with the underlying \doxylink{namespaceSQLite}{SQLite} 3 database connection.
+
+Resource Acquisition Is Initialization (RAII) means that the \doxylink{classSQLite_1_1Database}{Database} Connection is opened in the constructor and closed in the destructor, so that there is no need to worry about memory management or the validity of the underlying \doxylink{namespaceSQLite}{SQLite} Connection.
+
+Thread-\/safety\+: a \doxylink{classSQLite_1_1Database}{Database} object shall not be shared by multiple threads, because \+: 1) in the \doxylink{namespaceSQLite}{SQLite} "{}\+Thread Safe"{} mode, "{}\+SQLite can be safely used by multiple threads    provided that no single database connection is used simultaneously in two or more threads."{} 2) the \doxylink{namespaceSQLite}{SQLite} "{}\+Serialized"{} mode is not supported by SQLite\+C++, because of the way it shares the underling \doxylink{namespaceSQLite}{SQLite} precompiled statement in a custom shared pointer (See the inner class "{}\+Statement\+::\+Ptr"{}). 
+
+\doxysubsection{Member Enumeration Documentation}
+\Hypertarget{classSQLite_1_1Database_a72d6635887ad60944efe4c13f52aca4a}\label{classSQLite_1_1Database_a72d6635887ad60944efe4c13f52aca4a} 
+\index{SQLite::Database@{SQLite::Database}!BackupType@{BackupType}}
+\index{BackupType@{BackupType}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{BackupType}{BackupType}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classSQLite_1_1Database_a72d6635887ad60944efe4c13f52aca4a}{SQLite\+::\+Database\+::\+Backup\+Type}}}
+
+
+
+Backup\+Type for the \doxylink{classSQLite_1_1Database_a45a39fbe65e287fc643eb98ba9a98569}{backup()} method. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Save@{Save}!SQLite::Database@{SQLite::Database}}\index{SQLite::Database@{SQLite::Database}!Save@{Save}}}\Hypertarget{classSQLite_1_1Database_a72d6635887ad60944efe4c13f52aca4aacc39b8a96fb2f086c3b93f7992c4645c}\label{classSQLite_1_1Database_a72d6635887ad60944efe4c13f52aca4aacc39b8a96fb2f086c3b93f7992c4645c} 
+Save&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Load@{Load}!SQLite::Database@{SQLite::Database}}\index{SQLite::Database@{SQLite::Database}!Load@{Load}}}\Hypertarget{classSQLite_1_1Database_a72d6635887ad60944efe4c13f52aca4aaf20274894ea1955cb562b0125d501f0a}\label{classSQLite_1_1Database_a72d6635887ad60944efe4c13f52aca4aaf20274894ea1955cb562b0125d501f0a} 
+Load&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classSQLite_1_1Database_aea8f65d361ca4c174166b4894088dcae}\label{classSQLite_1_1Database_aea8f65d361ca4c174166b4894088dcae} 
+\index{SQLite::Database@{SQLite::Database}!Database@{Database}}
+\index{Database@{Database}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{Database()}{Database()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily SQLite\+::\+Database\+::\+Database (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Filename,  }\item[{const int}]{a\+Flags = {\ttfamily \mbox{\hyperlink{namespaceSQLite_a3863c8e2210bc26716448c9d88555575}{SQLite\+::\+OPEN\+\_\+\+READONLY}}},  }\item[{const int}]{a\+Busy\+Timeout\+Ms = {\ttfamily 0},  }\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Vfs = {\ttfamily nullptr} }\end{DoxyParamCaption})}
+
+
+
+Open the provided database UTF-\/8 filename. 
+
+Uses \doxylink{sqlite3_8c_a140fe275b6975dc867cea50a65a217c4}{sqlite3\+\_\+open\+\_\+v2()} with readonly default flag, which is the opposite behavior of the old \doxylink{sqlite3_8c_a97ba966ed1acc38409786258268f5f71}{sqlite3\+\_\+open()} function (READWRITE+\+CREATE). This makes sense if you want to use it on a readonly filesystem or to prevent creation of a void file when a required file is missing.
+
+\doxylink{classSQLite_1_1Exception}{Exception} is thrown in case of error, then the \doxylink{classSQLite_1_1Database}{Database} object is NOT constructed.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ap\+Filename} & UTF-\/8 path/uri to the database file ("{}filename"{} \doxylink{structsqlite3}{sqlite3} parameter) \\
+\hline
+\mbox{\texttt{ in}}  & {\em a\+Flags} & \doxylink{namespaceSQLite_a3863c8e2210bc26716448c9d88555575}{SQLite\+::\+OPEN\+\_\+\+READONLY}/\+SQLite\doxylink{namespaceSQLite_a847dca53e89a9a25f807421fbc661c15}{OPEN\+\_\+\+READWRITE}/\+SQLite\doxylink{namespaceSQLite_a3a9e35a208b2a1f78108ca910989b908}{OPEN\+\_\+\+CREATE}... \\
+\hline
+\mbox{\texttt{ in}}  & {\em a\+Busy\+Timeout\+Ms} & Amount of milliseconds to wait before returning SQLITE\+\_\+\+BUSY (see \doxylink{classSQLite_1_1Database_a1696433c36952762cdf3a8c6f86be0c9}{set\+Busy\+Timeout()}) \\
+\hline
+\mbox{\texttt{ in}}  & {\em ap\+Vfs} & UTF-\/8 name of custom VFS to use, or nullptr for \doxylink{structsqlite3}{sqlite3} default\\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Database_aea8f65d361ca4c174166b4894088dcae_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_a85e909abf22126b66b772b42c1d4f433}\label{classSQLite_1_1Database_a85e909abf22126b66b772b42c1d4f433} 
+\index{SQLite::Database@{SQLite::Database}!Database@{Database}}
+\index{Database@{Database}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{Database()}{Database()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily SQLite\+::\+Database\+::\+Database (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Filename,  }\item[{const int}]{a\+Flags = {\ttfamily \mbox{\hyperlink{namespaceSQLite_a3863c8e2210bc26716448c9d88555575}{SQLite\+::\+OPEN\+\_\+\+READONLY}}},  }\item[{const int}]{a\+Busy\+Timeout\+Ms = {\ttfamily 0},  }\item[{const std\+::string \&}]{a\+Vfs = {\ttfamily "{}"{}} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Open the provided database UTF-\/8 filename. 
+
+Uses \doxylink{sqlite3_8c_a140fe275b6975dc867cea50a65a217c4}{sqlite3\+\_\+open\+\_\+v2()} with readonly default flag, which is the opposite behavior of the old \doxylink{sqlite3_8c_a97ba966ed1acc38409786258268f5f71}{sqlite3\+\_\+open()} function (READWRITE+\+CREATE). This makes sense if you want to use it on a readonly filesystem or to prevent creation of a void file when a required file is missing.
+
+\doxylink{classSQLite_1_1Exception}{Exception} is thrown in case of error, then the \doxylink{classSQLite_1_1Database}{Database} object is NOT constructed.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Filename} & UTF-\/8 path/uri to the database file ("{}filename"{} \doxylink{structsqlite3}{sqlite3} parameter) \\
+\hline
+\mbox{\texttt{ in}}  & {\em a\+Flags} & \doxylink{namespaceSQLite_a3863c8e2210bc26716448c9d88555575}{SQLite\+::\+OPEN\+\_\+\+READONLY}/\+SQLite\doxylink{namespaceSQLite_a847dca53e89a9a25f807421fbc661c15}{OPEN\+\_\+\+READWRITE}/\+SQLite\doxylink{namespaceSQLite_a3a9e35a208b2a1f78108ca910989b908}{OPEN\+\_\+\+CREATE}... \\
+\hline
+\mbox{\texttt{ in}}  & {\em a\+Busy\+Timeout\+Ms} & Amount of milliseconds to wait before returning SQLITE\+\_\+\+BUSY (see \doxylink{classSQLite_1_1Database_a1696433c36952762cdf3a8c6f86be0c9}{set\+Busy\+Timeout()}) \\
+\hline
+\mbox{\texttt{ in}}  & {\em a\+Vfs} & UTF-\/8 name of custom VFS to use, or empty string for \doxylink{structsqlite3}{sqlite3} default\\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classSQLite_1_1Database_a8dc147ccd27a5a574e788695775d76b7}\label{classSQLite_1_1Database_a8dc147ccd27a5a574e788695775d76b7} 
+\index{SQLite::Database@{SQLite::Database}!Database@{Database}}
+\index{Database@{Database}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{Database()}{Database()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily SQLite\+::\+Database\+::\+Database (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classSQLite_1_1Database_ab4e84251330ab83e9e73eece708f37b9}\label{classSQLite_1_1Database_ab4e84251330ab83e9e73eece708f37b9} 
+\index{SQLite::Database@{SQLite::Database}!Database@{Database}}
+\index{Database@{Database}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{Database()}{Database()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily SQLite\+::\+Database\+::\+Database (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&\&}]{a\+Database }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+\Hypertarget{classSQLite_1_1Database_a25d63a448c4cbfd1726ab8c396890a5d}\label{classSQLite_1_1Database_a25d63a448c4cbfd1726ab8c396890a5d} 
+\index{SQLite::Database@{SQLite::Database}!````~Database@{\texorpdfstring{$\sim$}{\string~}Database}}
+\index{````~Database@{\texorpdfstring{$\sim$}{\string~}Database}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Database()}{\string~Database()}}
+{\footnotesize\ttfamily SQLite\+::\+Database\+::\texorpdfstring{$\sim$}{\string~}\+Database (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Close the \doxylink{namespaceSQLite}{SQLite} database connection. 
+
+All \doxylink{namespaceSQLite}{SQLite} statements must have been finalized before, so all \doxylink{classSQLite_1_1Statement}{Statement} objects must have been unregistered.
+
+\begin{DoxyWarning}{Warning}
+assert in case of error 
+\end{DoxyWarning}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classSQLite_1_1Database_a45a39fbe65e287fc643eb98ba9a98569}\label{classSQLite_1_1Database_a45a39fbe65e287fc643eb98ba9a98569} 
+\index{SQLite::Database@{SQLite::Database}!backup@{backup}}
+\index{backup@{backup}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{backup()}{backup()}}
+{\footnotesize\ttfamily void SQLite\+::\+Database\+::backup (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Filename,  }\item[{\mbox{\hyperlink{classSQLite_1_1Database_a72d6635887ad60944efe4c13f52aca4a}{Backup\+Type}}}]{a\+Type }\end{DoxyParamCaption})}
+
+
+
+Load or save the database content. 
+
+This function is used to load the contents of a database file on disk into the "{}main"{} database of open database connection, or to save the current contents of the database into a database file on disk.
+
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Database_a45a39fbe65e287fc643eb98ba9a98569_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=298pt]{classSQLite_1_1Database_a45a39fbe65e287fc643eb98ba9a98569_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_a7fb6877d69907634c6c5b7251ffe9c37}\label{classSQLite_1_1Database_a7fb6877d69907634c6c5b7251ffe9c37} 
+\index{SQLite::Database@{SQLite::Database}!check@{check}}
+\index{check@{check}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{check()}{check()}}
+{\footnotesize\ttfamily void SQLite\+::\+Database\+::check (\begin{DoxyParamCaption}\item[{const int}]{a\+Ret }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Check if a\+Ret equal SQLITE\+\_\+\+OK, else throw a \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception} with the \doxylink{namespaceSQLite}{SQLite} error message. 
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classSQLite_1_1Database_a7fb6877d69907634c6c5b7251ffe9c37_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_af0acc6e6cfe2fd052c8a6dad5047d22e}\label{classSQLite_1_1Database_af0acc6e6cfe2fd052c8a6dad5047d22e} 
+\index{SQLite::Database@{SQLite::Database}!createFunction@{createFunction}}
+\index{createFunction@{createFunction}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{createFunction()}{createFunction()}}
+{\footnotesize\ttfamily void SQLite\+::\+Database\+::create\+Function (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Func\+Name,  }\item[{int}]{a\+Nb\+Arg,  }\item[{bool}]{ab\+Deterministic,  }\item[{void \texorpdfstring{$\ast$}{*}}]{ap\+App,  }\item[{void(\texorpdfstring{$\ast$}{*})(\mbox{\hyperlink{structsqlite3__context}{sqlite3\+\_\+context}} \texorpdfstring{$\ast$}{*}, int, \mbox{\hyperlink{structsqlite3__value}{sqlite3\+\_\+value}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*})}]{ap\+Func,  }\item[{void(\texorpdfstring{$\ast$}{*})(\mbox{\hyperlink{structsqlite3__context}{sqlite3\+\_\+context}} \texorpdfstring{$\ast$}{*}, int, \mbox{\hyperlink{structsqlite3__value}{sqlite3\+\_\+value}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*})}]{ap\+Step = {\ttfamily nullptr},  }\item[{void(\texorpdfstring{$\ast$}{*})(\mbox{\hyperlink{structsqlite3__context}{sqlite3\+\_\+context}} \texorpdfstring{$\ast$}{*})}]{ap\+Final = {\ttfamily nullptr},  }\item[{void(\texorpdfstring{$\ast$}{*})(void \texorpdfstring{$\ast$}{*})}]{ap\+Destroy = {\ttfamily nullptr} }\end{DoxyParamCaption})}
+
+
+
+Create or redefine a SQL function or aggregate in the sqlite database. 
+
+This is the equivalent of the sqlite3\+\_\+create\+\_\+function\+\_\+v2 command. \begin{DoxySeeAlso}{See also}
+\href{http://www.sqlite.org/c3ref/create_function.html}{\texttt{ http\+://www.\+sqlite.\+org/c3ref/create\+\_\+function.\+html}}
+\end{DoxySeeAlso}
+\begin{DoxyNote}{Note}
+UTF-\/8 text encoding assumed.
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ap\+Func\+Name} & Name of the SQL function to be created or redefined \\
+\hline
+\mbox{\texttt{ in}}  & {\em a\+Nb\+Arg} & Number of arguments in the function \\
+\hline
+\mbox{\texttt{ in}}  & {\em ab\+Deterministic} & Optimize for deterministic functions (most are). A random number generator is not. \\
+\hline
+\mbox{\texttt{ in}}  & {\em ap\+App} & Arbitrary pointer of user data, accessible with \doxylink{sqlite3_8c_ad5112720cb942f40e424fff89f4222b8}{sqlite3\+\_\+user\+\_\+data()}. \\
+\hline
+\mbox{\texttt{ in}}  & {\em ap\+Func} & Pointer to a C-\/function to implement a scalar SQL function (ap\+Step \& ap\+Final nullptr) \\
+\hline
+\mbox{\texttt{ in}}  & {\em ap\+Step} & Pointer to a C-\/function to implement an aggregate SQL function (ap\+Func nullptr) \\
+\hline
+\mbox{\texttt{ in}}  & {\em ap\+Final} & Pointer to a C-\/function to implement an aggregate SQL function (ap\+Func nullptr) \\
+\hline
+\mbox{\texttt{ in}}  & {\em ap\+Destroy} & If not nullptr, then it is the destructor for the application data pointer.\\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Database_af0acc6e6cfe2fd052c8a6dad5047d22e_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=294pt]{classSQLite_1_1Database_af0acc6e6cfe2fd052c8a6dad5047d22e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_a0158bf527b79317679c9cf1e6daf1c43}\label{classSQLite_1_1Database_a0158bf527b79317679c9cf1e6daf1c43} 
+\index{SQLite::Database@{SQLite::Database}!exec@{exec}}
+\index{exec@{exec}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{exec()}{exec()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily int SQLite\+::\+Database\+::exec (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Queries }\end{DoxyParamCaption})}
+
+
+
+Shortcut to execute one or multiple statements without results. Return the number of changes. 
+
+This is useful for any kind of statements other than the Data Query Language (DQL) "{}\+SELECT"{} \+:
+\begin{DoxyItemize}
+\item Data Manipulation Language (DML) statements "{}\+INSERT"{}, "{}\+UPDATE"{} and "{}\+DELETE"{}
+\item Data Definition Language (DDL) statements "{}\+CREATE"{}, "{}\+ALTER"{} and "{}\+DROP"{}
+\item Data Control Language (DCL) statements "{}\+GRANT"{}, "{}\+REVOKE"{}, "{}\+COMMIT"{} and "{}\+ROLLBACK"{}
+\end{DoxyItemize}
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSQLite_1_1Database_a324e8c9e4afa272d0133d284b7bff5f2}{Database\+::try\+Exec()} to execute, returning the sqlite result code 
+
+\doxylink{classSQLite_1_1Statement_a2ca15cd9402b145d41c3d3cd3ff3a95a}{Statement\+::exec()} to handle precompiled statements (for better performances) without results 
+
+\doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{Statement\+::execute\+Step()} to handle "{}\+SELECT"{} queries with results
+\end{DoxySeeAlso}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ap\+Queries} & one or multiple UTF-\/8 encoded, semicolon-\/separate SQL statements\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+number of rows modified by the {\itshape last} INSERT, UPDATE or DELETE statement (beware of multiple statements) 
+\end{DoxyReturn}
+\begin{DoxyWarning}{Warning}
+undefined for CREATE or DROP table\+: returns the value of a previous INSERT, UPDATE or DELETE statement.
+\end{DoxyWarning}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Database_a0158bf527b79317679c9cf1e6daf1c43_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classSQLite_1_1Database_a0158bf527b79317679c9cf1e6daf1c43_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_a9a9624afc44e434eca8f3b2bffad273e}\label{classSQLite_1_1Database_a9a9624afc44e434eca8f3b2bffad273e} 
+\index{SQLite::Database@{SQLite::Database}!exec@{exec}}
+\index{exec@{exec}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{exec()}{exec()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily int SQLite\+::\+Database\+::exec (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Queries }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Shortcut to execute one or multiple statements without results. 
+
+This is useful for any kind of statements other than the Data Query Language (DQL) "{}\+SELECT"{} \+:
+\begin{DoxyItemize}
+\item Data Manipulation Language (DML) statements "{}\+INSERT"{}, "{}\+UPDATE"{} and "{}\+DELETE"{}
+\item Data Definition Language (DDL) statements "{}\+CREATE"{}, "{}\+ALTER"{} and "{}\+DROP"{}
+\item Data Control Language (DCL) statements "{}\+GRANT"{}, "{}\+REVOKE"{}, "{}\+COMMIT"{} and "{}\+ROLLBACK"{}
+\end{DoxyItemize}
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSQLite_1_1Database_a324e8c9e4afa272d0133d284b7bff5f2}{Database\+::try\+Exec()} to execute, returning the sqlite result code 
+
+\doxylink{classSQLite_1_1Statement_a2ca15cd9402b145d41c3d3cd3ff3a95a}{Statement\+::exec()} to handle precompiled statements (for better performances) without results 
+
+\doxylink{classSQLite_1_1Statement_a23c577e72fc1aab51ffa93b0fe37bfd6}{Statement\+::execute\+Step()} to handle "{}\+SELECT"{} queries with results
+\end{DoxySeeAlso}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Queries} & one or multiple UTF-\/8 encoded, semicolon-\/separate SQL statements\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+number of rows modified by the {\itshape last} INSERT, UPDATE or DELETE statement (beware of multiple statements) 
+\end{DoxyReturn}
+\begin{DoxyWarning}{Warning}
+undefined for CREATE or DROP table\+: returns the value of a previous INSERT, UPDATE or DELETE statement.
+\end{DoxyWarning}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classSQLite_1_1Database_ac828a49fab425564e65c95ff1fd03c74}\label{classSQLite_1_1Database_ac828a49fab425564e65c95ff1fd03c74} 
+\index{SQLite::Database@{SQLite::Database}!execAndGet@{execAndGet}}
+\index{execAndGet@{execAndGet}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{execAndGet()}{execAndGet()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classSQLite_1_1Column}{Column}} SQLite\+::\+Database\+::exec\+And\+Get (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Query }\end{DoxyParamCaption})}
+
+
+
+Shortcut to execute a one step query and fetch the first column of the result. 
+
+This is a shortcut to execute a simple statement with a single result. This should be used only for non reusable queries (else you should use a \doxylink{classSQLite_1_1Statement}{Statement} with \doxylink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind()}). This should be used only for queries with expected results (else an exception is fired).
+
+\begin{DoxyWarning}{Warning}
+WARNING\+: Be very careful with this dangerous method\+: you have to make a COPY OF THE result, else it will be destroy before the next line (when the underlying temporary \doxylink{classSQLite_1_1Statement}{Statement} and \doxylink{classSQLite_1_1Column}{Column} objects are destroyed)
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+also \doxylink{classSQLite_1_1Statement}{Statement} class for handling queries with multiple results
+\end{DoxySeeAlso}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ap\+Query} & an UTF-\/8 encoded SQL query\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+a temporary \doxylink{classSQLite_1_1Column}{Column} object with the first column of result.
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Database_ac828a49fab425564e65c95ff1fd03c74_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=322pt]{classSQLite_1_1Database_ac828a49fab425564e65c95ff1fd03c74_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_a1be6b77cc0a359b965e1ad5465da3809}\label{classSQLite_1_1Database_a1be6b77cc0a359b965e1ad5465da3809} 
+\index{SQLite::Database@{SQLite::Database}!execAndGet@{execAndGet}}
+\index{execAndGet@{execAndGet}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{execAndGet()}{execAndGet()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classSQLite_1_1Column}{Column}} SQLite\+::\+Database\+::exec\+And\+Get (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Query }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Shortcut to execute a one step query and fetch the first column of the result. 
+
+This is a shortcut to execute a simple statement with a single result. This should be used only for non reusable queries (else you should use a \doxylink{classSQLite_1_1Statement}{Statement} with \doxylink{VariadicBind_8h_a5d667ef807f93ad0b23ae170ab32f3f8}{bind()}). This should be used only for queries with expected results (else an exception is fired).
+
+\begin{DoxyWarning}{Warning}
+WARNING\+: Be very careful with this dangerous method\+: you have to make a COPY OF THE result, else it will be destroy before the next line (when the underlying temporary \doxylink{classSQLite_1_1Statement}{Statement} and \doxylink{classSQLite_1_1Column}{Column} objects are destroyed)
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+also \doxylink{classSQLite_1_1Statement}{Statement} class for handling queries with multiple results
+\end{DoxySeeAlso}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Query} & an UTF-\/8 encoded SQL query\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+a temporary \doxylink{classSQLite_1_1Column}{Column} object with the first column of result.
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classSQLite_1_1Database_a4f741048110e4fba4d4fdbe75e289402}\label{classSQLite_1_1Database_a4f741048110e4fba4d4fdbe75e289402} 
+\index{SQLite::Database@{SQLite::Database}!getChanges@{getChanges}}
+\index{getChanges@{getChanges}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{getChanges()}{getChanges()}}
+{\footnotesize\ttfamily int SQLite\+::\+Database\+::get\+Changes (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Get number of rows modified by last INSERT, UPDATE or DELETE statement (not DROP table). 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Database_a4f741048110e4fba4d4fdbe75e289402_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=321pt]{classSQLite_1_1Database_a4f741048110e4fba4d4fdbe75e289402_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_a796cb6d29a5c6182ee278ba042ce4aa5}\label{classSQLite_1_1Database_a796cb6d29a5c6182ee278ba042ce4aa5} 
+\index{SQLite::Database@{SQLite::Database}!getErrorCode@{getErrorCode}}
+\index{getErrorCode@{getErrorCode}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{getErrorCode()}{getErrorCode()}}
+{\footnotesize\ttfamily int SQLite\+::\+Database\+::get\+Error\+Code (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Return the numeric result code for the most recent failed API call (if any). 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Database_a796cb6d29a5c6182ee278ba042ce4aa5_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classSQLite_1_1Database_a796cb6d29a5c6182ee278ba042ce4aa5_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_a4ea185c419b9fb145fb9a07845aaae16}\label{classSQLite_1_1Database_a4ea185c419b9fb145fb9a07845aaae16} 
+\index{SQLite::Database@{SQLite::Database}!getErrorMsg@{getErrorMsg}}
+\index{getErrorMsg@{getErrorMsg}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{getErrorMsg()}{getErrorMsg()}}
+{\footnotesize\ttfamily const char \texorpdfstring{$\ast$}{*} SQLite\+::\+Database\+::get\+Error\+Msg (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Return UTF-\/8 encoded English language explanation of the most recent failed API call (if any). 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Database_a4ea185c419b9fb145fb9a07845aaae16_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=323pt]{classSQLite_1_1Database_a4ea185c419b9fb145fb9a07845aaae16_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_adc6c9f500614f88cbbc8dbd2b61c0b04}\label{classSQLite_1_1Database_adc6c9f500614f88cbbc8dbd2b61c0b04} 
+\index{SQLite::Database@{SQLite::Database}!getExtendedErrorCode@{getExtendedErrorCode}}
+\index{getExtendedErrorCode@{getExtendedErrorCode}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{getExtendedErrorCode()}{getExtendedErrorCode()}}
+{\footnotesize\ttfamily int SQLite\+::\+Database\+::get\+Extended\+Error\+Code (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Return the extended numeric result code for the most recent failed API call (if any). 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Database_adc6c9f500614f88cbbc8dbd2b61c0b04_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=325pt]{classSQLite_1_1Database_adc6c9f500614f88cbbc8dbd2b61c0b04_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_a9508bbc09650f24c01f7188e8643b0e4}\label{classSQLite_1_1Database_a9508bbc09650f24c01f7188e8643b0e4} 
+\index{SQLite::Database@{SQLite::Database}!getFilename@{getFilename}}
+\index{getFilename@{getFilename}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{getFilename()}{getFilename()}}
+{\footnotesize\ttfamily const std\+::string \& SQLite\+::\+Database\+::get\+Filename (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Return the filename used to open the database. 
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=324pt]{classSQLite_1_1Database_a9508bbc09650f24c01f7188e8643b0e4_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_a4e3f0fc4409c10c9f458821bf207ac1b}\label{classSQLite_1_1Database_a4e3f0fc4409c10c9f458821bf207ac1b} 
+\index{SQLite::Database@{SQLite::Database}!getHandle@{getHandle}}
+\index{getHandle@{getHandle}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{getHandle()}{getHandle()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structsqlite3}{sqlite3}} \texorpdfstring{$\ast$}{*} SQLite\+::\+Database\+::get\+Handle (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Return raw pointer to \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection Handle. 
+
+This is often needed to mix this wrapper with other libraries or for advance usage not supported by SQLite\+Cpp. Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classSQLite_1_1Database_a4e3f0fc4409c10c9f458821bf207ac1b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_a5f469e42f8535167f7390968a6ad3aa3}\label{classSQLite_1_1Database_a5f469e42f8535167f7390968a6ad3aa3} 
+\index{SQLite::Database@{SQLite::Database}!getHeaderInfo@{getHeaderInfo}}
+\index{getHeaderInfo@{getHeaderInfo}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{getHeaderInfo()}{getHeaderInfo()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSQLite_1_1Header}{Header}} SQLite\+::\+Database\+::get\+Header\+Info (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=333pt]{classSQLite_1_1Database_a5f469e42f8535167f7390968a6ad3aa3_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_a92b433bbc6a46d16bd809a82a91b3f5d}\label{classSQLite_1_1Database_a92b433bbc6a46d16bd809a82a91b3f5d} 
+\index{SQLite::Database@{SQLite::Database}!getHeaderInfo@{getHeaderInfo}}
+\index{getHeaderInfo@{getHeaderInfo}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{getHeaderInfo()}{getHeaderInfo()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSQLite_1_1Header}{Header}} SQLite\+::\+Database\+::get\+Header\+Info (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Filename }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+\doxylink{structParse}{Parse} \doxylink{namespaceSQLite}{SQLite} header data from a database file. 
+
+This function reads the first 100 bytes of a \doxylink{namespaceSQLite}{SQLite} database file and reconstructs groups of individual bytes into the associated fields in a \doxylink{structSQLite_1_1Header}{Header} object.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Filename} & path/uri to a file\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{structSQLite_1_1Header}{Header} object containing file data
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=333pt]{classSQLite_1_1Database_a92b433bbc6a46d16bd809a82a91b3f5d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_a62821a3825ba563ca590150b9dc61bfa}\label{classSQLite_1_1Database_a62821a3825ba563ca590150b9dc61bfa} 
+\index{SQLite::Database@{SQLite::Database}!getLastInsertRowid@{getLastInsertRowid}}
+\index{getLastInsertRowid@{getLastInsertRowid}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{getLastInsertRowid()}{getLastInsertRowid()}}
+{\footnotesize\ttfamily int64\+\_\+t SQLite\+::\+Database\+::get\+Last\+Insert\+Rowid (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Get the rowid of the most recent successful INSERT into the database from the current connection. 
+
+Each entry in an \doxylink{namespaceSQLite}{SQLite} table always has a unique 64-\/bit signed integer key called the rowid. If the table has a column of type INTEGER PRIMARY KEY, then it is an alias for the rowid.
+
+\begin{DoxyReturn}{Returns}
+Rowid of the most recent successful INSERT into the database, or 0 if there was none. 
+\end{DoxyReturn}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Database_a62821a3825ba563ca590150b9dc61bfa_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Database_a62821a3825ba563ca590150b9dc61bfa_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_a09017412b2e471238b252f7f688b6005}\label{classSQLite_1_1Database_a09017412b2e471238b252f7f688b6005} 
+\index{SQLite::Database@{SQLite::Database}!getTotalChanges@{getTotalChanges}}
+\index{getTotalChanges@{getTotalChanges}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{getTotalChanges()}{getTotalChanges()}}
+{\footnotesize\ttfamily int SQLite\+::\+Database\+::get\+Total\+Changes (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Get total number of rows modified by all INSERT, UPDATE or DELETE statement since connection (not DROP table). 
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Database_a09017412b2e471238b252f7f688b6005_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=303pt]{classSQLite_1_1Database_a09017412b2e471238b252f7f688b6005_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_a42f6d71644b2c4521ecb5e9f1e0e4237}\label{classSQLite_1_1Database_a42f6d71644b2c4521ecb5e9f1e0e4237} 
+\index{SQLite::Database@{SQLite::Database}!isUnencrypted@{isUnencrypted}}
+\index{isUnencrypted@{isUnencrypted}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{isUnencrypted()}{isUnencrypted()}}
+{\footnotesize\ttfamily bool SQLite\+::\+Database\+::is\+Unencrypted (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Filename }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Test if a file contains an unencrypted database. 
+
+This is a simple test that reads the first bytes of a database file and compares them to the standard header for unencrypted databases. If the header does not match the standard string, we assume that we have an encrypted file.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Filename} & path/uri to a file\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the database has the standard header.
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=334pt]{classSQLite_1_1Database_a42f6d71644b2c4521ecb5e9f1e0e4237_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_a0b5d61f83806ca0055c38d8f07ba4851}\label{classSQLite_1_1Database_a0b5d61f83806ca0055c38d8f07ba4851} 
+\index{SQLite::Database@{SQLite::Database}!key@{key}}
+\index{key@{key}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{key()}{key()}}
+{\footnotesize\ttfamily void SQLite\+::\+Database\+::key (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Key }\end{DoxyParamCaption}) const}
+
+
+
+Set the key for the current sqlite database instance. 
+
+This is the equivalent of the sqlite3\+\_\+key call and should thus be called directly after opening the database. Open encrypted database -\/\texorpdfstring{$>$}{>} call db.\+key("{}secret"{}) -\/\texorpdfstring{$>$}{>} database ready
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Key} & Key to decode/encode the database\\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Database_a0b5d61f83806ca0055c38d8f07ba4851_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=281pt]{classSQLite_1_1Database_a0b5d61f83806ca0055c38d8f07ba4851_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_abb7f057d6c0cfeb9284c3b0ae1bc32b4}\label{classSQLite_1_1Database_abb7f057d6c0cfeb9284c3b0ae1bc32b4} 
+\index{SQLite::Database@{SQLite::Database}!loadExtension@{loadExtension}}
+\index{loadExtension@{loadExtension}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{loadExtension()}{loadExtension()}}
+{\footnotesize\ttfamily void SQLite\+::\+Database\+::load\+Extension (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Extension\+Name,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Entry\+Point\+Name }\end{DoxyParamCaption})}
+
+
+
+Load a module into the current sqlite database instance. 
+
+This is the equivalent of the sqlite3\+\_\+load\+\_\+extension call, but additionally enables module loading support prior to loading the requested module.
+
+\begin{DoxySeeAlso}{See also}
+\href{http://www.sqlite.org/c3ref/load_extension.html}{\texttt{ http\+://www.\+sqlite.\+org/c3ref/load\+\_\+extension.\+html}}
+\end{DoxySeeAlso}
+\begin{DoxyNote}{Note}
+UTF-\/8 text encoding assumed.
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ap\+Extension\+Name} & Name of the shared library containing extension \\
+\hline
+\mbox{\texttt{ in}}  & {\em ap\+Entry\+Point\+Name} & Name of the entry point (nullptr to let sqlite work it out)\\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Database_abb7f057d6c0cfeb9284c3b0ae1bc32b4_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=333pt]{classSQLite_1_1Database_abb7f057d6c0cfeb9284c3b0ae1bc32b4_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_ab22cfafd8a07aefe5e6a3a7101c68edd}\label{classSQLite_1_1Database_ab22cfafd8a07aefe5e6a3a7101c68edd} 
+\index{SQLite::Database@{SQLite::Database}!operator=@{operator=}}
+\index{operator=@{operator=}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classSQLite_1_1Database}{Database}} \& SQLite\+::\+Database\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classSQLite_1_1Database_a83a0acbcea6ca52ba0031af190d45ef8}\label{classSQLite_1_1Database_a83a0acbcea6ca52ba0031af190d45ef8} 
+\index{SQLite::Database@{SQLite::Database}!operator=@{operator=}}
+\index{operator=@{operator=}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classSQLite_1_1Database}{Database}} \& SQLite\+::\+Database\+::operator= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSQLite_1_1Database}{Database}} \&\&}]{a\+Database }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+\Hypertarget{classSQLite_1_1Database_a913d14a5d66d0461d87b7db8a1d3b5b3}\label{classSQLite_1_1Database_a913d14a5d66d0461d87b7db8a1d3b5b3} 
+\index{SQLite::Database@{SQLite::Database}!rekey@{rekey}}
+\index{rekey@{rekey}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{rekey()}{rekey()}}
+{\footnotesize\ttfamily void SQLite\+::\+Database\+::rekey (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+New\+Key }\end{DoxyParamCaption}) const}
+
+
+
+Reset the key for the current sqlite database instance. 
+
+This is the equivalent of the sqlite3\+\_\+rekey call and should thus be called after the database has been opened with a valid key. To decrypt a database, call this method with an empty string. Open normal database -\/\texorpdfstring{$>$}{>} call db.\+rekey("{}secret"{}) -\/\texorpdfstring{$>$}{>} encrypted database, database ready Open encrypted database -\/\texorpdfstring{$>$}{>} call db.\+key("{}secret"{}) -\/\texorpdfstring{$>$}{>} call db.\+rekey("{}newsecret"{}) -\/\texorpdfstring{$>$}{>} change key, database ready Open encrypted database -\/\texorpdfstring{$>$}{>} call db.\+key("{}secret"{}) -\/\texorpdfstring{$>$}{>} call db.\+rekey("{}"{}) -\/\texorpdfstring{$>$}{>} decrypted database, database ready
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+New\+Key} & New key to encode the database\\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Database_a913d14a5d66d0461d87b7db8a1d3b5b3_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=291pt]{classSQLite_1_1Database_a913d14a5d66d0461d87b7db8a1d3b5b3_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_a1696433c36952762cdf3a8c6f86be0c9}\label{classSQLite_1_1Database_a1696433c36952762cdf3a8c6f86be0c9} 
+\index{SQLite::Database@{SQLite::Database}!setBusyTimeout@{setBusyTimeout}}
+\index{setBusyTimeout@{setBusyTimeout}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{setBusyTimeout()}{setBusyTimeout()}}
+{\footnotesize\ttfamily void SQLite\+::\+Database\+::set\+Busy\+Timeout (\begin{DoxyParamCaption}\item[{const int}]{a\+Busy\+Timeout\+Ms }\end{DoxyParamCaption})}
+
+
+
+Set a busy handler that sleeps for a specified amount of time when a table is locked. 
+
+This is useful in multithreaded program to handle case where a table is locked for writing by a thread. Any other thread cannot access the table and will receive a SQLITE\+\_\+\+BUSY error\+: setting a timeout will wait and retry up to the time specified before returning this SQLITE\+\_\+\+BUSY error. Reading the value of timeout for current connection can be done with SQL query "{}\+PRAGMA busy\+\_\+timeout;"{}. Default busy timeout is 0ms.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Busy\+Timeout\+Ms} & Amount of milliseconds to wait before returning SQLITE\+\_\+\+BUSY\\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Database_a1696433c36952762cdf3a8c6f86be0c9_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Database_a1696433c36952762cdf3a8c6f86be0c9_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_a0ed2d261436c390e54bd21a6e411f3df}\label{classSQLite_1_1Database_a0ed2d261436c390e54bd21a6e411f3df} 
+\index{SQLite::Database@{SQLite::Database}!tableExists@{tableExists}}
+\index{tableExists@{tableExists}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{tableExists()}{tableExists()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily bool SQLite\+::\+Database\+::table\+Exists (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Table\+Name }\end{DoxyParamCaption}) const}
+
+
+
+Shortcut to test if a table exists. 
+
+\doxylink{structTable}{Table} names are case sensitive.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ap\+Table\+Name} & an UTF-\/8 encoded case sensitive \doxylink{structTable}{Table} name\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the table exists.
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Database_a0ed2d261436c390e54bd21a6e411f3df_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=318pt]{classSQLite_1_1Database_a0ed2d261436c390e54bd21a6e411f3df_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_a14633e2e4728030e644ec54be04d9a92}\label{classSQLite_1_1Database_a14633e2e4728030e644ec54be04d9a92} 
+\index{SQLite::Database@{SQLite::Database}!tableExists@{tableExists}}
+\index{tableExists@{tableExists}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{tableExists()}{tableExists()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily bool SQLite\+::\+Database\+::table\+Exists (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Table\+Name }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Shortcut to test if a table exists. 
+
+\doxylink{structTable}{Table} names are case sensitive.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Table\+Name} & an UTF-\/8 encoded case sensitive \doxylink{structTable}{Table} name\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the table exists.
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxylink{classSQLite_1_1Exception}{SQLite\+::\+Exception}} & in case of error \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classSQLite_1_1Database_a324e8c9e4afa272d0133d284b7bff5f2}\label{classSQLite_1_1Database_a324e8c9e4afa272d0133d284b7bff5f2} 
+\index{SQLite::Database@{SQLite::Database}!tryExec@{tryExec}}
+\index{tryExec@{tryExec}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{tryExec()}{tryExec()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily int SQLite\+::\+Database\+::try\+Exec (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ap\+Queries }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+Try to execute one or multiple statements, returning the sqlite result code. 
+
+This is useful for any kind of statements other than the Data Query Language (DQL) "{}\+SELECT"{} \+:
+\begin{DoxyItemize}
+\item Data Manipulation Language (DML) statements "{}\+INSERT"{}, "{}\+UPDATE"{} and "{}\+DELETE"{}
+\item Data Definition Language (DDL) statements "{}\+CREATE"{}, "{}\+ALTER"{} and "{}\+DROP"{}
+\item Data Control Language (DCL) statements "{}\+GRANT"{}, "{}\+REVOKE"{}, "{}\+COMMIT"{} and "{}\+ROLLBACK"{}
+\end{DoxyItemize}
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSQLite_1_1Database_a0158bf527b79317679c9cf1e6daf1c43}{exec()} to execute, returning number of rows modified
+\end{DoxySeeAlso}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ap\+Queries} & one or multiple UTF-\/8 encoded, semicolon-\/separate SQL statements\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the sqlite result code. 
+\end{DoxyReturn}
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSQLite_1_1Database_a324e8c9e4afa272d0133d284b7bff5f2_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classSQLite_1_1Database_a324e8c9e4afa272d0133d284b7bff5f2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classSQLite_1_1Database_a198fd88574a732eb1d633868fcd67a49}\label{classSQLite_1_1Database_a198fd88574a732eb1d633868fcd67a49} 
+\index{SQLite::Database@{SQLite::Database}!tryExec@{tryExec}}
+\index{tryExec@{tryExec}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{tryExec()}{tryExec()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily int SQLite\+::\+Database\+::try\+Exec (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{a\+Queries }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Try to execute one or multiple statements, returning the sqlite result code. 
+
+This is useful for any kind of statements other than the Data Query Language (DQL) "{}\+SELECT"{} \+:
+\begin{DoxyItemize}
+\item Data Manipulation Language (DML) statements "{}\+INSERT"{}, "{}\+UPDATE"{} and "{}\+DELETE"{}
+\item Data Definition Language (DDL) statements "{}\+CREATE"{}, "{}\+ALTER"{} and "{}\+DROP"{}
+\item Data Control Language (DCL) statements "{}\+GRANT"{}, "{}\+REVOKE"{}, "{}\+COMMIT"{} and "{}\+ROLLBACK"{}
+\end{DoxyItemize}
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSQLite_1_1Database_a0158bf527b79317679c9cf1e6daf1c43}{exec()} to execute, returning number of rows modified
+\end{DoxySeeAlso}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em a\+Queries} & one or multiple UTF-\/8 encoded, semicolon-\/separate SQL statements\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the sqlite result code. 
+\end{DoxyReturn}
+
+
+\doxysubsection{Friends And Related Symbol Documentation}
+\Hypertarget{classSQLite_1_1Database_adab6e13caeb507948d0ee0b059b1a1af}\label{classSQLite_1_1Database_adab6e13caeb507948d0ee0b059b1a1af} 
+\index{SQLite::Database@{SQLite::Database}!Statement@{Statement}}
+\index{Statement@{Statement}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{Statement}{Statement}}
+{\footnotesize\ttfamily friend class \mbox{\hyperlink{classSQLite_1_1Statement}{Statement}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classSQLite_1_1Database_a16228b9581bddd5010da884d548d9b29}\label{classSQLite_1_1Database_a16228b9581bddd5010da884d548d9b29} 
+\index{SQLite::Database@{SQLite::Database}!mFilename@{mFilename}}
+\index{mFilename@{mFilename}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{mFilename}{mFilename}}
+{\footnotesize\ttfamily std\+::string SQLite\+::\+Database\+::m\+Filename\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+UTF-\/8 filename used to open the database. 
+
+\Hypertarget{classSQLite_1_1Database_adc8e8386a5d3a02929491edad44fe11a}\label{classSQLite_1_1Database_adc8e8386a5d3a02929491edad44fe11a} 
+\index{SQLite::Database@{SQLite::Database}!mSQLitePtr@{mSQLitePtr}}
+\index{mSQLitePtr@{mSQLitePtr}!SQLite::Database@{SQLite::Database}}
+\doxysubsubsection{\texorpdfstring{mSQLitePtr}{mSQLitePtr}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{structsqlite3}{sqlite3}}, \mbox{\hyperlink{structSQLite_1_1Database_1_1Deleter}{Deleter}}$>$ SQLite\+::\+Database\+::m\+SQLite\+Ptr\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Pointer to \doxylink{namespaceSQLite}{SQLite} \doxylink{classSQLite_1_1Database}{Database} Connection Handle. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+build/\+\_\+deps/sqlitecpp-\/src/include/\+SQLite\+Cpp/\mbox{\hyperlink{Database_8h}{Database.\+h}}\item 
+build/\+\_\+deps/sqlitecpp-\/src/src/\mbox{\hyperlink{Database_8cpp}{Database.\+cpp}}\end{DoxyCompactItemize}
